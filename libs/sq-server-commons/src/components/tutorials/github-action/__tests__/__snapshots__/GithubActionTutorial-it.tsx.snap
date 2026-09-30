@@ -24,31 +24,23 @@ jobs:
         with:
           java-version: 21
           distribution: 'zulu' # Alternative distribution options are available.
-      - name: Cache SonarQube packages
+      - name: Cache SonarQube packages and scanner
+        id: cache-sonar
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
-          path: \${{ runner.temp }}\\cache
+          path: ~\\.sonar\\cache
           key: \${{ runner.os }}-sonar
           restore-keys: \${{ runner.os }}-sonar
-      - name: Cache SonarQube scanner
-        id: cache-sonar-scanner
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
-        with:
-          path: \${{ runner.temp }}\\scanner
-          key: \${{ runner.os }}-sonar-scanner
-          restore-keys: \${{ runner.os }}-sonar-scanner
       - name: Install SonarQube scanner
-        if: steps.cache-sonar-scanner.outputs.cache-hit != 'true'
+        if: steps.cache-sonar.outputs.cache-hit != 'true'
         shell: powershell
-        run: |
-          New-Item -Path \${{ runner.temp }}\\scanner -ItemType Directory
-          dotnet tool update dotnet-sonarscanner --tool-path \${{ runner.temp }}\\scanner
+        run: dotnet tool update dotnet-sonarscanner --tool-path "$env:USERPROFILE\\.sonar\\cache\\scanner"
       - name: Build and analyze
         shell: powershell
         run: |
-          \${{ runner.temp }}\\scanner\\dotnet-sonarscanner begin /k:"my-project" /d:sonar.token="\${{ secrets.SONAR_TOKEN }}" /d:sonar.host.url="\${{ secrets.SONAR_HOST_URL }}"
+          & "$env:USERPROFILE\\.sonar\\cache\\scanner\\dotnet-sonarscanner" begin /k:"my-project" /d:sonar.token="\${{ secrets.SONAR_TOKEN }}" /d:sonar.host.url="\${{ secrets.SONAR_HOST_URL }}"
           dotnet build
-          \${{ runner.temp }}\\scanner\\dotnet-sonarscanner end /d:sonar.token="\${{ secrets.SONAR_TOKEN }}""
+          & "$env:USERPROFILE\\.sonar\\cache\\scanner\\dotnet-sonarscanner" end /d:sonar.token="\${{ secrets.SONAR_TOKEN }}""
 `;
 
 exports[`should follow and complete all steps: C++ (automatic) and other Linux: .github/workflows/build.yml 1`] = `

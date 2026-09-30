@@ -24,6 +24,17 @@ import { GITHUB_ACTIONS_RUNS_ON_WINDOWS } from '../constants';
 import { generateGitHubActionsYaml } from '../utils';
 import MonorepoDocLinkFallback from './MonorepoDocLinkFallback';
 
+/**
+ * Directory the `dotnet-sonarscanner` tool is installed into. It sits inside the scanner cache
+ * directory, so that the single `actions/cache` step covers both the scanner downloads and the tool
+ * itself.
+ *
+ * `~` is expanded by PowerShell cmdlets but not by the `dotnet` native executable, which would take
+ * it literally and create a `~` folder in the workspace, hence `$env:USERPROFILE`.
+ */
+const SCANNER_TOOL_PATH = String.raw`$env:USERPROFILE\.sonar\cache\scanner`;
+const SCANNER_EXECUTABLE = String.raw`${SCANNER_TOOL_PATH}\dotnet-sonarscanner`;
+
 export interface DotNetProps {
   branchesEnabled?: boolean;
   component: Component;
@@ -38,31 +49,23 @@ function dotnetYamlSteps(projectKey: string) {
         with:
           java-version: 21
           distribution: 'zulu' # Alternative distribution options are available.
-      - name: Cache SonarQube packages
+      - name: Cache SonarQube packages and scanner
+        id: cache-sonar
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
-          path: \${{ runner.temp }}\\cache
+          path: ~\\.sonar\\cache
           key: \${{ runner.os }}-sonar
           restore-keys: \${{ runner.os }}-sonar
-      - name: Cache SonarQube scanner
-        id: cache-sonar-scanner
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
-        with:
-          path: \${{ runner.temp }}\\scanner
-          key: \${{ runner.os }}-sonar-scanner
-          restore-keys: \${{ runner.os }}-sonar-scanner
       - name: Install SonarQube scanner
-        if: steps.cache-sonar-scanner.outputs.cache-hit != 'true'
+        if: steps.cache-sonar.outputs.cache-hit != 'true'
         shell: powershell
-        run: |
-          New-Item -Path \${{ runner.temp }}\\scanner -ItemType Directory
-          dotnet tool update dotnet-sonarscanner --tool-path \${{ runner.temp }}\\scanner
+        run: dotnet tool update dotnet-sonarscanner --tool-path "${SCANNER_TOOL_PATH}"
       - name: Build and analyze
         shell: powershell
         run: |
-          \${{ runner.temp }}\\scanner\\dotnet-sonarscanner begin /k:"${projectKey}" /d:sonar.token="\${{ secrets.SONAR_TOKEN }}" /d:sonar.host.url="\${{ secrets.SONAR_HOST_URL }}"
+          & "${SCANNER_EXECUTABLE}" begin /k:"${projectKey}" /d:sonar.token="\${{ secrets.SONAR_TOKEN }}" /d:sonar.host.url="\${{ secrets.SONAR_HOST_URL }}"
           dotnet build
-          \${{ runner.temp }}\\scanner\\dotnet-sonarscanner end /d:sonar.token="\${{ secrets.SONAR_TOKEN }}"`;
+          & "${SCANNER_EXECUTABLE}" end /d:sonar.token="\${{ secrets.SONAR_TOKEN }}"`;
 }
 
 export default function DotNet(props: DotNetProps) {
