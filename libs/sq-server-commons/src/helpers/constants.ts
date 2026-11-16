@@ -259,7 +259,7 @@ export const IMPORT_COMPATIBLE_ALMS = [
  * AlmBindingDefinitionBox) also needs it and cannot import from `private/`. */
 export const REMEDIATION_AGENT_SUPPORTED_ALM_KEYS = [AlmKeys.GitHub, AlmKeys.GitLab, AlmKeys.Azure];
 
-export const GRADLE_SCANNER_VERSION = '7.5.0.8588';
+export const GRADLE_SCANNER_VERSION = '7.6.0.18749';
 
 export const ONE_SECOND = 1000;
 
