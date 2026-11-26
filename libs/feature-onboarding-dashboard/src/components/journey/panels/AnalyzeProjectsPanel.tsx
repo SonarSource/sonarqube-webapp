@@ -35,6 +35,7 @@ import { useIntl } from 'react-intl';
 import { ImportRepositoriesCta } from '~adapters/components/onboarding/ImportRepositoriesCta';
 import { JourneyState, OnboardingProjectScanStatus } from '~shared/types/onboarding';
 import { OnboardingDashboardAction } from '~shared/types/onboarding-dashboard-telemetry';
+import { CiConfigurationDocsLink } from '../../ci-configuration/CiConfigurationDocsLink';
 import { useOnboardingDashboardTracking } from '../../telemetry/OnboardingDashboardTelemetry';
 import { PanelDonut } from '../charts/PanelDonut';
 import { ConfigureProjectsModal } from '../modals/ConfigureProjectsModal';
@@ -150,6 +151,8 @@ export function AnalyzeProjectsPanel({ state }: Readonly<Props>) {
           <Text as="p" isSubtle>
             {formatMessage({ id: 'onboarding_dashboard.journey.analyze.description' })}
           </Text>
+
+          <CiConfigurationDocsLink />
         </div>
 
         <div className="sw:flex sw:flex-col sw:gap-3">

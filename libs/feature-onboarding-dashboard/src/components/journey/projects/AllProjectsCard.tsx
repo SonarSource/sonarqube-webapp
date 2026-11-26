@@ -31,13 +31,18 @@ import {
   SCAN_STATUS_FILTER_OPTIONS,
   ScanStatusFilterValue,
 } from '../../../types/types';
+import {
+  useCiConfigurationProjectStatus,
+  wrapPageWithCiConfigurationStatus,
+} from '../../ci-configuration/CiConfigurationStatusProvider';
 import { ALL_PROJECTS_PAGE_SIZE, NO_DATA } from '../../dashboardConstants';
 import { GateStatusBadge } from '../../projects/GateStatusBadge';
-import { getAnalysisModeBadge, getOnboardingBadge } from '../../projects/projectBadges';
+import { getAnalysisModeBadge } from '../../projects/projectBadges';
 import {
   PROJECT_ROW_ACTIONS_COLUMN,
   ProjectRowActionsCell,
 } from '../../projects/ProjectRowActionsCell';
+import { ProjectStatusBadge } from '../../projects/ProjectStatusBadge';
 import { ProjectsFilterSelect } from '../../projects/ProjectsFilterSelect';
 import {
   ProjectsTableCard,
@@ -108,6 +113,7 @@ export function AllProjectsCard() {
           />
         </>
       }
+      wrapPage={wrapPageWithCiConfigurationStatus}
     />
   );
 }
@@ -116,7 +122,7 @@ function ProjectRow({ project }: Readonly<ProjectsTableRowProps>) {
   const { formatMessage } = useIntl();
   const { alm, name, path, key } = project;
 
-  const onboardingBadge = getOnboardingBadge(project);
+  const ciStatus = useCiConfigurationProjectStatus(key);
   const analysisBadge = getAnalysisModeBadge(project);
 
   return (
@@ -126,9 +132,7 @@ function ProjectRow({ project }: Readonly<ProjectsTableRowProps>) {
       </Table.Cell>
 
       <Table.Cell>
-        <Badge variety={onboardingBadge.variety}>
-          {formatMessage({ id: onboardingBadge.labelKey })}
-        </Badge>
+        <ProjectStatusBadge ciStatus={ciStatus} project={project} />
       </Table.Cell>
 
       <Table.Cell>
@@ -155,7 +159,7 @@ function ProjectRow({ project }: Readonly<ProjectsTableRowProps>) {
         </Table.Cell>
       )}
 
-      <ProjectRowActionsCell project={project} />
+      <ProjectRowActionsCell ciStatus={ciStatus} project={project} />
     </Table.Row>
   );
 }

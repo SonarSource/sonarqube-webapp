@@ -20,6 +20,7 @@
 
 import { PointerEventsCheckLevel } from '@testing-library/user-event';
 import { Route } from 'react-router';
+import { createUnavailableCiConfigurationServiceMock } from '~shared/api/mocks/CiConfigurationServiceMock';
 import { OnboardingServiceMock } from '~shared/api/mocks/OnboardingServiceMock';
 import { registerServiceMocks } from '~shared/api/mocks/server';
 import { renderWithRoutes } from '~shared/helpers/test-utils';
@@ -46,7 +47,7 @@ export function setupOnboardingMock() {
     // The dashboard route lazy-loads this module. Preloading it once keeps the first test from
     // timing out on the cold import before any UI is mounted.
     await import('../OnboardingDashboardApp');
-    registerServiceMocks(onboardingMock);
+    registerServiceMocks(onboardingMock, createUnavailableCiConfigurationServiceMock());
   });
 
   afterEach(() => {

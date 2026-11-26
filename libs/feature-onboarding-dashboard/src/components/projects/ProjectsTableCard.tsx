@@ -19,7 +19,7 @@
  */
 
 import { Card } from '@sonarsource/echoes-react';
-import { ReactNode } from 'react';
+import { ReactElement, ReactNode } from 'react';
 import { useIntl } from 'react-intl';
 import { useOnboardingOrganizationKey } from '~adapters/queries/onboarding';
 import { useOnboardingProjectsQuery } from '~shared/queries/onboarding';
@@ -43,6 +43,7 @@ interface Props {
   titleKey: string;
   /** Extra toolbar controls rendered next to the search input, e.g. the filter dropdowns. */
   toolbarControls?: ReactNode;
+  wrapPage?: (projects: OnboardingProject[], table: ReactElement) => ReactNode;
 }
 
 /**
@@ -64,6 +65,7 @@ export function ProjectsTableCard({
   searchPlaceholderKey,
   titleKey,
   toolbarControls,
+  wrapPage,
 }: Readonly<Props>) {
   const { formatMessage } = useIntl();
   const organizationKey = useOnboardingOrganizationKey();
@@ -98,6 +100,7 @@ export function ProjectsTableCard({
           renderRow={renderRow}
           searchPlaceholderKey={searchPlaceholderKey}
           toolbarControls={toolbarControls}
+          wrapPage={wrapPage}
         />
       </Card.Body>
     </Card>

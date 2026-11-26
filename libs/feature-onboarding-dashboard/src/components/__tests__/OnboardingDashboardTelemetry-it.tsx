@@ -95,6 +95,10 @@ beforeEach(() => {
   });
   mockCanCreateProjects.mockReturnValue(true);
   server.use(
+    // No GitLab configuration: the CI configuration selection stays out of the way.
+    http.get('*/api/v2/dop-translation/dop-settings', () =>
+      HttpResponse.json({ dopSettings: [], page: { pageIndex: 1, pageSize: 100, total: 0 } }),
+    ),
     http.get('*/api/navigation/component', () =>
       HttpResponse.json({
         configuration: { canBrowseProject: true, showPermissions: true },

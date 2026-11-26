@@ -28,6 +28,7 @@ import {
 } from '~adapters/helpers/onboarding-actions';
 import { useCanCreateProjects } from '~adapters/helpers/useCanCreateProjects';
 import { useEditPermissionsUrl } from '~adapters/helpers/useEditPermissionsUrl';
+import { createUnavailableCiConfigurationServiceMock } from '~shared/api/mocks/CiConfigurationServiceMock';
 import { OnboardingServiceMock } from '~shared/api/mocks/OnboardingServiceMock';
 import { registerServiceMocks, server } from '~shared/api/mocks/server';
 import { mockLoggedInUser } from '~shared/helpers/mocks/users';
@@ -63,13 +64,17 @@ const AUTOSCAN_FILTER_OPTIONS_COUNT = IS_AUTOMATIC_ANALYSIS_SUPPORTED ? 1 : 0;
 
 beforeAll(() => {
   onboardingMock = new OnboardingServiceMock();
-  registerServiceMocks(onboardingMock);
+  registerServiceMocks(onboardingMock, createUnavailableCiConfigurationServiceMock());
   HTMLElement.prototype.scrollTo = jest.fn();
 });
 
 beforeEach(() => {
   hasProjectAccess = true;
   server.use(
+    // No GitLab configuration: the CI configuration selection stays out of the way.
+    http.get('*/api/v2/dop-translation/dop-settings', () =>
+      HttpResponse.json({ dopSettings: [], page: { pageIndex: 1, pageSize: 100, total: 0 } }),
+    ),
     http.get('*/api/navigation/component', () =>
       HttpResponse.json({
         configuration: {

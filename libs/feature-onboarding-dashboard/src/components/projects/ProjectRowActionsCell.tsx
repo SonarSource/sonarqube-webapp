@@ -28,16 +28,18 @@ import {
 import { useCallback, useState } from 'react';
 import { useIntl } from 'react-intl';
 import { useCanCreateProjects } from '~adapters/helpers/useCanCreateProjects';
+import { CiConfigurationProjectStatus } from '~shared/types/ci-configuration';
 import { OnboardingProject } from '~shared/types/onboarding';
 import { OnboardingDashboardAction } from '~shared/types/onboarding-dashboard-telemetry';
 import { RowActionKind } from '../../types/types';
 import { PermissionGate } from '../journey/PermissionGate';
 import { useOnboardingDashboardTracking } from '../telemetry/OnboardingDashboardTelemetry';
 import {
+  getProjectRowActionLabelKey,
   PERMISSION_REQUIRED_ACTIONS,
-  PROJECT_ROW_ACTION_LABEL_KEYS,
   PROJECT_ROW_ACTION_TELEMETRY,
 } from './projectRowActions';
+import { getCiRequestStatus } from './ciRequestStatus';
 import { ProjectsTableColumn } from './ProjectsTableCard';
 import { RestoreProjectAccessModal } from './RestoreProjectAccessModal';
 import { useProjectRowActionItems } from './useProjectRowActionItems';
@@ -54,6 +56,8 @@ export const PROJECT_ROW_ACTIONS_COLUMN: ProjectsTableColumn = {
 };
 
 interface Props {
+  /** Where the request that configures the CI of the project stands, when it was looked up. */
+  ciStatus?: CiConfigurationProjectStatus;
   project: OnboardingProject;
 }
 
@@ -64,13 +68,15 @@ interface Props {
  * Only "Restore access" needs a confirmation step, so this is where its modal lives; every other
  * entry navigates or fires straight away.
  */
-export function ProjectRowActionsCell({ project }: Readonly<Props>) {
+export function ProjectRowActionsCell({ ciStatus, project }: Readonly<Props>) {
   const { formatMessage } = useIntl();
-  const [isMenuOpened, setIsMenuOpened] = useState(false);
+  const [isAccessLookupRequested, setIsAccessLookupRequested] = useState(false);
   const [isRestoreAccessModalOpen, setIsRestoreAccessModalOpen] = useState(false);
 
-  const markMenuOpened = useCallback(() => {
-    setIsMenuOpened(true);
+  // The menu asks who may do what only once somebody reaches for it, so it is ready by the time it
+  // opens, and rows nobody interacts with never ask.
+  const requestAccessLookup = useCallback(() => {
+    setIsAccessLookupRequested(true);
   }, []);
 
   const openRestoreAccessModal = useCallback(() => {
@@ -84,11 +90,13 @@ export function ProjectRowActionsCell({ project }: Readonly<Props>) {
   const canCreateProjects = useCanCreateProjects();
   const { trackActionSelected } = useOnboardingDashboardTracking();
 
+  const request = getCiRequestStatus(project, ciStatus);
   const items = useProjectRowActionItems(project, {
+    ciStatus,
     onRestoreAccess: openRestoreAccessModal,
     // Access only gates "Restore access" and "Configure CI analysis", which the permission filter
     // below drops anyway.
-    shouldCheckAccess: isMenuOpened && canCreateProjects,
+    shouldCheckAccess: isAccessLookupRequested && canCreateProjects,
   });
 
   // Without the permission, only the entries that need it are dropped — the rest of the menu ("How
@@ -105,7 +113,11 @@ export function ProjectRowActionsCell({ project }: Readonly<Props>) {
   const isMenuEmpty = visibleItems.length === 0;
 
   const dropdownItems = visibleItems.map((item) => {
-    const label = formatMessage({ id: PROJECT_ROW_ACTION_LABEL_KEYS[item.action] });
+    const label = formatMessage({
+      id: item.isCheckingAccess
+        ? 'onboarding_dashboard.projects.action.checking_access'
+        : getProjectRowActionLabelKey(item.action, request),
+    });
     const trackItemSelected = () => {
       trackActionSelected(PROJECT_ROW_ACTION_TELEMETRY[item.action], project);
     };
@@ -152,7 +164,13 @@ export function ProjectRowActionsCell({ project }: Readonly<Props>) {
           trigger={triggerButton}
         />
       ) : (
-        <DropdownMenu align={DropdownMenuAlign.End} items={dropdownItems} onOpen={markMenuOpened}>
+        <DropdownMenu
+          align={DropdownMenuAlign.End}
+          items={dropdownItems}
+          onFocus={requestAccessLookup}
+          onOpen={requestAccessLookup}
+          onPointerEnter={requestAccessLookup}
+        >
           {triggerButton}
         </DropdownMenu>
       )}

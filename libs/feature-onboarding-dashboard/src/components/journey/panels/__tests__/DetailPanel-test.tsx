@@ -36,6 +36,7 @@ import {
   OnboardingDevopsConfigurations,
   OnboardingDevopsPlatform,
 } from '~shared/types/onboarding';
+import { OnboardingDashboardAction } from '~shared/types/onboarding-dashboard-telemetry';
 import { DetailPanel } from '../DetailPanel';
 
 // Both the binding settings destination and the bound organization names come from the product
@@ -54,6 +55,19 @@ const MULTI_CONFIGURATION_PRODUCT: OnboardingDevopsConfigurations = {
     { count: 1, platform: OnboardingDevopsPlatform.Gitlab },
   ],
 };
+
+const mockTrackActionSelected = jest.fn<undefined, [unknown]>();
+
+jest.mock('~adapters/helpers/useOnboardingDashboardTelemetry', () => ({
+  useOnboardingDashboardTelemetry: () => ({
+    trackActionBlocked: jest.fn(),
+    trackActionSelected: mockTrackActionSelected,
+    trackFilterChanged: jest.fn(),
+    trackImportRequested: jest.fn(),
+    trackStepSelected: jest.fn(),
+    trackViewed: jest.fn(),
+  }),
+}));
 
 jest.mock('~adapters/helpers/useBindingSettingsUrl', () => ({
   useBindingSettingsUrl: jest.fn(),
@@ -90,9 +104,13 @@ jest.mock('~adapters/queries/onboarding', () => ({
 // The module is mocked, so the product flag is a getter over a mutable value: SQC reports the
 // analysis-mode split, SQS (the default here) never does.
 let mockIsAutomaticAnalysisSupported = false;
+let mockIsCiConfigurationGuideAvailable = true;
 jest.mock('~adapters/helpers/onboarding-actions', () => ({
   get IS_AUTOMATIC_ANALYSIS_SUPPORTED() {
     return mockIsAutomaticAnalysisSupported;
+  },
+  get IS_CI_CONFIGURATION_GUIDE_AVAILABLE() {
+    return mockIsCiConfigurationGuideAvailable;
   },
   getDevopsPlatformWebUrl: jest.fn().mockReturnValue(undefined),
   getImportRepositoriesUrl: jest.fn().mockReturnValue(undefined),
@@ -116,6 +134,7 @@ jest.mock('~adapters/helpers/useEditPermissionsUrl', () => ({
 beforeEach(() => {
   jest.clearAllMocks();
   mockIsAutomaticAnalysisSupported = false;
+  mockIsCiConfigurationGuideAvailable = true;
 
   jest.mocked(useBindingSettingsUrl).mockReturnValue(BINDING_SETTINGS_URL);
   jest.mocked(useCreateDevopsConfigurationUrl).mockReturnValue(CREATE_CONFIGURATION_URL);
@@ -177,6 +196,7 @@ const boundNoImportState = stateWith({
 });
 
 const ui = {
+  ciGuideLink: byRole('link', { name: /ci_configuration\.docs\.link/ }),
   bindingTitle: byText('onboarding_dashboard.journey.binding.title'),
   bindingDescription: byText('onboarding_dashboard.journey.binding.description'),
   importTitle: byText('onboarding_dashboard.journey.import.title'),
@@ -519,6 +539,28 @@ it('renders the analyze panel with its three legend entries and two action rows'
   // ...and the cohort counts land on the matching row.
   expect(ui.notScannedCount.get()).toBeInTheDocument();
   expect(ui.notImportedCount.get()).toBeInTheDocument();
+});
+
+it('offers the guide to set up CI for many projects with the analyze panel', async () => {
+  const { user } = renderPanel(JourneyStep.Projects, boundState);
+
+  const link = ui.ciGuideLink.get();
+  expect(link).toHaveAttribute('href', expect.stringContaining('/project-coverage/'));
+  expect(link).toHaveAttribute('target', '_blank');
+
+  await user.click(link);
+
+  expect(mockTrackActionSelected).toHaveBeenCalledWith(
+    expect.objectContaining({ action: OnboardingDashboardAction.OpenCiConfigurationDocs }),
+  );
+});
+
+it('does not offer the guide where the documentation has none, as on SonarQube Cloud', () => {
+  mockIsCiConfigurationGuideAvailable = false;
+
+  renderPanel(JourneyStep.Projects, boundState);
+
+  expect(ui.ciGuideLink.query()).not.toBeInTheDocument();
 });
 
 it('hides the analyze row CTAs once their cohorts are empty', () => {

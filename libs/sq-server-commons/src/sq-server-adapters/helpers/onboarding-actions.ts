@@ -49,6 +49,9 @@ const API_VERSION_PATH_RE = /\/api\/v\d+\/?$/;
 // returning `undefined`.
 export const IS_AUTOMATIC_ANALYSIS_SUPPORTED = false;
 
+/** The guide to set CI up for many projects is a section of the SonarQube Server documentation. */
+export const IS_CI_CONFIGURATION_GUIDE_AVAILABLE = true;
+
 /** Location of the page where the CI-based analysis of a project is set up. */
 export function getProjectCiConfigurationUrl(projectKey: string): Partial<Path> {
   return getProjectTutorialLocation(projectKey);

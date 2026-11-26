@@ -20,6 +20,7 @@
 
 import { PointerEventsCheckLevel, UserEvent } from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
+import { createUnavailableCiConfigurationServiceMock } from '~shared/api/mocks/CiConfigurationServiceMock';
 import {
   mockOnboardingProjects,
   OnboardingServiceMock,
@@ -51,7 +52,7 @@ const onboardingMock = new OnboardingServiceMock();
 
 export function setupOnboardingServiceMock() {
   beforeAll(() => {
-    registerServiceMocks(onboardingMock);
+    registerServiceMocks(onboardingMock, createUnavailableCiConfigurationServiceMock());
   });
 
   beforeEach(() => {

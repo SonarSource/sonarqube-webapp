@@ -29,7 +29,7 @@ import {
   Text,
   TextSize,
 } from '@sonarsource/echoes-react';
-import { ReactNode, useEffect, useMemo, useRef } from 'react';
+import { ReactElement, ReactNode, useEffect, useMemo, useRef } from 'react';
 import { useIntl } from 'react-intl';
 import { useOnboardingOrganizationKey } from '~adapters/queries/onboarding';
 import { useOnboardingProjectsQuery } from '~shared/queries/onboarding';
@@ -59,6 +59,14 @@ export interface ProjectsTableColumn {
   width?: string;
 }
 
+/**
+ * Adds a leading selection column. Each row renders its own cell, as the caller builds the rows;
+ * the table only owns the header, which needs the projects of the current page.
+ */
+export interface ProjectsTableSelection {
+  renderHeader: (projects: OnboardingProject[]) => ReactElement;
+}
+
 export interface ProjectsTableRowProps {
   project: OnboardingProject;
 }
@@ -85,6 +93,13 @@ interface Props {
   /** Placeholder for the search input. Omit to render the toolbar without a search box. */
   searchPlaceholderKey?: string;
   searchWidth?: SearchInputWidth;
+  /** Leading selection column. Rows built by `renderRow` must then start with their own cell. */
+  selection?: ProjectsTableSelection;
+  /**
+   * Wraps the table in what its rows need from the page they are on, e.g. a provider that looks
+   * the whole page up at once instead of each row on its own.
+   */
+  wrapPage?: (projects: OnboardingProject[], table: ReactElement) => ReactNode;
   /** Extra toolbar controls rendered next to the search input, e.g. the filter dropdowns. */
   toolbarControls?: ReactNode;
 }
@@ -104,7 +119,9 @@ export function ProjectsTable({
   renderRow,
   searchPlaceholderKey,
   searchWidth,
+  selection,
   toolbarControls,
+  wrapPage,
 }: Readonly<Props>) {
   const { formatMessage } = useIntl();
   const tableRef = useRef<HTMLTableElement>(null);
@@ -133,16 +150,45 @@ export function ProjectsTable({
   const total = data?.page.total ?? 0;
   const totalPages = data === undefined ? 0 : Math.ceil(data.page.total / data.page.pageSize);
 
-  const gridTemplate = columns
+  const columnsTemplate = columns
     .map(({ width }, index) => width ?? (index === 0 ? FIRST_COLUMN_TEMPLATE : COLUMN_TEMPLATE))
     .join(' ');
+  const gridTemplate = selection ? `min-content ${columnsTemplate}` : columnsTemplate;
+
+  const tableElement = (
+    <Table
+      ariaLabel={ariaLabel}
+      className="sw:overflow-y-auto sw:content-start"
+      gridTemplate={gridTemplate}
+      ref={tableRef}
+      variety={TableVariety.Surface}
+    >
+      <Table.Header>
+        <TableHeaderRows
+          columns={columns}
+          leadingCell={selection?.renderHeader(isLoading ? [] : projects)}
+        />
+      </Table.Header>
+
+      <Table.Body>
+        <TableBodyRows
+          columnCount={columns.length + (selection ? 1 : 0)}
+          hasSelectionColumn={selection !== undefined}
+          isLoading={isLoading}
+          items={projects}
+          renderRow={renderRow}
+          rowCount={pageSize}
+        />
+      </Table.Body>
+    </Table>
+  );
 
   return (
     <LoadingContainer
       isLoading={isLoading}
       loadingMessage={formatMessage({ id: loadingMessageKey ?? 'loading' })}
     >
-      <div className={`sw:flex sw:flex-col sw:gap-4 ${containerClassName ?? ''}`.trim()}>
+      <div className={`sw:isolate sw:flex sw:flex-col sw:gap-4 ${containerClassName ?? ''}`.trim()}>
         <div className="sw:flex sw:w-full sw:items-center sw:justify-between">
           <div className="sw:flex sw:items-center sw:gap-4">
             {searchPlaceholderKey !== undefined && (
@@ -164,27 +210,7 @@ export function ProjectsTable({
           </Text>
         </div>
 
-        <Table
-          ariaLabel={ariaLabel}
-          className="sw:overflow-y-auto sw:content-start"
-          gridTemplate={gridTemplate}
-          ref={tableRef}
-          variety={TableVariety.Surface}
-        >
-          <Table.Header>
-            <TableHeaderRows columns={columns} />
-          </Table.Header>
-
-          <Table.Body>
-            <TableBodyRows
-              columnCount={columns.length}
-              isLoading={isLoading}
-              items={projects}
-              renderRow={renderRow}
-              rowCount={pageSize}
-            />
-          </Table.Body>
-        </Table>
+        {wrapPage ? wrapPage(projects, tableElement) : tableElement}
 
         {totalPages > 1 && (
           <div className="sw:shrink-0 sw:flex sw:justify-center">

@@ -34,6 +34,10 @@ export enum SharedDocLink {
   ArchitectureModel = '/design-and-architecture/configuring-the-architecture-analysis/',
   ArchitectureModelDeclaration = '/design-and-architecture/configuring-the-architecture-analysis/#declaration',
   CIAnalysisSetup = '/analyzing-source-code/ci-integration/overview/',
+  CIAnalysisTokenGitHub = '/analyzing-source-code/ci-integration/github-actions/#storing-the-authentication-token-in-github-for-your-project',
+  CIAnalysisTokenGitLab = '/analyzing-source-code/ci-integration/gitlab-ci-cd/#configuring-analysis-parameters',
+  CIConfigurationForManyProjects = '/quickstart-guide/project-coverage/#configure-ci-for-many-projects',
+  CIConfigurationTroubleshooting = '/quickstart-guide/project-coverage/#troubleshooting-the-analysis',
   ContainerScanning = '/advanced-security/container-scanning/',
   // TODO Replace this temporary link when the portfolio dashboard metrics documentation is confirmed.
   PortfolioDashboardMetrics = '/user-guide/code-metrics/metrics-definition/#portfolio-dashboard-metrics',

@@ -446,6 +446,13 @@ export interface OnboardingDopSetting {
 export type OnboardingDopSettingsQueryData = OnboardingDopSetting[] | null;
 
 /**
+ * The platforms CI can be configured on, returned by the `useOnboardingCiPlatformsQuery` adapter hook,
+ * each with the configurations to act through. A platform that lists none is acted on without
+ * choosing one: the product has a single configuration for it.
+ */
+export type OnboardingCiPlatforms = Partial<Record<OnboardingAlm, readonly OnboardingDopSetting[]>>;
+
+/**
  * How many projects are bound to each DevOps platform configuration, keyed by
  * {@link OnboardingDopSetting.id}. Returned by the `useOnboardingBoundProjectCountsQuery` adapter
  * hook.

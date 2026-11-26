@@ -27,7 +27,7 @@ import {
   OnboardingProjectScanHealth,
   OnboardingProjectScanStatus,
 } from '~shared/types/onboarding';
-import { getAnalysisModeBadge } from '../projectBadges';
+import { getAnalysisModeBadge, getOnboardingBadge } from '../projectBadges';
 
 function mockProject(analysisMode: OnboardingProjectAnalysisMode): OnboardingProject {
   return {
@@ -54,5 +54,27 @@ describe('getAnalysisModeBadge', () => {
 
   it('shows no badge for a project without an analysis mode', () => {
     expect(getAnalysisModeBadge(mockProject(OnboardingProjectAnalysisMode.None))).toBeUndefined();
+  });
+});
+
+describe('getOnboardingBadge', () => {
+  it.each([
+    [
+      OnboardingProjectScanStatus.Scanned,
+      'onboarding_dashboard.projects.onboarding.scanned',
+      BadgeVariety.Success,
+    ],
+    [
+      OnboardingProjectScanStatus.NotScanned,
+      'onboarding_dashboard.projects.onboarding.not_scanned',
+      BadgeVariety.Warning,
+    ],
+  ])('shows a project that is %s as %s', (scanStatus, labelKey, variety) => {
+    expect(
+      getOnboardingBadge({
+        ...mockProject(OnboardingProjectAnalysisMode.None),
+        scanStatus,
+      }),
+    ).toEqual({ labelKey, variety });
   });
 });

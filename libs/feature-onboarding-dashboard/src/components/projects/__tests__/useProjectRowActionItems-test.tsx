@@ -22,8 +22,13 @@ import { renderHook } from '@testing-library/react';
 import { PropsWithChildren } from 'react';
 import { MemoryRouter } from 'react-router';
 import { getContextWrapper } from '~adapters/helpers/test-utils';
+import { SharedDocLink } from '~adapters/helpers/docs';
 import { PROJECT_ALM_BINDING_SETTINGS_CATEGORY } from '~adapters/helpers/urls';
 import { useComponentConfigurationQuery } from '~shared/queries/navigation';
+import {
+  CiConfigurationMergeRequestState,
+  CiConfigurationProjectStatus,
+} from '~shared/types/ci-configuration';
 import {
   OnboardingDevopsPlatform,
   OnboardingProject,
@@ -107,9 +112,12 @@ function Wrapper({ children }: Readonly<PropsWithChildren>) {
   );
 }
 
-function renderProjectRowActionItems(project = AUTOSCANNED_PROJECT): ProjectRowActionItem[] {
+function renderProjectRowActionItems(
+  project = AUTOSCANNED_PROJECT,
+  ciStatus?: CiConfigurationProjectStatus,
+): ProjectRowActionItem[] {
   const { result } = renderHook(
-    () => useProjectRowActionItems(project, { onRestoreAccess, shouldCheckAccess: true }),
+    () => useProjectRowActionItems(project, { ciStatus, onRestoreAccess, shouldCheckAccess: true }),
     { wrapper: Wrapper },
   );
 
@@ -182,19 +190,31 @@ it('opens the CI setup in a new tab', () => {
   expect(item).toMatchObject({ isExternal: true, kind: RowActionKind.Link });
 });
 
+it('holds the slot of the CI setup entry with a disabled placeholder until the access lookup answers', () => {
+  mockProjectAccess(undefined);
+
+  const item = renderProjectRowActionItems().find(
+    ({ action }) => action === ProjectRowAction.ConfigureCi,
+  );
+
+  // Not the entry itself, so the lookup answering never swaps it for another under the cursor.
+  expect(item).toMatchObject({ isCheckingAccess: true, isDisabled: true });
+  expect(item).not.toHaveProperty('isExternal');
+});
+
 it.each([
-  ['while the access lookup has not answered yet', undefined, false, true],
-  ['once the reader is known to have access', true, false, false],
-  ['when the access lookup failed', undefined, true, false],
-])('sets whether the CI setup entry is disabled %s', (_, hasAccess, isError, isDisabled) => {
+  ['once the reader is known to have access', true, false],
+  ['when the access lookup failed', undefined, true],
+])('offers the CI setup entry %s', (_, hasAccess, isError) => {
   mockProjectAccess(hasAccess, isError);
 
   const item = renderProjectRowActionItems().find(
     ({ action }) => action === ProjectRowAction.ConfigureCi,
   );
 
-  // Disabled rather than hidden, so the lookup answering never swaps the entry under the cursor.
-  expect(item).toMatchObject({ isDisabled });
+  expect(item).toMatchObject({ isExternal: true, kind: RowActionKind.Link });
+  expect(item).not.toHaveProperty('isCheckingAccess');
+  expect(item).not.toHaveProperty('isDisabled');
 });
 
 it('opens the confirmation modal instead of restoring access straight away', () => {
@@ -225,5 +245,49 @@ it('sends an unbound project to the binding section of its settings', () => {
   expect(linkTarget(items, ProjectRowAction.BindProject)).toEqual({
     pathname: '/project/settings',
     search: `?id=${PROJECT_KEY}&category=${PROJECT_ALM_BINDING_SETTINGS_CATEGORY}`,
+  });
+});
+
+const NOT_SCANNED_PROJECT: OnboardingProject = {
+  ...UNBOUND_PROJECT,
+  alm: OnboardingDevopsPlatform.Gitlab,
+};
+
+function mockCiStatus(provider: string): CiConfigurationProjectStatus {
+  return {
+    mergeRequestUrl: 'https://example.com/acme/identity-lib/-/merge_requests/1',
+    projectKey: PROJECT_KEY,
+    provider,
+    state: CiConfigurationMergeRequestState.Merged,
+  };
+}
+
+describe('the analysis token entry', () => {
+  it.each([
+    ['a GitLab merge request', OnboardingDevopsPlatform.Gitlab, 'GITLAB', 'CIAnalysisTokenGitLab'],
+    ['a GitHub pull request', OnboardingDevopsPlatform.Github, 'GITHUB', 'CIAnalysisTokenGitHub'],
+  ] as const)('leads to the guide of the platform of %s', (_, alm, provider, link) => {
+    mockProjectAccess(true);
+
+    const items = renderProjectRowActionItems(
+      { ...NOT_SCANNED_PROJECT, alm },
+      mockCiStatus(provider),
+    );
+
+    expect(linkTarget(items, ProjectRowAction.AddAnalysisToken)).toContain(SharedDocLink[link]);
+  });
+
+  it('keeps the general guide of a scan for the entry that explains how to run one', () => {
+    mockProjectAccess(true);
+
+    expect(
+      linkTarget(
+        renderProjectRowActionItems({
+          ...AUTOSCANNED_PROJECT,
+          analysisMode: OnboardingProjectAnalysisMode.Ci,
+        }),
+        ProjectRowAction.HowToRunNewScan,
+      ),
+    ).toContain(SharedDocLink.CIAnalysisSetup);
   });
 });

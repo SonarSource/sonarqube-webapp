@@ -36,6 +36,7 @@ import { useOnboardingOverviewQuery } from '~shared/queries/onboarding';
 import {
   OnboardingAlm,
   OnboardingBoundProjectCounts,
+  OnboardingCiPlatforms,
   OnboardingDevopsPlatform,
   OnboardingDopSettingsQueryData,
   OnboardingOrganizationAdmins,
@@ -138,6 +139,35 @@ export function useOnboardingDopSettingsQuery() {
         type: ALM_KEYS_TO_ONBOARDING_ALM[s.type],
         url: s.url,
       })),
+  });
+}
+
+/**
+ * The platforms CI can be configured on: those the admin has at least one DevOps platform
+ * configuration for, each with its configurations to pick from. Undefined until they are known, and
+ * without the "Create projects" permission.
+ */
+export function useOnboardingCiPlatformsQuery() {
+  const canCreateProjects = useCanCreateProjects();
+
+  return useQuery({
+    ...dopSettingsQueryOptions,
+    enabled: canCreateProjects,
+    staleTime: StaleTime.LONG,
+    select: (data): OnboardingCiPlatforms => {
+      const platforms: OnboardingCiPlatforms = {};
+
+      for (const setting of data.dopSettings) {
+        const type = ALM_KEYS_TO_ONBOARDING_ALM[setting.type];
+
+        platforms[type] = [
+          ...(platforms[type] ?? []),
+          { id: setting.id, key: setting.key, type, url: setting.url },
+        ];
+      }
+
+      return platforms;
+    },
   });
 }
 

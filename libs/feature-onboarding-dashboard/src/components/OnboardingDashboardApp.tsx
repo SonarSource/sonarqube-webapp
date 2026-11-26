@@ -26,6 +26,8 @@ import {
 } from '~adapters/queries/onboarding';
 import { useOnboardingStatisticsQuery } from '~shared/queries/onboarding';
 import { OnboardingDashboardSurface } from '~shared/types/onboarding-dashboard-telemetry';
+import { CiConfigurationRunResume } from './ci-configuration/CiConfigurationRunResume';
+import { CiConfigurationRunsCard } from './ci-configuration/CiConfigurationRunsCard';
 import { OnboardingJourney } from './journey/OnboardingJourney';
 import { AllProjectsCard } from './journey/projects/AllProjectsCard';
 import { StaleProjectsCard } from './journey/projects/StaleProjectsCard';
@@ -109,6 +111,12 @@ function OnboardingDashboard({ organizationKey }: Readonly<Props>) {
           />
         </OnboardingDashboardSurfaceProvider>
 
+        <OnboardingDashboardSurfaceProvider
+          surface={OnboardingDashboardSurface.CiConfigurationRunsCard}
+        >
+          <CiConfigurationRunsCard />
+        </OnboardingDashboardSurfaceProvider>
+
         <OnboardingDashboardSurfaceProvider surface={OnboardingDashboardSurface.StaleProjectsTable}>
           <StaleProjectsCard />
         </OnboardingDashboardSurfaceProvider>
@@ -117,6 +125,8 @@ function OnboardingDashboard({ organizationKey }: Readonly<Props>) {
           <AllProjectsCard />
         </OnboardingDashboardSurfaceProvider>
       </div>
+
+      <CiConfigurationRunResume />
     </div>
   );
 }

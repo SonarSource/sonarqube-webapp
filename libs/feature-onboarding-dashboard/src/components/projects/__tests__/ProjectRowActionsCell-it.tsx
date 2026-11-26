@@ -29,6 +29,10 @@ import {
 } from '~adapters/helpers/onboarding-actions';
 import { PROJECT_ALM_BINDING_SETTINGS_CATEGORY } from '~adapters/helpers/urls';
 import { server } from '~shared/api/mocks/server';
+import {
+  CiConfigurationMergeRequestState,
+  CiConfigurationProjectStatus,
+} from '~shared/types/ci-configuration';
 import { mockLoggedInUser } from '~shared/helpers/mocks/users';
 import { renderWithRouter } from '~shared/helpers/test-utils';
 import { byRole, byText } from '~shared/helpers/testSelector';
@@ -111,6 +115,12 @@ const ui = {
   rerunAutomaticAnalysisAction: byRole('menuitem', {
     name: 'onboarding_dashboard.projects.action.rerun_automatic_analysis',
   }),
+  checkingAccessAction: byRole('menuitem', {
+    name: 'onboarding_dashboard.projects.action.checking_access',
+  }),
+  addAnalysisTokenAction: byRole('menuitem', {
+    name: /^onboarding_dashboard\.projects\.action\.add_analysis_token/,
+  }),
   restoreAccessAction: byRole('menuitem', {
     name: 'onboarding_dashboard.projects.action.restore_access',
   }),
@@ -155,13 +165,16 @@ async function clickRerunAutomaticAnalysis(user: UserEvent) {
  * Renders the cell inside a bare table rather than the whole dashboard: the menu contents only
  * depend on the project, so the tables and the overview would just be dead weight.
  */
-function renderProjectRowActionsCell(project = AUTOSCANNED_PROJECT) {
+function renderProjectRowActionsCell(
+  project = AUTOSCANNED_PROJECT,
+  ciStatus?: CiConfigurationProjectStatus,
+) {
   return renderWithRouter(
     <Table ariaLabel="onboarding_dashboard.projects.title" gridTemplate="1fr auto">
       <Table.Body>
         <Table.Row>
           <Table.Cell>{project.name}</Table.Cell>
-          <ProjectRowActionsCell project={project} />
+          <ProjectRowActionsCell ciStatus={ciStatus} project={project} />
         </Table.Row>
       </Table.Body>
     </Table>,
@@ -187,7 +200,7 @@ it('links an autoscanned project to its CI setup page, in a new tab', async () =
   expect(ui.configureCiAction.get()).toHaveAttribute('target', '_blank');
 });
 
-it('keeps the CI setup entry disabled until the access lookup answers', async () => {
+it('holds the slot of the CI setup entry with a placeholder until the access lookup answers', async () => {
   let answerLookup: VoidFunction = () => undefined;
   const lookupAnswered = new Promise<void>((resolve) => {
     answerLookup = resolve;
@@ -204,9 +217,10 @@ it('keeps the CI setup entry disabled until the access lookup answers', async ()
 
   await user.click(ui.actionsButton.get());
 
-  // Until the answer is known, the entry cannot lead a reader who lost access to a refusal.
-  expect(await ui.configureCiAction.find()).toHaveAttribute('aria-disabled', 'true');
-  expect(ui.configureCiAction.get()).not.toHaveAttribute('href');
+  // Until the answer is known, a placeholder holds the slot: nothing that can lead a reader who
+  // lost access to a refusal, and nothing that is swapped for another entry later.
+  expect(await ui.checkingAccessAction.find()).toHaveAttribute('aria-disabled', 'true');
+  expect(ui.configureCiAction.query()).not.toBeInTheDocument();
 
   answerLookup();
 
@@ -216,6 +230,7 @@ it('keeps the CI setup entry disabled until the access lookup answers', async ()
       `${getProjectCiConfigurationUrl(PROJECT_KEY).pathname}?id=${PROJECT_KEY}`,
     );
   });
+  expect(ui.checkingAccessAction.query()).not.toBeInTheDocument();
 });
 
 it('offers to restore access instead of configuring CI when the reader lost access', async () => {
@@ -382,6 +397,89 @@ it('checks the access of the reader only once the menu is opened', async () => {
   await user.click(ui.actionsButton.get());
 
   expect(await ui.restoreAccessAction.find()).toBeInTheDocument();
+});
+
+describe('looking the access up ahead of the menu', () => {
+  it.each([
+    [
+      'hovers the trigger',
+      (user: UserEvent) => user.hover(ui.actionsButton.get()),
+      (user: UserEvent) => user.click(ui.actionsButton.get()),
+    ],
+    [
+      'focuses the trigger with the keyboard',
+      (user: UserEvent) => user.tab(),
+      (user: UserEvent) => user.keyboard('{Enter}'),
+    ],
+  ])(
+    'starts when the reader %s, so that the menu opens on the right entry',
+    async (_, reach, openMenu) => {
+      const componentNavigation = mockProjectAccess(false);
+      const { user } = renderProjectRowActionsCell();
+      expect(componentNavigation).not.toHaveBeenCalled();
+
+      await reach(user);
+      await waitFor(() => {
+        expect(componentNavigation).toHaveBeenCalledTimes(1);
+      });
+      // Let the answer land before the menu opens.
+      await new Promise((resolve) => {
+        setTimeout(resolve, 100);
+      });
+
+      await openMenu(user);
+
+      // Right away, with no placeholder to wait out.
+      expect(ui.restoreAccessAction.get()).toBeInTheDocument();
+      expect(ui.checkingAccessAction.query()).not.toBeInTheDocument();
+      expect(ui.configureCiAction.query()).not.toBeInTheDocument();
+    },
+  );
+
+  it('opens on the CI setup entry straight away for a reader with access', async () => {
+    const componentNavigation = mockProjectAccess(true);
+    const { user } = renderProjectRowActionsCell();
+
+    await user.hover(ui.actionsButton.get());
+    await waitFor(() => {
+      expect(componentNavigation).toHaveBeenCalledTimes(1);
+    });
+    await new Promise((resolve) => {
+      setTimeout(resolve, 100);
+    });
+    await user.click(ui.actionsButton.get());
+
+    expect(ui.configureCiAction.get()).toHaveAttribute('href');
+    expect(ui.checkingAccessAction.query()).not.toBeInTheDocument();
+    expect(ui.restoreAccessAction.query()).not.toBeInTheDocument();
+    expect(componentNavigation).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('the analysis token entry of a merged request', () => {
+  it.each([
+    ['GitLab', OnboardingDevopsPlatform.Gitlab, 'GITLAB', SharedDocLink.CIAnalysisTokenGitLab],
+    ['GitHub', OnboardingDevopsPlatform.Github, 'GITHUB', SharedDocLink.CIAnalysisTokenGitHub],
+  ] as const)('leads to the %s guide', async (_, alm, provider, docLink) => {
+    mockProjectAccess(true);
+    const { user } = renderProjectRowActionsCell(
+      { ...UNBOUND_PROJECT, alm },
+      {
+        mergeRequestUrl: 'https://example.com/acme/identity-lib/pull/1',
+        projectKey: PROJECT_KEY,
+        provider,
+        state: CiConfigurationMergeRequestState.Merged,
+      },
+    );
+
+    await user.click(ui.actionsButton.get());
+
+    expect(await ui.addAnalysisTokenAction.find()).toHaveAttribute(
+      'href',
+      expect.stringContaining(docLink),
+    );
+    expect(ui.addAnalysisTokenAction.get()).toHaveAttribute('target', '_blank');
+  });
 });
 
 it('triggers a new automatic analysis, on the products that run one', async () => {

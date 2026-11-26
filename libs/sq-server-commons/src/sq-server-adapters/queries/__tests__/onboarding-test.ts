@@ -33,6 +33,7 @@ import { AlmKeys } from '../../../types/alm-settings';
 import { Permissions } from '../../../types/permissions';
 import {
   useOnboardingBoundProjectCountsQuery,
+  useOnboardingCiPlatformsQuery,
   useOnboardingDopSettingsQuery,
   useOnboardingRepositoriesQuery,
   useOrganizationAdminsQuery,
@@ -136,6 +137,50 @@ describe('useOnboardingDopSettingsQuery (SQS adapter)', () => {
   it('asks for nothing when nobody is logged in', () => {
     renderHook(() => useOnboardingDopSettingsQuery(), { wrapper: getContextWrapper() });
 
+    expect(mockGetDopSettings).not.toHaveBeenCalled();
+  });
+});
+
+describe('useOnboardingCiPlatformsQuery (SQS adapter)', () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+  });
+
+  it('lists the configurations under the platform of each', async () => {
+    const otherGithubSetting = mockDopSetting({
+      id: 'gh-setting-2',
+      key: 'gh-key-2',
+      type: AlmKeys.GitHub,
+    });
+    mockGetDopSettings.mockResolvedValue({
+      dopSettings: [GITHUB_SETTING, GITLAB_SETTING, otherGithubSetting],
+    });
+
+    const { result } = renderHook(() => useOnboardingCiPlatformsQuery(), {
+      wrapper: permittedWrapper(),
+    });
+
+    await waitFor(() => {
+      expect(result.current.isSuccess).toBe(true);
+    });
+    expect(result.current.data?.[OnboardingDevopsPlatform.Github]?.map(({ key }) => key)).toEqual([
+      GITHUB_SETTING.key,
+      otherGithubSetting.key,
+    ]);
+    expect(result.current.data?.[OnboardingDevopsPlatform.Gitlab]?.map(({ key }) => key)).toEqual([
+      GITLAB_SETTING.key,
+    ]);
+    expect(result.current.data?.[OnboardingDevopsPlatform.Bitbucket]).toBeUndefined();
+  });
+
+  it('offers no platform without the "Create projects" permission', () => {
+    mockGetDopSettings.mockResolvedValue({ dopSettings: [GITHUB_SETTING] });
+
+    const { result } = renderHook(() => useOnboardingCiPlatformsQuery(), {
+      wrapper: getContextWrapper({ initialCurrentUser: mockLoggedInUser() }),
+    });
+
+    expect(result.current.data).toBeUndefined();
     expect(mockGetDopSettings).not.toHaveBeenCalled();
   });
 });

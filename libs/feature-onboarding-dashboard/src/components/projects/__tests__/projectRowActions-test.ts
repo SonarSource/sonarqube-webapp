@@ -18,6 +18,11 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { SharedDocLink } from '~adapters/helpers/docs';
+import {
+  CiConfigurationMergeRequestState,
+  CiConfigurationProjectStatus,
+} from '~shared/types/ci-configuration';
 import {
   OnboardingDevopsPlatform,
   OnboardingProject,
@@ -26,7 +31,14 @@ import {
   OnboardingProjectScanHealth,
   OnboardingProjectScanStatus,
 } from '~shared/types/onboarding';
-import { getProjectRowActions, ProjectRowAction } from '../projectRowActions';
+import { CiRequestStatus } from '../ciRequestStatus';
+import {
+  getAnalysisTokenDocLink,
+  getPipelinesUrl,
+  getProjectRowActionLabelKey,
+  getProjectRowActions,
+  ProjectRowAction,
+} from '../projectRowActions';
 
 function mockProject(overrides: Partial<OnboardingProject> = {}): OnboardingProject {
   return {
@@ -97,4 +109,213 @@ it('ignores scan health while PROJECT_HEALTH_FEATURE_ENABLED is off — the back
   expect(
     getProjectRowActions(mockProject({ scanHealth: OnboardingProjectScanHealth.Failed })),
   ).toEqual([ProjectRowAction.HowToRunNewScan]);
+});
+
+const PREFIX = 'onboarding_dashboard.projects.action';
+const { Closed, Merged, None, Open, Unknown } = CiConfigurationMergeRequestState;
+const REQUEST_URL = 'https://gitlab.example.com/acme/web-core/-/merge_requests/7';
+
+const NOT_SCANNED = mockProject({ scanStatus: OnboardingProjectScanStatus.NotScanned });
+const NOT_SCANNED_UNBOUND: OnboardingProject = { ...NOT_SCANNED, alm: null };
+
+function ci(state: CiConfigurationMergeRequestState): CiConfigurationProjectStatus {
+  return { mergeRequestUrl: REQUEST_URL, projectKey: 'web-core', state };
+}
+
+describe('the menu of a project never scanned, by request state', () => {
+  it.each([
+    [
+      Open,
+      NOT_SCANNED,
+      [
+        ProjectRowAction.ReviewRequest,
+        ProjectRowAction.ConfigureCi,
+        ProjectRowAction.RestoreAccess,
+      ],
+    ],
+    [
+      Merged,
+      NOT_SCANNED,
+      [
+        ProjectRowAction.CheckPipeline,
+        ProjectRowAction.AddAnalysisToken,
+        ProjectRowAction.RestoreAccess,
+      ],
+    ],
+    [
+      Closed,
+      NOT_SCANNED,
+      [
+        ProjectRowAction.ConfigureCi,
+        ProjectRowAction.ViewClosedRequest,
+        ProjectRowAction.RestoreAccess,
+      ],
+    ],
+  ])('offers, for a request that is %s, the actions in their order', (state, project, expected) => {
+    expect(getProjectRowActions(project, ci(state))).toEqual(expected);
+  });
+
+  it('is the usual menu for a project bound to nothing, which has no request to show', () => {
+    expect(getProjectRowActions(NOT_SCANNED_UNBOUND, ci(Open))).toEqual([
+      ProjectRowAction.ConfigureCi,
+      ProjectRowAction.RestoreAccess,
+      ProjectRowAction.BindProject,
+    ]);
+  });
+
+  it.each([
+    ['not looked up', undefined],
+    ['none', ci(None)],
+    ['unknown', ci(Unknown)],
+  ])('is the usual menu when the request is %s', (_, status) => {
+    expect(getProjectRowActions(NOT_SCANNED, status)).toEqual([
+      ProjectRowAction.ConfigureCi,
+      ProjectRowAction.RestoreAccess,
+    ]);
+  });
+
+  it('is the usual menu on a platform that has no request to show', () => {
+    expect(
+      getProjectRowActions({ ...NOT_SCANNED, alm: OnboardingDevopsPlatform.Bitbucket }, ci(Open)),
+    ).toEqual([ProjectRowAction.ConfigureCi, ProjectRowAction.RestoreAccess]);
+  });
+
+  it('leaves the menu of an analysed project as it is, whatever the request', () => {
+    expect(getProjectRowActions(mockProject(), ci(Open))).toEqual([
+      ProjectRowAction.HowToRunNewScan,
+    ]);
+  });
+});
+
+describe('getProjectRowActionLabelKey', () => {
+  const request = (
+    state: CiRequestStatus['state'],
+    requestKind: CiRequestStatus['requestKind'],
+  ): CiRequestStatus => ({ requestKind, state });
+
+  it.each([
+    [
+      ProjectRowAction.ReviewRequest,
+      request(Open, 'merge_request'),
+      'review_request.merge_request',
+    ],
+    [ProjectRowAction.ReviewRequest, request(Open, 'pull_request'), 'review_request.pull_request'],
+    [
+      ProjectRowAction.ViewClosedRequest,
+      request(Closed, 'merge_request'),
+      'view_closed_request.merge_request',
+    ],
+    [
+      ProjectRowAction.ViewClosedRequest,
+      request(Closed, 'pull_request'),
+      'view_closed_request.pull_request',
+    ],
+    [ProjectRowAction.ConfigureCi, request(Open, 'merge_request'), 'set_up_ci_manually'],
+    [ProjectRowAction.ConfigureCi, request(Closed, 'pull_request'), 'set_up_ci_again'],
+    [ProjectRowAction.ConfigureCi, undefined, 'configure_ci'],
+    [ProjectRowAction.CheckPipeline, request(Merged, 'merge_request'), 'check_pipeline'],
+    [ProjectRowAction.AddAnalysisToken, request(Merged, 'pull_request'), 'add_analysis_token'],
+    [ProjectRowAction.RestoreAccess, request(Open, 'merge_request'), 'restore_access'],
+  ])('labels %s for %o as %s', (action, projectRequest, key) => {
+    expect(getProjectRowActionLabelKey(action, projectRequest)).toBe(`${PREFIX}.${key}`);
+  });
+});
+
+describe('getPipelinesUrl', () => {
+  it.each([
+    [
+      'a GitLab merge request',
+      'merge_request',
+      'https://gitlab.com/acme/web-core/-/merge_requests/7',
+      'https://gitlab.com/acme/web-core/-/pipelines',
+    ],
+    [
+      'a GitLab merge request in subgroups',
+      'merge_request',
+      'https://gitlab.com/group/sub/proj/-/merge_requests/12',
+      'https://gitlab.com/group/sub/proj/-/pipelines',
+    ],
+    [
+      'a self-managed GitLab merge request with a port and subgroups',
+      'merge_request',
+      'http://gitlab.internal:8929/group/sub/sub2/proj/-/merge_requests/3',
+      'http://gitlab.internal:8929/group/sub/sub2/proj/-/pipelines',
+    ],
+    [
+      'a GitHub pull request of an organization',
+      'pull_request',
+      'https://github.com/org/repo/pull/3',
+      'https://github.com/org/repo/actions',
+    ],
+    [
+      'a GitLab merge request in subgroups, on a self-managed host',
+      'merge_request',
+      'https://git.example.org/group/sub/group/repo/-/merge_requests/12/diffs?foo=1',
+      'https://git.example.org/group/sub/group/repo/-/pipelines',
+    ],
+    [
+      'a GitHub pull request',
+      'pull_request',
+      'https://github.com/acme/web-core/pull/12',
+      'https://github.com/acme/web-core/actions',
+    ],
+    [
+      'a GitHub Enterprise Server pull request',
+      'pull_request',
+      'https://ghe.example.com:8443/acme/web-core/pull/3/files',
+      'https://ghe.example.com:8443/acme/web-core/actions',
+    ],
+  ] as const)('derives the pipelines of %s', (_, requestKind, url, expected) => {
+    expect(getPipelinesUrl({ requestKind, state: Merged, url })).toBe(expected);
+  });
+
+  it.each([
+    ['no address', 'merge_request', undefined],
+    [
+      'a GitLab address that is not a merge request',
+      'merge_request',
+      'https://gitlab.com/acme/web-core',
+    ],
+    [
+      'a GitLab address with a merge request number that is not one',
+      'merge_request',
+      'https://gitlab.com/a/b/-/merge_requests/abc',
+    ],
+    [
+      'a GitHub address on a GitLab request',
+      'merge_request',
+      'https://github.com/acme/web-core/pull/12',
+    ],
+    [
+      'a GitLab address on a GitHub request',
+      'pull_request',
+      'https://gitlab.com/acme/web-core/-/merge_requests/7',
+    ],
+    ['a GitHub address without a repository', 'pull_request', 'https://github.com/pull/12'],
+    [
+      'an address that is not a web one',
+      'pull_request',
+      'javascript:alert(1)//acme/web-core/pull/12',
+    ],
+  ] as const)('derives nothing from %s', (_, requestKind, url) => {
+    expect(getPipelinesUrl({ requestKind, state: Merged, url })).toBeUndefined();
+  });
+});
+
+describe('getAnalysisTokenDocLink', () => {
+  it.each([
+    [
+      'a GitLab merge request',
+      { requestKind: 'merge_request', state: Merged },
+      'CIAnalysisTokenGitLab',
+    ],
+    [
+      'a GitHub pull request',
+      { requestKind: 'pull_request', state: Merged },
+      'CIAnalysisTokenGitHub',
+    ],
+    ['no request at all', undefined, 'CIAnalysisSetup'],
+  ] as const)('leads to the right guide for %s', (_, request, link) => {
+    expect(getAnalysisTokenDocLink(request)).toBe(SharedDocLink[link]);
+  });
 });

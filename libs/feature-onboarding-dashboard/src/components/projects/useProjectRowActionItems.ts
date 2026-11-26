@@ -24,14 +24,29 @@ import { PROJECT_ALM_BINDING_SETTINGS_CATEGORY } from '~adapters/helpers/urls';
 import { isDefined } from '~shared/helpers/types';
 import { getProjectSettingsUrl } from '~shared/helpers/urls';
 import { useComponentConfigurationQuery } from '~shared/queries/navigation';
+import { CiConfigurationProjectStatus } from '~shared/types/ci-configuration';
 import { OnboardingProject } from '~shared/types/onboarding';
 import { RowActionKind, RowActionTarget } from '../../types/types';
 import { useRerunAutomaticAnalysisMutation } from './projectRowActionMutations';
-import { getProjectRowActions, ProjectRowAction } from './projectRowActions';
+import { getCiRequestStatus } from './ciRequestStatus';
+import {
+  getAnalysisTokenDocLink,
+  getPipelinesUrl,
+  getProjectRowActions,
+  ProjectRowAction,
+} from './projectRowActions';
 
-export type ProjectRowActionItem = RowActionTarget & { action: ProjectRowAction };
+export type ProjectRowActionItem = RowActionTarget & {
+  action: ProjectRowAction;
+
+  /** The entry stands in for the one the access of the reader decides, which is not known yet. */
+  isCheckingAccess?: boolean;
+};
 
 interface Options {
+  /** Where the request that configures the CI of the project stands, when it was looked up. */
+  ciStatus?: CiConfigurationProjectStatus;
+
   /** Whether the access of the reader may be looked up — see {@link useProjectRowActionItems}. */
   shouldCheckAccess: boolean;
 
@@ -54,12 +69,15 @@ interface Options {
  */
 export function useProjectRowActionItems(
   project: OnboardingProject,
-  { onRestoreAccess, shouldCheckAccess }: Readonly<Options>,
+  { ciStatus, onRestoreAccess, shouldCheckAccess }: Readonly<Options>,
 ): ProjectRowActionItem[] {
   const scanDocUrl = useSharedDocUrl(SharedDocLink.CIAnalysisSetup);
   const rerunAutomaticAnalysis = useRerunAutomaticAnalysisMutation();
 
   const { key: projectKey } = project;
+  const request = getCiRequestStatus(project, ciStatus);
+  const tokenDocUrl = useSharedDocUrl(getAnalysisTokenDocLink(request));
+  const pipelinesUrl = request === undefined ? undefined : getPipelinesUrl(request);
 
   const { data: hasProjectAccess, isError: isAccessUnknown } = useComponentConfigurationQuery(
     projectKey,
@@ -70,23 +88,56 @@ export function useProjectRowActionItems(
     },
   );
 
-  const itemTargets: Record<ProjectRowAction, () => RowActionTarget | undefined> = {
+  const requestTarget = (): RowActionTarget | undefined =>
+    request?.url === undefined
+      ? undefined
+      : { isExternal: true, kind: RowActionKind.Link, to: request.url };
+
+  const itemTargets: Record<
+    ProjectRowAction,
+    () => (RowActionTarget & { isCheckingAccess?: boolean }) | undefined
+  > = {
+    // Where the token goes depends on the platform of the request; a row without one keeps the
+    // general guide.
+    [ProjectRowAction.AddAnalysisToken]: () => ({
+      isExternal: true,
+      kind: RowActionKind.Link,
+      to: tokenDocUrl,
+    }),
+
     [ProjectRowAction.BindProject]: () => ({
       kind: RowActionKind.Link,
       to: getProjectSettingsUrl(projectKey, PROJECT_ALM_BINDING_SETTINGS_CATEGORY),
     }),
 
-    // A reader who lost access would land on a refusal: "Restore access" replaces it. Until the
-    // lookup answers it stays disabled, so the entry under the cursor is never swapped for another.
-    [ProjectRowAction.ConfigureCi]: () =>
-      hasProjectAccess === false
+    [ProjectRowAction.CheckPipeline]: () =>
+      pipelinesUrl === undefined
         ? undefined
-        : {
-            isDisabled: hasProjectAccess === undefined && !isAccessUnknown,
-            isExternal: true,
-            kind: RowActionKind.Link,
-            to: getProjectCiConfigurationUrl(projectKey),
-          },
+        : { isExternal: true, kind: RowActionKind.Link, to: pipelinesUrl },
+
+    // A reader who lost access would land on a refusal: "Restore access" replaces it. Until the
+    // lookup answers, a disabled placeholder holds the slot rather than an entry that would later
+    // be swapped for the other one.
+    [ProjectRowAction.ConfigureCi]: () => {
+      if (hasProjectAccess === false) {
+        return undefined;
+      }
+
+      if (hasProjectAccess === undefined && !isAccessUnknown) {
+        return {
+          isCheckingAccess: true,
+          isDisabled: true,
+          kind: RowActionKind.Link,
+          to: getProjectCiConfigurationUrl(projectKey),
+        };
+      }
+
+      return {
+        isExternal: true,
+        kind: RowActionKind.Link,
+        to: getProjectCiConfigurationUrl(projectKey),
+      };
+    },
 
     [ProjectRowAction.HowToRunNewScan]: () => ({
       isExternal: true,
@@ -113,9 +164,13 @@ export function useProjectRowActionItems(
             onClick: onRestoreAccess,
           }
         : undefined,
+
+    [ProjectRowAction.ReviewRequest]: requestTarget,
+
+    [ProjectRowAction.ViewClosedRequest]: requestTarget,
   };
 
-  return getProjectRowActions(project)
+  return getProjectRowActions(project, ciStatus)
     .map((action) => {
       const target = itemTargets[action]();
 
