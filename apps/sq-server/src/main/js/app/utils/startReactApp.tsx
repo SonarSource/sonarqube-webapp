@@ -30,6 +30,7 @@ import { Outlet, Route, createBrowserRouter, createRoutesFromElements } from 're
 import { RouterProvider } from 'react-router/dom';
 import { qualityGateHistoryRoutes } from '~feature-quality-gate-history/components/routes';
 import { A11yProvider } from '~shared/components/a11y/A11yProvider';
+import { A11ySkipLinks } from '~shared/components/a11y/A11ySkipLinks';
 import NotFound from '~shared/components/NotFound';
 import { ResetLayerStack } from '~shared/components/ResetLayerStack';
 import StateCallbackHandler from '~shared/components/StateCallbackHandler';
@@ -52,7 +53,6 @@ import IndexationContextProvider from '~sq-server-commons/context/indexation/Ind
 import { translate } from '~sq-server-commons/helpers/l10n';
 import { getBaseUrl } from '~sq-server-commons/helpers/system';
 import { queryClient } from '~sq-server-commons/queries/queryClient';
-import A11ySkipLinks from '~sq-server-commons/sonar-aligned/components/a11y/A11ySkipLinks';
 import { AppState } from '~sq-server-commons/types/appstate';
 import { EditionKey } from '~sq-server-commons/types/editions';
 import { Feature } from '~sq-server-commons/types/features';

@@ -18,13 +18,12 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import userEvent from '@testing-library/user-event';
-import * as React from 'react';
-import { A11yContext } from '~shared/components/a11y/A11yContext';
-import { A11yProvider } from '~shared/components/a11y/A11yProvider';
-import { byRole } from '~shared/helpers/testSelector';
-import { renderComponent } from '../../../../helpers/testReactTestingUtils';
-import A11ySkipLinks from '../A11ySkipLinks';
+import { useContext } from 'react';
+import { renderWithContext } from '../../../helpers/test-utils';
+import { byRole } from '../../../helpers/testSelector';
+import { A11yContext } from '../A11yContext';
+import { A11yProvider } from '../A11yProvider';
+import { A11ySkipLinks } from '../A11ySkipLinks';
 
 const ui = {
   links: byRole('link'),
@@ -35,9 +34,7 @@ const ui = {
 };
 
 it('should render correctly', async () => {
-  const user = userEvent.setup();
-
-  renderA11ySkipLinks();
+  const { user } = setupA11ySkipLinks();
 
   expect(ui.links.queryAll()).toHaveLength(0);
 
@@ -51,22 +48,20 @@ it('should render correctly', async () => {
   expect(ui.links.getAll()).toHaveLength(1);
 });
 
-function renderA11ySkipLinks() {
-  return renderComponent(
+function setupA11ySkipLinks() {
+  return renderWithContext(
     <A11yProvider>
       <A11ySkipLinks />
 
       <LinkTester />
     </A11yProvider>,
-    '/',
-    {},
   );
 }
 
 let count = 0;
 
 function LinkTester() {
-  const { addA11ySkipLink, removeA11ySkipLink } = React.useContext(A11yContext);
+  const { addA11ySkipLink, removeA11ySkipLink } = useContext(A11yContext);
 
   return (
     <>
