@@ -993,7 +993,7 @@
   "organization.settings.binding.auto_import.bitbucket.error.not_saved": "Your AutoImport choice could not be saved. Your Bitbucket workspace is still connected. Check the saved setting and try again in organization settings.",
   "organization.settings.binding.auto_import.bitbucket.error.unconfirmed": "We could not confirm your AutoImport setting. Your Bitbucket workspace is still connected. Reload organization settings to check the saved value before trying again.",
   "organization.settings.binding.auto_import.helper.azure": "Checks hourly for repositories created in your Azure DevOps organization after you enable AutoImport. Existing repositories are not imported.",
-  "organization.settings.binding.auto_import.title.azure": "Azure DevOps repository AutoImport",
+  "organization.settings.binding.auto_import.title.azure": "Automatically import new Azure DevOps repositories",
   "organization.repository_auto_import.toggletip.new_repos_description.azure": "New repositories are those created in your Azure DevOps organization after you enable AutoImport. SonarQube Cloud checks for them every hour.",
   "organization.settings.binding.auto_import.azure.pending": "Saving Azure DevOps AutoImport settings…",
   "organization.settings.binding.auto_import.azure.open_settings": "Open organization settings",
