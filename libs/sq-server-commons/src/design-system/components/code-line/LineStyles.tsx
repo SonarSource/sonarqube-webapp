@@ -20,7 +20,7 @@
 
 import styled from '@emotion/styled';
 import { cssVar } from '@sonarsource/echoes-react';
-import { BareButton } from '../../sonar-aligned';
+import { BareButton } from '~shared/components/controls/BareButton';
 
 export const SCMHighlight = styled.h6`
   color: var(--code-viewer-tooltip-highlight-text);

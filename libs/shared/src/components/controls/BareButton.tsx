@@ -26,6 +26,7 @@ export const BareButton = styled.button`
   cursor: pointer;
 
   &:focus-visible {
-    background-color: ${cssVar('color-surface-hover')};
+    outline: ${cssVar('color-focus-default')} solid ${cssVar('focus-border-width-default')};
+    outline-offset: ${cssVar('focus-border-offset-default')};
   }
 `;

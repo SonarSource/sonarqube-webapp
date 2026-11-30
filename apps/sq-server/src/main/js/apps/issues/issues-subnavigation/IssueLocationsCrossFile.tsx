@@ -21,7 +21,7 @@
 import styled from '@emotion/styled';
 import { cssVar } from '@sonarsource/echoes-react';
 import { PureComponent } from 'react';
-import { BareButton } from '~design-system';
+import { BareButton } from '~shared/components/controls/BareButton';
 import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 import { collapsePath } from '~sq-server-commons/helpers/path';
 import { FlowLocation, Issue } from '~sq-server-commons/types/types';

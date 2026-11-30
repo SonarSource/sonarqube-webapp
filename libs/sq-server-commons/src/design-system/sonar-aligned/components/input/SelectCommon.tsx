@@ -35,6 +35,9 @@ import { ChevronDownIcon } from '../../../components/icons';
 import { INPUT_SIZES } from '../../../helpers';
 import { InputSizeKeys } from '../../../types/theme';
 
+/**
+ * @deprecated Use SelectProps or SelectAsyncProps from Echoes instead.
+ */
 export interface ExtensionProps<
   Option,
   IsMulti extends boolean = false,
@@ -46,6 +49,9 @@ export interface ExtensionProps<
   size?: InputSizeKeys;
 }
 
+/**
+ * @deprecated Use SelectProps or SelectAsyncProps from Echoes instead.
+ */
 export type SelectProps<
   Option,
   IsMulti extends boolean = false,
@@ -197,6 +203,9 @@ function getOptionBackground(isFocused: boolean, isSelected: boolean) {
   return cssVar('color-surface-hover');
 }
 
+/**
+ * @deprecated Use SelectOption from Echoes instead, with `prefix` in place of `Icon`.
+ */
 export interface LabelValueSelectOption<V = string> {
   Icon?: React.ReactNode;
   label: string;

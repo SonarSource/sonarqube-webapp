@@ -45,8 +45,14 @@ interface GridTemplateProps extends TableBaseProps {
   gridTemplate: string;
 }
 
+/**
+ * @deprecated Use TableProps from Echoes instead.
+ */
 export type TableProps = ColumnWidthsProps | GridTemplateProps;
 
+/**
+ * @deprecated Use Table from Echoes instead.
+ */
 export function Table(props: Readonly<TableProps>) {
   const { columnCount, gridTemplate } = props;
   const {
@@ -101,11 +107,18 @@ export function Table(props: Readonly<TableProps>) {
   );
 }
 
+/**
+ * @deprecated Migrate the containing table to Table from Echoes instead.
+ * Preserve any required grouping or spacing in the migrated table layout.
+ */
 export const TableSeparator = styled.tr`
   height: ${cssVar('dimension-height-400', '1rem')};
   border-top: ${cssVar('border-width-default')} solid ${cssVar('color-border-weak')};
 `;
 
+/**
+ * @deprecated Use Table.Row from Echoes instead.
+ */
 export const TableRow = styled.tr`
   td,
   th {
@@ -158,6 +171,10 @@ function TableRowInteractiveBase({
   );
 }
 
+/**
+ * @deprecated Use Table.Row from Echoes with its selected prop instead.
+ * Preserve aria-selected and any scroll-to-selection behavior when migrating.
+ */
 export const TableRowInteractive = styled(TableRowInteractiveBase)`
   &:hover > td,
   &.selected > td,
@@ -201,11 +218,18 @@ export const TableRowInteractive = styled(TableRowInteractiveBase)`
 const CellTypeContext = createContext<'th' | 'td'>('td');
 type CellComponentProps = ComponentProps<'th' | 'td'>;
 
+/**
+ * @deprecated Use Table.Cell, Table.ColumnHeaderCell or Table.RowHeaderCell from Echoes instead.
+ */
 export function CellComponent(props: CellComponentProps) {
   const containerType = useContext(CellTypeContext);
   return <CellComponentStyled as={containerType} {...props} />;
 }
 
+/**
+ * @deprecated Use Table.CellText from Echoes for body text or Table.Cell for custom body content.
+ * Use Table.ColumnHeaderCell or Table.RowHeaderCell from Echoes for header cells.
+ */
 export function ContentCell({
   children,
   cellClassName,
@@ -223,6 +247,10 @@ export function ContentCell({
   );
 }
 
+/**
+ * @deprecated Use Table.CellNumber from Echoes for numeric body content.
+ * Use Table.ColumnHeaderCell from Echoes for header cells.
+ */
 export function NumericalCell({ children, ...props }: CellComponentProps) {
   return (
     <CellComponent {...props}>
@@ -231,6 +259,10 @@ export function NumericalCell({ children, ...props }: CellComponentProps) {
   );
 }
 
+/**
+ * @deprecated Use Table.CellLink from Echoes for links or Table.Cell for custom body content.
+ * Use Table.ColumnHeaderCell from Echoes for header cells.
+ */
 export function RatingCell({ children, ...props }: CellComponentProps) {
   return (
     <CellComponent {...props}>
@@ -239,6 +271,10 @@ export function RatingCell({ children, ...props }: CellComponentProps) {
   );
 }
 
+/**
+ * @deprecated Use Table.CellButton or Table.CellButtonIcon from Echoes for body actions.
+ * Use Table.Cell for custom body content or Table.ColumnHeaderCell for header cells.
+ */
 export function ActionCell({ children, ...props }: CellComponentProps) {
   return (
     <CellComponent {...props}>
@@ -247,6 +283,10 @@ export function ActionCell({ children, ...props }: CellComponentProps) {
   );
 }
 
+/**
+ * @deprecated Use Table.CellCheckbox from Echoes for body cells.
+ * Use Table.ColumnHeaderCellCheckbox from Echoes for header cells.
+ */
 export function CheckboxCell({ children, ...props }: CellComponentProps) {
   return (
     <CellComponent {...props}>

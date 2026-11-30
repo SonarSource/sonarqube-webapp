@@ -33,11 +33,6 @@ import {
   FlagWarningIcon,
 } from '../../components/icons';
 
-/**
- * @deprecated Use {@link Echoes.MessageVariety | MessageVariety} from Echoes instead.
- */
-export type Variant = 'error' | 'warning' | 'success' | 'info';
-
 type FlagMessageVariant = 'error' | 'warning' | 'success' | 'info';
 
 interface Props {

@@ -22,7 +22,7 @@ import styled from '@emotion/styled';
 import { cssVar } from '@sonarsource/echoes-react';
 import classNames from 'classnames';
 import { ReactNode } from 'react';
-import { BareButton } from '../sonar-aligned/components/buttons';
+import { BareButton } from '~shared/components/controls/BareButton';
 import { OpenCloseIndicator } from './icons/OpenCloseIndicator';
 
 interface Props {
@@ -67,6 +67,10 @@ const Expander = styled(BareButton)`
 
   color: ${cssVar('color-text-strong')};
   background-color: ${cssVar('color-background-neutral-subtle-default')};
+
+  &:focus-visible {
+    outline: none;
+  }
 `;
 
 const Accordion = styled.div`
@@ -87,6 +91,12 @@ const Accordion = styled.div`
     ${Expander} {
       border-bottom: ${cssVar('border-width-default')} solid ${cssVar('color-border-bold')};
     }
+  }
+
+  &:has(> ${Expander}:focus-visible) {
+    border-color: transparent;
+    outline: ${cssVar('focus-border-width-default')} solid ${cssVar('color-focus-default')};
+    outline-offset: ${cssVar('focus-border-offset-default')};
   }
 `;
 

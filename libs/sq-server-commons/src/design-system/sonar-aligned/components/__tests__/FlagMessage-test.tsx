@@ -24,7 +24,7 @@ import { screen } from '@testing-library/react';
 import { IntlShape } from 'react-intl';
 import { FCProps } from '../../../../types/misc';
 import { render } from '../../../helpers/testUtils';
-import { DismissableFlagMessage, FlagMessage, Variant } from '../FlagMessage';
+import { DismissableFlagMessage, FlagMessage } from '../FlagMessage';
 
 expect.extend(matchers);
 
@@ -40,7 +40,7 @@ jest.mock(
     }) as IntlShape,
 );
 
-it.each<[Variant, EchoesDesignTokens]>([
+it.each<[FCProps<typeof FlagMessage>['variant'], EchoesDesignTokens]>([
   ['error', 'color-border-danger-weak'],
   ['warning', 'color-border-warning-weak'],
   ['success', 'color-border-success-weak'],

@@ -32,7 +32,7 @@ import classNames from 'classnames';
 import { uniqueId } from 'lodash';
 import * as React from 'react';
 import { useIntl } from 'react-intl';
-import { BareButton } from '../sonar-aligned/components/buttons';
+import { BareButton } from '~shared/components/controls/BareButton';
 import { Badge } from './Badge';
 import { Tooltip as SCTooltip } from './Tooltip';
 import { OpenCloseIndicator } from './icons';

@@ -20,7 +20,7 @@
 
 import styled from '@emotion/styled';
 import { cssVar } from '@sonarsource/echoes-react';
-import { BareButton } from '../../sonar-aligned/components/buttons';
+import { BareButton } from '~shared/components/controls/BareButton';
 
 export const IssueIndicatorButton = styled(BareButton)`
   color: ${cssVar('color-text-subtle')};

@@ -23,7 +23,7 @@ import { cssVar, Text } from '@sonarsource/echoes-react';
 import classNames from 'classnames';
 import { uniqueId } from 'lodash';
 import React, { ReactNode } from 'react';
-import { BareButton } from '../sonar-aligned/components/buttons';
+import { BareButton } from '~shared/components/controls/BareButton';
 import { OpenCloseIndicator } from './icons';
 
 interface Props {

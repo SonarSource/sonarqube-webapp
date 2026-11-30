@@ -21,7 +21,7 @@
 import styled from '@emotion/styled';
 import { cssVar } from '@sonarsource/echoes-react';
 import { forwardRef, Ref } from 'react';
-import { BareButton } from '../../sonar-aligned/components/buttons';
+import { BareButton } from '~shared/components/controls/BareButton';
 
 interface Props {
   as?: React.ElementType;

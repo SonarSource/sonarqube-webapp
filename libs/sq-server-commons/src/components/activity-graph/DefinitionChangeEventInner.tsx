@@ -21,8 +21,9 @@
 import { Text } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { FormattedMessage } from 'react-intl';
+import { BareButton } from '~shared/components/controls/BareButton';
 import { isMainBranch } from '~shared/helpers/branch-like';
-import { BareButton, BranchIcon, ChevronDownIcon, StandoutLink } from '../../design-system';
+import { BranchIcon, ChevronDownIcon, StandoutLink } from '../../design-system';
 import { translate } from '../../helpers/l10n';
 import { getProjectUrl } from '../../helpers/urls';
 import { BranchLike } from '../../types/branch-like';

@@ -21,7 +21,7 @@
 import styled from '@emotion/styled';
 import { DropdownMenu, DropdownMenuSide, cssVar } from '@sonarsource/echoes-react';
 import { memo } from 'react';
-import { BareButton } from '../../sonar-aligned/components/buttons/BareButton';
+import { BareButton } from '~shared/components/controls/BareButton';
 import { LineMeta } from './LineStyles';
 
 interface Props {

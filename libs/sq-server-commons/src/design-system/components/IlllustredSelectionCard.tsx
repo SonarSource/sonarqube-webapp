@@ -22,7 +22,7 @@ import styled from '@emotion/styled';
 import { cssVar, Text } from '@sonarsource/echoes-react';
 import classNames from 'classnames';
 import { ReactNode } from 'react';
-import { BareButton } from '../sonar-aligned/components/buttons';
+import { BareButton } from '~shared/components/controls/BareButton';
 
 interface Props {
   className?: string;

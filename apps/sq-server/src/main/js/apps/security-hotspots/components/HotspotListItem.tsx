@@ -22,12 +22,8 @@ import styled from '@emotion/styled';
 import { cssVar } from '@sonarsource/echoes-react';
 import { useCallback } from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
-import {
-  BareButton,
-  ExecutionFlowIcon,
-  SubnavigationItem,
-  selectableItemState,
-} from '~design-system';
+import { ExecutionFlowIcon, SubnavigationItem, selectableItemState } from '~design-system';
+import { BareButton } from '~shared/components/controls/BareButton';
 import SingleFileLocationNavigator from '~sq-server-commons/components/locations/SingleFileLocationNavigator';
 import { RawHotspot } from '~sq-server-commons/types/security-hotspots';
 import { getLocations } from '../utils';

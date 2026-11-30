@@ -41,14 +41,6 @@ export const SubTitle = styled.h2`
 
 /** @deprecated Use Heading from Echoes instead.
  */
-export const HeadingDark = styled.h2`
-  color: ${cssVar('color-text-strong')};
-
-  font: ${cssVar('typography-text-default-semi-bold')};
-`;
-
-/** @deprecated Use Heading from Echoes instead.
- */
 export const SubHeading = styled.h3`
   font: ${cssVar('typography-text-large-semi-bold')};
   margin-bottom: ${cssVar('dimension-space-100', '0.5rem')};

@@ -21,7 +21,7 @@
 import styled from '@emotion/styled';
 import { cssVar } from '@sonarsource/echoes-react';
 import { ReactNode, useCallback, useState } from 'react';
-import { BareButton } from '../../sonar-aligned/components/buttons';
+import { BareButton } from '~shared/components/controls/BareButton';
 import { OpenCloseIndicator } from '../icons/OpenCloseIndicator';
 import { selectableItemState } from '../SelectableItemStateStyles';
 import { SubnavigationGroup } from './SubnavigationGroup';

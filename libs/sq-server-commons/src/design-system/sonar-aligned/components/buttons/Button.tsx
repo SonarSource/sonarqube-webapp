@@ -29,6 +29,9 @@ type AllowedButtonAttributes = Pick<
   'aria-label' | 'autoFocus' | 'id' | 'name' | 'role' | 'style' | 'title' | 'type' | 'form'
 >;
 
+/**
+ * @deprecated Use ButtonProps from Echoes instead.
+ */
 export interface ButtonProps extends AllowedButtonAttributes {
   children?: ReactNode;
   className?: string;

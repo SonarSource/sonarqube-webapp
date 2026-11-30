@@ -20,7 +20,8 @@
 
 import { IconRefresh, Spinner, Tooltip, TooltipSide } from '@sonarsource/echoes-react';
 import { useIntl } from 'react-intl';
-import { BareButton, SubnavigationGroup, SubnavigationItem } from '~design-system';
+import { SubnavigationGroup, SubnavigationItem } from '~design-system';
+import { BareButton } from '~shared/components/controls/BareButton';
 import { useRouter } from '~shared/components/hoc/withRouter';
 import { BuiltInQualityGateBadge } from '~shared/components/quality-gates/BuiltInQualityGateBadge';
 import { DefaultBadge } from '~shared/components/quality-gates/DefaultBadge';

@@ -22,12 +22,8 @@ import styled from '@emotion/styled';
 import { ToggleTip } from '@sonarsource/echoes-react';
 import classNames from 'classnames';
 import { ReactNode, useCallback, useState } from 'react';
-import {
-  BareButton,
-  OpenCloseIndicator,
-  selectableItemState,
-  SubnavigationGroup,
-} from '~design-system';
+import { OpenCloseIndicator, selectableItemState, SubnavigationGroup } from '~design-system';
+import { BareButton } from '~shared/components/controls/BareButton';
 
 interface Props {
   children: ReactNode;

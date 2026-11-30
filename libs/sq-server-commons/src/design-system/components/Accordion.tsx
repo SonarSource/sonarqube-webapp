@@ -24,7 +24,7 @@ import { cssVar } from '@sonarsource/echoes-react';
 import classNames from 'classnames';
 import { uniqueId } from 'lodash';
 import React from 'react';
-import { BareButton } from '../sonar-aligned/components/buttons';
+import { BareButton } from '~shared/components/controls/BareButton';
 import { OpenCloseIndicator } from './icons/OpenCloseIndicator';
 
 interface AccordionProps {

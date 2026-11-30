@@ -21,12 +21,8 @@
 import { Text } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { FormattedMessage } from 'react-intl';
-import {
-  BareButton,
-  ChevronDownIcon,
-  QualityGateIndicator,
-  StandoutLink,
-} from '../../design-system';
+import { BareButton } from '~shared/components/controls/BareButton';
+import { ChevronDownIcon, QualityGateIndicator, StandoutLink } from '../../design-system';
 import { translate, translateWithParameters } from '../../helpers/l10n';
 import { getProjectUrl } from '../../helpers/urls';
 import { AnalysisEvent } from '../../types/project-activity';

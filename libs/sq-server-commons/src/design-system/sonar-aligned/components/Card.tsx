@@ -27,39 +27,34 @@ interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
 }
 
+/**
+ * @deprecated Use Card with Card.Body from Echoes instead.
+ */
 export function Card(props: Readonly<CardProps>) {
   const { children, ...rest } = props;
 
   return <CardStyled {...rest}>{children}</CardStyled>;
 }
 
+/**
+ * @deprecated Use Card with Card.Body from Echoes instead.
+ */
 export function GreyCard(props: Readonly<CardProps>) {
   const { children, ...rest } = props;
 
   return <GreyCardStyled {...rest}>{children}</GreyCardStyled>;
 }
 
-export function LightGreyCard(props: Readonly<CardProps>) {
-  const { children, ...rest } = props;
-
-  return <LightGreyCardStyled {...rest}>{children}</LightGreyCardStyled>;
-}
-
-export function LightGreyCardTitle({ children }: Readonly<React.PropsWithChildren>) {
-  return (
-    <>
-      <div className="sw:flex sw:items-center sw:justify-between sw:w-full sw:mb-4 sw:min-h-600">
-        {children}
-      </div>
-      <BasicSeparator className="sw:-mx-6 sw:my-0" />
-    </>
-  );
-}
-
+/**
+ * @deprecated Use Card with Card.Body from Echoes instead.
+ */
 export const CardWithPrimaryBackground = styled(Card)`
   background-color: ${cssVar('color-surface-canvas-default')};
 `;
 
+/**
+ * @deprecated Use Card with Card.Body from Echoes instead.
+ */
 export function InfoCard(props: Readonly<CardProps & { footer?: React.ReactNode }>) {
   return (
     <BlueCard>
@@ -80,10 +75,6 @@ const CardStyled = styled.div`
 
   padding: ${cssVar('dimension-space-300', '1.5rem')};
   border-radius: ${cssVar('border-radius-200', '0.25rem')};
-`;
-
-const LightGreyCardStyled = styled(CardStyled)`
-  border: ${cssVar('border-width-default')} solid ${cssVar('color-border-weak')};
 `;
 
 const GreyCardStyled = styled(CardStyled)`

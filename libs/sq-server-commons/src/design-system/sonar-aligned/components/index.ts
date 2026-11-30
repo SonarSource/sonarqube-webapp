@@ -23,6 +23,5 @@ export * from './Card';
 export * from './FlagMessage';
 export * from './input';
 export * from './Table';
-export * from './Text';
 export * from './ToggleButton';
 export * from './typography';

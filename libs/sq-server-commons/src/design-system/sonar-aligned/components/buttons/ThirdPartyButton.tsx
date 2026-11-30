@@ -28,6 +28,9 @@ interface ThirdPartyProps extends Omit<ButtonProps, 'Icon'> {
   name: string;
 }
 
+/**
+ * @deprecated Use Button from Echoes with the provider image in its `prefix` prop instead.
+ */
 export function ThirdPartyButton({
   children,
   iconPath,
