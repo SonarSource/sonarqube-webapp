@@ -75,8 +75,13 @@ export default function BitbucketPipelinesTutorial(
         />
       </TutorialStep>
       <TutorialStep title={translate('onboarding.tutorial.with.bitbucket_pipelines.yaml.title')}>
-        <YamlFileStep ci={TutorialModes.BitbucketPipelines} config={config} setConfig={setConfig}>
-          {(config) => (
+        <YamlFileStep
+          ci={TutorialModes.BitbucketPipelines}
+          component={component}
+          config={config}
+          setConfig={setConfig}
+        >
+          {(config, isScannerAutoConfigEnabled) => (
             <>
               {shouldShowGithubCFamilyExampleRepositories(config) && (
                 <GithubCFamilyExampleRepositories
@@ -102,6 +107,7 @@ export default function BitbucketPipelinesTutorial(
                 arch={arch}
                 component={component}
                 config={config}
+                isScannerAutoConfigEnabled={isScannerAutoConfigEnabled}
                 mainBranchName={mainBranchName}
               />
             </>

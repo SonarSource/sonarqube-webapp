@@ -33,13 +33,26 @@ import Others from './commands/Others';
 interface AnalysisCommandProps extends WithAvailableFeaturesProps {
   component: Component;
   config: TutorialConfig;
+  isScannerAutoConfigEnabled?: boolean;
   mainBranchName: string;
   monorepo?: boolean;
 }
 
 function AnalysisCommand(props: Readonly<AnalysisCommandProps>) {
-  const { config, component, mainBranchName, monorepo } = props;
+  const { config, component, isScannerAutoConfigEnabled, mainBranchName, monorepo } = props;
   const branchSupportEnabled = props.hasFeature(Feature.BranchSupport);
+
+  if (isScannerAutoConfigEnabled) {
+    return (
+      <Others
+        branchesEnabled={branchSupportEnabled}
+        buildSteps=""
+        component={component}
+        mainBranchName={mainBranchName}
+        monorepo={monorepo}
+      />
+    );
+  }
 
   switch (config.buildTool) {
     case BuildTools.Maven:

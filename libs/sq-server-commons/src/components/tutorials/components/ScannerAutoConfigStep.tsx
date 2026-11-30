@@ -25,7 +25,7 @@ import { useDocUrl } from '../../../helpers/docs';
 import { useSaveSimpleValueMutation } from '../../../queries/settings';
 import { Component } from '../../../types/types';
 import { BuildTools } from '../types';
-import { useIsScannerAutoConfigEnabled } from '../useScannerAutoConfig';
+import { supportsScannerAutoConfig, useIsScannerAutoConfigEnabled } from '../useScannerAutoConfig';
 
 interface Props {
   buildTool?: BuildTools;
@@ -45,15 +45,21 @@ function ScannerAutoConfigStep({ buildTool, component }: Readonly<Props>) {
     });
   };
 
+  if (!supportsScannerAutoConfig(buildTool)) {
+    return null;
+  }
+
   return (
-    <ScannerAutoConfigCard
-      canAdministerProject={component.configuration?.showSettings === true}
-      docUrl={docUrl}
-      isEnabled={isEnabled}
-      isPending={isLoading || isPending}
-      onChange={handleChange}
-      showAndroidInfo={buildTool === BuildTools.Gradle}
-    />
+    <div className="sw:mt-4">
+      <ScannerAutoConfigCard
+        canAdministerProject={component.configuration?.showSettings === true}
+        docUrl={docUrl}
+        isEnabled={isEnabled}
+        isPending={isLoading || isPending}
+        onChange={handleChange}
+        showAndroidInfo={buildTool === BuildTools.Gradle}
+      />
+    </div>
   );
 }
 

@@ -35,8 +35,10 @@ import GithubCFamilyExampleRepositories from '../components/GithubCFamilyExample
 import GradleBuildSelection from '../components/GradleBuildSelection';
 import { InlineSnippet } from '../components/InlineSnippet';
 import RenderOptions from '../components/RenderOptions';
+import { ScannerAutoConfigStep } from '../components/ScannerAutoConfigStep';
 import { Arch, BuildTools, GradleBuildDSL, OSs, TutorialConfig, TutorialModes } from '../types';
 import { shouldShowArchSelector, shouldShowGithubCFamilyExampleRepositories } from '../utils';
+import { useIsScannerAutoConfigEnabled } from '../useScannerAutoConfig';
 import PipeCommand from './commands/PipeCommand';
 
 interface YmlFileStepProps extends WithAvailableFeaturesProps {
@@ -124,7 +126,15 @@ function YmlFileStep(props: Readonly<YmlFileStepProps>) {
   const [arch, setArch] = React.useState<Arch>(Arch.X86_64);
 
   const [config, setConfig] = React.useState<TutorialConfig>({});
-  const { buildTool } = config;
+  const { isEnabled: isScannerAutoConfigEnabled, isLoading } = useIsScannerAutoConfigEnabled(
+    component,
+    config.buildTool,
+  );
+  // With the automatic configuration on, the default ("Other") instructions are shown
+  let buildTool = isScannerAutoConfigEnabled ? BuildTools.Other : config.buildTool;
+  if (isLoading) {
+    buildTool = undefined;
+  }
 
   function onSetConfig(config: TutorialConfig) {
     setConfig(config);
@@ -143,6 +153,7 @@ function YmlFileStep(props: Readonly<YmlFileStepProps>) {
           onSetConfig={onSetConfig}
           supportCFamily={hasCLanguageFeature}
         />
+        <ScannerAutoConfigStep buildTool={config.buildTool} component={component} />
         {shouldShowArchSelector(OSs.Linux, config) && (
           <RenderOptions
             checked={arch}

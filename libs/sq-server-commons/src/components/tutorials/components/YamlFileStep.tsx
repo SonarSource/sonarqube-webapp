@@ -20,20 +20,28 @@
 
 import * as React from 'react';
 import { NumberedList, NumberedListItem } from '../../../design-system';
+import { Component } from '../../../types/types';
 import { withCLanguageFeature } from '../../hoc/withCLanguageFeature';
 import { TutorialConfig, TutorialModes } from '../types';
+import { useIsScannerAutoConfigEnabled } from '../useScannerAutoConfig';
 import BuildConfigSelection from './BuildConfigSelection';
+import { ScannerAutoConfigStep } from './ScannerAutoConfigStep';
 
 interface YamlFileStepProps {
-  children?: (config: TutorialConfig) => React.ReactElement<{}>;
+  children?: (
+    config: TutorialConfig,
+    isScannerAutoConfigEnabled: boolean,
+  ) => React.ReactElement<{}>;
   ci: TutorialModes;
+  component: Component;
   config: TutorialConfig;
   hasCLanguageFeature: boolean;
   setConfig: (config: TutorialConfig) => void;
 }
 
 function YamlFileStep(props: YamlFileStepProps) {
-  const { ci, config, setConfig, children, hasCLanguageFeature } = props;
+  const { ci, component, config, setConfig, children, hasCLanguageFeature } = props;
+  const { isEnabled, isLoading } = useIsScannerAutoConfigEnabled(component, config.buildTool);
 
   return (
     <NumberedList>
@@ -44,9 +52,10 @@ function YamlFileStep(props: YamlFileStepProps) {
           onSetConfig={setConfig}
           supportCFamily={hasCLanguageFeature}
         />
+        <ScannerAutoConfigStep buildTool={config.buildTool} component={component} />
       </NumberedListItem>
 
-      {children && config && children(config)}
+      {children && !isLoading && children(config, isEnabled)}
     </NumberedList>
   );
 }

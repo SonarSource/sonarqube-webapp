@@ -25,7 +25,7 @@ import { Component } from '../../../types/types';
 import { ScannerAutoConfigStep } from '../components/ScannerAutoConfigStep';
 import Step from '../components/Step';
 import { Arch, OSs, TutorialConfig } from '../types';
-import { supportsScannerAutoConfig, useIsScannerAutoConfigEnabled } from '../useScannerAutoConfig';
+import { useIsScannerAutoConfigEnabled } from '../useScannerAutoConfig';
 import BuildToolForm from './BuildToolForm';
 import AnalysisCommand from './commands/AnalysisCommand';
 import { PlatformSelectors } from './PlatformSelectors';
@@ -52,11 +52,7 @@ export default function ProjectAnalysisStep(props: Readonly<Props>) {
     return (
       <div className="sw:pb-4">
         <BuildToolForm config={config} setConfig={setConfig}>
-          {supportsScannerAutoConfig(config.buildTool) && (
-            <div className="sw:mt-4">
-              <ScannerAutoConfigStep buildTool={config.buildTool} component={component} />
-            </div>
-          )}
+          <ScannerAutoConfigStep buildTool={config.buildTool} component={component} />
 
           <PlatformSelectors
             arch={arch}

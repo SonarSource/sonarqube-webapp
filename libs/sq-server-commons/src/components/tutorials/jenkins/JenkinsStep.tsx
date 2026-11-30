@@ -24,7 +24,9 @@ import { translate } from '../../../helpers/l10n';
 import { Component } from '../../../types/types';
 import { withCLanguageFeature } from '../../hoc/withCLanguageFeature';
 import BuildConfigSelection from '../components/BuildConfigSelection';
+import { ScannerAutoConfigStep } from '../components/ScannerAutoConfigStep';
 import { BuildTools, TutorialConfig, TutorialModes } from '../types';
+import { useIsScannerAutoConfigEnabled } from '../useScannerAutoConfig';
 import CFamily from './buildtool-steps/CFamily';
 import DotNet from './buildtool-steps/DotNet';
 import Gradle from './buildtool-steps/Gradle';
@@ -68,7 +70,17 @@ function JenkinsStep(props: Readonly<JenkinsfileStepProps>) {
     setDone(Boolean(config.buildTool));
   }, [config.buildTool, setDone]);
 
-  const BuildToolComponent = config.buildTool && BUILDTOOL_COMPONENT_MAP[config.buildTool];
+  const { isEnabled: isScannerAutoConfigEnabled, isLoading } = useIsScannerAutoConfigEnabled(
+    component,
+    config.buildTool,
+  );
+
+  let BuildToolComponent;
+  if (!isLoading && config.buildTool) {
+    BuildToolComponent = isScannerAutoConfigEnabled
+      ? Other
+      : BUILDTOOL_COMPONENT_MAP[config.buildTool];
+  }
 
   return (
     <TutorialStep title={translate('onboarding.tutorial.with.jenkins.jenkinsfile.title')}>
@@ -80,6 +92,7 @@ function JenkinsStep(props: Readonly<JenkinsfileStepProps>) {
             onSetConfig={setConfig}
             supportCFamily={hasCLanguageFeature}
           />
+          <ScannerAutoConfigStep buildTool={config.buildTool} component={component} />
         </NumberedListItem>
         {BuildToolComponent && (
           <BuildToolComponent baseUrl={baseUrl} component={component} config={config} />

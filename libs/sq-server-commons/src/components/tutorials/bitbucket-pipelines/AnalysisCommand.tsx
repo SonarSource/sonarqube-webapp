@@ -40,6 +40,7 @@ interface AnalysisCommandProps extends WithAvailableFeaturesProps {
   arch: Arch;
   component: Component;
   config: TutorialConfig;
+  isScannerAutoConfigEnabled?: boolean;
   mainBranchName: string;
 }
 
@@ -66,14 +67,17 @@ const YamlTemplate: Dictionary<BuildToolExampleBuilder> = {
 };
 
 function AnalysisCommand(props: Readonly<AnalysisCommandProps>) {
-  const { config, arch, mainBranchName, component } = props;
+  const { config, arch, isScannerAutoConfigEnabled, mainBranchName, component } = props;
   const branchesEnabled = props.hasFeature(Feature.BranchSupport);
 
   if (!config.buildTool) {
     return null;
   }
 
-  const yamlTemplate = YamlTemplate[config.buildTool]({
+  const buildToolTemplate = isScannerAutoConfigEnabled
+    ? othersExample
+    : YamlTemplate[config.buildTool];
+  const yamlTemplate = buildToolTemplate({
     arch,
     config,
     branchesEnabled,
@@ -84,7 +88,10 @@ function AnalysisCommand(props: Readonly<AnalysisCommandProps>) {
 
   return (
     <>
-      <PreambuleYaml buildTool={config.buildTool} component={component} />
+      <PreambuleYaml
+        buildTool={isScannerAutoConfigEnabled ? BuildTools.Other : config.buildTool}
+        component={component}
+      />
       <CreateYmlFile yamlFileName="bitbucket-pipelines.yml" yamlTemplate={yamlTemplate} />
       {isCFamily(config.buildTool) && <CompilationInfo />}
     </>

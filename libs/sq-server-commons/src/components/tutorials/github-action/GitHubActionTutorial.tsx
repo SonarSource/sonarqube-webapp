@@ -70,11 +70,17 @@ export default function GitHubActionTutorial(props: Readonly<GitHubActionTutoria
         />
       </TutorialStep>
       <TutorialStep title={translate('onboarding.tutorial.with.github_action.yaml.title')}>
-        <YamlFileStep ci={TutorialModes.GitHubActions} config={config} setConfig={setConfig}>
-          {(config) => (
+        <YamlFileStep
+          ci={TutorialModes.GitHubActions}
+          component={component}
+          config={config}
+          setConfig={setConfig}
+        >
+          {(config, isScannerAutoConfigEnabled) => (
             <AnalysisCommand
               component={component}
               config={config}
+              isScannerAutoConfigEnabled={isScannerAutoConfigEnabled}
               mainBranchName={mainBranchName}
               monorepo={monorepo}
             />

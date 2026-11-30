@@ -27,16 +27,21 @@ import Other from './Other';
 
 export interface AnalysisCommandProps {
   config: TutorialConfig;
+  isScannerAutoConfigEnabled?: boolean;
   projectKey: string;
   projectName: string;
 }
 
 export default function AnalysisCommand(props: AnalysisCommandProps) {
-  const { config, projectKey, projectName } = props;
+  const { config, isScannerAutoConfigEnabled, projectKey, projectName } = props;
   const { buildTool } = config;
 
   if (!buildTool) {
     return null;
+  }
+
+  if (isScannerAutoConfigEnabled) {
+    return <Other projectKey={projectKey} />;
   }
 
   switch (buildTool) {

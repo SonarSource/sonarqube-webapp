@@ -22,7 +22,9 @@ import { Languages } from '~shared/types/languages';
 import withLanguages from '../../../context/languages/withLanguages';
 import { Component } from '../../../types/types';
 import BuildConfigSelection from '../components/BuildConfigSelection';
+import { ScannerAutoConfigStep } from '../components/ScannerAutoConfigStep';
 import { TutorialConfig, TutorialModes } from '../types';
+import { useIsScannerAutoConfigEnabled } from '../useScannerAutoConfig';
 import AnalysisCommand from './commands/AnalysisCommand';
 
 interface BranchesAnalysisStepProps {
@@ -34,6 +36,7 @@ interface BranchesAnalysisStepProps {
 
 function BranchAnalysisStepContent(props: BranchesAnalysisStepProps) {
   const { config, setConfig, component, languages } = props;
+  const { isEnabled, isLoading } = useIsScannerAutoConfigEnabled(component, config.buildTool);
 
   return (
     <>
@@ -43,8 +46,16 @@ function BranchAnalysisStepContent(props: BranchesAnalysisStepProps) {
         onSetConfig={setConfig}
         supportCFamily={Boolean(languages.c)}
       />
+      <ScannerAutoConfigStep buildTool={config.buildTool} component={component} />
 
-      <AnalysisCommand config={config} projectKey={component.key} projectName={component.name} />
+      {!isLoading && (
+        <AnalysisCommand
+          config={config}
+          isScannerAutoConfigEnabled={isEnabled}
+          projectKey={component.key}
+          projectName={component.name}
+        />
+      )}
     </>
   );
 }
