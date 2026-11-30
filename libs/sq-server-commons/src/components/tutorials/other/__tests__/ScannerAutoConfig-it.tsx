@@ -45,7 +45,6 @@ afterEach(() => {
 const ui = {
   adminRequired: byText('onboarding.scanner_autoconfig.admin_required'),
   androidInfo: byText('onboarding.scanner_autoconfig.android_info'),
-  betaBadge: byText('beta'),
   buildTool: (buildTool: BuildTools) => byRole('radio', { name: `onboarding.build.${buildTool}` }),
   gradleCommand: byText('./gradlew sonar'),
   mavenCommand: byText('mvn clean verify', { exact: false }),
@@ -58,14 +57,13 @@ const ui = {
 };
 
 it.each([BuildTools.JsTs, BuildTools.Python, BuildTools.Maven, BuildTools.Gradle])(
-  'offers the automatic configuration opt-in with a beta badge for %s',
+  'offers the automatic configuration opt-in for %s',
   async (buildTool) => {
     const user = userEvent.setup();
     await setup(user, buildTool);
 
     expect(ui.toggle.get()).toBeVisible();
     expect(ui.toggle.get()).not.toBeChecked();
-    expect(ui.betaBadge.get()).toBeVisible();
   },
 );
 

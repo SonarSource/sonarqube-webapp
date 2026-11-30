@@ -26,17 +26,15 @@ import { ScannerAutoConfigCard } from '../ScannerAutoConfigCard';
 const ui = {
   adminRequired: byText('onboarding.scanner_autoconfig.admin_required'),
   androidInfo: byText('onboarding.scanner_autoconfig.android_info'),
-  betaBadge: byText('beta'),
   docsLink: byRole('link'),
   toggle: byRole('switch', { name: 'onboarding.scanner_autoconfig.toggle' }),
 };
 
-it('shows the opt-in with a beta badge and a link to the documentation', () => {
+it('shows the opt-in with a link to the documentation', () => {
   setup();
 
   expect(ui.toggle.get()).toBeVisible();
   expect(ui.toggle.get()).toBeEnabled();
-  expect(ui.betaBadge.get()).toBeVisible();
   expect(ui.docsLink.get()).toHaveAttribute('href', 'https://docs.example.com/auto-config');
   expect(ui.adminRequired.query()).not.toBeInTheDocument();
   expect(ui.androidInfo.query()).not.toBeInTheDocument();

@@ -28,7 +28,6 @@ import {
 } from '@sonarsource/echoes-react';
 import { FormattedMessage, useIntl } from 'react-intl';
 import { Switch } from '~adapters/components/common/Switch';
-import { BetaBadge } from '../badges/BetaBadge';
 
 interface Props {
   canAdministerProject: boolean;
@@ -58,7 +57,6 @@ function ScannerAutoConfigCard(props: Readonly<Props>) {
           <Text isHighlighted>
             <FormattedMessage id="onboarding.scanner_autoconfig.toggle" />
           </Text>
-          <BetaBadge />
         </div>
 
         <p>
