@@ -75,11 +75,11 @@ export const FILTERABLE_CODE_ISSUE_STATUSES = [
   IssueStatus.FalsePositive,
 ] as const;
 
-// The order should be kept for issue transition
+// The display order is defined by orderIssueTransitions in helpers/issues.ts, not by the
+// position in this enum alone.
 export enum IssueTransition {
   // Experimenting, Feature Flag is backend. UI-facing name is "Snooze"; the value stays 'defer'
   // to match the existing backend/API contract (do_transition, issue.transitions, etc.).
-  // Ordered first so it's the top priority transition wherever transitions are listed.
   Snooze = 'defer',
   UnConfirm = 'unconfirm',
   Reopen = 'reopen',

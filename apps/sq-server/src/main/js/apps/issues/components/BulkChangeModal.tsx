@@ -27,13 +27,17 @@ import {
   Spinner,
   Text,
 } from '@sonarsource/echoes-react';
-import { countBy, flattenDeep, pickBy, sortBy } from 'lodash';
+import { countBy, flattenDeep, pickBy } from 'lodash';
 import * as React from 'react';
 import { FormattedMessage } from 'react-intl';
 import { throwGlobalError } from '~adapters/helpers/error';
 import { FlagMessage, FormField, InputTextArea } from '~design-system';
 import FormattingTips from '~shared/components/common/FormattingTips';
-import { isTransitionVisible, transitionRequiresComment } from '~shared/helpers/issues';
+import {
+  isTransitionVisible,
+  orderIssueTransitions,
+  transitionRequiresComment,
+} from '~shared/helpers/issues';
 import { IssueTransition } from '~shared/types/issues';
 import { Paging } from '~shared/types/paging';
 import { bulkChangeIssues, searchIssueTags } from '~sq-server-commons/api/issues';
@@ -207,10 +211,12 @@ export class BulkChangeModal extends React.PureComponent<Props, State> {
     const allTransitions = flattenDeep(issues.map((issue) => issue.transitions));
     const countTransitions = countBy<IssueTransition>(allTransitions);
 
-    return sortBy(Object.keys(countTransitions)).map((transition: IssueTransition) => ({
-      transition,
-      count: countTransitions[transition],
-    }));
+    return orderIssueTransitions(Object.keys(countTransitions) as IssueTransition[]).map(
+      (transition: IssueTransition) => ({
+        transition,
+        count: countTransitions[transition],
+      }),
+    );
   }
 
   canSubmit = () => {

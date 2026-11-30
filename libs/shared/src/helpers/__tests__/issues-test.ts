@@ -179,19 +179,23 @@ describe('isHunterAgentRuleKey', () => {
 });
 
 describe('orderIssueTransitions', () => {
-  it('orderIssueTransitions should list Snooze first', () => {
+  it('orderIssueTransitions should list primary transitions first, then the others', () => {
     expect(
       orderIssueTransitions([
-        IssueTransition.Confirm,
+        IssueTransition.Reopen,
+        IssueTransition.FalsePositive,
         IssueTransition.Accept,
         IssueTransition.Snooze,
-        IssueTransition.FalsePositive,
+        IssueTransition.UnConfirm,
+        IssueTransition.Confirm,
       ]),
     ).toEqual([
+      IssueTransition.Confirm,
       IssueTransition.Snooze,
       IssueTransition.Accept,
       IssueTransition.FalsePositive,
-      IssueTransition.Confirm,
+      IssueTransition.UnConfirm,
+      IssueTransition.Reopen,
     ]);
   });
 });

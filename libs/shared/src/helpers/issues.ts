@@ -63,8 +63,19 @@ export function transitionRequiresComment(transition: IssueTransition) {
   return [IssueTransition.Accept, IssueTransition.FalsePositive].includes(transition);
 }
 
+// Primary transitions are listed first, in this order. The others follow in enum order.
+const PRIMARY_TRANSITION_ORDER = [
+  IssueTransition.Confirm,
+  IssueTransition.Snooze,
+  IssueTransition.Accept,
+  IssueTransition.FalsePositive,
+];
+
 export function orderIssueTransitions(transitions: IssueTransition[]) {
-  const order = Object.values(IssueTransition);
+  const order = [
+    ...PRIMARY_TRANSITION_ORDER,
+    ...Object.values(IssueTransition).filter((t) => !PRIMARY_TRANSITION_ORDER.includes(t)),
+  ];
   return transitions.sort((a, b) => order.indexOf(a) - order.indexOf(b));
 }
 
