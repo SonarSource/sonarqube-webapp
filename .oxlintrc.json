@@ -428,7 +428,17 @@
     "local-rules/valid-l10n-message-key": [
       "error",
       {
-        "platform": "auto"
+        "platform": "auto",
+        "ignoreList": ["productName"],
+        "ignoreListByMessage": {
+          "branches.see_the_pr_on_x": ["almKey", "pull_request"],
+          "organization.delete.description": ["instance"],
+          "settings.page.description": ["instance"],
+          "project_activity.not_available.description": ["pull_requests"],
+          "project_activity.not_available.header": ["pull_requests"],
+          "securityreport.not_available_for_pull_requests": ["pull_requests"],
+          "securityreport.not_available_for_pull_requests.description": ["pull_requests"]
+        }
       }
     ],
     "max-depth": "error",

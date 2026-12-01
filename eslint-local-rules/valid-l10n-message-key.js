@@ -29,6 +29,10 @@ const SERVER_DEFAULT_DIR = path.join(repoRoot, 'libs/sq-server-commons/src/l10n/
 let memoizedCloudKeys;
 /** @type {ReadonlySet<string> | undefined} */
 let memoizedServerKeys;
+/** @type {ReadonlyMap<string, string> | undefined} */
+let memoizedCloudMessages;
+/** @type {ReadonlyMap<string, string> | undefined} */
+let memoizedServerMessages;
 
 function readL10nKeys(directory) {
   const keys = new Set();
@@ -46,6 +50,69 @@ function readL10nKeys(directory) {
 function getCloudL10nKeysSet() {
   memoizedCloudKeys ??= readL10nKeys(CLOUD_MESSAGES_DIR);
   return memoizedCloudKeys;
+}
+
+function getCloudL10nMessagesMap() {
+  if (memoizedCloudMessages !== undefined) {
+    return memoizedCloudMessages;
+  }
+  const messages = new Map();
+  if (fs.existsSync(CLOUD_MESSAGES_DIR)) {
+    for (const file of fs
+      .readdirSync(CLOUD_MESSAGES_DIR)
+      .filter((name) => name.endsWith('.json'))) {
+      const catalog = JSON.parse(fs.readFileSync(path.join(CLOUD_MESSAGES_DIR, file), 'utf8'));
+      for (const [key, message] of Object.entries(catalog)) {
+        if (typeof message === 'string') {
+          messages.set(key, message);
+        }
+      }
+    }
+  }
+  memoizedCloudMessages = messages;
+  return memoizedCloudMessages;
+}
+
+function getServerL10nMessagesMap() {
+  if (memoizedServerMessages !== undefined) {
+    return memoizedServerMessages;
+  }
+  const messages = new Map();
+  if (fs.existsSync(SERVER_DEFAULT_DIR)) {
+    for (const file of fs
+      .readdirSync(SERVER_DEFAULT_DIR)
+      .filter((name) => name.endsWith('.json'))) {
+      const catalog = JSON.parse(fs.readFileSync(path.join(SERVER_DEFAULT_DIR, file), 'utf8'));
+      for (const [key, message] of Object.entries(catalog)) {
+        if (typeof message === 'string') {
+          messages.set(key, message);
+        }
+      }
+    }
+  }
+  memoizedServerMessages = messages;
+  return memoizedServerMessages;
+}
+
+function getL10nMessagesMap(platform) {
+  if (platform === 'cloud') {
+    return getCloudL10nMessagesMap();
+  }
+  if (platform === 'server') {
+    return getServerL10nMessagesMap();
+  }
+
+  const cloudMessages = getCloudL10nMessagesMap();
+  const serverMessages = getServerL10nMessagesMap();
+  const sharedMessages = new Map();
+  for (const [key, cloudMessage] of cloudMessages) {
+    const serverMessage = serverMessages.get(key);
+    if (serverMessage !== undefined) {
+      // Requiring values for placeholders in either edition keeps shared call sites valid in both.
+      sharedMessages.set(key, `${cloudMessage}\n${serverMessage}`);
+    }
+  }
+  return sharedMessages;
 }
 
 function getServerL10nKeysSet() {
@@ -161,12 +228,190 @@ function staticIdFromMessageDescriptor(objectExpr) {
   return idValueExpression ? getStaticStringFromExpression(idValueExpression) : null;
 }
 
+function staticPropertyValue(objectExpr, propertyName) {
+  if (!objectExpr || objectExpr.type !== 'ObjectExpression') {
+    return null;
+  }
+  for (const prop of objectExpr.properties) {
+    if (prop.type !== 'Property' || prop.computed) {
+      continue;
+    }
+    const keyName =
+      prop.key.type === 'Identifier'
+        ? prop.key.name
+        : prop.key.type === 'Literal' && typeof prop.key.value === 'string'
+          ? prop.key.value
+          : null;
+    if (keyName === propertyName) {
+      return prop.value;
+    }
+  }
+  return null;
+}
+
+function messagePlaceholders(message) {
+  const placeholders = new Set();
+  parseMessageSequence(message, 0, placeholders);
+  return placeholders;
+}
+
+function parseMessageSequence(message, start, placeholders) {
+  let index = start;
+  while (index < message.length) {
+    const current = message[index];
+    if (current === '}') {
+      return index + 1;
+    }
+    if (current === "'") {
+      if (message[index + 1] === "'") {
+        index += 2;
+        continue;
+      }
+      if (message[index + 1] === '{' || message[index + 1] === '}' || message[index + 1] === '<') {
+        const closingQuote = message.indexOf("'", index + 1);
+        index = closingQuote < 0 ? index + 1 : closingQuote + 1;
+        continue;
+      }
+    }
+    if (current === '{') {
+      const nextIndex = parseMessageArgument(message, index, placeholders);
+      index = nextIndex > index ? nextIndex : index + 1;
+      continue;
+    }
+    index += 1;
+  }
+  return index;
+}
+
+function parseMessageArgument(message, start, placeholders) {
+  const nameMatch = message.slice(start + 1).match(/^\s*([A-Za-z0-9_.-]+)\s*/);
+  if (!nameMatch) {
+    return start + 1;
+  }
+
+  const name = nameMatch[1];
+  placeholders.add(name);
+  let index = start + 1 + nameMatch[0].length;
+  if (message[index] === '}') {
+    return index + 1;
+  }
+  if (message[index] !== ',') {
+    return start + 1;
+  }
+
+  index += 1;
+  while (/\s/.test(message[index] ?? '')) {
+    index += 1;
+  }
+  const typeStart = index;
+  while (index < message.length && message[index] !== ',' && message[index] !== '}') {
+    index += 1;
+  }
+  const type = message.slice(typeStart, index).trim();
+  if (message[index] === '}') {
+    return index + 1;
+  }
+
+  if (!['plural', 'select', 'selectordinal'].includes(type)) {
+    const closingBrace = message.indexOf('}', index + 1);
+    return closingBrace < 0 ? message.length : closingBrace + 1;
+  }
+
+  index += 1;
+  while (index < message.length) {
+    while (/\s/.test(message[index] ?? '')) {
+      index += 1;
+    }
+    if (message[index] === '}') {
+      return index + 1;
+    }
+
+    const offsetMatch = message.slice(index).match(/^offset:\s*\d+/);
+    if (offsetMatch) {
+      index += offsetMatch[0].length;
+      continue;
+    }
+
+    while (index < message.length && !/[\s{]/.test(message[index])) {
+      index += 1;
+    }
+    while (/\s/.test(message[index] ?? '')) {
+      index += 1;
+    }
+    if (message[index] !== '{') {
+      return start + 1;
+    }
+    index = parseMessageSequence(message, index + 1, placeholders);
+  }
+
+  return message.length;
+}
+
+function staticObjectKeys(objectExpr) {
+  if (!objectExpr || objectExpr.type !== 'ObjectExpression') {
+    return null;
+  }
+  const keys = new Set();
+  for (const property of objectExpr.properties) {
+    if (property.type === 'SpreadElement' || property.computed) {
+      return null;
+    }
+    if (property.type !== 'Property') {
+      return null;
+    }
+    const key =
+      property.key.type === 'Identifier'
+        ? property.key.name
+        : property.key.type === 'Literal'
+          ? String(property.key.value)
+          : null;
+    if (key === null) {
+      return null;
+    }
+    keys.add(key);
+  }
+  return keys;
+}
+
+function reportMissingMessageValues(
+  context,
+  reportNode,
+  key,
+  message,
+  valuesExpression,
+  ignoredValues,
+) {
+  if (typeof message !== 'string') {
+    return;
+  }
+  const placeholders = messagePlaceholders(message);
+  if (placeholders.size === 0) {
+    return;
+  }
+
+  const providedValues = staticObjectKeys(valuesExpression);
+  if (providedValues === null && valuesExpression != null) {
+    // A dynamic values object or spread may provide placeholders that are not visible to this rule.
+    return;
+  }
+  const missing = [...placeholders].filter(
+    (placeholder) => !providedValues?.has(placeholder) && !ignoredValues.has(placeholder),
+  );
+  if (missing.length > 0) {
+    context.report({
+      node: valuesExpression ?? reportNode,
+      messageId: 'missingMessageValues',
+      data: { key, placeholders: missing.join(', ') },
+    });
+  }
+}
+
 module.exports = {
   meta: {
     type: 'problem',
     docs: {
       description:
-        'Require react-intl static message ids for FormattedMessage and useIntl().formatMessage to exist in the product l10n catalog',
+        'Require react-intl message ids to exist in the product l10n catalog and verify statically known ICU placeholders are supplied',
       category: 'Possible Errors',
     },
     schema: [
@@ -176,6 +421,21 @@ module.exports = {
           knownKeys: {
             type: 'array',
             items: { type: 'string' },
+          },
+          knownMessages: {
+            type: 'object',
+            additionalProperties: { type: 'string' },
+          },
+          ignoreList: {
+            type: 'array',
+            items: { type: 'string' },
+          },
+          ignoreListByMessage: {
+            type: 'object',
+            additionalProperties: {
+              type: 'array',
+              items: { type: 'string' },
+            },
           },
           platform: {
             type: 'string',
@@ -192,22 +452,44 @@ module.exports = {
         'Unknown SonarQube Server l10n key "{{key}}". Add it to libs/sq-server-commons/src/l10n/default/.',
       unknownKeyShared:
         'Unknown shared l10n key "{{key}}". Add it to both private/apps/sq-cloud/src/l10n/messages/ and libs/sq-server-commons/src/l10n/default/.',
+      missingMessageValues:
+        'L10n message "{{key}}" uses placeholders not provided by the values object: {{placeholders}}.',
     },
   },
 
   create(context) {
     const ruleOptions = context.options[0] ?? {};
     const configuredKeys = ruleOptions.knownKeys;
-    const usesExplicitCatalogOverride = Array.isArray(configuredKeys) && configuredKeys.length > 0;
+    const configuredMessages = ruleOptions.knownMessages;
+    const globallyIgnoredValues = new Set(
+      Array.isArray(ruleOptions.ignoreList) ? ruleOptions.ignoreList : [],
+    );
+    const ignoredValuesByMessage = ruleOptions.ignoreListByMessage ?? {};
+    const hasConfiguredMessages =
+      configuredMessages != null &&
+      typeof configuredMessages === 'object' &&
+      !Array.isArray(configuredMessages);
+    const usesExplicitCatalogOverride =
+      (Array.isArray(configuredKeys) && configuredKeys.length > 0) || hasConfiguredMessages;
     const platform = resolvePlatform(ruleOptions.platform, context.filename);
 
     if (!usesExplicitCatalogOverride && !localizationCatalogResolvable(platform)) {
       return {};
     }
 
+    const knownMessages = hasConfiguredMessages
+      ? new Map(Object.entries(configuredMessages))
+      : usesExplicitCatalogOverride
+        ? new Map()
+        : getL10nMessagesMap(platform);
     const knownKeys = usesExplicitCatalogOverride
-      ? new Set(configuredKeys)
+      ? new Set([...(Array.isArray(configuredKeys) ? configuredKeys : []), ...knownMessages.keys()])
       : getKnownL10nKeysSet(platform);
+    const getIgnoredValues = (key) =>
+      new Set([
+        ...globallyIgnoredValues,
+        ...(Array.isArray(ignoredValuesByMessage[key]) ? ignoredValuesByMessage[key] : []),
+      ]);
     const messageId =
       platform === 'server'
         ? 'unknownKeyServer'
@@ -241,7 +523,7 @@ module.exports = {
         if (!useIntlImportLocalName) {
           return;
         }
-        const init = node.init;
+        const { init } = node;
         if (
           !init ||
           init.type !== 'CallExpression' ||
@@ -293,12 +575,44 @@ module.exports = {
               staticId = getStaticStringFromExpression(attr.value.expression);
             }
             reportIfUnknown(context, attr.value ?? attr, staticId, knownKeys, messageId);
+            const defaultMessageAttr = node.attributes.find(
+              (candidate) =>
+                candidate.type === 'JSXAttribute' &&
+                candidate.name.type === 'JSXIdentifier' &&
+                candidate.name.name === 'defaultMessage',
+            );
+            const defaultMessage =
+              defaultMessageAttr?.value?.type === 'Literal'
+                ? defaultMessageAttr.value.value
+                : defaultMessageAttr?.value?.type === 'JSXExpressionContainer'
+                  ? getStaticStringFromExpression(defaultMessageAttr.value.expression)
+                  : null;
+            const valuesAttr = node.attributes.find(
+              (candidate) =>
+                candidate.type === 'JSXAttribute' &&
+                candidate.name.type === 'JSXIdentifier' &&
+                candidate.name.name === 'values',
+            );
+            const valuesExpression =
+              valuesAttr?.value?.type === 'JSXExpressionContainer'
+                ? valuesAttr.value.expression
+                : null;
+            if (staticId !== null) {
+              reportMissingMessageValues(
+                context,
+                attr.value ?? attr,
+                staticId,
+                knownMessages.get(staticId) ?? defaultMessage,
+                valuesExpression,
+                getIgnoredValues(staticId),
+              );
+            }
           }
         }
       },
 
       CallExpression(node) {
-        const callee = node.callee;
+        const { callee } = node;
         let isFormatMessage = false;
         if (
           callee.type === 'MemberExpression' &&
@@ -326,13 +640,22 @@ module.exports = {
         if (!firstArg || firstArg.type !== 'ObjectExpression') {
           return;
         }
-        reportIfUnknown(
-          context,
-          firstArg,
-          staticIdFromMessageDescriptor(firstArg),
-          knownKeys,
-          messageId,
-        );
+        const staticId = staticIdFromMessageDescriptor(firstArg);
+        reportIfUnknown(context, firstArg, staticId, knownKeys, messageId);
+        if (staticId !== null) {
+          const defaultMessage = getStaticStringFromExpression(
+            staticPropertyValue(firstArg, 'defaultMessage'),
+          );
+          const valuesExpression = node.arguments[1] ?? staticPropertyValue(firstArg, 'values');
+          reportMissingMessageValues(
+            context,
+            firstArg,
+            staticId,
+            knownMessages.get(staticId) ?? defaultMessage,
+            valuesExpression,
+            getIgnoredValues(staticId),
+          );
+        }
       },
     };
   },

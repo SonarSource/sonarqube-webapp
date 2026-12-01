@@ -432,7 +432,10 @@ export function ProjectCustomDashboardPage() {
               onSuccess: () => {
                 setIsEditModalOpen(false);
                 toast.success({
-                  description: formatMessage({ id: 'project_dashboard.list.toast.edit_success' }),
+                  description: formatMessage(
+                    { id: 'project_dashboard.list.toast.edit_success' },
+                    { dashboardName: updated.name },
+                  ),
                   isDismissable: true,
                 });
               },

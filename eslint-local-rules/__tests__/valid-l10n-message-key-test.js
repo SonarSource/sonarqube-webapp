@@ -41,16 +41,26 @@ ruleTester.run('valid-l10n-message-key', validL10nMessageKey, {
       'settings',
       'license.activate_offline',
       'overview.page',
-      'dashboard.delete_section_confirm',
       'views.all',
       'branches',
       'issue.tags',
+      'ai_capabilities_server.vortex.title',
+      'ai_capabilities_server.vortex.description',
+      'ai_capabilities_server.vortex.verify',
+      'ai_capabilities_server.vortex.enable.title',
       'ai_capabilities.title',
       'about',
     ].map((key) => ({
       code: `import { FormattedMessage } from 'react-intl'; const message = <FormattedMessage id="${key}" />;`,
       options: [{ platform: 'server' }],
     })),
+    {
+      code: `
+        import { FormattedMessage } from 'react-intl';
+        const message = <FormattedMessage id="dashboard.delete_section_confirm" values={{ name: 'Overview' }} />;
+      `,
+      options: [{ platform: 'server' }],
+    },
     {
       code: `
         import { FormattedMessage } from 'react-intl';
@@ -117,6 +127,98 @@ ruleTester.run('valid-l10n-message-key', validL10nMessageKey, {
     },
     {
       code: `
+        import { useIntl } from 'react-intl';
+        export const X = () => {
+          useIntl().formatMessage({ id: 'known.values' }, { package: 'npm' });
+          return null;
+        };
+      `,
+      options: [
+        {
+          knownMessages: { 'known.values': 'Package {package}' },
+        },
+      ],
+    },
+    {
+      code: `
+        import { useIntl } from 'react-intl';
+        export const X = () => {
+          useIntl().formatMessage({ id: 'known.ambient' }, { count: 2 });
+          return null;
+        };
+      `,
+      options: [
+        {
+          knownMessages: { 'known.ambient': '{productName} has {count} projects' },
+          ignoreList: ['productName'],
+        },
+      ],
+    },
+    {
+      code: `
+        import { useIntl } from 'react-intl';
+        export const X = () => {
+          useIntl().formatMessage({ id: 'known.wrapper' });
+          return null;
+        };
+      `,
+      options: [
+        {
+          knownMessages: { 'known.wrapper': '{instance} has {pull_requests}' },
+          ignoreListByMessage: {
+            'known.wrapper': ['instance', 'pull_requests'],
+          },
+        },
+      ],
+    },
+    {
+      code: `
+        import { FormattedMessage } from 'react-intl';
+        const values = { ...dynamicValues };
+        export const X = () => (
+          <FormattedMessage id="known.values" values={values} />
+        );
+      `,
+      options: [
+        {
+          knownMessages: { 'known.values': 'Package {package}' },
+        },
+      ],
+    },
+    {
+      code: `
+        import { useIntl } from 'react-intl';
+        export const X = () => {
+          useIntl().formatMessage(
+            { id: 'portfolios.breakdown.item_count' },
+            { count: 1 },
+          );
+          return null;
+        };
+      `,
+      options: [{ platform: 'cloud' }],
+    },
+    {
+      code: `
+        import { useIntl } from 'react-intl';
+        export const X = () => {
+          useIntl().formatMessage(
+            { id: 'known.plural' },
+            { count: 2, userName: 'John' },
+          );
+          return null;
+        };
+      `,
+      options: [
+        {
+          knownMessages: {
+            'known.plural': '{count, plural, offset:1 one {# item for {userName}} other {# items}}',
+          },
+        },
+      ],
+    },
+    {
+      code: `
         import { FormattedMessage } from 'react-intl';
         const part = 'x';
         export const X = () => <FormattedMessage id={'abc.' + part + '.def'} />;
@@ -153,11 +255,116 @@ ruleTester.run('valid-l10n-message-key', validL10nMessageKey, {
     },
     {
       code: `
+        import { useIntl } from 'react-intl';
+        export const X = () => {
+          useIntl().formatMessage({ id: 'known.values' }, { package: 'npm' });
+          return null;
+        };
+      `,
+      options: [
+        {
+          knownMessages: { 'known.values': 'Version {package} is supported for {packageName}' },
+        },
+      ],
+      errors: [
+        {
+          messageId: 'missingMessageValues',
+          data: { key: 'known.values', placeholders: 'packageName' },
+        },
+      ],
+    },
+    {
+      code: `
+        import { useIntl } from 'react-intl';
+        export const X = () => {
+          useIntl().formatMessage(
+            { id: 'portfolios.breakdown.item_count' },
+            { total: 1 },
+          );
+          return null;
+        };
+      `,
+      options: [{ platform: 'cloud' }],
+      errors: [
+        {
+          messageId: 'missingMessageValues',
+          data: {
+            key: 'portfolios.breakdown.item_count',
+            placeholders: 'count',
+          },
+        },
+      ],
+    },
+    {
+      code: `
+        import { FormattedMessage } from 'react-intl';
+        export const X = () => (
+        <FormattedMessage
+          id="known.values"
+          defaultMessage="The package is supported"
+          values={{ package: 'npm' }}
+        />
+      );
+      `,
+      options: [
+        {
+          knownMessages: {
+            'known.values': 'Version {package} is supported for {packageName}',
+          },
+        },
+      ],
+      errors: [
+        {
+          messageId: 'missingMessageValues',
+          data: { key: 'known.values', placeholders: 'packageName' },
+        },
+      ],
+    },
+    {
+      code: `
         import { FormattedMessage } from 'react-intl';
         export const X = () => <FormattedMessage id="missing.server" />;
       `,
       options: [{ knownKeys: testKeys, platform: 'server' }],
       errors: [{ messageId: 'unknownKeyServer', data: { key: 'missing.server' } }],
+    },
+    {
+      code: `
+        import { useIntl } from 'react-intl';
+        export const X = () => {
+          useIntl().formatMessage({ id: 'project_dashboard.list.toast.edit_success' });
+          return null;
+        };
+      `,
+      options: [{ platform: 'server' }],
+      errors: [
+        {
+          messageId: 'missingMessageValues',
+          data: {
+            key: 'project_dashboard.list.toast.edit_success',
+            placeholders: 'dashboardName',
+          },
+        },
+      ],
+    },
+    {
+      code: `
+        import { useIntl } from 'react-intl';
+        export const X = () => {
+          useIntl().formatMessage({ id: 'project_dashboard.list.toast.edit_success' });
+          return null;
+        };
+      `,
+      options: [{ platform: 'shared' }],
+      errors: [
+        {
+          messageId: 'missingMessageValues',
+          data: {
+            key: 'project_dashboard.list.toast.edit_success',
+            placeholders: 'dashboardName',
+          },
+        },
+      ],
     },
   ],
 });
