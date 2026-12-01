@@ -95,6 +95,7 @@ afterEach(() => {
 
 const PROVISIONER = mockLoggedInUser({ permissions: { global: [Permissions.ProjectCreation] } });
 const NON_PROVISIONER = mockLoggedInUser();
+const permissionMessage = byText('settings.pr_decoration.binding.permission_required');
 const MISSING_CREDENTIAL = { status: false, error: "personal access token for 'conf' is missing" };
 
 const inputsList = {
@@ -302,6 +303,7 @@ describe('credentials', () => {
     await waitFor(() => {
       expect(ui.saveButton.get()).toBeEnabled();
     });
+    expect(permissionMessage.query()).not.toBeInTheDocument();
     expect(ui.token.query()).not.toBeInTheDocument();
 
     await user.click(ui.saveButton.get());
@@ -504,6 +506,7 @@ describe('credentials', () => {
     await ui.selectConfiguration('conf-final-1');
     await ui.setInput('gitlab.repository', 'Repository');
 
+    expect(permissionMessage.get()).toBeInTheDocument();
     expect(ui.saveButton.query()).not.toBeInTheDocument();
     expect(ui.token.query()).not.toBeInTheDocument();
     expect(checkPersonalAccessTokenIsValid).not.toHaveBeenCalled();

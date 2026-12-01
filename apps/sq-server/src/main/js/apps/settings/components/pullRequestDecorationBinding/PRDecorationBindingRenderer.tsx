@@ -139,6 +139,11 @@ export default function PRDecorationBindingRenderer(props: PRDecorationBindingRe
         <FormattedMessage id="settings.pr_decoration.binding.description" />
       </Text>
       <BasicSeparator className="sw:my-6" />
+      {!canSave && (
+        <MessageCallout className="sw:mb-6" variety={MessageVariety.Info}>
+          <FormattedMessage id="settings.pr_decoration.binding.permission_required" />
+        </MessageCallout>
+      )}
       <form
         onSubmit={(event: React.SyntheticEvent<HTMLFormElement>) => {
           event.preventDefault();
