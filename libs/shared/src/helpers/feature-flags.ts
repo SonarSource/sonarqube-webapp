@@ -28,6 +28,9 @@ export const sharedFeatureFlagDefaults = {
   scaEnableFixLevelsFilter: false,
   scaEnableGroupNotificationSubscriptions: false,
   scaEnableProhibitedLicenseExistingApprovalFixGuidance: false,
+  // Shows the Remediation page under Dependency Risks for every portfolio, not only Lightwell ones.
+  // LaunchDarkly key: sca-enable-remediation-dashboard.
+  scaEnableRemediationDashboard: false,
   scaKeyChangesPrView: false,
   scaShowRiskCopyAiPromptButton: false,
 };

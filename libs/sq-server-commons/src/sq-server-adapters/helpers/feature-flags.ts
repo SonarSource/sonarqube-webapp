@@ -29,6 +29,7 @@ const sharedFlags: SharedFlagSet = {
   designArchitectureSquadExtensionPack: true,
   scaEnableGroupNotificationSubscriptions: true,
   scaEnableProhibitedLicenseExistingApprovalFixGuidance: true,
+  scaEnableRemediationDashboard: false,
 };
 
 /**

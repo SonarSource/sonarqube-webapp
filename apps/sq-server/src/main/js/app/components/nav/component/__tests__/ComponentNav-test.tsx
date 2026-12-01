@@ -22,6 +22,7 @@ import { fireEvent, screen, waitFor } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
 import { ComponentProps } from 'react';
 import { Route } from 'react-router';
+import { mockFlags, resetFeatureFlagMocks } from '~adapters/helpers/feature-flags-test-utils';
 import * as branchQueries from '~adapters/queries/branch';
 import { DASHBOARDS_NEW_BADGE_EXPIRATION_DATE } from '~feature-dashboards/constants';
 import { registerServiceMocks, resetServiceMocks, server } from '~shared/api/mocks/server';

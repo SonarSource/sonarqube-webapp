@@ -34,7 +34,9 @@ import { getScaMetricUrlParams, scaFilterConditionsBySeverity } from './sca';
 export const RELEASES_ROUTE_NAME = 'dependencies';
 export const RISKS_ROUTE_NAME = 'dependency-risks';
 export const RISKS_PROMO_ROUTE_NAME = 'dependency-risks/promo';
-export const LIGHTWELL_FIXABILITY_ROUTE_NAME = 'lightwell-fixability';
+export const REMEDIATION_ROUTE_NAME = 'remediation';
+/** The page's former path, kept only so old links redirect to REMEDIATION_ROUTE_NAME. */
+export const LEGACY_LIGHTWELL_FIXABILITY_ROUTE_NAME = 'lightwell-fixability';
 export const LIGHTWELL_BACKPORT_CANDIDATES_ROUTE_NAME = 'lightwell-backport-candidates';
 
 export const LICENSE_EXTERNAL_COPYLEFT_DETAILS_LINK = 'https://blueoakcouncil.org/copyleft';
@@ -177,14 +179,14 @@ export function getRisksUrl(params: {
   });
 }
 
-export function getLightwellFixabilityUrl(params: {
+export function getRemediationUrl(params: {
   baseUrl?: string;
   currentSearch?: string;
   newParams?: NewParams<'id'>;
 }) {
   const { currentSearch, newParams, baseUrl = '/' } = params;
   return buildUrlWithCurrentParams({
-    pathname: withBase(baseUrl, LIGHTWELL_FIXABILITY_ROUTE_NAME),
+    pathname: withBase(baseUrl, REMEDIATION_ROUTE_NAME),
     currentSearch,
     optionalParams: OPTIONAL_PARAMS,
     newParams,
@@ -338,7 +340,8 @@ export function useScaBaseUrl() {
   for (const route of [
     RELEASES_ROUTE_NAME,
     RISKS_ROUTE_NAME,
-    LIGHTWELL_FIXABILITY_ROUTE_NAME,
+    REMEDIATION_ROUTE_NAME,
+    LEGACY_LIGHTWELL_FIXABILITY_ROUTE_NAME,
     LIGHTWELL_BACKPORT_CANDIDATES_ROUTE_NAME,
   ]) {
     const parts = pathname.split(route);

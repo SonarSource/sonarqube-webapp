@@ -34,14 +34,16 @@ interface Props extends PropsWithChildren {
   overrideBranchSelectorPath?: To;
   pageClassName?: string;
   title: string;
+  /** Extra content rendered alongside the page title, e.g. a BetaBadge. */
+  titleSuffix?: ReactNode;
   width?: PageGridProps['width'];
 }
 
 export const SCAProjectPageTemplate = forwardRef<HTMLDivElement, Props>((props, ref) => {
-  const { children, width = 'default', ...templateProps } = props;
+  const { children, titleSuffix, width = 'default', ...templateProps } = props;
 
   return (
-    <ProjectPageTemplate {...templateProps} ref={ref} width={width}>
+    <ProjectPageTemplate {...templateProps} extraTitleSuffix={titleSuffix} ref={ref} width={width}>
       {children}
     </ProjectPageTemplate>
   );

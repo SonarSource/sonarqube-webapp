@@ -437,7 +437,8 @@
           "project_activity.not_available.description": ["pull_requests"],
           "project_activity.not_available.header": ["pull_requests"],
           "securityreport.not_available_for_pull_requests": ["pull_requests"],
-          "securityreport.not_available_for_pull_requests.description": ["pull_requests"]
+          "securityreport.not_available_for_pull_requests.description": ["pull_requests"],
+          "dependencies.remediation.not_available_for_pull_requests": ["pull_requests"]
         }
       }
     ],
