@@ -32,17 +32,17 @@ const link3 = { key: 'link3', label: 'Link 3', weight: 0 };
 it('should allow to register new skip links', async () => {
   const { user } = setupWithProps();
 
-  expect(screen.queryAllByText('link').length).toEqual(0);
+  expect(screen.queryAllByText('link')).toHaveLength(0);
 
   await user.click(screen.getByRole('button', { name: 'Add1' }));
 
   expect(screen.getByText('Link 1')).toBeVisible();
-  expect(screen.getAllByRole('link').length).toEqual(1);
+  expect(screen.getAllByRole('link')).toHaveLength(1);
 
   await user.click(screen.getByRole('button', { name: 'Add2' }));
 
   expect(screen.getByText('Link 2')).toBeVisible();
-  expect(screen.getAllByRole('link').length).toEqual(2);
+  expect(screen.getAllByRole('link')).toHaveLength(2);
 });
 
 it('should allow to unregister skip links', async () => {
@@ -52,12 +52,12 @@ it('should allow to unregister skip links', async () => {
   await user.click(screen.getByRole('button', { name: 'Add2' }));
   await user.click(screen.getByRole('button', { name: 'Add3' }));
 
-  expect(screen.getAllByRole('link').length).toEqual(3);
+  expect(screen.getAllByRole('link')).toHaveLength(3);
 
   await user.click(screen.getByRole('button', { name: 'Remove2' }));
   await user.click(screen.getByRole('button', { name: 'Remove3' }));
 
-  expect(screen.getAllByRole('link').length).toEqual(1);
+  expect(screen.getAllByRole('link')).toHaveLength(1);
 });
 
 function setupWithProps(props?: Partial<ComponentProps<typeof A11yProvider>>) {
