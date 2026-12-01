@@ -24,7 +24,12 @@ import { DEFAULT_PERFORMANCE_LIMITS } from './architecture';
 export const sharedFeatureFlagDefaults = {
   designArchitectureSquadExtensionPack: false,
   designArchitectureSquadPerformanceLimits: DEFAULT_PERFORMANCE_LIMITS,
+  // Enable only after available-fix population is broad enough for counts to be representative
+  scaEnableFixLevelsFilter: false,
   scaEnableGroupNotificationSubscriptions: false,
+  scaEnableProhibitedLicenseExistingApprovalFixGuidance: false,
+  scaKeyChangesPrView: false,
+  scaShowRiskCopyAiPromptButton: false,
 };
 
 export type SharedFlagSet = typeof sharedFeatureFlagDefaults;

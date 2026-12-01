@@ -28,6 +28,7 @@ const sharedFlags: SharedFlagSet = {
   ...sharedFeatureFlagDefaults,
   designArchitectureSquadExtensionPack: true,
   scaEnableGroupNotificationSubscriptions: true,
+  scaEnableProhibitedLicenseExistingApprovalFixGuidance: true,
 };
 
 /**
@@ -38,10 +39,6 @@ const sharedFlags: SharedFlagSet = {
 const defaultFlags = {
   designArchitectureSquadExtensionPack: sharedFlags.designArchitectureSquadExtensionPack,
   designArchitectureSquadPerformanceLimits: sharedFlags.designArchitectureSquadPerformanceLimits,
-  scaKeyChangesPrView: false,
-  scaEnableFixLevelsFilter: false,
-  scaEnableProhibitedLicenseExistingApprovalFixGuidance: true,
-  scaShowRiskCopyAiPromptButton: false,
 };
 
 type LegacyFlagSet = typeof defaultFlags & FlagSet; // NOSONAR - Frozen legacy defaults

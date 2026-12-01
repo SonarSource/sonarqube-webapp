@@ -59,12 +59,9 @@ describe('useFlags', () => {
   it('should expose the default SQS flag values', () => {
     const { result } = renderHook(() => useFlags());
 
-    expect(result.current).toMatchObject({
-      designArchitectureSquadExtensionPack: true,
-      scaKeyChangesPrView: false,
-      scaShowRiskCopyAiPromptButton: false,
-    });
+    expect(result.current).toMatchObject({ designArchitectureSquadExtensionPack: true });
     expect(result.current).not.toHaveProperty('scaEnableGroupNotificationSubscriptions');
+    expect(result.current).not.toHaveProperty('scaShowRiskCopyAiPromptButton');
   });
 });
 
@@ -74,10 +71,16 @@ describe('useFlag', () => {
       extensionPack: useFlag('designArchitectureSquadExtensionPack'),
       groupNotifications: useFlag('scaEnableGroupNotificationSubscriptions'),
       performanceLimits: useFlag('designArchitectureSquadPerformanceLimits'),
+      prohibitedLicenseFixGuidance: useFlag(
+        'scaEnableProhibitedLicenseExistingApprovalFixGuidance',
+      ),
+      riskCopyAiPromptButton: useFlag('scaShowRiskCopyAiPromptButton'),
     }));
 
     expect(result.current.extensionPack).toBe(true);
     expect(result.current.groupNotifications).toBe(true);
+    expect(result.current.prohibitedLicenseFixGuidance).toBe(true);
+    expect(result.current.riskCopyAiPromptButton).toBe(false);
     expect(result.current.performanceLimits).toBe(DEFAULT_PERFORMANCE_LIMITS);
   });
 });
@@ -95,19 +98,18 @@ describe('feature-flag test helpers', () => {
     },
   );
 
-  it.each([
-    'sca-show-risk-copy-ai-prompt-button',
-    'scaShowRiskCopyAiPromptButton',
-    'sca_show_risk_copy_ai_prompt_button',
-  ])('normalizes the flag key %s', (key) => {
-    mockFlags({ [key]: true });
+  it.each(['example-multi-word-flag', 'exampleMultiWordFlag', 'example_multi_word_flag'])(
+    'normalizes the flag key %s',
+    (key) => {
+      mockFlags({ [key]: true });
 
-    const { result } = renderHook(() => useFlags());
+      const { result } = renderHook(() => useFlags());
 
-    expect(result.current.scaShowRiskCopyAiPromptButton).toBe(true);
-    expect(result.current['sca-show-risk-copy-ai-prompt-button']).toBe(true);
-    expect(result.current.sca_show_risk_copy_ai_prompt_button).toBe(true);
-  });
+      expect(result.current.exampleMultiWordFlag).toBe(true);
+      expect(result.current['example-multi-word-flag']).toBe(true);
+      expect(result.current.example_multi_word_flag).toBe(true);
+    },
+  );
 
   it('uses overrides without changing the production defaults', () => {
     mockFlags({ designArchitectureSquadExtensionPack: false });
@@ -131,16 +133,16 @@ describe('feature-flag test helpers', () => {
   });
 
   it('removes all aliases of a flag and restores its default', () => {
-    mockFlags({ scaShowRiskCopyAiPromptButton: true, customFlag: 'enabled' });
+    mockFlags({ designArchitectureSquadExtensionPack: false, customFlag: 'enabled' });
 
     const { result, rerender } = renderHook(() => useFlags());
 
-    removeFlags('sca_show_risk_copy_ai_prompt_button');
+    removeFlags('design_architecture_squad_extension_pack');
     rerender();
 
-    expect(result.current.scaShowRiskCopyAiPromptButton).toBe(false);
-    expect(result.current).not.toHaveProperty('sca-show-risk-copy-ai-prompt-button');
-    expect(result.current).not.toHaveProperty('sca_show_risk_copy_ai_prompt_button');
+    expect(result.current.designArchitectureSquadExtensionPack).toBe(true);
+    expect(result.current).not.toHaveProperty('design-architecture-squad-extension-pack');
+    expect(result.current).not.toHaveProperty('design_architecture_squad_extension_pack');
     expect(result.current.customFlag).toBe('enabled');
   });
 
@@ -158,7 +160,7 @@ describe('feature-flag test helpers', () => {
   it.each([initializeFeatureFlagTestUtils, resetFeatureFlagMocks])(
     'restores the real adapter when calling %p',
     (reset) => {
-      mockFlags({ scaShowRiskCopyAiPromptButton: true, customFlag: 'enabled' });
+      mockFlags({ designArchitectureSquadExtensionPack: false, customFlag: 'enabled' });
 
       const { result, rerender } = renderHook(() => useFlags());
 
@@ -166,7 +168,7 @@ describe('feature-flag test helpers', () => {
       rerender();
 
       expect(useFlags).toBe(useDefaultFlags);
-      expect(result.current.scaShowRiskCopyAiPromptButton).toBe(false);
+      expect(result.current.designArchitectureSquadExtensionPack).toBe(true);
       expect(result.current).not.toHaveProperty('customFlag');
     },
   );
