@@ -746,8 +746,6 @@
   "dependencies.risks.status.safe": "Safe",
   "dependencies.risks.status.safe.description": "This finding does not pose a risk. No fix is needed.",
   "dependencies.risks.status.unknown": "Unknown status",
-  "dependencies.risks.status.comment.placeholder.optional": "Share why (optional)",
-  "dependencies.risks.status.comment.placeholder.required": "Please share (required)",
   "dependencies.risks.status_x_click_to_change": "Dependency risk status: {status}, click to change",
   "dependencies.risks.status_x_click_to_change_for_y": "Dependency risk status: {status} for {riskTitle}, click to change",
   "dependencies.risks.assignee_for_risk": "Assignee for {riskTitle}",
