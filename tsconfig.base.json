@@ -58,7 +58,8 @@
       "~feature-reliability-agent/*": ["./private/libs/feature-reliability-agent/src/*"],
       "~feature-vortex-dashboard/*": ["./private/libs/feature-vortex-dashboard/src/*"],
       "~feature-dast/*": ["./private/libs/feature-dast/src/*"],
-      "~feature-cbom/*": ["./private/libs/feature-cbom/src/*"]
+      "~feature-cbom/*": ["./private/libs/feature-cbom/src/*"],
+      "~feature-remediation-dashboard/*": ["./private/libs/feature-remediation-dashboard/src/*"]
     },
     "types": ["node", "vite/client", "jest", "@testing-library/jest-dom"],
     "outDir": "./dist"

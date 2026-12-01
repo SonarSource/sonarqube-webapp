@@ -6,6 +6,9 @@
 
       /* shared libraries aliases, following token is used in the nx shared-library generator */
       /* <<shared-libraries-aliases>> */
+      "~feature-remediation-dashboard/*": [
+        "../../private/libs/feature-remediation-dashboard/src/*"
+      ],
       "~feature-cbom/*": ["../../private/libs/feature-cbom/src/*"],
       "~feature-dast/*": ["../../private/libs/feature-dast/src/*"],
       "~feature-vortex-dashboard/*": ["../../private/libs/feature-vortex-dashboard/src/*"],
