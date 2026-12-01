@@ -19,6 +19,7 @@
  */
 
 import { cssVar, Table, TableVariety } from '@sonarsource/echoes-react';
+import { ReactNode } from 'react';
 
 export interface PermissionPrincipal {
   id: string;
@@ -33,30 +34,33 @@ export interface PermissionAssignment {
   permissions: string[];
 }
 
-interface Props {
+interface Props<P extends PermissionPrincipal> {
   ariaLabel: string;
   principalColumnLabel: string;
-  principals: PermissionPrincipal[];
+  principals: P[];
   permissions: { key: string; name: string; selectAllLabel: string }[];
+  /** The icon in front of a principal's name, such as its avatar. */
+  renderPrincipalIcon?: (principal: P) => ReactNode;
   selection: {
     permission: string;
     allLabel: string;
-    principalLabel: (principal: PermissionPrincipal) => string;
+    principalLabel: (principal: P) => string;
   };
   value: PermissionAssignment[];
   onChange: (value: PermissionAssignment[]) => void;
 }
 
 /** A controlled permission matrix; the caller owns fetching, paging, and draft state. */
-export function PermissionAssignmentTable({
+export function PermissionAssignmentTable<P extends PermissionPrincipal>({
   ariaLabel,
   principalColumnLabel,
   principals,
   permissions,
+  renderPrincipalIcon,
   selection,
   value,
   onChange,
-}: Readonly<Props>) {
+}: Readonly<Props<P>>) {
   function getAssignment(principal: PermissionPrincipal) {
     return value.find(
       (item) => item.principalId === principal.id && item.principalType === principal.type,
@@ -173,7 +177,11 @@ export function PermissionAssignmentTable({
                   updateSelection([principal]);
                 }}
               />
-              <Table.RowHeaderCell content={principal.name} description={principal.description} />
+              <Table.RowHeaderCell
+                content={principal.name}
+                description={principal.description}
+                icon={renderPrincipalIcon?.(principal)}
+              />
               {permissions.map((permission) => (
                 <Table.CellCheckbox
                   ariaLabel={`${principal.name}: ${permission.name}`}
