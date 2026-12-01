@@ -23,6 +23,7 @@ import {
   BadgeVariety,
   cssVar,
   IconProject,
+  Link,
   Table,
   TableVariety,
 } from '@sonarsource/echoes-react';
@@ -31,6 +32,10 @@ import { Visibility } from '../../types/component';
 interface Props {
   schemeColumnLabel: string;
   getSchemeName: (projectId: string) => string | undefined;
+  /** Where the scheme of a project opens; without it, the scheme name isn't a link. */
+  getSchemeUrl?: (projectId: string) => string | undefined;
+  /** Shown as a badge for a project without a scheme; without it, a dash is shown. */
+  unassignedLabel?: string;
   ariaLabel: string;
   projectColumnLabel: string;
   keyColumnLabel: string;
@@ -47,6 +52,8 @@ interface Props {
 export function ProjectSelectionTable({
   schemeColumnLabel,
   getSchemeName,
+  getSchemeUrl,
+  unassignedLabel,
   ariaLabel,
   projectColumnLabel,
   keyColumnLabel,
@@ -104,6 +111,7 @@ export function ProjectSelectionTable({
       <Table.Body>
         {projects.map((project) => {
           const schemeName = getSchemeName(project.id);
+          const schemeUrl = getSchemeUrl?.(project.id);
           return (
             <Table.Row key={project.id} selected={selectedIds.has(project.id)}>
               <Table.CellCheckbox
@@ -140,13 +148,26 @@ export function ProjectSelectionTable({
                   )
                 }
               />
-              <Table.CellText
-                content={schemeName ? <Badge variety={BadgeVariety.Info}>{schemeName}</Badge> : '—'}
-              />
+              <Table.CellText content={getSchemeContent(schemeName, schemeUrl, unassignedLabel)} />
             </Table.Row>
           );
         })}
       </Table.Body>
     </Table>
+  );
+}
+
+function getSchemeContent(
+  schemeName: string | undefined,
+  schemeUrl: string | undefined,
+  unassignedLabel: string | undefined,
+) {
+  if (!schemeName) {
+    return unassignedLabel ? <Badge variety={BadgeVariety.Warning}>{unassignedLabel}</Badge> : '—';
+  }
+  return schemeUrl ? (
+    <Link to={schemeUrl}>{schemeName}</Link>
+  ) : (
+    <Badge variety={BadgeVariety.Info}>{schemeName}</Badge>
   );
 }
