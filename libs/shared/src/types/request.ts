@@ -31,6 +31,7 @@ export enum HttpStatus {
   Unauthorized = 401,
   Forbidden = 403,
   NotFound = 404,
+  RequestTimeout = 408,
   Conflict = 409,
   UnprocessableEntity = 422,
   TooManyRequests = 429,
