@@ -7,8 +7,7 @@ the promise rejects. With `throwOnError: false`, it resolves with the SDK error 
 
 Hey API can renumber generated names when the Enterprise spec contains duplicate operation IDs.
 
-The generated SDK is checked in under `src/generated/`. Run `yarn generate-api` from the root of
-the full checkout to regenerate both editions.
+The generated SDK is checked in under `src/generated/`. Run
+`yarn --cwd apps/sq-server generate-api` from the root of the full checkout to regenerate both editions.
 
-The standalone `~sq-server-openapi-community` client continues to use the Community
-specification for its own names, types, and operations.
+The Community specification is checked in at `specs/community.json`.

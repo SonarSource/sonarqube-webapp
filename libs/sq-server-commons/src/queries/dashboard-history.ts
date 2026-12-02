@@ -33,17 +33,17 @@ import {
   getMeasuresHistory,
   getProjectIssueCounts,
   getProjectMeasures,
+  getScaResolutionHistory,
+  type GetScaResolutionHistoryData,
   type IssueCountHistory,
   type MeasureHistoryItem,
-} from '~sq-server-openapi-community';
-import { getDashboardScaResolutionHistory } from '../api/dashboard-history';
+} from '~sq-server-openapi';
 import type {
   DashboardIssueHistoryParams,
   DashboardIssueResolutionHistoryParams,
   DashboardMeasuresHistoryParams,
   DashboardProjectIssueCountsParams,
   DashboardProjectMeasuresParams,
-  DashboardScaResolutionHistoryParams,
 } from '../types/dashboard-history';
 
 function normalizeIssueHistoryDay(
@@ -169,12 +169,12 @@ export const getDashboardIssueResolutionHistoryQueryOptions = createQueryOptions
 );
 
 export const getDashboardScaResolutionHistoryQueryOptions = createQueryOptions(
-  (params: DashboardScaResolutionHistoryParams) => {
+  (params: GetScaResolutionHistoryData['query']) => {
     return queryOptions({
       queryKey: ['dashboard', 'sca-resolution-history', params],
       queryFn: async () => ({
         scaResolutionHistory: normalizeIssueHistory(
-          (await getDashboardScaResolutionHistory(params)).scaResolutionHistory,
+          (await getScaResolutionHistory({ query: params })).data.scaResolutionHistory,
         ),
       }),
       staleTime: StaleTime.SHORT,

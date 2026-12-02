@@ -10,6 +10,7 @@
     "build": "yarn run -T nx build sq-server",
     "format": "yarn run -T nx format-write sq-server",
     "format-check": "yarn run -T nx format-check sq-server",
+    "generate-api": "yarn run -T nx run private-sq-server-openapi:generate-api",
     "generate-translation-keys": "yarn run -T nx generate-translation-keys sq-server",
     "lint": "yarn run -T nx lint sq-server",
     "lint-report": "yarn run -T nx lint-report sq-server",

@@ -27,8 +27,8 @@ import {
   getIssueDensityHistory,
   getIssueResolutionHistory,
   getMeasuresHistory,
-} from '~sq-server-openapi-community';
-import { getDashboardScaResolutionHistory } from '../../api/dashboard-history';
+  getScaResolutionHistory,
+} from '~sq-server-openapi';
 import {
   getDashboardIssueCountHistoryQueryOptions,
   getDashboardIssueDensityHistoryQueryOptions,
@@ -37,14 +37,12 @@ import {
   getDashboardScaResolutionHistoryQueryOptions,
 } from '../dashboard-history';
 
-jest.mock('~sq-server-openapi-community', () => ({
+jest.mock('~sq-server-openapi', () => ({
   getIssueCountHistory: jest.fn(),
   getIssueDensityHistory: jest.fn(),
   getIssueResolutionHistory: jest.fn(),
   getMeasuresHistory: jest.fn(),
-}));
-jest.mock('../../api/dashboard-history', () => ({
-  getDashboardScaResolutionHistory: jest.fn(),
+  getScaResolutionHistory: jest.fn(),
 }));
 
 const historyParams = {
@@ -153,13 +151,15 @@ describe('dashboard history queries', () => {
 
   it('normalizes sca-resolution history rows and distribution entries', async () => {
     const { result: client } = renderHook(() => useQueryClient(), { wrapper: getContextWrapper() });
-    jest.mocked(getDashboardScaResolutionHistory).mockResolvedValue({
-      scaResolutionHistory: [
-        { date: null, distribution: [{ key: 'all', value: 3 }] },
-        { date: '2026-01-02', distribution: [{ key: 'all', value: 5 }] },
-      ],
-      statistic: 'SCA_MTTR',
-    });
+    jest.mocked(getScaResolutionHistory).mockResolvedValue({
+      data: {
+        scaResolutionHistory: [
+          { date: null, distribution: [{ key: 'all', value: 3 }] },
+          { date: '2026-01-02', distribution: [{ key: 'all', value: 5 }] },
+        ],
+        statistic: 'SCA_MTTR',
+      },
+    } as never);
 
     await expect(
       client.current

@@ -19,6 +19,8 @@
  */
 
 import { createIntl } from 'react-intl';
+import { DashboardMetricType } from '~feature-dashboards/data/widgets/shared';
+import { VisualizationType } from '~feature-dashboards/types/widget-common';
 import { createDashboardRequestCases } from '~feature-dashboards/widget-creation-modal/state/__tests__/dashboardRequestCases';
 import {
   auditServerDashboardRequest,
@@ -44,6 +46,7 @@ afterAll(() => {
 // Intentionally fragile: preserve fetched data and request order. Review legitimate changes
 // before updating these snapshots; see feature-dashboards dashboard-request-contract.md.
 describe.each([false, true])('Server project requests / standard mode: %s', (isStandardMode) => {
+  // Keep the sampled cases stable. The private dashboard suite covers SCA history.
   const cases = createDashboardRequestCases({
     isRatingBadgeBreakdownEligibleForMetric: () => false,
     metricPickerOptions: getSqsProjectWidgetMetricPickerOptions(
@@ -51,7 +54,13 @@ describe.each([false, true])('Server project requests / standard mode: %s', (isS
       true,
       isStandardMode,
     ),
-  });
+  }).filter(
+    ({ config }) =>
+      (config.widgetType !== VisualizationType.Count &&
+        config.widgetType !== VisualizationType.LineChart) ||
+      config.metric.type !== DashboardMetricType.ScaResolution,
+  );
+
   it.each(cases)('$id', async (sample) => {
     const captured = await auditServerDashboardRequest({
       ...sample,

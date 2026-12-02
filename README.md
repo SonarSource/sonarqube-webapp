@@ -68,6 +68,11 @@ yarn build
 
 The distribution files are generated in the `apps/sq-server/build/webapp' directory.
 
+### Regenerate OpenAPI clients
+
+Run `yarn generate-api` from the root of the full checkout. See the
+[OpenAPI generation skill](.agents/skills/generate-openapi-clients/SKILL.md) for details.
+
 ### Run the UI locally for development
 
 ```bash

@@ -60,7 +60,7 @@ const mockGetScaResolutionHistoryData = jest.fn<
   [unknown]
 >();
 
-jest.mock('~sq-server-openapi-community', () => ({
+jest.mock('~sq-server-openapi', () => ({
   getIssueCountHistory: ({ query }: { query: unknown }) =>
     mockGetIssueCountHistoryData(query).then((issueCountHistory) => ({
       data: { issueCountHistory },
@@ -75,11 +75,9 @@ jest.mock('~sq-server-openapi-community', () => ({
     })),
   getMeasuresHistory: ({ query }: { query: unknown }) =>
     mockGetMeasuresHistoryData(query).then((measuresHistory) => ({ data: { measuresHistory } })),
-}));
-jest.mock('../../../api/dashboard-history', () => ({
-  getDashboardScaResolutionHistory: (query: unknown) =>
+  getScaResolutionHistory: ({ query }: { query: unknown }) =>
     mockGetScaResolutionHistoryData(query).then((scaResolutionHistory) => ({
-      scaResolutionHistory,
+      data: { scaResolutionHistory },
     })),
 }));
 

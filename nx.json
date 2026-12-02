@@ -90,6 +90,14 @@
       "cache": false,
       "parallelism": true
     },
+    "generate-api": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "{workspaceRoot}",
+        "command": "node {projectRoot}/generate-client.mjs"
+      },
+      "cache": false
+    },
     "validate-tailwind-prefixes": {
       "executor": "nx:run-commands",
       "options": {

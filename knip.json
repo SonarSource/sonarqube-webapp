@@ -44,8 +44,7 @@
         "private/libs/sq-cloud-openapi/src/runtime.ts",
         "private/libs/feature-remediation-dashboard/generate-*-remediation-contracts.mjs",
         "private/libs/sq-server-openapi/generate-client.mjs",
-        "libs/sq-server-openapi-community/generate-client.mjs",
-        "libs/sq-server-openapi-community/src/runtime.ts",
+        "libs/sq-server-openapi/src/runtime.ts",
         ".github/scripts/**/*.{js,mjs}",
         "config/**/*.{js,mjs,ts,mts}",
         "eslint-local-rules/index.js"

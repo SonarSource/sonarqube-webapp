@@ -22,28 +22,13 @@ import type {
   GetMeasuresHistoryData,
   GetProjectMeasuresData,
   IssueResolutionHistoryResponse,
-} from '~sq-server-openapi-community';
+} from '~sq-server-openapi';
 import type { DashboardEntityType } from '~shared/types/dashboard-history';
 import type { ProjectCollectionEntityType } from '~shared/types/dashboard-context';
 
 interface DashboardProjectCollectionSelector {
   entityId: string;
   entityType: ProjectCollectionEntityType;
-}
-
-interface DashboardScaResolutionDistribution {
-  key: string;
-  value: number;
-}
-
-interface DashboardScaResolutionHistoryDay {
-  date: string | null;
-  distribution: DashboardScaResolutionDistribution[];
-}
-
-export interface DashboardScaResolutionHistoryResponse {
-  scaResolutionHistory: DashboardScaResolutionHistoryDay[];
-  statistic: 'SCA_MTTR';
 }
 
 export interface DashboardIssueHistoryParams {
@@ -62,16 +47,6 @@ export interface DashboardIssueHistoryParams {
 
 export interface DashboardIssueResolutionHistoryParams extends DashboardIssueHistoryParams {
   statistic: IssueResolutionHistoryResponse['statistic'];
-}
-
-export interface DashboardScaResolutionHistoryParams {
-  endDate?: string | null;
-  entityId: string;
-  entityType: DashboardEntityType;
-  severities?: string[];
-  sliceBy?: 'SEVERITY' | null;
-  startDate: string;
-  statistic: 'SCA_MTTR';
 }
 
 export type DashboardMeasuresHistoryParams = GetMeasuresHistoryData['query'];

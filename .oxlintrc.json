@@ -1011,10 +1011,7 @@
       }
     },
     {
-      "files": [
-        "private/libs/sq-cloud-openapi/**/*.ts",
-        "libs/sq-server-openapi-community/**/*.ts"
-      ],
+      "files": ["private/libs/sq-cloud-openapi/**/*.ts", "libs/sq-server-openapi/src/runtime.ts"],
       "rules": {
         "import-js/extensions": [
           "error",

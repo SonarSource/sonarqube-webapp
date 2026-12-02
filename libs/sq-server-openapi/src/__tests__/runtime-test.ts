@@ -29,8 +29,8 @@ import {
   getIssueDensityHistory,
   getIssueResolutionHistory,
   search,
-} from '../generated/sdk.gen';
-import type { SearchData } from '../generated/types.gen';
+  type SearchData,
+} from '../generated';
 import { createClientConfig } from '../runtime';
 
 const axiosInstance = createClientConfig().axios;

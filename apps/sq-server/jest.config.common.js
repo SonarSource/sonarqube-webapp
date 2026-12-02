@@ -70,8 +70,6 @@ module.exports = {
     '^~sq-server-openapi$': isPrivateEdition
       ? '<rootDir>/private/libs/sq-server-openapi/src/generated/index.ts'
       : '<rootDir>/libs/sq-server-openapi/src/generated/index.ts',
-    '^~sq-server-openapi-community$':
-      '<rootDir>/libs/sq-server-openapi-community/src/generated/index.ts',
 
     // internal aliases
     '^~design-system': '<rootDir>/libs/sq-server-commons/src/design-system/index.ts',
