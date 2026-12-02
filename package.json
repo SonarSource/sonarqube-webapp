@@ -216,7 +216,7 @@
     "rolldown": "1.2.19",
     "rollup-plugin-license": "3.7.2",
     "tailwindcss": "4.3.3",
-    "terser": "5.49.0",
+    "terser": "5.51.3",
     "ts-node": "10.9.2",
     "tslib": "2.8.1",
     "typescript": "npm:@typescript/typescript6@6.0.2",
