@@ -466,6 +466,8 @@
   "remediation_agent.error.source_files_not_found.context": "The agent could not find the issue files on the checked-out branch. Check that the project’s main branch contains the analyzed source files, then analyze again.",
   "remediation_agent.error.submodules_not_supported": "Git submodules are not supported",
   "remediation_agent.error.submodules_not_supported.context": "This repository uses Git submodules, which are not currently supported by the remediation agent.",
+  "remediation_agent.error.unsupported_package_manager": "Not supported yet",
+  "remediation_agent.error.unsupported_package_manager.context": "Automatic fixes for this package manager are not available yet. The dependency has to be updated by hand.",
   "remediation_agent.error.hunter_plan_unsound": "No safe fix could be found",
   "remediation_agent.error.hunter_plan_unsound.context": "The agent reviewed its own plan and judged it unsafe to apply, so no pull request was opened.",
   "remediation_agent.error.hunter_findings_unreadable": "Finding could not be read",
