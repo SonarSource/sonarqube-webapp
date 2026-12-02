@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { MessageCallout, MessageVariety } from '@sonarsource/echoes-react';
 import { FormattedMessage } from 'react-intl';
 import { FlagMessage } from '~design-system';
 import { ExtendedSettingDefinition } from '~shared/types/settings';
@@ -26,6 +27,7 @@ import { DocLink } from '~sq-server-commons/helpers/doc-links';
 import { useGetValueQuery } from '~sq-server-commons/queries/settings';
 import { AlmKeys } from '~sq-server-commons/types/alm-settings';
 import { AUTHENTICATION_CATEGORY } from '../../constants';
+import { isBitbucketWorkspaceSlug } from '../../utils';
 import CategoryDefinitionsList from '../CategoryDefinitionsList';
 
 interface Props {
@@ -44,8 +46,17 @@ export default function BitbucketAuthenticationTab(props: Readonly<Props>) {
     allowToSignUpEnabled?.value === 'true' &&
     (!workspaces?.values || workspaces?.values.length === 0);
 
+  const hasNonSlugWorkspace = workspaces?.values?.some(
+    (workspace) => !isBitbucketWorkspaceSlug(workspace),
+  );
+
   return (
     <>
+      {hasNonSlugWorkspace && (
+        <MessageCallout className="sw:mb-2" variety={MessageVariety.Warning}>
+          <FormattedMessage id="settings.authentication.bitbucket.workspaces.display_name.deprecated" />
+        </MessageCallout>
+      )}
       {isConfigurationUnsafe && (
         <FlagMessage className="sw:mb-2" variant="error">
           <div>

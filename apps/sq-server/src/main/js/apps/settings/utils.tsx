@@ -147,6 +147,36 @@ export function isEmptyValue(definition: SettingDefinition, value: any) {
   return value.length === 0;
 }
 
+const BITBUCKET_WORKSPACES_KEY = 'sonar.auth.bitbucket.workspaces';
+
+// A Bitbucket workspace slug only contains lowercase letters, digits, `-` and `_`
+const BITBUCKET_WORKSPACE_SLUG_REGEX = /^[a-z0-9_-]+$/;
+
+export function isBitbucketWorkspaceSlug(workspace: string) {
+  return BITBUCKET_WORKSPACE_SLUG_REGEX.test(workspace);
+}
+
+/**
+ * Returns the first new value of the Bitbucket workspaces setting that cannot be a workspace slug.
+ * Values that are already stored are ignored so that existing configurations, which may still use
+ * workspace display names, can be edited without being forced to migrate right away.
+ * Blank entries are ignored too, as they are placeholders that are not saved.
+ */
+export function findInvalidBitbucketWorkspace(
+  definition: SettingDefinition,
+  value: unknown,
+  storedValues: string[] = [],
+) {
+  if (definition.key !== BITBUCKET_WORKSPACES_KEY || !Array.isArray(value)) {
+    return undefined;
+  }
+
+  return (value as string[]).find(
+    (workspace) =>
+      workspace !== '' && !storedValues.includes(workspace) && !isBitbucketWorkspaceSlug(workspace),
+  );
+}
+
 export function isURLKind(definition: SettingDefinition) {
   return [
     'sonar.core.serverBaseURL',

@@ -30,6 +30,7 @@ import { mockSettingValue } from '~sq-server-commons/helpers/mocks/settings';
 import { Setting } from '~sq-server-commons/types/settings';
 import {
   buildSettingLink,
+  findInvalidBitbucketWorkspace,
   getDefaultValue,
   getEmptyValue,
   getPropertyName,
@@ -213,5 +214,42 @@ describe('buildSettingLink', () => {
     ],
   ])('should work as expected', (definition, component, expectedUrl) => {
     expect(buildSettingLink(definition, component)).toEqual(expectedUrl);
+  });
+});
+
+describe('findInvalidBitbucketWorkspace', () => {
+  const workspacesDefinition = { ...settingDefinition, key: 'sonar.auth.bitbucket.workspaces' };
+
+  it.each([
+    [['my-workspace', 'other_workspace1'], undefined],
+    [['my-workspace', ''], undefined],
+    [[], undefined],
+    [['my-workspace', 'My Workspace', 'Other'], 'My Workspace'],
+    [['workspace.name'], 'workspace.name'],
+  ])('should check %p', (value, expected) => {
+    expect(findInvalidBitbucketWorkspace(workspacesDefinition, value)).toBe(expected);
+  });
+
+  it('should ignore the values that are already stored', () => {
+    const storedValues = ['My Workspace', 'my-workspace'];
+
+    expect(
+      findInvalidBitbucketWorkspace(
+        workspacesDefinition,
+        ['My Workspace', 'new-one'],
+        storedValues,
+      ),
+    ).toBeUndefined();
+    expect(
+      findInvalidBitbucketWorkspace(
+        workspacesDefinition,
+        ['My Workspace', 'New One'],
+        storedValues,
+      ),
+    ).toBe('New One');
+  });
+
+  it('should ignore other settings', () => {
+    expect(findInvalidBitbucketWorkspace(settingDefinition, ['My Workspace'])).toBeUndefined();
   });
 });

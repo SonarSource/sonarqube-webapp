@@ -41,6 +41,7 @@ import { Component } from '~sq-server-commons/types/types';
 import { SETTING_DISABLED_WHEN } from '../constants';
 import {
   combineDefinitionAndSettingValue,
+  findInvalidBitbucketWorkspace,
   getSettingValue,
   isDefaultOrInherited,
   isEmptyValue,
@@ -158,6 +159,19 @@ export default function Definition(props: Readonly<Props>) {
 
         return false;
       }
+    }
+
+    const invalidWorkspace = findInvalidBitbucketWorkspace(definition, value, settingValue?.values);
+    if (invalidWorkspace !== undefined) {
+      setValidationMessage(
+        formatMessage(
+          { id: 'settings.state.bitbucket_workspace_not_valid' },
+          { workspace: invalidWorkspace },
+        ),
+      );
+      ref.current?.focus();
+
+      return false;
     }
 
     if (definition.type === SettingType.JSON) {

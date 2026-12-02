@@ -65,6 +65,10 @@ const ui = {
     name: /settings.definition.delete_value/,
   }),
   insecureWarning: byText(/settings.authentication.gitlab.configuration.insecure/),
+  invalidWorkspaceError: byText(/settings.state.bitbucket_workspace_not_valid/),
+  displayNameDeprecatedWarning: byText(
+    /settings.authentication.bitbucket.workspaces.display_name.deprecated/,
+  ),
 };
 
 it('should show warning if sign up is enabled and there are no workspaces', async () => {
@@ -93,6 +97,54 @@ it('should show warning if sign up is enabled and there are no workspaces', asyn
   await user.click(ui.workspacesDefinition.by(ui.reset).get());
   await user.click(ui.confirmReset.get());
   expect(await ui.insecureWarning.find()).toBeInTheDocument();
+});
+
+it('should show a deprecation warning if a stored workspace is not a valid slug', async () => {
+  settingsHandler.set('sonar.auth.bitbucket.workspaces', ['my-workspace', 'My Workspace']);
+  renderAuthentication();
+
+  expect(await ui.displayNameDeprecatedWarning.find()).toBeInTheDocument();
+});
+
+it('should not show a deprecation warning if all stored workspaces are valid slugs', async () => {
+  settingsHandler.set('sonar.auth.bitbucket.workspaces', ['my-workspace', 'other_workspace1']);
+  renderAuthentication();
+
+  expect(await ui.workspacesDefinition.find()).toBeInTheDocument();
+  expect(ui.displayNameDeprecatedWarning.query()).not.toBeInTheDocument();
+});
+
+it('should not allow to save a workspace that is not a valid slug', async () => {
+  renderAuthentication();
+  const user = userEvent.setup();
+
+  expect(await ui.workspacesDefinition.find()).toBeInTheDocument();
+
+  await user.type(ui.workspaces.get(), 'My Workspace');
+  expect(ui.invalidWorkspaceError.get()).toBeInTheDocument();
+  expect(ui.workspacesDefinition.by(ui.save).get()).toBeDisabled();
+
+  await user.clear(ui.workspaces.getAll()[0]);
+  await user.type(ui.workspaces.getAll()[0], 'my-workspace_1');
+  expect(ui.invalidWorkspaceError.query()).not.toBeInTheDocument();
+  expect(ui.workspacesDefinition.by(ui.save).get()).toBeEnabled();
+});
+
+it('should let the admin edit a setting that still contains a stored display name', async () => {
+  settingsHandler.set('sonar.auth.bitbucket.workspaces', ['My Workspace']);
+  renderAuthentication();
+  const user = userEvent.setup();
+
+  expect(await ui.displayNameDeprecatedWarning.find()).toBeInTheDocument();
+
+  await user.type(ui.workspaces.getAll()[1], 'new-slug');
+  expect(ui.invalidWorkspaceError.query()).not.toBeInTheDocument();
+  expect(ui.workspacesDefinition.by(ui.save).get()).toBeEnabled();
+
+  await user.clear(ui.workspaces.getAll()[1]);
+  await user.type(ui.workspaces.getAll()[1], 'New Display Name');
+  expect(ui.invalidWorkspaceError.get()).toBeInTheDocument();
+  expect(ui.workspacesDefinition.by(ui.save).get()).toBeDisabled();
 });
 
 function renderAuthentication(features: Feature[] = []) {
