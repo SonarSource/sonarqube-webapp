@@ -290,8 +290,7 @@ describe('compliance-standards-registry', () => {
     it('should return all versions for CWE Top 25', () => {
       const versions = getStandardVersionsFromRegistry('cweTop25');
       expect(versions.length).toBeGreaterThan(0);
-      expect(versions).toContain('2024');
-      expect(versions).toContain('2023');
+      expect(versions).toEqual(['2025', '2024', '2023', '2022', '2021']);
     });
 
     it('should return empty array for standard without versions', () => {
@@ -435,7 +434,7 @@ describe('compliance-standards-registry', () => {
       expect(url).toBe('https://owasp.org/Top10/');
     });
 
-    it('should return the correct URL for CWE', () => {
+    it('should return a year-independent reference URL for CWE', () => {
       const url = getStandardUrl('cweTop25');
       expect(url).toBe('https://cwe.mitre.org/top25/index.html');
     });
@@ -461,7 +460,8 @@ describe('compliance-standards-registry', () => {
       const defaults = getDefaultPdfStandards();
       const cweDefault = defaults.find((s) => s.startsWith('cweTop25-'));
       expect(cweDefault).toBeDefined();
-      expect(cweDefault).toMatch(/^cweTop25-\d{4}$/);
+      expect(cweDefault).toBe('cweTop25-2025');
+      expect(defaults).not.toContain('cweTop25-2024');
     });
 
     it('should include the latest OWASP Top 10', () => {
@@ -977,6 +977,9 @@ describe('compliance-standards-registry', () => {
     });
 
     it('should add CWE- prefix to year-specific CWE categories using registry backend key', () => {
+      expect(buildComplianceStandardsForCategory('cwe-2025', '120')).toBe(
+        'cwe_top25:urn:sonar-security-standard:cwe:top25:2025=CWE-120',
+      );
       expect(buildComplianceStandardsForCategory('cwe-2024', '787')).toBe(
         'cwe_top25:urn:sonar-security-standard:cwe:top25:2024=CWE-787',
       );

@@ -56,6 +56,7 @@ describe('standards renderers', () => {
         title: 'No CWE associated',
       },
     },
+    'cwe-2025': {},
     'cwe-2024': {
       787: { title: 'Out-of-bounds Write' },
       79: { title: 'Cross-site Scripting (XSS)' },

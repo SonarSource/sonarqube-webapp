@@ -145,6 +145,33 @@ export function getStandardVersionsFromRegistry(securityStandard: string): strin
 
 /** CWE Top 25 ranking order by year (official MITRE order). */
 const CWE_TOP_25_RANKINGS: Record<string, readonly string[]> = {
+  [StandardsInformationKey.CWE_2025]: [
+    '79',
+    '89',
+    '352',
+    '862',
+    '787',
+    '22',
+    '416',
+    '125',
+    '78',
+    '94',
+    '120',
+    '434',
+    '476',
+    '121',
+    '502',
+    '122',
+    '863',
+    '20',
+    '284',
+    '200',
+    '306',
+    '918',
+    '77',
+    '639',
+    '770',
+  ],
   [StandardsInformationKey.CWE_2024]: [
     '79',
     '787',
@@ -348,12 +375,7 @@ export function getDefaultPdfStandards(): string[] {
   // Find the latest CWE (registry is ordered newest first)
   // Special case: For PDF, CWE Top 25 uses format 'cweTop25-YYYY'
   const latestCwe = STANDARDS_REGISTRY.find(
-    (def) =>
-      (def.key === StandardsInformationKey.CWE_2024 ||
-        def.key === StandardsInformationKey.CWE_2023 ||
-        def.key === StandardsInformationKey.CWE_2022 ||
-        def.key === StandardsInformationKey.CWE_2021) &&
-      def.availableInPDFReports,
+    (def) => def.enumKey === 'CWE_TOP_25' && def.availableInPDFReports,
   );
   if (latestCwe?.version) {
     defaults.push(`cweTop25-${latestCwe.version}`);
@@ -506,6 +528,7 @@ export function normalizeCategory(
       return normalizeOwaspCategory(category, false);
     case 'cwe-prefix':
       return /^CWE-/i.exec(category) ? category : `CWE-${category}`;
+    case undefined:
     default:
       return category;
   }

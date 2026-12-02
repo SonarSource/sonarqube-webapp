@@ -46,6 +46,7 @@ export enum SecurityStandard {
 /** Query param names for compliance standards (SecurityStandard + CWE year-specific keys used in the registry) */
 export type StandardQueryProp =
   | SecurityStandard
+  | 'cwe-2025'
   | 'cwe-2024'
   | 'cwe-2023'
   | 'cwe-2022'
@@ -55,6 +56,7 @@ export enum StandardsInformationKey {
   CASA = 'casa',
   CRA = 'cra',
   CWE = 'cwe',
+  CWE_2025 = 'cwe-2025',
   CWE_2024 = 'cwe-2024',
   CWE_2023 = 'cwe-2023',
   CWE_2022 = 'cwe-2022',
@@ -87,6 +89,7 @@ export type StandardsInformation = {
 };
 
 export enum LocalStandardsInformationKey {
+  CWE_TOP25_2025 = 'cweTop25-2025',
   CWE_TOP25_2024 = 'cweTop25-2024',
   CWE_TOP25_2023 = 'cweTop25-2023',
   CWE_TOP25_2022 = 'cweTop25-2022',
