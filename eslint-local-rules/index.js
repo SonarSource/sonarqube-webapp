@@ -33,6 +33,7 @@ module.exports = {
   'no-implicit-coercion': require('./no-implicit-coercion'),
   'no-jsx-literals': require('./no-jsx-literals'),
   'no-query-client-imports': require('./no-query-client-imports'),
+  ...require('./server-openapi-imports'),
   'no-within': require('./no-within'),
   'use-await-expect-async-matcher': require('./use-await-expect-async-matcher'),
   'use-componentqualifier-enum': require('./use-componentqualifier-enum'),

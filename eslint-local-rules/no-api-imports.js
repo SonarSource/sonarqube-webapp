@@ -32,20 +32,21 @@ module.exports = {
         'Check if an existing react-query retrieves this data. Use it instead of importing the API function directly.',
     },
   },
-  create: function (context) {
+  create(context) {
     const fnNames = [];
     const currentFilePath = context.filename;
 
     if (
-      ['queries', 'mocks', 'mocks-v2', '__tests__'].some((path) =>
+      ['api', 'queries', 'mocks', 'mocks-v2', '__tests__'].some((path) =>
         currentFilePath.split('/').includes(path),
-      )
+      ) ||
+      currentFilePath.endsWith('/api.ts')
     ) {
       return {};
     }
 
     return {
-      ImportDeclaration: function (node) {
+      ImportDeclaration(node) {
         const importPath = node.source.value;
 
         if (
@@ -55,7 +56,7 @@ module.exports = {
           fnNames.push(...node.specifiers.map((specifier) => specifier.local.name));
         }
       },
-      CallExpression: function (node) {
+      CallExpression(node) {
         if (fnNames.includes(node.callee.name)) {
           context.report({
             node: node.callee,

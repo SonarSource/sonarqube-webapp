@@ -58,6 +58,20 @@ ruleTester.run('no-api-imports', noApiImports, {
         test();
       `,
     },
+    {
+      filename: '/src/api/users.ts',
+      code: `
+        import { getUsers } from '~api/users';
+        getUsers();
+      `,
+    },
+    {
+      filename: '/src/features/users/api.ts',
+      code: `
+        import { getUsers } from '~api/users';
+        getUsers();
+      `,
+    },
   ],
   invalid: [
     {
