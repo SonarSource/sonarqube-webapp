@@ -36,6 +36,7 @@
       ],
       "~sq-server-features/*": ["../../private/libs/sq-server-features/src/*"],
       "~sq-server-commons/*": ["../../libs/sq-server-commons/src/*"],
+      "~sq-server-openapi": ["../../libs/sq-server-openapi/src/generated/index.ts"],
       "~sq-server-openapi-community": [
         "../../libs/sq-server-openapi-community/src/generated/index.ts"
       ],

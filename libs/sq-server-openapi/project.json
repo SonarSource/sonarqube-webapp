@@ -1,0 +1,14 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "sq-server-openapi",
+  "sourceRoot": "libs/sq-server-openapi/src",
+  "projectType": "library",
+  "tags": ["type:util", "visibility:public", "scope:server"],
+  "targets": {
+    "format-check": {},
+    "format-write": {},
+    "lint": {},
+    "lint-report": {},
+    "ts-check": {}
+  }
+}

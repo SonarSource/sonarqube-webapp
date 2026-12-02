@@ -1,6 +1,6 @@
 ---
 name: generate-openapi-clients
-description: Refresh the Enterprises and Organizations OpenAPI specifications and regenerate the SonarQube Cloud TypeScript client, or refresh the SonarQube Server Community OpenAPI specification and regenerate its TypeScript client.
+description: Refresh the Enterprises and Organizations OpenAPI specifications and regenerate the SonarQube Cloud TypeScript client, or refresh the SonarQube Server Community and Enterprise OpenAPI specifications and regenerate their TypeScript clients.
 ---
 
 # Generate OpenAPI Clients
@@ -30,22 +30,28 @@ When adding a service, check its specification into the specs directory, add its
 
 Every merged component and operation that declares an `operationId` is namespaced with its stable service prefix. Operations without an `operationId` are namespaced by their prepended gateway path. Naming must remain independent of input order. Do not deduplicate structurally equivalent generated types or add collision linting. Existing handwritten TanStack Query hooks remain outside this generator.
 
-## SonarQube Server Community
+## SonarQube Server
 
-### Source
+Use `gh` or an equivalent authenticated GitHub client to resolve the requested branch or tag to
+an immutable revision. Copy the source files byte for byte. Refresh both from the same
+revision and record the revision in the private library README.
 
-Use `gh` or an equivalent authenticated GitHub client to resolve the requested branch or tag to an immutable revision and fetch the source file. The checked-in copy under `libs/sq-server-openapi-community/specs` allows regeneration without network access. Copy the upstream file byte for byte; `info.version` changes between refreshes are expected.
-
-| Service   | Repository                     | Repository path                                                  | Local file       |
-| --------- | ------------------------------ | ---------------------------------------------------------------- | ---------------- |
-| Community | `SonarSource/sonar-enterprise` | `private/api-hub/src/main/resources/openapi-spec-community.json` | `community.json` |
-
-The Enterprise specification is out of scope for this library. Do not merge it into the Community client.
+| Edition    | Repository                     | Repository path                                                  | Local file                                              |
+| ---------- | ------------------------------ | ---------------------------------------------------------------- | ------------------------------------------------------- |
+| Community  | `SonarSource/sonar-enterprise` | `private/api-hub/src/main/resources/openapi-spec-community.json` | `libs/sq-server-openapi-community/specs/community.json` |
+| Enterprise | `SonarSource/sonar-enterprise` | `private/api-hub/src/main/resources/openapi-spec.json`           | `private/libs/sq-server-openapi/specs/enterprise.json`  |
 
 ### Regenerate
 
-1. Run `yarn nx run sq-server-openapi-community:generate`.
-2. Run `yarn nx run sq-server-openapi-community:format-check`, `yarn nx run sq-server-openapi-community:lint`, `yarn nx run sq-server-openapi-community:ts-check`, and `yarn nx run sq-server:ts-check`.
-3. Report the immutable upstream revision used and review generated changes semantically.
+1. Run `yarn nx run sq-server-openapi-community:generate` when refreshing the standalone Community SDK.
+2. From the root of the full checkout, run `yarn generate-api` (or
+   `yarn nx run private-sq-server-openapi:generate-api` for the focused target) to regenerate the two
+   implementations of `~sq-server-openapi`. The Enterprise snapshot supplies the operations and
+   types. The Community snapshot identifies the operations that send requests in Community Build.
+3. Run `format-check`, `lint`, and `ts-check` for the SDK projects you regenerated, plus
+   `yarn nx run sq-server:ts-check`.
+4. Review the generated changes semantically and report the immutable upstream revision.
 
-Function and type names come from the upstream operation IDs and schema names without prefixes. Fix unclear names such as `create_1` in the backend controllers, not in the generator.
+The generator puts the declared server path in the operation URLs so the Axios base URL
+continues to carry the deployment context path. Function and type names come from upstream
+operation IDs and schema names. Fix unclear names in the backend controllers.

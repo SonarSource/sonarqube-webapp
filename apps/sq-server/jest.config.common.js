@@ -67,6 +67,9 @@ module.exports = {
       : '<rootDir>/libs/sq-server-addons/src/$1',
     '~sq-server-features/(.+)': '<rootDir>/private/libs/sq-server-features/src/$1',
     '~sq-server-commons/(.+)': '<rootDir>/libs/sq-server-commons/src/$1',
+    '^~sq-server-openapi$': isPrivateEdition
+      ? '<rootDir>/private/libs/sq-server-openapi/src/generated/index.ts'
+      : '<rootDir>/libs/sq-server-openapi/src/generated/index.ts',
     '^~sq-server-openapi-community$':
       '<rootDir>/libs/sq-server-openapi-community/src/generated/index.ts',
 

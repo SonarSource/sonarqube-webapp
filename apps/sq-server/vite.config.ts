@@ -36,6 +36,10 @@ export default ({ mode }) => {
     ? resolve(workspaceRoot, 'libs/sq-server-addons/src')
     : resolve(workspaceRoot, 'private/libs/sq-server-addons/src');
 
+  const apiAlias = isPublicEdition
+    ? resolve(workspaceRoot, 'libs/sq-server-openapi/src/generated/index.ts')
+    : resolve(workspaceRoot, 'private/libs/sq-server-openapi/src/generated/index.ts');
+
   return defineConfig({
     ...baseViteConfig,
 
@@ -85,6 +89,7 @@ export default ({ mode }) => {
           'libs/sq-server-commons/src/design-system/index.ts',
         ),
         '~sq-server-addons': addonsAlias,
+        '~sq-server-openapi': apiAlias,
         // worker.ts files are not bundled the same way as the rest of the webapp.
         // This is required for aliases to work from worker.ts files
         '~adapters': resolve(workspaceRoot, 'libs/sq-server-commons/src/sq-server-adapters'),

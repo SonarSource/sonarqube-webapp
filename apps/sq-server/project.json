@@ -4,6 +4,7 @@
   "sourceRoot": "apps/sq-server/src",
   "projectType": "application",
   "tags": ["type:app", "visibility:public", "scope:server"],
+  "implicitDependencies": ["*sq-server-openapi"],
   "targets": {
     "validate-tailwind-prefixes": {},
     "build": {},

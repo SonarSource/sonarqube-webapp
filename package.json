@@ -39,6 +39,7 @@
     "format": "yarn nx run-many -t format-write",
     "format-check": "yarn oxfmt --check \"./{,@types,config,eslint-local-rules}/*.{js,json,ts,tsx}\"",
     "format-write": "yarn oxfmt \"./{,@types,config,eslint-local-rules}/*.{js,json,ts,tsx}\"",
+    "generate-api": "yarn nx run-many -t generate-api",
     "lint": "yarn nx run-many -t lint --quiet",
     "lint-report": "yarn nx run-many -t lint-report",
     "new-shared-lib": "yarn nx g shared-library",
