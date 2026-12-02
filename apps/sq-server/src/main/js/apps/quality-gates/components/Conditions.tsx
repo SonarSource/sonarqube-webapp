@@ -27,6 +27,7 @@ import {
   ToggleTip,
 } from '@sonarsource/echoes-react';
 import { useIntl } from 'react-intl';
+import { useCurrentUser } from '~adapters/helpers/users';
 import { HighlightedSection } from '~design-system';
 import { EntitlementCheckFeatureKey } from '~shared/types/billing';
 import { addons } from '~sq-server-addons/index';
@@ -51,10 +52,14 @@ export default function Conditions({ qualityGate, isFetching }: Readonly<Props>)
   const { isBuiltIn, actions, conditions = [], isAiCodeSupported } = qualityGate;
   const canEdit = Boolean(actions?.manageConditions);
   const { hasFeature } = useAvailableFeatures();
-  const { data: scaFeature } = addons.entitlements.usePurchasableFeature(Feature.Sca);
+  const { isLoggedIn } = useCurrentUser();
+  // Billing endpoints require authentication, so don't query them for anonymous users.
+  const { data: scaFeature } = addons.entitlements.usePurchasableFeature(Feature.Sca, {
+    enabled: isLoggedIn,
+  });
   const { data: isScaAvailable = false } = addons.entitlements.useEntitlementCheckQuery(
     { featureKey: EntitlementCheckFeatureKey.AdvancedSecurity },
-    { select: (data) => data.entitled },
+    { enabled: isLoggedIn, select: (data) => data.entitled },
   );
   const metrics = useMetrics();
 

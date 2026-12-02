@@ -21,7 +21,7 @@
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { noop } from 'lodash';
-import { registerServiceMocks } from '~shared/api/mocks/server';
+import { registerServiceMocks, trackRequestedUrls } from '~shared/api/mocks/server';
 import { byLabelText, byRole, byTestId, byText } from '~shared/helpers/testSelector';
 import { EntitlementCheckFeatureKey } from '~shared/types/billing';
 import { MetricKey, MetricType } from '~shared/types/metrics';
@@ -180,6 +180,17 @@ beforeEach(() => {
   modeHandler.reset();
   entitlementsMock.reset();
   billingMock.reset();
+});
+
+it('does not request billing data for anonymous users', async () => {
+  const { requestedUrls, stopTracking } = trackRequestedUrls();
+  renderQualityGates();
+
+  expect(await ui.builtInNewConditions.find()).toBeInTheDocument();
+  stopTracking();
+
+  expect(requestedUrls.filter((url) => url.includes('/api/v2/billing/'))).toHaveLength(0);
+  expect(requestedUrls.filter((url) => url.includes('/api/v2/entitlements/'))).toHaveLength(0);
 });
 
 it('should open the default quality gates', async () => {
