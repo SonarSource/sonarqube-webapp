@@ -24,11 +24,11 @@ import { DEFAULT_PERFORMANCE_LIMITS } from './architecture';
 export const sharedFeatureFlagDefaults = {
   designArchitectureSquadExtensionPack: false,
   designArchitectureSquadPerformanceLimits: DEFAULT_PERFORMANCE_LIMITS,
-  // Enable only after available-fix population is broad enough for counts to be representative
-  scaEnableFixLevelsFilter: false,
   scaEnableGroupNotificationSubscriptions: false,
   scaEnableProhibitedLicenseExistingApprovalFixGuidance: false,
-  // Shows the Remediation page under Dependency Risks for every portfolio, not only Lightwell ones.
+  // Shows the Remediation page under Dependency Risks for every portfolio, not only Lightwell
+  // ones, and enables the Dependency Risks fix-level filter (facet, report links and reach-zero
+  // links).
   // LaunchDarkly key: sca-enable-remediation-dashboard.
   scaEnableRemediationDashboard: false,
   scaKeyChangesPrView: false,
