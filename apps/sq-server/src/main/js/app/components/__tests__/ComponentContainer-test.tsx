@@ -21,7 +21,7 @@
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useContext } from 'react';
-import { Route } from 'react-router';
+import { Link, Route } from 'react-router';
 import * as withRouter from '~shared/components/hoc/withRouter';
 import { byRole, byTestId, byText } from '~shared/helpers/testSelector';
 import { getProjectOverviewUrl } from '~shared/helpers/urls';
@@ -135,6 +135,40 @@ function createManuallyResolvedPromise<T>() {
 
   return { promise, resolve: resolvePromise };
 }
+
+it.each(['/project', '/portfolio', '/project?id=', '/portfolio?id='])(
+  'shows the standard not-found page for %s',
+  async (url) => {
+    renderComponentContainer(url);
+
+    expect(await byRole('heading', { name: 'page_not_found' }).find()).toBeInTheDocument();
+    expect(ui.goBackToHomePageLink.get()).toBeInTheDocument();
+    expect(getComponentData).not.toHaveBeenCalled();
+    expect(getComponentNavigation).not.toHaveBeenCalled();
+    expect(getTasksForComponent).not.toHaveBeenCalled();
+  },
+);
+
+it.each(['/project', '/portfolio'])(
+  'shows the standard not-found page when navigation removes the ID from %s',
+  async (pathname) => {
+    const user = userEvent.setup();
+    renderAppRoutes(
+      '/',
+      () => (
+        <Route element={<ComponentContainer />}>
+          <Route element={<Link to={pathname}>Remove component ID</Link>} path="*" />
+        </Route>
+      ),
+      { navigateTo: `${pathname}?id=foo` },
+    );
+
+    await user.click(await byRole('link', { name: 'Remove component ID' }).find());
+
+    expect(await byRole('heading', { name: 'page_not_found' }).find()).toBeInTheDocument();
+    expect(ui.portfolioTitle.query()).not.toBeInTheDocument();
+  },
+);
 
 it('should render the component nav correctly for portfolio', async () => {
   renderComponentContainerAsComponent();

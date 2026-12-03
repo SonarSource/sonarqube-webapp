@@ -26,6 +26,7 @@ import { useIntl } from 'react-intl';
 import { Navigate, Outlet } from 'react-router';
 import { PROJECT_SUMMARY_BASE_URL, PROJECT_SUMMARY_OVERALL_BASE_URL } from '~adapters/helpers/urls';
 import { useCurrentBranchQuery } from '~adapters/queries/branch';
+import NotFound from '~shared/components/NotFound';
 import { useLocation, useRouter } from '~shared/components/hoc/withRouter';
 import { isFile, isPortfolioLike } from '~shared/helpers/component';
 import { isDefined } from '~shared/helpers/types';
@@ -526,7 +527,7 @@ function computeHasUpdatedTasks(
 
 export default function ContainerWithRedirects() {
   const { hasFeature } = useAvailableFeatures();
-  const { pathname, search } = useLocation();
+  const { pathname, search, query } = useLocation();
 
   // GH UI adds extra query params in a breaking format like '?param1=value1?ghPrId=123'
   // we remove gh pr key and everything after it
@@ -534,6 +535,18 @@ export default function ContainerWithRedirects() {
 
   if (splitParams[2]) {
     return <Navigate replace to={{ pathname, search: splitParams[1] }} />;
+  }
+
+  if (!query.id) {
+    return (
+      <Layout.ContentGrid>
+        <Layout.PageGrid>
+          <Layout.PageContent>
+            <NotFound />
+          </Layout.PageContent>
+        </Layout.PageGrid>
+      </Layout.ContentGrid>
+    );
   }
 
   return <ComponentContainer hasFeature={hasFeature} />;
