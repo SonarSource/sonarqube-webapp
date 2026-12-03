@@ -172,8 +172,6 @@
   "hunter_agent.activity.failure.scm_integration_unavailable": "The source code integration could not provide credentials for this scan. Check the integration connection and contact your SonarQube administrator if the problem persists.",
   "hunter_agent.activity.failure.unsupported_scm_provider": "This project's source code provider is not supported by the Hunter Agent.",
   "hunter_agent.activity.failure.repository_too_large": "The repository exceeds the Hunter Agent's 3 GB size limit. Reduce the repository size and try again.",
-  "hunter_agent.activity.no_data.description": "When the Hunter Agent runs on this project, scan details will appear here.",
-  "hunter_agent.activity.no_data.title": "No Hunter Agent activity yet on this project",
   "hunter_agent.activity.not_started": "Not started",
   "hunter_agent.activity.run_completed": "Latest run completed",
   "hunter_agent.activity.no_new_findings": "No new findings",
