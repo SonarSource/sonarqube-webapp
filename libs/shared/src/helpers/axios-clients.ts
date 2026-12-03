@@ -40,6 +40,10 @@ export const axiosToCatch = create();
 
 void setupAxiosClient(axiosToCatch, axiosToCatchResponseInterceptors);
 
+export const axiosToCatchWithResponse = create();
+
+void setupAxiosClient(axiosToCatchWithResponse);
+
 export const axiosClientWithResponse = create();
 
 void setupAxiosClient(axiosClientWithResponse, [
