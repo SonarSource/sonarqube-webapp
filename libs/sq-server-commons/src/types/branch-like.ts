@@ -35,18 +35,6 @@ interface PullRequestWithAnyExtraProperty extends PullRequestBase {}
 
 export type BranchLike = Branch | PullRequestWithAnyExtraProperty;
 
-interface BranchTree {
-  branch: Branch;
-  pullRequests: PullRequestWithAnyExtraProperty[];
-}
-
-export interface BranchLikeTree {
-  branchTree: BranchTree[];
-  mainBranchTree?: BranchTree;
-  orphanPullRequests: PullRequestWithAnyExtraProperty[];
-  parentlessPullRequests: PullRequestWithAnyExtraProperty[];
-}
-
 export interface BranchWithNewCodePeriod extends Branch {
   newCodePeriod?: NewCodeDefinition;
 }

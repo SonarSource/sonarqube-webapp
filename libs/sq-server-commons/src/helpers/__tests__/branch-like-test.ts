@@ -18,68 +18,8 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { getBrancheLikesAsTree, isSameBranchLike, sortBranches } from '../branch-like';
+import { isSameBranchLike, sortBranches } from '../branch-like';
 import { mockBranch, mockMainBranch, mockPullRequest } from '../mocks/branch-like';
-
-describe('#getBrancheLikesAsTree', () => {
-  it('should correctly map branches and prs to tree object', () => {
-    const main = mockMainBranch({ name: 'master' });
-    const branch1 = mockBranch({ name: 'branch-1' });
-    const branch2 = mockBranch({ name: 'branch-2' });
-    const branch3 = mockBranch({ name: 'branch-3' });
-    const branch4 = mockBranch({ name: 'branch-4' });
-
-    const mainPr1 = mockPullRequest({ base: main.name, key: '1' });
-    const mainPr2 = mockPullRequest({ base: main.name, key: '2' });
-    const branch1Pr1 = mockPullRequest({ base: branch1.name, key: '3' });
-    const branch1Pr2 = mockPullRequest({ base: branch1.name, key: '4' });
-    const branch2Pr1 = mockPullRequest({ base: branch2.name, key: '5' });
-    const branch2Pr2 = mockPullRequest({ base: branch2.name, key: '6' });
-    const orphanPR1 = mockPullRequest({ isOrphan: true, key: '7' });
-    const orphanPR2 = mockPullRequest({ isOrphan: true, key: '8' });
-    const parentlessPR1 = mockPullRequest({
-      base: 'not_present_branch_1',
-      key: '9',
-    });
-    const parentlessPR2 = mockPullRequest({
-      base: 'not_present_branch_2',
-      key: '10',
-    });
-
-    expect(
-      getBrancheLikesAsTree([
-        branch2,
-        branch1,
-        main,
-        orphanPR2,
-        orphanPR1,
-        branch4,
-        branch3,
-        mainPr2,
-        mainPr1,
-        parentlessPR2,
-        parentlessPR1,
-        branch2Pr2,
-        branch2Pr1,
-        branch1Pr2,
-        branch1Pr1,
-      ]),
-    ).toEqual({
-      mainBranchTree: {
-        branch: main,
-        pullRequests: [mainPr2, mainPr1],
-      },
-      branchTree: [
-        { branch: branch1, pullRequests: [branch1Pr2, branch1Pr1] },
-        { branch: branch2, pullRequests: [branch2Pr2, branch2Pr1] },
-        { branch: branch3, pullRequests: [] },
-        { branch: branch4, pullRequests: [] },
-      ],
-      parentlessPullRequests: [parentlessPR2, parentlessPR1],
-      orphanPullRequests: [orphanPR2, orphanPR1],
-    });
-  });
-});
 
 describe('#sortBranches', () => {
   it('should sort branches correctly', () => {

@@ -19,9 +19,9 @@
  */
 
 import { orderBy } from 'lodash';
-import { isBranch, isMainBranch, isPullRequest } from '~shared/helpers/branch-like';
+import { isPullRequest } from '~shared/helpers/branch-like';
 import { PullRequest } from '~shared/types/branch-like';
-import { Branch, BranchLike, BranchLikeTree } from '../types/branch-like';
+import { Branch, BranchLike } from '../types/branch-like';
 
 export { isSameBranchLike } from '~adapters/helpers/branch-like';
 
@@ -43,43 +43,6 @@ export function getBranchLikeDisplayName(branchLike: BranchLike) {
 
 export function getBranchLikeKey(branchLike: BranchLike) {
   return isPullRequest(branchLike) ? `pull-request-${branchLike.key}` : `branch-${branchLike.name}`;
-}
-
-export function getBrancheLikesAsTree(branchLikes: BranchLike[]): BranchLikeTree {
-  const mainBranch = branchLikes.find(isMainBranch);
-  const branches = orderBy(
-    branchLikes.filter(isBranch).filter((b) => !isMainBranch(b)),
-    (b) => b.name,
-  );
-  const pullRequests = orderBy(branchLikes.filter(isPullRequest), (b) => parseInt(b.key, 10), [
-    'desc',
-  ]);
-  const parentlessPullRequests = pullRequests.filter(
-    (pr) => !pr.isOrphan && ![mainBranch, ...branches].some((b) => !!b && b.name === pr.base),
-  );
-  const orphanPullRequests = pullRequests.filter((pr) => pr.isOrphan);
-
-  const tree: BranchLikeTree = {
-    branchTree: branches.map((b) => ({
-      branch: b,
-      pullRequests: getPullRequests(b),
-    })),
-    parentlessPullRequests,
-    orphanPullRequests,
-  };
-
-  if (mainBranch) {
-    tree.mainBranchTree = {
-      branch: mainBranch,
-      pullRequests: getPullRequests(mainBranch),
-    };
-  }
-
-  return tree;
-
-  function getPullRequests(branch: Branch) {
-    return pullRequests.filter((pr) => !pr.isOrphan && pr.base === branch.name);
-  }
 }
 
 // Create branch object from branch name or pull request key

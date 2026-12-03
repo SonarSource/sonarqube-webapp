@@ -2659,7 +2659,6 @@ export const componentMap = {
   RedirectWrapper: 'Excluded',
   ProjectAdminPageExtension: 'Excluded',
   MarketplaceAppContainer: 'Excluded',
-  GitlabProjectSelectionForm: 'Excluded',
   Mode: 'Excluded',
   globalIssuesRoutes: 'Excluded',
   ProjectQualityGateApp: 'Excluded',
