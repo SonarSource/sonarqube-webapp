@@ -6,6 +6,7 @@
 
       /* shared libraries aliases, following token is used in the nx shared-library generator */
       /* <<shared-libraries-aliases>> */
+      "~feature-gitar-dashboard/*": ["../../private/libs/feature-gitar-dashboard/src/*"],
       "~feature-remediation-dashboard/*": [
         "../../private/libs/feature-remediation-dashboard/src/*"
       ],

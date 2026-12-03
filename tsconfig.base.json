@@ -54,6 +54,7 @@
       "~feature-vortex-dashboard/*": ["./private/libs/feature-vortex-dashboard/src/*"],
       "~feature-dast/*": ["./private/libs/feature-dast/src/*"],
       "~feature-cbom/*": ["./private/libs/feature-cbom/src/*"],
+      "~feature-gitar-dashboard/*": ["./private/libs/feature-gitar-dashboard/src/*"],
       "~feature-remediation-dashboard/*": ["./private/libs/feature-remediation-dashboard/src/*"]
     },
     "types": ["node", "vite/client", "jest", "@testing-library/jest-dom"],
