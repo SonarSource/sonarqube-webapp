@@ -40,6 +40,7 @@ interface Props extends PropsWithChildren {
   /** Whether to skip wrapping the page content in a Layout.PageContent, for full-bleed pages */
   skipPageContentWrapper?: boolean;
   title: string;
+  titleSuffix?: ReactNode;
   width?: PageGridProps['width'];
 }
 
@@ -55,6 +56,7 @@ export const GlobalPageTemplate = forwardRef<HTMLDivElement, Props>(
       pageClassName,
       skipPageContentWrapper = false,
       title,
+      titleSuffix,
       width = 'default',
       ...headerProps
     },
@@ -70,7 +72,11 @@ export const GlobalPageTemplate = forwardRef<HTMLDivElement, Props>(
           {!hidePageHeader && (
             <Layout.PageHeader
               breadcrumbs={breadcrumbs && <Layout.PageHeader.Breadcrumbs items={breadcrumbs} />}
-              title={<Layout.PageHeader.Title headingLevel="h1">{title}</Layout.PageHeader.Title>}
+              title={
+                <Layout.PageHeader.Title headingLevel="h1" suffix={titleSuffix}>
+                  {title}
+                </Layout.PageHeader.Title>
+              }
               {...headerProps}
             />
           )}
