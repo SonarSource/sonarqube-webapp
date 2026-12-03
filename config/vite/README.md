@@ -49,7 +49,9 @@ validator and both products' aggregate modules and feature catalogs.
 ## Chunk configuration
 
 `translation-catalogs.js` contains ordinary chunk configuration, not a Vite plugin.
-It assigns each source file its own `messages-<group>-<hash>.js` chunk. It neither
+It assigns each product catalog a `messages-<group>-<hash>.js` chunk. Public and
+private shared catalogs use `messages-shared-` and `messages-private-shared-`
+prefixes so catalogs with the same group stay separate. The configuration neither
 transforms source nor generates catalogs. Cloud emits these files at its output
 root; Server places them under `js/`.
 

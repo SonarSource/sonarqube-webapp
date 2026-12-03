@@ -18,14 +18,23 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-const path = require('node:path');
+import { basename, extname } from 'node:path';
 
 // Source catalogs are eager, independent cache boundaries in both products.
-const translationCatalogGroups = [
+export const translationCatalogGroups = [
   {
-    name: (id) => `messages-${path.basename(id, path.extname(id))}`,
+    name: (id) => {
+      const catalog = basename(id, extname(id));
+      const sharedPath =
+        /(?:^|[/\\])(private[/\\])?libs[/\\]shared[/\\]src[/\\]l10n[/\\]messages[/\\]/;
+      const shared = sharedPath.exec(id);
+      if (!shared) {
+        return `messages-${catalog}`;
+      }
+
+      const scope = shared[1] ? 'private-shared' : 'shared';
+      return `messages-${scope}-${catalog}`;
+    },
     test: /[/\\]l10n[/\\](?:messages|default)[/\\][^/\\]+\.json$/,
   },
 ];
-
-module.exports = { translationCatalogGroups };
