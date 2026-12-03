@@ -18,9 +18,10 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { IconCheckCircle, IconError } from '@sonarsource/echoes-react';
 import { useState } from 'react';
 import { useIntl } from 'react-intl';
-import { FlagErrorIcon, FlagSuccessIcon, TextAccordion } from '~design-system';
+import { TextAccordion } from '~design-system';
 import { longFormatterOption } from '~shared/components/intl/DateFormatter';
 import DateTimeFormatter from '~shared/components/intl/DateTimeFormatter';
 import { getDelivery } from '~sq-server-commons/api/webhooks';
@@ -63,15 +64,21 @@ export default function DeliveryAccordion({ delivery }: Props) {
       open={open}
       renderHeader={() =>
         delivery.success ? (
-          <FlagSuccessIcon
+          <span
             aria-label={translate('success')}
             className="sw:pt-4 sw:pb-2 sw:pr-4 sw:float-right it__success"
-          />
+            role="img"
+          >
+            <IconCheckCircle color="echoes-color-icon-success" />
+          </span>
         ) : (
-          <FlagErrorIcon
+          <span
             aria-label={translate('error')}
             className="sw:pt-4 sw:pb-2 sw:pr-4 sw:float-right js-error"
-          />
+            role="img"
+          >
+            <IconError color="echoes-color-icon-danger" />
+          </span>
         )
       }
       title={<DateTimeFormatter date={delivery.at} />}

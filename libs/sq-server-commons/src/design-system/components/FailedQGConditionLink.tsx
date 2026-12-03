@@ -19,9 +19,8 @@
  */
 
 import styled from '@emotion/styled';
-import { cssVar } from '@sonarsource/echoes-react';
+import { cssVar, IconChevronRight } from '@sonarsource/echoes-react';
 import { ButtonProps, DangerButtonSecondary } from '../sonar-aligned/components/buttons';
-import { ChevronRightIcon } from './icons/ChevronRightIcon';
 
 const StyledFailedQGConditionLink = styled(DangerButtonSecondary)`
   font: ${cssVar('typography-text-default-regular')};
@@ -46,7 +45,7 @@ export function FailedQGConditionLink({ children, ...props }: ButtonProps) {
   return (
     <StyledFailedQGConditionLink {...props}>
       {children}
-      <ChevronRightIcon className="sw:ml-1 sw:-mr-1" />
+      <IconChevronRight className="sw:ml-1 sw:-mr-1" />
     </StyledFailedQGConditionLink>
   );
 }

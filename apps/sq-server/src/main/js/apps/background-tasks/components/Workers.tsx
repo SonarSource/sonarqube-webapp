@@ -18,10 +18,16 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { ButtonIcon, ButtonVariety, IconEdit, Spinner, ToggleTip } from '@sonarsource/echoes-react';
+import {
+  ButtonIcon,
+  ButtonVariety,
+  IconEdit,
+  Spinner,
+  ToggleTip,
+  IconWarning,
+} from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { FormattedMessage } from 'react-intl';
-import { FlagWarningIcon } from '~design-system';
 import { getWorkers } from '~sq-server-commons/api/ce';
 import Tooltip from '~sq-server-commons/components/controls/Tooltip';
 import { translate } from '~sq-server-commons/helpers/l10n';
@@ -92,7 +98,7 @@ export default class Workers extends React.PureComponent<{}, State> {
         {!loading && workerCount > 1 && (
           <Tooltip content={<FormattedMessage id="background_tasks.number_of_workers.warning" />}>
             <div className="sw:py-25 sw:mr-1">
-              <FlagWarningIcon />
+              <IconWarning color="echoes-color-icon-warning" />
             </div>
           </Tooltip>
         )}

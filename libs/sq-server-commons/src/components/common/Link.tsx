@@ -18,11 +18,11 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { IconLinkExternal } from '@sonarsource/echoes-react';
 import * as Echoes from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { Link as ReactRouterDomLink, LinkProps as ReactRouterDomLinkProps } from 'react-router';
 import { isWebUri } from 'valid-url';
-import { OpenNewTabIcon } from '../../design-system';
 import { translate } from '../../helpers/l10n';
 
 type OriginalLinkProps = ReactRouterDomLinkProps & React.RefAttributes<HTMLAnchorElement>;
@@ -55,7 +55,9 @@ function Link({ children, size, ...props }: LinkProps, ref: React.ForwardedRef<H
         {...anchorProps}
       >
         {anchorProps.target === '_blank' && (
-          <OpenNewTabIcon aria-label={translate('opens_in_new_window')} className="sw:mr-1" />
+          <span aria-label={translate('opens_in_new_window')} className="sw:mr-1" role="img">
+            <IconLinkExternal />
+          </span>
         )}
         {children}
       </a>

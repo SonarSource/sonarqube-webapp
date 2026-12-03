@@ -26,12 +26,13 @@ import {
   LinkHighlight,
   LinkStandalone,
   Text,
+  IconCheck,
 } from '@sonarsource/echoes-react';
 import classNames from 'classnames';
 import React from 'react';
 import { FormattedMessage } from 'react-intl';
 import { Image } from '~shared/components/common/Image';
-import { Checkbox, CheckIcon } from '~design-system';
+import { Checkbox } from '~design-system';
 import { getProjectOverviewUrl } from '~shared/helpers/urls';
 
 type AlmRepoItemProps = {
@@ -143,7 +144,7 @@ export default function AlmRepoItem({
       <div className="sw:ml-2 sw:flex sw:justify-end sw:flex-grow sw:flex-shrink-0 sw:w-abs-150">
         {sqProjectKey ? (
           <div className="sw:flex sw:items-center">
-            <CheckIcon />
+            <IconCheck color="echoes-color-icon-success" />
             <Text className="sw:ml-2">
               <FormattedMessage id="onboarding.create_project.repository_imported" />
             </Text>

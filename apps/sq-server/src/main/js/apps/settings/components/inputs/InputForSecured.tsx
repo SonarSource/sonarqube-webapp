@@ -18,10 +18,9 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { Button } from '@sonarsource/echoes-react';
+import { Button, IconLock } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { FormattedMessage } from 'react-intl';
-import { LockIcon } from '~design-system';
 import {
   DefaultInputProps,
   DefaultSpecializedInputProps,
@@ -104,7 +103,7 @@ class InputForSecured extends React.PureComponent<InternalProps, State> {
 
     return (
       <div className="sw:flex sw:items-center">
-        <LockIcon className="sw:mr-4" />
+        <IconLock className="sw:mr-4" />
         <Button onClick={this.handleChangeClick}>
           <FormattedMessage id="change_verb" />
         </Button>

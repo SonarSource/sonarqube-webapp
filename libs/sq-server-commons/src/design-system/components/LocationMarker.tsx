@@ -23,7 +23,6 @@ import { cssVar } from '@sonarsource/echoes-react';
 import classNames from 'classnames';
 import { forwardRef, LegacyRef } from 'react';
 import { isDefined } from '~shared/helpers/types';
-import { IssueLocationIcon } from './icons/IssueLocationIcon';
 
 interface Props {
   className?: string;
@@ -46,7 +45,7 @@ function InternalLocationMarker(
       onClick={onClick}
       ref={ref}
     >
-      {isDefined(text) ? text : <IssueLocationIcon />}
+      {isDefined(text) ? text : <span aria-hidden="true">{'\u00A0•\u00A0'}</span>}
     </StyledMarker>
   );
 }

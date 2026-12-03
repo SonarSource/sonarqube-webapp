@@ -19,9 +19,8 @@
  */
 
 import styled from '@emotion/styled';
-import { cssVar } from '@sonarsource/echoes-react';
+import { cssVar, IconDot } from '@sonarsource/echoes-react';
 import { memo } from 'react';
-import { DotFillIcon } from '../icons';
 
 interface Props {
   issuesCount: number;
@@ -30,7 +29,7 @@ interface Props {
 function LineIssueIndicatorIconFunc({ issuesCount }: Readonly<Props>) {
   return (
     <>
-      <DotFillIcon />
+      <IconDot isFilled />
       {issuesCount > 1 && <IssueIndicatorCounter>{issuesCount}</IssueIndicatorCounter>}
     </>
   );

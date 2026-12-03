@@ -18,12 +18,19 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { Label, Select, SelectOption, Tooltip } from '@sonarsource/echoes-react';
+import {
+  Label,
+  Select,
+  SelectOption,
+  Tooltip,
+  IconSortAscending,
+  IconSortDescending,
+} from '@sonarsource/echoes-react';
 import classNames from 'classnames';
 import { sortBy } from 'lodash';
 import * as React from 'react';
 import { FormattedMessage } from 'react-intl';
-import { InteractiveIcon, SortAscendIcon, SortDescendIcon } from '~design-system';
+import { InteractiveIcon } from '~design-system';
 import { translate } from '~sq-server-commons/helpers/l10n';
 import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { SORTING_LEAK_METRICS, SORTING_METRICS, parseSorting } from '../utils';
@@ -100,7 +107,7 @@ export default class ProjectsSortingSelect extends React.PureComponent<Props> {
           }
         >
           <InteractiveIcon
-            Icon={sortDesc ? SortDescendIcon : SortAscendIcon}
+            Icon={sortDesc ? IconSortDescending : IconSortAscending}
             aria-label={
               sortDesc
                 ? intl.formatMessage({ id: 'projects.sort_descending' })

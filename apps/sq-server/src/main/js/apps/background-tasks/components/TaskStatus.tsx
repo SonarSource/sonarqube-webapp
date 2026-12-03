@@ -18,15 +18,15 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { Spinner } from '@sonarsource/echoes-react';
-import * as React from 'react';
 import {
-  ClockIcon,
-  ContentCell,
-  FlagErrorIcon,
-  FlagSuccessIcon,
-  FlagWarningIcon,
-} from '~design-system';
+  Spinner,
+  IconClock,
+  IconCheckCircle,
+  IconError,
+  IconWarning,
+} from '@sonarsource/echoes-react';
+import * as React from 'react';
+import { ContentCell } from '~design-system';
 import { translate } from '~sq-server-commons/helpers/l10n';
 import { TaskStatuses } from '~sq-server-commons/types/tasks';
 
@@ -45,7 +45,7 @@ interface StatusDataType {
 
 const STATUS_ENUM: StatusDataDictionnary = {
   [TaskStatuses.Pending]: {
-    iconComponent: <ClockIcon />,
+    iconComponent: <IconClock />,
     textKey: 'background_task.status.PENDING',
   },
   [TaskStatuses.InProgress]: {
@@ -53,15 +53,15 @@ const STATUS_ENUM: StatusDataDictionnary = {
     textKey: 'background_task.status.IN_PROGRESS',
   },
   [TaskStatuses.Success]: {
-    iconComponent: <FlagSuccessIcon />,
+    iconComponent: <IconCheckCircle color="echoes-color-icon-success" />,
     textKey: 'background_task.status.SUCCESS',
   },
   [TaskStatuses.Failed]: {
-    iconComponent: <FlagErrorIcon />,
+    iconComponent: <IconError color="echoes-color-icon-danger" />,
     textKey: 'background_task.status.FAILED',
   },
   [TaskStatuses.Canceled]: {
-    iconComponent: <FlagWarningIcon />,
+    iconComponent: <IconWarning color="echoes-color-icon-warning" />,
     textKey: 'background_task.status.CANCELED',
   },
 };

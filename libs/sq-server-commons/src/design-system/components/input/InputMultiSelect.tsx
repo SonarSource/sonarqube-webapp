@@ -19,12 +19,11 @@
  */
 
 import styled from '@emotion/styled';
-import { Text, cssVar } from '@sonarsource/echoes-react';
+import { Text, cssVar, IconChevronDown } from '@sonarsource/echoes-react';
 import classNames from 'classnames';
 import { ButtonProps } from '../../sonar-aligned/components/buttons';
 import { Badge } from '../Badge';
 import { WrapperButton } from '../buttons';
-import { ChevronDownIcon } from '../icons';
 
 interface Props extends Pick<ButtonProps, 'onClick'> {
   className?: string;
@@ -48,7 +47,7 @@ export function InputMultiSelect(props: Props) {
 
       <div>
         {count !== undefined && count > 0 && <Badge variant="counter">{count}</Badge>}
-        <ChevronDownIcon className="sw:ml-2" />
+        <IconChevronDown className="sw:ml-2" />
       </div>
     </StyledWrapper>
   );

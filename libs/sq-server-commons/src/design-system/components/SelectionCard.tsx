@@ -20,10 +20,9 @@
 
 import styled from '@emotion/styled';
 import type * as Echoes from '@sonarsource/echoes-react';
-import { Text, cssVar } from '@sonarsource/echoes-react';
+import { Text, cssVar, IconRecommended } from '@sonarsource/echoes-react';
 import classNames from 'classnames';
 import { useIntl } from 'react-intl';
-import { RecommendedIcon } from './icons/RecommendedIcon';
 import { RadioButtonStyled } from './input/RadioButton';
 
 export interface SelectionCardProps {
@@ -179,7 +178,7 @@ const StyledRecommended = styled.div`
   background-color: ${cssVar('color-background-info-weak-default')};
 `;
 
-const StyledRecommendedIcon = styled(RecommendedIcon)`
+const StyledRecommendedIcon = styled(IconRecommended)`
   color: ${cssVar('color-icon-info')};
   vertical-align: middle;
 `;

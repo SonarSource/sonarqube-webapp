@@ -20,12 +20,10 @@
 
 import { css } from '@emotion/react';
 import styled from '@emotion/styled';
-import { cssVar } from '@sonarsource/echoes-react';
+import { cssVar, IconLinkExternal } from '@sonarsource/echoes-react';
 import React, { HTMLAttributeAnchorTarget } from 'react';
 import { Link as RouterLink, LinkProps as RouterLinkProps } from 'react-router';
-
 import { TooltipWrapperInner } from './Tooltip';
-import { OpenNewTabIcon } from './icons/OpenNewTabIcon';
 
 /** @deprecated Use LinkProps from Echoes instead.
  *
@@ -117,7 +115,7 @@ function BaseLinkWithRef(props: LinkProps, ref: React.ForwardedRef<HTMLAnchorEle
   );
 }
 
-const ExternalIcon = styled(OpenNewTabIcon)`
+const ExternalIcon = styled(IconLinkExternal)`
   color: ${cssVar('color-icon-accent')};
 `;
 

@@ -18,13 +18,27 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { PinIcon as OcticonPinIcon } from '@primer/octicons-react';
-import { OcticonHoc } from './Icon';
+import { render, screen } from '@testing-library/react';
+import { LocationMarker } from '../LocationMarker';
 
-/** @deprecated Use IconPin from Echoes instead, if possible.
- *
- * Be aware that the full icon set is not yet available in Echoes, and therefore you may not be able
- * to replace all of the icons yet. There are situations where it is OK to ignore this deprecation
- * warning when revisiting old code, but all new code should use the icons from Echoes.
- */
-export const PinIcon = OcticonHoc(OcticonPinIcon, 'PinIcon');
+it('keeps a concealed marker out of the location button accessible name', () => {
+  render(
+    <button type="button">
+      <LocationMarker selected={false} />
+      Hotspot location
+    </button>,
+  );
+
+  expect(screen.getByRole('button', { name: 'Hotspot location' })).toBeInTheDocument();
+});
+
+it('keeps a numbered marker in the location button accessible name', () => {
+  render(
+    <button type="button">
+      <LocationMarker selected={false} text={2} />
+      Issue location
+    </button>,
+  );
+
+  expect(screen.getByRole('button', { name: '2 Issue location' })).toBeInTheDocument();
+});

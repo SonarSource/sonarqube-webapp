@@ -19,9 +19,8 @@
  */
 
 import styled from '@emotion/styled';
-import { cssVar } from '@sonarsource/echoes-react';
+import { cssVar, IconCheck } from '@sonarsource/echoes-react';
 import { ForwardedRef, forwardRef } from 'react';
-import { CheckIcon } from '../../../design-system';
 
 interface Props {
   ariaDescribedby?: string;
@@ -75,9 +74,7 @@ function SwitchWithRef(props: Readonly<Props>, ref: ForwardedRef<HTMLButtonEleme
     >
       <CheckIconContainer active={value} disabled={disabled}>
         {value && (
-          <CheckIcon
-            fill={disabled ? cssVar('color-icon-disabled') : cssVar('color-icon-accent')}
-          />
+          <IconCheck color={disabled ? 'echoes-color-icon-disabled' : 'echoes-color-icon-accent'} />
         )}
       </CheckIconContainer>
     </StyledSwitch>

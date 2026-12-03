@@ -24,7 +24,6 @@ import { useIntl } from 'react-intl';
 import { setHomePage } from '../../api/users';
 import { CurrentUserContextInterface } from '../../context/current-user/CurrentUserContext';
 import withCurrentUserContext from '../../context/current-user/withCurrentUserContext';
-import { HomeFillIcon, HomeIcon } from '../../design-system';
 import { isSameHomePage } from '../../helpers/homepage';
 import { HomePage, isLoggedIn } from '../../types/users';
 
@@ -67,8 +66,6 @@ export function HomePageSelect(props: Readonly<Props>) {
 
   const handleClick = () => setCurrentUserHomepage?.(isChecked ? DEFAULT_HOMEPAGE : currentPage);
 
-  const Icon = isChecked ? HomeFillIcon : HomeIcon;
-
   return type === 'icon' ? (
     <StyledButtonIcon
       Icon={IconHome}
@@ -85,7 +82,7 @@ export function HomePageSelect(props: Readonly<Props>) {
         className={className}
         isDisabled={isDefault}
         onClick={handleClick}
-        prefix={<Icon />}
+        prefix={<IconHome isFilled={isChecked} />}
       >
         {intl.formatMessage({ id: 'overview.set_as_homepage' })}
       </Button>

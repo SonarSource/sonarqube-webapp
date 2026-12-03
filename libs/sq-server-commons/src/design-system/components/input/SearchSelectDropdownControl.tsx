@@ -19,14 +19,20 @@
  */
 
 import styled from '@emotion/styled';
-import { ButtonIcon, ButtonSize, ButtonVariety, cssVar, IconX } from '@sonarsource/echoes-react';
+import {
+  ButtonIcon,
+  ButtonSize,
+  ButtonVariety,
+  cssVar,
+  IconX,
+  IconChevronDown,
+} from '@sonarsource/echoes-react';
 import classNames from 'classnames';
 import { KeyboardEvent, MouseEvent } from 'react';
 import { useIntl } from 'react-intl';
 import { Key } from '~shared/helpers/keyboard';
 import { INPUT_SIZES } from '../../helpers';
 import { InputSizeKeys } from '../../types/theme';
-import { ChevronDownIcon } from '../icons';
 
 interface SearchSelectDropdownControlProps {
   ariaLabel?: string;
@@ -103,7 +109,7 @@ export function SearchSelectDropdownControl(props: SearchSelectDropdownControlPr
               variety={ButtonVariety.DefaultGhost}
             />
           )}
-          <ChevronDownIcon />
+          <IconChevronDown />
         </div>
       </InputValue>
     </StyledControl>

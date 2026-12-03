@@ -18,15 +18,14 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { Button, ButtonVariety, Spinner } from '@sonarsource/echoes-react';
+import { Button, ButtonVariety, Spinner, IconCheck } from '@sonarsource/echoes-react';
 import * as React from 'react';
-import { CheckIcon, Checkbox, Link } from '~design-system';
+import { Checkbox, Link } from '~design-system';
 import { installPlugin, uninstallPlugin, updatePlugin } from '~sq-server-commons/api/plugins';
 import Tooltip from '~sq-server-commons/components/controls/Tooltip';
 import { translate } from '~sq-server-commons/helpers/l10n';
 import { Plugin, isAvailablePlugin, isInstalledPlugin } from '~sq-server-commons/types/plugins';
 import PluginUpdateButton from './PluginUpdateButton';
-
 import { FormattedMessage } from 'react-intl';
 
 interface Props {
@@ -103,7 +102,7 @@ export default class PluginActions extends React.PureComponent<Props, State> {
         )}
         {isInstalledPlugin(plugin) && (
           <p>
-            <CheckIcon className="sw:mr-1" />
+            <IconCheck className="sw:mr-1" color="echoes-color-icon-success" />
             <FormattedMessage id="marketplace.installed" />
           </p>
         )}

@@ -19,7 +19,7 @@
  */
 
 import styled from '@emotion/styled';
-import { cssVar, IconCalendar } from '@sonarsource/echoes-react';
+import { cssVar, IconCalendar, IconX } from '@sonarsource/echoes-react';
 import classNames from 'classnames';
 import { format } from 'date-fns';
 import * as React from 'react';
@@ -29,7 +29,6 @@ import { PopupPlacement, PopupZLevel } from '../../helpers';
 import { InputSizeKeys } from '../../types/theme';
 import EscKeydownHandler from '../EscKeydownHandler';
 import { FocusOutHandler } from '../FocusOutHandler';
-import { CloseIcon } from '../icons/CloseIcon';
 import { InteractiveIcon } from '../InteractiveIcon';
 import { OutsideClickHandler } from '../OutsideClickHandler';
 import { Popup } from '../popups';
@@ -214,7 +213,7 @@ export class DatePicker extends React.PureComponent<Props, State> {
 
                 {selectedDay !== undefined && showClearButton && (
                   <StyledInteractiveIcon
-                    Icon={CloseIcon}
+                    Icon={IconX}
                     aria-label={clearButtonLabel}
                     onClick={this.handleResetClick}
                     size="small"

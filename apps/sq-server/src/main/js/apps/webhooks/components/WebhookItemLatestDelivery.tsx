@@ -18,14 +18,18 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { ButtonIcon, ButtonSize, IconMoreVertical } from '@sonarsource/echoes-react';
+import {
+  ButtonIcon,
+  ButtonSize,
+  IconMoreVertical,
+  IconCheckCircle,
+  IconError,
+} from '@sonarsource/echoes-react';
 import { useState } from 'react';
-import { FlagErrorIcon, FlagSuccessIcon } from '~design-system';
 import DateTimeFormatter from '~shared/components/intl/DateTimeFormatter';
 import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 import { WebhookResponse } from '~sq-server-commons/types/webhook';
 import LatestDeliveryForm from './LatestDeliveryForm';
-
 import { FormattedMessage } from 'react-intl';
 
 interface Props {
@@ -45,7 +49,11 @@ export default function WebhookItemLatestDelivery({ webhook }: Props) {
 
   return (
     <div className="sw:flex sw:items-center">
-      {webhook.latestDelivery.success ? <FlagSuccessIcon /> : <FlagErrorIcon />}
+      {webhook.latestDelivery.success ? (
+        <IconCheckCircle color="echoes-color-icon-success" />
+      ) : (
+        <IconError color="echoes-color-icon-danger" />
+      )}
       <div className="sw:ml-2 sw:flex sw:items-center">
         <DateTimeFormatter date={webhook.latestDelivery.at} />
         <span title={translateWithParameters('webhooks.last_execution.open_for_x', webhook.name)}>

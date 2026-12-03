@@ -18,12 +18,12 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { Text } from '@sonarsource/echoes-react';
+import { Text, IconGitBranch } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { FormattedMessage } from 'react-intl';
 import { BareButton } from '~shared/components/controls/BareButton';
 import { isMainBranch } from '~shared/helpers/branch-like';
-import { BranchIcon, ChevronDownIcon, StandoutLink } from '../../design-system';
+import { ChevronDownIcon, StandoutLink } from '../../design-system';
 import { translate } from '../../helpers/l10n';
 import { getProjectUrl } from '../../helpers/urls';
 import { BranchLike } from '../../types/branch-like';
@@ -75,7 +75,7 @@ export class DefinitionChangeEventInner extends React.PureComponent<Props, State
 
   renderBranch = (branch = translate('branches.main_branch')) => (
     <span className="sw:flex sw:items-center sw:mr-1" title={branch}>
-      <BranchIcon className="sw:ml-1" />
+      <IconGitBranch className="sw:ml-1" />
       {branch}
     </span>
   );

@@ -20,18 +20,19 @@
 
 import styled from '@emotion/styled';
 import * as Echoes from '@sonarsource/echoes-react';
-import { cssVar, type EchoesDesignTokens } from '@sonarsource/echoes-react';
+import {
+  cssVar,
+  type EchoesDesignTokens,
+  IconError,
+  IconWarning,
+  IconCheckCircle,
+  IconInfo,
+  IconX,
+} from '@sonarsource/echoes-react';
 import classNames from 'classnames';
 import * as React from 'react';
 import { useIntl } from 'react-intl';
 import { InteractiveIcon } from '../../components/InteractiveIcon';
-import {
-  CloseIcon,
-  FlagErrorIcon,
-  FlagInfoIcon,
-  FlagSuccessIcon,
-  FlagWarningIcon,
-} from '../../components/icons';
 
 type FlagMessageVariant = 'error' | 'warning' | 'success' | 'info';
 
@@ -49,22 +50,22 @@ function getVariantInfo(variant: FlagMessageVariant) {
     }
   > = {
     error: {
-      icon: <FlagErrorIcon />,
+      icon: <IconError color="echoes-color-icon-danger" />,
       borderColor: 'color-border-danger-weak',
       backgroundColor: 'color-background-danger-weak-default',
     },
     warning: {
-      icon: <FlagWarningIcon />,
+      icon: <IconWarning color="echoes-color-icon-warning" />,
       borderColor: 'color-border-warning-weak',
       backgroundColor: 'color-background-warning-weak-default',
     },
     success: {
-      icon: <FlagSuccessIcon />,
+      icon: <IconCheckCircle color="echoes-color-icon-success" />,
       borderColor: 'color-border-success-weak',
       backgroundColor: 'color-background-success-weak-default',
     },
     info: {
-      icon: <FlagInfoIcon />,
+      icon: <IconInfo color="echoes-color-icon-info" />,
       borderColor: 'color-border-info-weak',
       backgroundColor: 'color-background-info-weak-default',
     },
@@ -140,7 +141,7 @@ export function DismissableFlagMessage(
     <FlagMessageBase {...flagMessageProps}>
       {children}
       <DismissIcon
-        Icon={CloseIcon}
+        Icon={IconX}
         aria-label={intl.formatMessage({ id: 'dismiss' })}
         className="sw:ml-3"
         onClick={onDismiss}

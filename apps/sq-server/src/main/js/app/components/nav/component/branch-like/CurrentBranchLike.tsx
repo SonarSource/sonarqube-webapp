@@ -18,9 +18,8 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { Text } from '@sonarsource/echoes-react';
+import { Text, IconChevronDown } from '@sonarsource/echoes-react';
 import * as React from 'react';
-import { ChevronDownIcon } from '~design-system';
 import BranchLikeIcon from '~sq-server-commons/components/icon-mappers/BranchLikeIcon';
 import QualityGateStatus from '~sq-server-commons/components/nav/QualityGateStatus';
 import { getBranchLikeDisplayName } from '~sq-server-commons/helpers/branch-like';
@@ -42,7 +41,7 @@ export function CurrentBranchLike(props: CurrentBranchLikeProps) {
         {displayName}
       </Text>
       <QualityGateStatus branchLike={currentBranchLike} className="sw:ml-4" />
-      <ChevronDownIcon className="sw:ml-1" />
+      <IconChevronDown className="sw:ml-1" />
     </div>
   );
 }

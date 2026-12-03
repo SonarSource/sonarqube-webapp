@@ -18,7 +18,14 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { ButtonIcon, ButtonSize, ButtonVariety, cssVar, IconX } from '@sonarsource/echoes-react';
+import {
+  ButtonIcon,
+  ButtonSize,
+  ButtonVariety,
+  cssVar,
+  IconX,
+  IconChevronDown,
+} from '@sonarsource/echoes-react';
 import { RefObject, type JSX } from 'react';
 import { useIntl } from 'react-intl';
 import {
@@ -31,7 +38,6 @@ import {
 } from 'react-select';
 import type Select from 'react-select/base';
 import SearchHighlighter from '~shared/components/SearchHighlighter';
-import { ChevronDownIcon } from '../../../components/icons';
 import { INPUT_SIZES } from '../../../helpers';
 import { InputSizeKeys } from '../../../types/theme';
 
@@ -133,7 +139,7 @@ export function DropdownIndicator<
   return (
     <components.DropdownIndicator {...props}>
       <div className="sw:pr-2 sw:flex">
-        <ChevronDownIcon />
+        <IconChevronDown />
       </div>
     </components.DropdownIndicator>
   );

@@ -18,9 +18,10 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { IconLink } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { FormattedMessage } from 'react-intl';
-import { Badge, Card, LinkBox, LinkIcon, SubHeading, Tabs } from '~design-system';
+import { Badge, Card, LinkBox, SubHeading, Tabs } from '~design-system';
 import { SafeHTMLInjection } from '~shared/helpers/sanitize';
 import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
 import { queryToSearchString } from '~shared/helpers/query';
@@ -82,7 +83,7 @@ export default function Action(props: Props) {
             ),
           }}
         >
-          <LinkIcon />
+          <IconLink />
         </LinkBox>
 
         <SubHeading className="sw:m-0">

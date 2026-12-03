@@ -19,7 +19,7 @@
  */
 
 import styled from '@emotion/styled';
-import { cssVar, IconSearch, Spinner } from '@sonarsource/echoes-react';
+import { cssVar, IconSearch, Spinner, IconX } from '@sonarsource/echoes-react';
 import classNames from 'classnames';
 import { debounce } from 'lodash';
 import React, { PropsWithChildren, useEffect, useMemo, useRef, useState } from 'react';
@@ -28,7 +28,6 @@ import { Key } from '~shared/helpers/keyboard';
 import { isDefined } from '~shared/helpers/types';
 import { DEBOUNCE_DELAY, INPUT_SIZES } from '../../helpers/constants';
 import { InputSizeKeys } from '../../types/theme';
-import { CloseIcon } from '../icons/CloseIcon';
 import { InteractiveIcon } from '../InteractiveIcon';
 
 interface Props {
@@ -198,7 +197,7 @@ export function InputSearch(props: PropsWithChildren<Props>) {
         </StyledSearchIconWrapper>
         {value && (
           <StyledInteractiveIcon
-            Icon={CloseIcon}
+            Icon={IconX}
             aria-label={intl.formatMessage({ id: 'clear' })}
             className="it__search-box-clear"
             onClick={handleClearClick}

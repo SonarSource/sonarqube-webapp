@@ -19,9 +19,8 @@
  */
 
 import styled from '@emotion/styled';
-import { Spinner, cssVar } from '@sonarsource/echoes-react';
+import { Spinner, cssVar, IconCheck } from '@sonarsource/echoes-react';
 import React from 'react';
-import { CheckIcon } from '../icons/CheckIcon';
 import { CustomIcon } from '../icons/Icon';
 
 interface Props {
@@ -109,7 +108,7 @@ function CheckboxIcon({ checked, thirdState }: CheckIconProps) {
       </CustomIcon>
     );
   } else if (checked) {
-    return <CheckIcon fill={cssVar('color-icon-on-color')} />;
+    return <IconCheck color="echoes-color-icon-on-color" />;
   }
   return null;
 }

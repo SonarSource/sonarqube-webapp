@@ -26,10 +26,11 @@ import {
   Text,
   TextSize,
   cssVar,
+  IconInheritance,
 } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
-import { Badge, InheritanceIcon, OverridenIcon, SeparatorCircleIcon } from '~design-system';
+import { Badge, OverridenIcon, SeparatorCircleIcon } from '~design-system';
 import { CleanCodeAttributePill } from '~shared/components/badges/CleanCodeAttributePill';
 import { RuleStatusBadge } from '~shared/components/coding-rules/RuleStatusBadge';
 import { getImpactsDiffBySeverity } from '~shared/helpers/rules';
@@ -177,7 +178,7 @@ function RuleListItem(props: Readonly<Props>) {
               selectedProfile.parentName,
             )}
           >
-            <InheritanceIcon className="sw:ml-1" />
+            <IconInheritance className="sw:ml-1" />
           </Tooltip>
         )}
       </div>

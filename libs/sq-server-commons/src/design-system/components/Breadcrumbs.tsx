@@ -25,6 +25,7 @@ import {
   ButtonVariety,
   cssVar,
   IconChevronDown,
+  IconChevronRight,
 } from '@sonarsource/echoes-react';
 import classNames from 'classnames';
 import React, { type JSX } from 'react';
@@ -33,7 +34,6 @@ import { useResizeObserver } from '~shared/helpers/useResizeObserver';
 import { LAYOUT_VIEWPORT_MAX_WIDTH_LARGE, PopupPlacement, PopupZLevel } from '../helpers';
 import { Dropdown } from './Dropdown';
 import { Tooltip } from './Tooltip';
-import { ChevronRightIcon } from './icons';
 
 const WIDTH_OF_BREADCRUMB_DROPDOWN = 32;
 
@@ -99,7 +99,7 @@ export function Breadcrumbs(props: Props) {
           }}
         >
           {child}
-          {!isLast && <ChevronRightIcon data-testid="chevron-right" />}
+          {!isLast && <IconChevronRight data-testid="chevron-right" />}
         </li>
       );
     });

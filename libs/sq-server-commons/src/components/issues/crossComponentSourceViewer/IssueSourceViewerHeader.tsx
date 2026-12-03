@@ -26,6 +26,7 @@ import {
   IconUnfold,
   Spinner,
   Text,
+  IconChevronRight,
 } from '@sonarsource/echoes-react';
 import classNames from 'classnames';
 import * as React from 'react';
@@ -35,7 +36,7 @@ import { getBranchLikeQuery } from '~shared/helpers/branch-like';
 import { ComponentQualifier } from '~shared/types/component';
 import { ComponentContext } from '../../../context/componentContext/ComponentContext';
 import { useCurrentUser } from '../../../context/current-user/CurrentUserContext';
-import { ChevronRightIcon, HoverLink, Link } from '../../../design-system';
+import { HoverLink, Link } from '../../../design-system';
 import { translate } from '../../../helpers/l10n';
 import { collapsedDirFromPath, fileFromPath } from '../../../helpers/path';
 import { getBranchLikeUrl } from '../../../helpers/urls';
@@ -116,7 +117,7 @@ export function IssueSourceViewerHeader(props: Readonly<Props>) {
 
         {!isProjectRoot && (
           <span className="sw:whitespace-nowrap">
-            {displayProjectName && <ChevronRightIcon className="sw:mr-2" />}
+            {displayProjectName && <IconChevronRight className="sw:mr-2" />}
 
             <Text isSubtle>
               {collapsedDirFromPath(path, 15)}
