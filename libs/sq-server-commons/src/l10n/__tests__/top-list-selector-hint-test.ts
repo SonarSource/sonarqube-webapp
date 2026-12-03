@@ -19,12 +19,12 @@
  */
 
 import { createIntl } from 'react-intl';
-import portfoliosMessages from '../default/portfolios.json' with { type: 'json' };
+import { defaultMessages } from '../default';
 
 jest.unmock('react-intl');
 
 it.each([5, 10, 15])('localizes the configured top-%s limit using the Server catalog', (count) => {
-  const intl = createIntl({ locale: 'en', messages: portfoliosMessages });
+  const intl = createIntl({ locale: 'en', messages: defaultMessages });
   expect(
     intl.formatMessage({ id: 'portfolio_dashboard.breakdown.top_list.selection_hint' }, { count }),
   ).toBe(`Choose from the top ${count} rules from the source widget`);

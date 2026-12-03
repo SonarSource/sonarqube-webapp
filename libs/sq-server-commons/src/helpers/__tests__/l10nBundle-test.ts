@@ -19,8 +19,9 @@
  */
 
 import { fetchL10nBundle } from '../../api/l10n';
-import { defaultMessages } from '../../l10n/default';
+import { createDefaultMessages, defaultMessages } from '../../l10n/default';
 import { loadL10nBundle } from '../l10nBundle';
+import { persistL10nBundleInCache } from '../l10nBundleCache';
 import { mockAppState } from '../testMocks';
 
 beforeEach(() => {
@@ -35,8 +36,9 @@ jest.mock('../../api/l10n', () => ({
   }),
 }));
 
-afterAll(() => {
-  jest.spyOn(window.navigator, 'languages', 'get').mockRestore();
+afterEach(() => {
+  jest.restoreAllMocks();
+  persistL10nBundleInCache({});
 });
 
 const APP_STATE = mockAppState({});
@@ -54,12 +56,8 @@ describe('#loadL10nBundle', () => {
       ts: undefined,
     });
 
-    expect(bundle).toEqual(
-      expect.objectContaining({
-        locale: 'de',
-        messages: expect.objectContaining({ foo: 'Foo', admin: 'Admin' }),
-      }),
-    );
+    expect(bundle.locale).toBe('de');
+    expect(bundle.messages).toMatchObject({ foo: 'Foo', admin: 'Admin' });
   });
 
   it('should fetch bundle without local storage timestamp if locales are different', async () => {
@@ -68,7 +66,7 @@ describe('#loadL10nBundle', () => {
       locale: 'fr',
       messages: { cache: 'cache' },
     };
-    (window as unknown as any).sonarQubeL10nBundle = cachedBundle;
+    persistL10nBundleInCache(cachedBundle);
 
     await loadL10nBundle(APP_STATE);
 
@@ -85,7 +83,7 @@ describe('#loadL10nBundle', () => {
       locale: 'de',
       messages: { cache: 'cache' },
     };
-    (window as unknown as any).sonarQubeL10nBundle = cachedBundle;
+    persistL10nBundleInCache(cachedBundle);
 
     await loadL10nBundle(APP_STATE);
 
@@ -94,6 +92,42 @@ describe('#loadL10nBundle', () => {
       ts: cachedBundle.timestamp,
     });
   });
+
+  it('reuses cached translations without logging an error when the bundle is not modified', async () => {
+    persistL10nBundleInCache({
+      timestamp: 'timestamp',
+      locale: 'de',
+      messages: { admin: 'Verwaltung' },
+    });
+    jest.mocked(fetchL10nBundle).mockRejectedValueOnce({ status: 304 });
+    const logError = jest.spyOn(console, 'error').mockReturnValue(undefined);
+
+    const { locale, messages } = await loadL10nBundle(APP_STATE);
+
+    expect(locale).toBe('de');
+    expect(messages.admin).toBe('Verwaltung');
+    expect(logError).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    { error: { status: 500 }, status: 500, languages: ['de'], locale: 'de' },
+    { error: new Error('Network unavailable'), status: undefined, languages: ['de'], locale: 'de' },
+    { error: null, status: undefined, languages: [], locale: 'en' },
+  ])(
+    'uses bundled translations and logs a fetch failure (status: $status, locale: $locale)',
+    async ({ error, status, languages, locale }) => {
+      persistL10nBundleInCache({});
+      jest.spyOn(window.navigator, 'languages', 'get').mockReturnValue(languages);
+      jest.mocked(fetchL10nBundle).mockRejectedValueOnce(error);
+      const logError = jest.spyOn(console, 'error').mockReturnValue(undefined);
+
+      const bundle = await loadL10nBundle(APP_STATE, { admin: 'Bundled admin' });
+
+      expect(bundle.locale).toBe(locale);
+      expect(bundle.messages.admin).toBe('Bundled admin');
+      expect(logError).toHaveBeenCalledWith('Unexpected status code:', status);
+    },
+  );
 
   it('should ignore core translations for default locale', async () => {
     jest.mocked(fetchL10nBundle).mockResolvedValueOnce({
@@ -106,6 +140,32 @@ describe('#loadL10nBundle', () => {
 
     expect(messages.yes).toBe('Yes'); // overriden by defaults
     expect(messages.newmessage).toBe('yes!'); // added to defaults
+  });
+
+  it.each([
+    ['en-US', 'Default addon message'],
+    ['de', 'Translated addon message'],
+  ])('preserves addon translation precedence in %s', async (locale, expected) => {
+    const messageId = 'addon.example';
+    jest.mocked(fetchL10nBundle).mockResolvedValueOnce({
+      effectiveLocale: locale,
+      messages: { [messageId]: 'Translated addon message' },
+    });
+
+    const { messages } = await loadL10nBundle(
+      APP_STATE,
+      createDefaultMessages({
+        [messageId]: 'Default addon message',
+        'addon.fallback': 'Shared fallback',
+        'dashboard.sparkline.aria.flat': 'Addon-specific fallback',
+        yes: 'Shared yes',
+      }),
+    );
+
+    expect(messages[messageId]).toBe(expected);
+    expect(messages['addon.fallback']).toBe('Shared fallback');
+    expect(messages['dashboard.sparkline.aria.flat']).toBe('Addon-specific fallback');
+    expect(messages.yes).toBe('Yes');
   });
 
   it('should prefer bundled ICU messages for default locale variants', async () => {

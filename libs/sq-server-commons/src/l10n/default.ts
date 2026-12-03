@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { sharedMessages } from '~shared/l10n/messages/index';
 import administrationMessages from './default/administration.json' with { type: 'json' };
 import billingMessages from './default/billing.json' with { type: 'json' };
 import dictionaryMessages from './default/dictionary.json' with { type: 'json' };
@@ -27,17 +28,23 @@ import portfoliosMessages from './default/portfolios.json' with { type: 'json' }
 import projectsMessages from './default/projects.json' with { type: 'json' };
 import qualityMessages from './default/quality.json' with { type: 'json' };
 import securityMessages from './default/security.json' with { type: 'json' };
-import sharedMessages from './default/shared.json' with { type: 'json' };
+import serverSharedMessages from './default/shared.json' with { type: 'json' };
 
-export const defaultMessages = {
-  ...sharedMessages,
-  ...dictionaryMessages,
-  ...billingMessages,
-  ...onboardingMessages,
-  ...administrationMessages,
-  ...projectsMessages,
-  ...qualityMessages,
-  ...securityMessages,
-  ...measuresMessages,
-  ...portfoliosMessages,
-};
+export function createDefaultMessages(addonMessages: Record<string, string> = {}) {
+  return {
+    ...sharedMessages,
+    ...addonMessages,
+    ...serverSharedMessages,
+    ...dictionaryMessages,
+    ...billingMessages,
+    ...onboardingMessages,
+    ...administrationMessages,
+    ...projectsMessages,
+    ...qualityMessages,
+    ...securityMessages,
+    ...measuresMessages,
+    ...portfoliosMessages,
+  };
+}
+
+export const defaultMessages = createDefaultMessages();

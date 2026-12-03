@@ -39,8 +39,13 @@ import { BranchLike } from '../../types/branch-like';
 import { Feature } from '../../types/features';
 import { CurrentUser } from '../../types/users';
 
-export const realMessages: Record<string, string> =
-  jest.requireActual<typeof import('../../l10n/default')>('../../l10n/default').defaultMessages;
+const { createDefaultMessages } =
+  jest.requireActual<typeof import('../../l10n/default')>('../../l10n/default');
+const { addonMessages } = jest.requireActual<{ addonMessages: Record<string, string> }>(
+  '~sq-server-addons/l10n',
+);
+
+export const realMessages: Record<string, string> = createDefaultMessages(addonMessages);
 
 export interface ContextWrapperInitProps {
   analysisContext?: { branchId: string; organizationId?: string; organizationKey?: string };

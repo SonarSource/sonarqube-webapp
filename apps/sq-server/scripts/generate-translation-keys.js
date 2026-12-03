@@ -18,8 +18,6 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-/* eslint-disable no-console */
-
 /**
  *
  * Run this to generate a `.properties` file with all the translation keys for this
@@ -32,60 +30,62 @@
  *
  */
 
-const fs = require('fs');
-const path = require('path');
+import { closeSync, constants, openSync, realpathSync, writeFileSync } from 'node:fs';
+import { basename, dirname, join, sep } from 'node:path';
 
-main();
+if (import.meta.main) {
+  main().catch((error) => {
+    console.error(error);
+    process.exitCode = 1;
+  });
+}
 
-function main() {
-  const messages = extractMessages();
-
+async function main() {
   const outFile = process.argv[2];
-
-  if (outFile) {
-    console.log(`writing to ${outFile}`);
-    writeToFile(messages, outFile);
-  } else {
+  if (!outFile) {
     console.log(`
 Run this to generate a '.properties' file with all the translation keys for this version of the product.
+
+  The output file must be inside the working directory.
 
   Usage:
       node scripts/generate-translation-keys.js [path/to/file.properties]
     or:
       yarn generate-translation-keys [path/to/file.properties]
 `);
-  }
-}
-
-function extractMessages() {
-  return require(path.join(__dirname, '../../../libs/sq-server-commons/src/l10n/default.ts'))
-    .defaultMessages;
-}
-
-function writeToFile(messages, outFile) {
-  if (fs.existsSync(outFile)) {
-    fs.rmSync(outFile);
+    return;
   }
 
-  let stream;
+  const workingDirectory = realpathSync(process.cwd());
+  const outputPath = join(realpathSync(dirname(outFile)), basename(outFile));
+  const allowedPrefix = workingDirectory.endsWith(sep) ? workingDirectory : workingDirectory + sep;
+  if (outputPath === workingDirectory || !outputPath.startsWith(allowedPrefix)) {
+    throw new Error('The output file must be inside the working directory.');
+  }
+
+  const { loadServerMessages } = await import('../../../config/l10n/node-catalog-imports.mjs');
+  const properties = generateProperties(await loadServerMessages());
+  console.log(`writing to ${outFile}`);
+  const fd = openSync(
+    outputPath,
+    constants.O_WRONLY | constants.O_CREAT | constants.O_TRUNC | constants.O_NOFOLLOW,
+  );
   try {
-    fs.writeFileSync(outFile, '', {});
-
-    stream = fs.createWriteStream(outFile, { flags: 'a' });
-
-    Object.keys(messages).forEach((key) => {
-      const value = messages[key]
-        .replace(/\\/g, String.raw`\\`)
-        .replace(/\r/g, String.raw`\r`)
-        .replace(/\n/g, String.raw`\n`)
-        .replace(/\t/g, String.raw`\t`);
-      stream.write(`${key}=${value}\n`);
-    });
-
-    stream.close();
-  } catch (e) {
-    console.error(`Failed to write data to '${outFile}'`);
-    stream.close();
-    throw e;
+    writeFileSync(fd, properties);
+  } finally {
+    closeSync(fd);
   }
+}
+
+export function generateProperties(messages) {
+  return Object.entries(messages)
+    .map(([key, message]) => {
+      const value = message
+        .replaceAll('\\', String.raw`\\`)
+        .replaceAll('\r', String.raw`\r`)
+        .replaceAll('\n', String.raw`\n`)
+        .replaceAll('\t', String.raw`\t`);
+      return `${key}=${value}\n`;
+    })
+    .join('');
 }

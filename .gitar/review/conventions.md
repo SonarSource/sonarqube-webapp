@@ -12,7 +12,7 @@
 
 - New code using the legacy `translate` or `translateWithParameters` helpers — should use `formatMessage` or `<FormattedMessage>` instead.
 - Do not use default messages in code. Only use a key.
-- Localization updates go into the matching feature catalog under `private/apps/sq-cloud/src/l10n/messages/` for SQC or `libs/sq-server-commons/src/l10n/default/` for SQS. Keep the aggregate entry points free of translation values.
+- Put messages shared by both products in the matching catalog under `libs/shared/src/l10n/messages/` or, for private features, `private/libs/shared/src/l10n/messages/`. Put product-specific messages under `private/apps/sq-cloud/src/l10n/messages/` for SQC or `libs/sq-server-commons/src/l10n/default/` for SQS. Keep the aggregate entry points free of translation values.
 - If a new localization key is added, call it out in the summary.
 - Inside functional components: `const { formatMessage } = useIntl()` — always destructure, never store the `intl` object and call `.formatMessage()` on it.
 - Outside functional components (helpers, utils): use `const intl = getIntl()` instead.

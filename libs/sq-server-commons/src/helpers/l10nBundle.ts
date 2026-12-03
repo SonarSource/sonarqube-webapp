@@ -60,7 +60,10 @@ export function getCurrentL10nBundle() {
   return getL10nBundleFromCache();
 }
 
-export async function loadL10nBundle(appState: AppState | undefined) {
+export async function loadL10nBundle(
+  appState: AppState | undefined,
+  bundledMessages: Record<string, string> = defaultMessages,
+) {
   const browserLocale = getPreferredLanguage();
   const cachedBundle = getL10nBundleFromCache();
 
@@ -80,10 +83,12 @@ export async function loadL10nBundle(appState: AppState | undefined) {
   }
 
   const { effectiveLocale, messages: translatedMessages } = await fetchL10nBundle(params).catch(
-    (response) => {
-      if (response?.status !== 304) {
+    (error: unknown) => {
+      const status =
+        typeof error === 'object' && error !== null && 'status' in error ? error.status : undefined;
+      if (status !== 304) {
         // eslint-disable-next-line no-console
-        console.error(`Unexpected status code: ${response.status}`);
+        console.error('Unexpected status code:', status);
       }
 
       return {
@@ -102,8 +107,8 @@ export async function loadL10nBundle(appState: AppState | undefined) {
    * defaults properly.
    */
   const messages = isDefaultLocale(effectiveLocale)
-    ? { ...translatedMessages, ...defaultMessages }
-    : { ...defaultMessages, ...translatedMessages };
+    ? { ...translatedMessages, ...bundledMessages }
+    : { ...bundledMessages, ...translatedMessages };
 
   const bundle = {
     timestamp: toISO8601WithOffsetString(new Date()),

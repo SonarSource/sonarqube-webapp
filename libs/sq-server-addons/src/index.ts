@@ -20,10 +20,12 @@
 
 import * as entitlements from './feature-license/entitlements';
 
+export { addonMessages } from './l10n';
+
 const globalAddons = {
   entitlements,
 };
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-export type AddonsType = { [key: string]: any | undefined } & typeof globalAddons;
+export type AddonsType = { [key: string]: any } & typeof globalAddons;
 export const addons: AddonsType = { ...globalAddons };

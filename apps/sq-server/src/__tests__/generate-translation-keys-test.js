@@ -18,10 +18,11 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-const measuresMessages = require('~sq-server-commons/l10n/default/measures.json');
+import { defaultMessages } from '~sq-server-commons/l10n/default';
+import { generateProperties } from '../../scripts/generate-translation-keys';
 
 it('keeps the section question and widget warning in one properties entry', () => {
-  const message = measuresMessages['dashboard.delete_section_confirm'];
+  const message = defaultMessages['dashboard.delete_section_confirm'];
 
   expect(generateProperties({ 'dashboard.delete_section_confirm': message })).toBe(
     String.raw`dashboard.delete_section_confirm=Are you sure you want to delete the section, “{name}”?\n\nThis will permanently remove the section and all its widgets.` +
@@ -38,35 +39,3 @@ it.each([
 ])('preserves the properties value %s', (value, expected) => {
   expect(generateProperties({ message: value })).toBe(`message=${expected}\n`);
 });
-
-function generateProperties(messages) {
-  let output = '';
-  const stream = {
-    write: (value) => {
-      output += value;
-    },
-    close: jest.fn(),
-  };
-  const originalArgv = process.argv;
-  const log = jest.spyOn(console, 'log').mockImplementation(() => {});
-  const catalogPath = require.resolve('~sq-server-commons/l10n/default.ts');
-
-  jest.doMock('fs', () => ({
-    existsSync: () => false,
-    writeFileSync: jest.fn(),
-    createWriteStream: () => stream,
-  }));
-  jest.doMock(catalogPath, () => ({ defaultMessages: messages }));
-  try {
-    process.argv = ['node', 'generate-translation-keys.js', 'translations.properties'];
-    jest.isolateModules(() => {
-      require('../../scripts/generate-translation-keys');
-    });
-  } finally {
-    process.argv = originalArgv;
-    jest.dontMock('fs');
-    jest.dontMock(catalogPath);
-    log.mockRestore();
-  }
-  return output;
-}

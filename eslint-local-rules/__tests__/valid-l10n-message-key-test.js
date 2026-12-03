@@ -19,7 +19,9 @@
  */
 
 const { RuleTester } = require('eslint');
-const validL10nMessageKey = require('../valid-l10n-message-key');
+const { existsSync } = require('node:fs');
+const path = require('node:path');
+const { default: validL10nMessageKey } = require('../valid-l10n-message-key');
 
 const testKeys = ['known.only'];
 const opts = [{ knownKeys: testKeys }];
@@ -367,4 +369,110 @@ ruleTester.run('valid-l10n-message-key', validL10nMessageKey, {
       ],
     },
   ],
+});
+
+const repoRoot = path.resolve(__dirname, '../..');
+const dashboardKey = 'dashboard.top_list.aria_label';
+const architectureKey = 'architecture.page.dashboard.has_disabled_rules';
+const missingKey = 'key_missing_from_all_source_catalogs';
+const hasCloudCatalog = existsSync(path.join(repoRoot, 'private/apps/sq-cloud/src/l10n/messages'));
+const hasCommercialCatalog = existsSync(
+  path.join(repoRoot, 'private/libs/sq-server-addons/src/l10n.ts'),
+);
+const filenames = {
+  Cloud: 'private/apps/sq-cloud/src/example.tsx',
+  Server: 'apps/sq-server/src/example.tsx',
+  Shared: 'libs/feature-dashboards/src/example.tsx',
+  PrivateShared: 'private/libs/feature-architecture/src/example.tsx',
+  Compass: 'private/libs/feature-vortex-dashboard/src/compass/example.tsx',
+  Vortex: 'private/libs/feature-vortex-dashboard/src/components/example.tsx',
+};
+
+function catalogCase(product, key, values = '') {
+  return {
+    name: `${product}: ${key}`,
+    filename: path.join(repoRoot, filenames[product]),
+    code: `import { useIntl } from 'react-intl'; useIntl().formatMessage({ id: '${key}' }${values});`,
+  };
+}
+
+function unknownCatalogKey(product, key) {
+  return {
+    ...catalogCase(product, key),
+    errors: [{ messageId: `unknownKey${product}`, data: { key } }],
+  };
+}
+
+const editions = hasCommercialCatalog ? { public: false, commercial: true } : { public: false };
+
+describe.each(Object.entries(editions))('real catalogs (EDITION=%s)', (edition, commercial) => {
+  beforeAll(() => {
+    jest.replaceProperty(process, 'env', { ...process.env, EDITION: edition });
+  });
+
+  afterAll(() => {
+    jest.restoreAllMocks();
+  });
+
+  ruleTester.run('valid-l10n-message-key', validL10nMessageKey, {
+    valid: [
+      catalogCase('Server', dashboardKey, ', { limit: 5 }'),
+      ...(commercial ? [catalogCase('Server', architectureKey)] : []),
+      ...(hasCloudCatalog
+        ? [
+            catalogCase('Cloud', dashboardKey, ', { limit: 5 }'),
+            catalogCase('Cloud', architectureKey),
+            catalogCase('Shared', dashboardKey, ', { limit: 5 }'),
+            catalogCase('Compass', 'compass.alpha_callout.title'),
+            ...(hasCommercialCatalog
+              ? [
+                  catalogCase('PrivateShared', architectureKey),
+                  catalogCase(
+                    'PrivateShared',
+                    'architecture.page.dashboard.last_analysis',
+                    ", { date: 'today' }",
+                  ),
+                ]
+              : []),
+          ]
+        : []),
+    ],
+    invalid: [
+      unknownCatalogKey('Server', missingKey),
+      {
+        ...catalogCase('Server', dashboardKey),
+        errors: [
+          {
+            messageId: 'missingMessageValues',
+            data: { key: dashboardKey, placeholders: 'limit' },
+          },
+        ],
+      },
+      ...(!commercial ? [unknownCatalogKey('Server', architectureKey)] : []),
+      ...(hasCloudCatalog
+        ? [
+            unknownCatalogKey('Cloud', missingKey),
+            unknownCatalogKey('Shared', missingKey),
+            unknownCatalogKey('Shared', 'license.activate_offline'),
+            unknownCatalogKey('Shared', 'onboarding.create_organization.url'),
+            unknownCatalogKey('Shared', architectureKey),
+            ...(hasCommercialCatalog
+              ? [
+                  unknownCatalogKey('PrivateShared', 'onboarding.create_organization.url'),
+                  unknownCatalogKey('PrivateShared', 'license.activate_offline'),
+                  {
+                    ...catalogCase('Vortex', 'compass.alpha_callout.title'),
+                    errors: [
+                      {
+                        messageId: 'unknownKeyPrivateShared',
+                        data: { key: 'compass.alpha_callout.title' },
+                      },
+                    ],
+                  },
+                ]
+              : []),
+          ]
+        : []),
+    ],
+  });
 });

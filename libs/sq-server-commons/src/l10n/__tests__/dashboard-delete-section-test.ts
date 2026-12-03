@@ -19,14 +19,14 @@
  */
 
 import { createIntl } from 'react-intl';
-import measuresMessages from '../default/measures.json' with { type: 'json' };
+import { defaultMessages } from '../default';
 
 jest.unmock('react-intl');
 
 it.each(['Release readiness', 'Security <checks> & "releases"', 'Long section name '.repeat(12)])(
   'identifies section %s in the actual delete confirmation',
   (sectionName) => {
-    const intl = createIntl({ locale: 'en', messages: measuresMessages });
+    const intl = createIntl({ locale: 'en', messages: defaultMessages });
 
     expect(
       intl.formatMessage({ id: 'dashboard.delete_section_confirm' }, { name: sectionName }),

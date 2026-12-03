@@ -21,7 +21,7 @@
 import 'react-day-picker/dist/style.css';
 import '~shared/helpers/axios-clients';
 import { isDefined } from '~shared/helpers/types';
-import { addons } from '~sq-server-addons/index';
+import { addonMessages, addons } from '~sq-server-addons/index';
 import { getAvailableFeatures } from '~sq-server-commons/api/features';
 import { getGlobalNavigation } from '~sq-server-commons/api/navigation';
 import { getCurrentUser } from '~sq-server-commons/api/users';
@@ -32,6 +32,7 @@ import {
 } from '~sq-server-commons/helpers/extensionsHandler';
 import { loadL10nBundle } from '~sq-server-commons/helpers/l10nBundle';
 import { getBaseUrl, getSystemStatus, initMockApi } from '~sq-server-commons/helpers/system';
+import { createDefaultMessages } from '~sq-server-commons/l10n/default';
 import { Feature } from '~sq-server-commons/types/features';
 import './styles/sonar';
 
@@ -55,7 +56,7 @@ async function initApplication() {
     : undefined;
 
   const [l10nBundle, currentUser, availableFeatures] = await Promise.all([
-    loadL10nBundle(appState),
+    loadL10nBundle(appState, createDefaultMessages(addonMessages)),
     isMainApp() ? getCurrentUser() : undefined,
     isMainApp() ? getAvailableFeatures() : undefined,
   ]).catch((error) => {
