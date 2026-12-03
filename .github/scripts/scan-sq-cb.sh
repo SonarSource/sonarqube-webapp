@@ -46,6 +46,7 @@ scanner_params=(
     "-Dsonar.eslint.reportPaths=${ESLINT_REPORT_PATH}"
     "-Dsonar.javascript.lcov.reportPaths=build/reports/coverage/lcov.info"
     "-Dsonar.javascript.node.maxspace=6144"
+    "-Dsonar.typescript.tsconfigPaths=apps/sq-server/tsconfig.json"
     "-Dsonar.sources=apps/sq-server/,libs/",
     "-Dsonar.inclusions=**/src/**"
     "-Dsonar.exclusions=**/__tests__/**"
