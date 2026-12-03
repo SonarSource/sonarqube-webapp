@@ -99,6 +99,7 @@ export enum DocLink {
   LlmProviders = '/instance-administration/ai-features/llm-providers',
   MainBranchAnalysis = '/project-administration/maintaining-project/maintaining-the-branches-of-your-project',
   MaintainBranches = '/project-administration/maintaining-project/maintaining-the-branches-of-your-project#keep-specific-branches-from-deletion',
+  McpClients = '/instance-administration/ai-features/mcp-clients',
   ManagingPortfolios = '/project-administration/managing-portfolios/',
   ManagingPortfoliosAvoidingDuplications = '/project-administration/managing-portfolios#avoiding-duplications-in-portfolios',
   MetricDefinitions = '/user-guide/code-metrics/metrics-definition/',
