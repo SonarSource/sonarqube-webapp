@@ -206,7 +206,7 @@
           "ls -la {projectRoot}/build/reports/coverage",
           "yarn nyc merge {projectRoot}/build/reports/coverage {projectRoot}/build/reports/merged-coverage/coverage-final.json",
           "rm -rf {projectRoot}/build/reports/coverage/*",
-          "yarn nyc report -t {projectRoot}/build/reports/merged-coverage --report-dir {projectRoot}/build/reports/coverage --reporter=lcov",
+          "yarn nyc report -t {projectRoot}/build/reports/merged-coverage --report-dir {projectRoot}/build/reports/coverage --reporter=lcovonly",
           "rm -rf {projectRoot}/build/reports/merged-coverage/"
         ],
         "parallel": false
