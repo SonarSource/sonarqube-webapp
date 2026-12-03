@@ -23,7 +23,7 @@ import { keyBy, omit } from 'lodash';
 import * as React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { GlobalFooter } from '~adapters/components/layout/GlobalFooter';
-import { InputSearch } from '~design-system';
+import { DebouncedSearchInput } from '~shared/components/DebouncedSearchInput';
 import A11ySkipTarget from '~shared/components/a11y/A11ySkipTarget';
 import ListFooter from '~shared/components/controls/ListFooter';
 import { withRouter } from '~shared/components/hoc/withRouter';
@@ -719,14 +719,13 @@ export class CodingRulesApp extends React.PureComponent<Props, State> {
                   <A11ySkipTarget anchor="rules_main" />
 
                   <div className="sw:flex sw:justify-between sw:py-4">
-                    <InputSearch
+                    <DebouncedSearchInput
                       className="sw:min-w-abs-250 sw:max-w-abs-350 sw:mr-4"
                       id="coding-rules-search"
                       maxLength={MAX_SEARCH_LENGTH}
                       minLength={2}
                       onChange={this.handleSearch}
-                      placeholder={this.intl.formatMessage({ id: 'search.search_for_rules' })}
-                      size="auto"
+                      placeholderLabel={this.intl.formatMessage({ id: 'search.search_for_rules' })}
                       value={query.searchQuery ?? ''}
                     />
                     {this.renderBulkButton()}

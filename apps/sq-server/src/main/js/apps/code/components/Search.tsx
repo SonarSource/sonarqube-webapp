@@ -22,7 +22,7 @@ import { Spinner, ToggleButtonGroup } from '@sonarsource/echoes-react';
 import classNames from 'classnames';
 import { isEmpty, omit } from 'lodash';
 import * as React from 'react';
-import { InputSearch } from '~design-system';
+import { DebouncedSearchInput } from '~shared/components/DebouncedSearchInput';
 import { withRouter } from '~shared/components/hoc/withRouter';
 import { getBranchLikeQuery } from '~shared/helpers/branch-like';
 import { isPortfolioLike, isView } from '~shared/helpers/component';
@@ -178,14 +178,15 @@ class Search extends React.PureComponent<Props, State> {
             selected={newCodeSelected ? MEASURES_SCOPE.New : MEASURES_SCOPE.Overall}
           />
         )}
-        <InputSearch
+
+        <DebouncedSearchInput
+          ariaLabel={searchPlaceholder}
           minLength={3}
           onChange={this.handleQueryChange}
           onKeyDown={this.handleKeyDown}
-          placeholder={searchPlaceholder}
-          searchInputAriaLabel={searchPlaceholder}
-          size="large"
+          placeholderLabel={searchPlaceholder}
           value={this.state.query}
+          width="large"
         />
         <Spinner className="sw:ml-2" isLoading={loading} />
       </div>

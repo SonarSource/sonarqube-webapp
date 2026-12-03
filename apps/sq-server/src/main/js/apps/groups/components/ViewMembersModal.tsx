@@ -20,7 +20,8 @@
 
 import { Spinner, Text } from '@sonarsource/echoes-react';
 import * as React from 'react';
-import { Badge, InputSearch, Modal } from '~design-system';
+import { Badge, Modal } from '~design-system';
+import { DebouncedSearchInput } from '~shared/components/DebouncedSearchInput';
 import ListFooter from '~shared/components/controls/ListFooter';
 
 import { useGroupMembersQuery } from '~sq-server-commons/queries/group-memberships';
@@ -52,11 +53,11 @@ export default function ViewMembersModal(props: Readonly<Props>) {
     <Modal
       body={
         <>
-          <InputSearch
-            className="sw:w-full sw:top-0 sw:sticky"
-            loading={isLoading}
+          <DebouncedSearchInput
+            className="sw:w-full sw:mt-1 sw:top-1 sw:sticky"
+            isLoading={isLoading}
             onChange={setQuery}
-            placeholder={formatMessage({ id: 'search_verb' })}
+            placeholderLabel={formatMessage({ id: 'search_verb' })}
             value={query}
           />
           <div className="sw:mt-6">

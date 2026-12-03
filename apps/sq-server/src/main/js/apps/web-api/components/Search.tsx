@@ -19,7 +19,7 @@
  */
 
 import { Checkbox } from '@sonarsource/echoes-react';
-import { InputSearch } from '~design-system';
+import { DebouncedSearchInput } from '~shared/components/DebouncedSearchInput';
 import DocumentationLink from '~sq-server-commons/components/common/DocumentationLink';
 import { DocLink } from '~sq-server-commons/helpers/doc-links';
 
@@ -42,10 +42,10 @@ export default function Search(props: Readonly<Props>) {
   return (
     <div>
       <div>
-        <InputSearch
+        <DebouncedSearchInput
           className="sw:w-full"
           onChange={props.onSearch}
-          placeholder={formatMessage({ id: 'api_documentation.search' })}
+          placeholderLabel={formatMessage({ id: 'api_documentation.search' })}
           value={query.search}
         />
       </div>

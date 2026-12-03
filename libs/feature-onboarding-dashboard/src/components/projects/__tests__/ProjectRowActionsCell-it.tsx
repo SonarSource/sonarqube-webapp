@@ -36,6 +36,7 @@ import {
 import { mockLoggedInUser } from '~shared/helpers/mocks/users';
 import { renderWithRouter } from '~shared/helpers/test-utils';
 import { byRole, byText } from '~shared/helpers/testSelector';
+import { useComponentConfigurationQuery } from '~shared/queries/navigation';
 import {
   OnboardingDevopsPlatform,
   OnboardingProject,
@@ -100,6 +101,7 @@ afterEach(() => {
 });
 
 const ui = {
+  accessLookupComplete: byText('Access lookup complete'),
   actionsButton: byRole('button', {
     name: `onboarding_dashboard.projects.actions.label.${PROJECT_KEY}`,
   }),
@@ -161,6 +163,12 @@ async function clickRerunAutomaticAnalysis(user: UserEvent) {
   );
 }
 
+function ProjectAccessLookupStatus() {
+  const { isSuccess } = useComponentConfigurationQuery(PROJECT_KEY, { enabled: false });
+
+  return isSuccess ? <span>Access lookup complete</span> : null;
+}
+
 /**
  * Renders the cell inside a bare table rather than the whole dashboard: the menu contents only
  * depend on the project, so the tables and the overview would just be dead weight.
@@ -173,7 +181,12 @@ function renderProjectRowActionsCell(
     <Table ariaLabel="onboarding_dashboard.projects.title" gridTemplate="1fr auto">
       <Table.Body>
         <Table.Row>
-          <Table.Cell>{project.name}</Table.Cell>
+          <Table.Cell>
+            {project.name}
+
+            <ProjectAccessLookupStatus />
+          </Table.Cell>
+
           <ProjectRowActionsCell ciStatus={ciStatus} project={project} />
         </Table.Row>
       </Table.Body>
@@ -419,13 +432,8 @@ describe('looking the access up ahead of the menu', () => {
       expect(componentNavigation).not.toHaveBeenCalled();
 
       await reach(user);
-      await waitFor(() => {
-        expect(componentNavigation).toHaveBeenCalledTimes(1);
-      });
-      // Let the answer land before the menu opens.
-      await new Promise((resolve) => {
-        setTimeout(resolve, 100);
-      });
+      await ui.accessLookupComplete.find();
+      expect(componentNavigation).toHaveBeenCalledTimes(1);
 
       await openMenu(user);
 
@@ -441,12 +449,7 @@ describe('looking the access up ahead of the menu', () => {
     const { user } = renderProjectRowActionsCell();
 
     await user.hover(ui.actionsButton.get());
-    await waitFor(() => {
-      expect(componentNavigation).toHaveBeenCalledTimes(1);
-    });
-    await new Promise((resolve) => {
-      setTimeout(resolve, 100);
-    });
+    await ui.accessLookupComplete.find();
     await user.click(ui.actionsButton.get());
 
     expect(ui.configureCiAction.get()).toHaveAttribute('href');

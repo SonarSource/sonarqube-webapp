@@ -18,12 +18,11 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { getIntl } from '../../helpers/l10nBundle';
-import { ToggleButtonGroup } from '@sonarsource/echoes-react';
+import { SearchInputProps, ToggleButtonGroup } from '@sonarsource/echoes-react';
 import * as React from 'react';
+import { DebouncedSearchInput } from '~shared/components/DebouncedSearchInput';
 import ListFooter from '~shared/components/controls/ListFooter';
-import { InputSearch, InputSizeKeys } from '../../design-system';
-
+import { getIntl } from '../../helpers/l10nBundle';
 import SelectListListContainer from './SelectListListContainer';
 
 export enum SelectListFilter {
@@ -48,7 +47,7 @@ type Props = {
   pageSize?: number;
   readOnly?: boolean;
   renderElement: (element: string) => React.ReactNode;
-  searchInputSize?: InputSizeKeys;
+  searchInputWidth?: SearchInputProps['width'];
   selectedElements: string[];
   withPaging?: boolean;
 } & (
@@ -156,12 +155,14 @@ export default class SelectList extends React.PureComponent<Props, State> {
   };
 
   render() {
+    const intl = getIntl();
+
     const {
       labelSelected = getIntl().formatMessage({ id: 'selected' }),
       labelUnselected = getIntl().formatMessage({ id: 'unselected' }),
       labelAll = getIntl().formatMessage({ id: 'all' }),
       autoFocusSearch = true,
-      searchInputSize,
+      searchInputWidth = 'medium',
     } = this.props;
     const { filter } = this.state.lastSearchParams;
 
@@ -181,13 +182,14 @@ export default class SelectList extends React.PureComponent<Props, State> {
             ]}
             selected={filter}
           />
-          <InputSearch
-            autoFocus={autoFocusSearch}
-            loading={this.props.loading ?? this.state.loading}
+
+          <DebouncedSearchInput
+            hasAutoFocus={autoFocusSearch}
+            isLoading={this.props.loading ?? this.state.loading}
             onChange={this.handleQueryChange}
-            placeholder={getIntl().formatMessage({ id: 'search_verb' })}
-            size={searchInputSize}
+            placeholderLabel={intl.formatMessage({ id: 'search_verb' })}
             value={this.state.lastSearchParams.query}
+            width={searchInputWidth}
           />
         </div>
         <SelectListListContainer

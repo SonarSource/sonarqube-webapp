@@ -21,9 +21,9 @@
 import classNames from 'classnames';
 import { difference } from 'lodash';
 import React, { PureComponent } from 'react';
+import { DebouncedSearchInput } from '~shared/components/DebouncedSearchInput';
 import { Key } from '~shared/helpers/keyboard';
 import { ItemDivider, ItemHeader } from '../DropdownMenu';
-import { InputSearch } from './InputSearch';
 import { MultiSelectMenuOption } from './MultiSelectMenuOption';
 
 interface Props {
@@ -35,7 +35,6 @@ interface Props {
   elementsDisabled?: string[];
   footerNode?: React.ReactNode;
   headerNode?: React.ReactNode;
-  inputId?: string;
   listSize: number;
   noResultsLabel: string;
   onSearch?: (query: string) => Promise<void>;
@@ -275,7 +274,6 @@ export class MultiSelectMenu extends PureComponent<Props, State> {
       selectedElementsDisabled = [],
       headerNode = '',
       footerNode = '',
-      inputId,
       noResultsLabel,
       searchInputAriaLabel,
       elementsDisabled,
@@ -298,15 +296,13 @@ export class MultiSelectMenu extends PureComponent<Props, State> {
         {allowSearch && (
           <>
             <div className="sw:px-3">
-              <InputSearch
-                autoFocus
+              <DebouncedSearchInput
+                ariaLabel={searchInputAriaLabel}
                 className="sw:mt-1"
-                id={inputId}
-                loading={this.state.loading}
+                hasAutoFocus
+                isLoading={this.state.loading}
                 onChange={this.handleSearchChange}
-                placeholder={this.props.placeholder}
-                searchInputAriaLabel={searchInputAriaLabel}
-                size="full"
+                placeholderLabel={this.props.placeholder}
                 value={query}
               />
             </div>

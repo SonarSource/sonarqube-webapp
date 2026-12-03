@@ -18,11 +18,16 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { Link, MessageCallout, MessageVariety, Spinner } from '@sonarsource/echoes-react';
+import {
+  Link,
+  MessageCallout,
+  MessageVariety,
+  SearchInput,
+  Spinner,
+} from '@sonarsource/echoes-react';
 import classNames from 'classnames';
 import * as React from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
-import { InputSearch } from '~design-system';
 import { useLocation } from '~shared/components/hoc/withRouter';
 import { useAppState } from '~sq-server-commons/context/app-state/withAppStateContext';
 import { AvailableFeaturesContext } from '~sq-server-commons/context/available-features/AvailableFeaturesContext';
@@ -173,12 +178,14 @@ export default function AzureProjectCreateRenderer(
         ) : (
           <>
             <div className="sw:mb-10 sw:w-abs-400">
-              <InputSearch
+              <SearchInput
+                maxLength={200} // API limit
                 onChange={props.onSearch}
-                placeholder={formatMessage({
+                placeholderLabel={formatMessage({
                   id: 'onboarding.create_project.search_projects_repositories',
                 })}
-                size="full"
+                value={searchQuery ?? ''}
+                width="full"
               />
             </div>
             <Spinner isLoading={Boolean(searching)}>

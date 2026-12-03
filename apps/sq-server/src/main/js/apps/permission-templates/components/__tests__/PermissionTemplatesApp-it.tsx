@@ -554,7 +554,9 @@ function getPageObject(user: UserEvent) {
     githubWarning: byText('permission_templates.provisioning_warning.alm.github'),
     gitlabWarning: byText('permission_templates.provisioning_warning.alm.gitlab'),
     showAllBtn: byRole('radio', { name: 'all' }),
-    searchInput: byRole('searchbox', { name: 'search.search_for_users_or_groups' }),
+    searchInput: byRole('searchbox', {
+      name: 'search.search_for_users_or_groups search_input.minimum_characters.3',
+    }),
     loadMoreBtn: byRole('button', { name: 'show_more' }),
     createNewTemplateBtn: byRole('button', { name: 'create' }),
     modal: byRole('dialog'),

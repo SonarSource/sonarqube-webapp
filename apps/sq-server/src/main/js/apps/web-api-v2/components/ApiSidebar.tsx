@@ -26,11 +26,11 @@ import { FormattedMessage, useIntl } from 'react-intl';
 import { useLocation } from 'react-router';
 import {
   BasicSeparator,
-  InputSearch,
   SubnavigationAccordion,
   SubnavigationItem,
   SubnavigationSubheading,
 } from '~design-system';
+import { DebouncedSearchInput } from '~shared/components/DebouncedSearchInput';
 import { useRouter } from '~shared/components/hoc/withRouter';
 import { InternalExtension } from '~sq-server-commons/types/web-api-v2';
 import { URL_DIVIDER, getApiEndpointKey } from '../utils';
@@ -91,10 +91,10 @@ export default function ApiSidebar({ apisList }: Readonly<Props>) {
 
   return (
     <Layout.AsideLeft size="large">
-      <InputSearch
+      <DebouncedSearchInput
         className="sw:w-full"
         onChange={setSearch}
-        placeholder={formatMessage({ id: 'api_documentation.v2.search' })}
+        placeholderLabel={formatMessage({ id: 'api_documentation.v2.search' })}
         value={search}
       />
 

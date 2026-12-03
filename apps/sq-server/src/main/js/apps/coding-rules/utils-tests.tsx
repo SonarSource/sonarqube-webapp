@@ -60,7 +60,9 @@ const selectors = {
 
   // Filters
   filtersHeading: byRole('heading', { name: 'filters' }),
-  searchInput: byRole('searchbox', { name: 'search.search_for_rules' }),
+  searchInput: byRole('searchbox', {
+    name: 'search.search_for_rules search_input.minimum_characters.2',
+  }),
   clearAllFiltersButton: byRole('button', { name: 'clear_all_filters' }),
 
   // Facets

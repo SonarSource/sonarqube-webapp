@@ -280,7 +280,7 @@ it('should show search filter when PAT is already set', async () => {
   });
 
   const inputSearch = screen.getByRole('searchbox', {
-    name: 'onboarding.create_project.search_prompt',
+    name: 'onboarding.create_project.search_prompt search_input.minimum_characters.3',
   });
   await user.click(inputSearch);
   await user.type(inputSearch, 'search');

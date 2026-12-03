@@ -20,8 +20,8 @@
 
 import { Button, Modal, ModalSize, Spinner, Text } from '@sonarsource/echoes-react';
 import * as React from 'react';
-import { Badge, InputSearch } from '~design-system';
-
+import { Badge } from '~design-system';
+import { DebouncedSearchInput } from '~shared/components/DebouncedSearchInput';
 import { useUserGroupsQuery } from '~sq-server-commons/queries/group-memberships';
 import { Group } from '~sq-server-commons/types/types';
 import { RestUserDetailed } from '~sq-server-commons/types/users';
@@ -47,12 +47,12 @@ export default function ViewGroupsModal(props: Readonly<Props>) {
 
   const modalBody = (
     <>
-      <InputSearch
-        className="sw:w-full"
-        loading={isLoading}
+      <DebouncedSearchInput
+        isLoading={isLoading}
         onChange={setQuery}
-        placeholder={formatMessage({ id: 'search_verb' })}
+        placeholderLabel={formatMessage({ id: 'search_verb' })}
         value={query}
+        width="full"
       />
       <div className="sw:mt-6">
         <Spinner isLoading={isLoading} />

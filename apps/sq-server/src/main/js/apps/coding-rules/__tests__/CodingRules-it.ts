@@ -211,7 +211,14 @@ describe('Rules app list', () => {
       await user.click(ui.repositoriesFacet.get());
       await user.click(ui.facetItem(/Repository 1/).get());
       expect(ui.getAllRuleListItems()).toHaveLength(2);
-      await user.type(ui.facetSearchInput('search.search_for_repositories').get(), 'y 2');
+
+      await user.type(
+        ui
+          .facetSearchInput('search.search_for_repositories search_input.minimum_characters.2')
+          .get(),
+        'y 2',
+      );
+
       await user.click(ui.facetItem(/Repositor\sy 2/).get());
       expect(ui.getAllRuleListItems()).toHaveLength(1);
 
@@ -228,7 +235,12 @@ describe('Rules app list', () => {
       await user.click(ui.tagsFacet.get());
       await user.click(ui.facetItem(/awesome\s/).get());
       expect(ui.getAllRuleListItems()).toHaveLength(5);
-      await user.type(ui.facetSearchInput('search.search_for_tags').get(), 'te');
+
+      await user.type(
+        ui.facetSearchInput('search.search_for_tags search_input.minimum_characters.2').get(),
+        'te',
+      );
+
       expect(ui.facetItem(/cu\ste/).get()).toBeInTheDocument();
       await user.click(ui.facetItem(/cu\ste/).get());
       expect(ui.getAllRuleListItems()).toHaveLength(1);
@@ -279,7 +291,12 @@ describe('Rules app list', () => {
       await user.click(ui.standardsCweFacet.get());
       await user.click(ui.facetItem(/CWE-102 - Struts: Duplicate Validation Forms/).get());
       await expectRuleListLength(ui, 3);
-      await pasteInInput(user, ui.facetSearchInput('search.search_for_cwe').get(), 'Certificate');
+
+      await pasteInInput(
+        user,
+        ui.facetSearchInput('search.search_for_cwe search_input.minimum_characters.2').get(),
+        'Certificate',
+      );
 
       await user.click(
         await ui
@@ -288,8 +305,16 @@ describe('Rules app list', () => {
       );
 
       await expectRuleListLength(ui, 2);
-      await user.clear(ui.facetSearchInput('search.search_for_cwe').get());
-      await pasteInInput(user, ui.facetSearchInput('search.search_for_cwe').get(), 'CWE-14');
+
+      await user.clear(
+        ui.facetSearchInput('search.search_for_cwe search_input.minimum_characters.2').get(),
+      );
+
+      await pasteInInput(
+        user,
+        ui.facetSearchInput('search.search_for_cwe search_input.minimum_characters.2').get(),
+        'CWE-14',
+      );
 
       await user.click(
         await ui.facetItem(/CWE-14 - Compiler Removal of Code to Clear Buffers/).find(),

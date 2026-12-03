@@ -21,8 +21,7 @@
 import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { Button, Label } from '@sonarsource/echoes-react';
 import * as React from 'react';
-import { InputSearch } from '~design-system';
-
+import { DebouncedSearchInput } from '~shared/components/DebouncedSearchInput';
 import { DEFAULT_FILTERS } from '../constants';
 import { Query } from '../utils';
 import CurrentsFilter from './CurrentsFilter';
@@ -76,6 +75,8 @@ export default class Search extends React.PureComponent<Props> {
   };
 
   render() {
+    const intl = getIntl();
+
     const {
       loading,
       component,
@@ -146,12 +147,13 @@ export default class Search extends React.PureComponent<Props> {
 
           {!component && (
             <li>
-              <InputSearch
+              <DebouncedSearchInput
                 onChange={this.handleQueryChange}
-                placeholder={getIntl().formatMessage({
+                placeholderLabel={intl.formatMessage({
                   id: 'background_tasks.search_by_task_or_component',
                 })}
                 value={query}
+                width="medium"
               />
             </li>
           )}

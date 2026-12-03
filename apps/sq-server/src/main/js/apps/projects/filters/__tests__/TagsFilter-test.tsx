@@ -43,7 +43,7 @@ it('filters options', async () => {
 
   renderTagsFacet({ loadSearchResultCount });
 
-  await user.click(screen.getByLabelText('search_verb'));
+  await user.click(screen.getByLabelText('search_verb search_input.minimum_characters.2'));
 
   await user.keyboard('st');
 

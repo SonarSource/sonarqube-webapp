@@ -25,7 +25,6 @@ export * from './FileInput';
 export * from './FormField';
 export * from './InputField';
 export * from './InputMultiSelect';
-export * from './InputSearch';
 export * from './MultiSelectMenu';
 export * from './RadioButton';
 export * from './SearchSelect';

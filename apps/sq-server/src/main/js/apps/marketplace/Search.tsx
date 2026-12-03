@@ -20,8 +20,8 @@
 
 import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import * as React from 'react';
-import { InputSearch, ToggleButton } from '~design-system';
-
+import { ToggleButton } from '~design-system';
+import { DebouncedSearchInput } from '~shared/components/DebouncedSearchInput';
 import { Query } from './utils';
 
 interface Props {
@@ -40,6 +40,7 @@ export default class Search extends React.PureComponent<Props> {
   };
 
   render() {
+    const intl = getIntl();
     const { query, updateCenterActive } = this.props;
     const radioOptions = [
       { label: getIntl().formatMessage({ id: 'marketplace.all' }), value: 'all' },
@@ -60,11 +61,12 @@ export default class Search extends React.PureComponent<Props> {
           options={radioOptions}
           value={query.filter}
         />
-        <InputSearch
+
+        <DebouncedSearchInput
           onChange={this.handleSearch}
-          placeholder={getIntl().formatMessage({ id: 'marketplace.search' })}
-          size="large"
+          placeholderLabel={intl.formatMessage({ id: 'marketplace.search' })}
           value={query.search}
+          width="large"
         />
       </div>
     );

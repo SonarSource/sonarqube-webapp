@@ -21,7 +21,7 @@
 import { Link, MessageCallout, MessageVariety, Text } from '@sonarsource/echoes-react';
 import { FormattedMessage, useIntl } from 'react-intl';
 import { useAlmIconSrc } from '~adapters/helpers/almIcons';
-import { InputSearch } from '~design-system';
+import { DebouncedSearchInput } from '~shared/components/DebouncedSearchInput';
 import ListFooter from '~shared/components/controls/ListFooter';
 
 import { queryToSearchString } from '~shared/helpers/query';
@@ -90,13 +90,14 @@ export default function BitbucketCloudSearchForm(props: BitbucketCloudSearchForm
   return (
     <div>
       <div className="sw:flex sw:items-center sw:mb-6 sw:w-abs-400">
-        <InputSearch
-          loading={searching}
+        <DebouncedSearchInput
+          isLoading={searching}
+          maxLength={200} // API limit
           minLength={3}
           onChange={props.onSearch}
-          placeholder={formatMessage({ id: 'onboarding.create_project.search_prompt' })}
-          size="full"
+          placeholderLabel={formatMessage({ id: 'onboarding.create_project.search_prompt' })}
           value={searchQuery}
+          width="full"
         />
       </div>
       {repositories.length > 0 && (

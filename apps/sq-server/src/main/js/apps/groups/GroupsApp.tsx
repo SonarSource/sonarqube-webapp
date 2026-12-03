@@ -21,7 +21,7 @@
 import { Card } from '@sonarsource/echoes-react';
 import { useState } from 'react';
 import { useIntl } from 'react-intl';
-import { InputSearch } from '~design-system';
+import { DebouncedSearchInput } from '~shared/components/DebouncedSearchInput';
 import ListFooter from '~shared/components/controls/ListFooter';
 import { ManagedFilter } from '~sq-server-commons/components/controls/ManagedFilter';
 import { AdminPageTemplate } from '~sq-server-commons/components/ui/AdminPageTemplate';
@@ -68,14 +68,13 @@ export default function GroupsApp() {
                 managed={managed}
                 setManaged={setManaged}
               />
-              <InputSearch
+
+              <DebouncedSearchInput
                 minLength={2}
-                onChange={(q) => {
-                  setSearch(q);
-                }}
-                placeholder={formatMessage({ id: 'search.search_by_name' })}
-                size="large"
+                onChange={setSearch}
+                placeholderLabel={formatMessage({ id: 'search.search_by_name' })}
                 value={search}
+                width="large"
               />
             </div>
 

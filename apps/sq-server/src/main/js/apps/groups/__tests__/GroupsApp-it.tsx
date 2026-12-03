@@ -57,7 +57,9 @@ const ui = {
   managedByScimFilter: byRole('radio', { name: 'managed.managed.SCIM' }),
   managedByGithubFilter: byRole('radio', { name: 'managed.managed.github' }),
   localFilter: byRole('radio', { name: 'local' }),
-  searchInput: byRole('searchbox', { name: 'search.search_by_name' }),
+  searchInput: byRole('searchbox', {
+    name: 'search.search_by_name search_input.minimum_characters.2',
+  }),
   updateButton: byRole('menuitem', { name: 'update_details' }),
   updateDialog: byRole('dialog', { name: 'groups.update_group' }),
   updateDialogButton: byRole('button', { name: 'update_verb' }),

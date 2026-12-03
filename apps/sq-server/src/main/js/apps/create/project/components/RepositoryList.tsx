@@ -18,11 +18,10 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { Checkbox, Pagination, Spinner, Text } from '@sonarsource/echoes-react';
+import { Checkbox, Pagination, SearchInput, Spinner, Text } from '@sonarsource/echoes-react';
 import { useCallback, useMemo } from 'react';
 import { useIntl } from 'react-intl';
 import { useAlmIconSrc } from '~adapters/helpers/almIcons';
-import { InputSearch } from '~design-system';
 import { Paging } from '~shared/types/paging';
 import { GithubRepository, GitlabProject } from '~sq-server-commons/types/alm-integration';
 import { AlmKeys } from '~sq-server-commons/types/alm-settings';
@@ -93,11 +92,13 @@ export default function RepositoryList(props: Readonly<RepositoryListProps>) {
           label={formatMessage({ id: 'onboarding.create_project.select_all_repositories' })}
           onCheck={onCheckAllRepositories}
         />
-        <InputSearch
+
+        <SearchInput
+          maxLength={almKey === AlmKeys.GitLab ? 200 : undefined} // GitLab API limit
           onChange={onSearch}
-          placeholder={formatMessage({ id: 'onboarding.create_project.search_repositories' })}
-          size="medium"
+          placeholderLabel={formatMessage({ id: 'onboarding.create_project.search_repositories' })}
           value={searchQuery}
+          width="medium"
         />
       </div>
 

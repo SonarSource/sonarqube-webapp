@@ -99,7 +99,9 @@ export function AssigneeSelect({
       isNotClearable
       labelNotFound={labelNotFound}
       onChange={(_, option) => {
-        onChange(option);
+        if (isDefined(option)) {
+          onChange(option);
+        }
       }}
       onOpen={() => {
         onOpen?.();

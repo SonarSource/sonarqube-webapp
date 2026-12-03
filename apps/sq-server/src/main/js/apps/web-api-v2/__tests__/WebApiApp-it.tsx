@@ -30,7 +30,7 @@ const handler = new WebApiServiceMock();
 const ui = {
   search: byRole('searchbox'),
   title: byRole('link', { name: 'Swagger Petstore - OpenAPI 3.0' }),
-  searchClear: byRole('button', { name: 'clear' }),
+  searchClear: byRole('button', { name: 'search_input.clear' }),
   showInternal: byRole('checkbox', { name: /api_documentation.show_internal_v2/ }),
   apiScopePet: byRole('button', { name: 'pet' }),
   apiScopeStore: byRole('button', { name: 'store' }),

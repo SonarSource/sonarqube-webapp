@@ -83,6 +83,52 @@ it('behaves correctly in disabled state', async () => {
   expect(screen.queryByText('label1')).not.toBeInTheDocument();
 });
 
+it('forwards input focus and blur callbacks', async () => {
+  const user = userEvent.setup();
+  const onFocus = jest.fn();
+  const onBlur = jest.fn();
+  renderSearchSelectDropdown({ onBlur, onFocus });
+  await user.click(screen.getByRole('combobox'));
+  expect(screen.getByRole('searchbox', { name: 'label' })).toHaveFocus();
+  expect(onFocus).toHaveBeenCalledTimes(1);
+  await user.tab();
+  expect(onBlur).toHaveBeenCalledTimes(1);
+});
+
+it('waits for the minimum length before searching and restores options when cleared', async () => {
+  const user = userEvent.setup();
+  const search = jest.fn(loadOptions);
+  const onInputChange = jest.fn();
+  renderSearchSelectDropdown({ loadOptions: search, minLength: 3, onInputChange });
+  await user.click(screen.getByRole('combobox'));
+
+  await user.type(
+    screen.getByRole('searchbox', { name: 'label search_input.minimum_characters.3' }),
+    'la',
+  );
+
+  // The suite's debounce mock runs immediately, so short values must already be blocked
+  expect(onInputChange).not.toHaveBeenCalled();
+  expect(search).not.toHaveBeenCalled();
+  await user.keyboard('b');
+  expect(await screen.findByText('lab')).toBeInTheDocument();
+
+  expect(onInputChange).toHaveBeenLastCalledWith(
+    'lab',
+    expect.objectContaining({ action: 'input-change' }),
+  );
+
+  expect(screen.queryByText('different')).not.toBeInTheDocument();
+  await user.click(screen.getByRole('button', { name: 'search_input.clear' }));
+  expect(await screen.findByText('different')).toBeInTheDocument();
+  expect(screen.getByRole('searchbox')).toHaveValue('');
+
+  expect(onInputChange).toHaveBeenLastCalledWith(
+    '',
+    expect.objectContaining({ action: 'input-change' }),
+  );
+});
+
 function renderSearchSelectDropdown(props: Partial<FCProps<typeof SearchSelectDropdown>> = {}) {
   return renderWithContext(
     <SearchSelectDropdown

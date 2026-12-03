@@ -47,7 +47,6 @@ const ui = {
   filterInstalled: byRole('radio', { name: 'marketplace.installed' }),
   filterWithUpdates: byRole('radio', { name: 'marketplace.updates_only' }),
   search: byRole('searchbox', { name: 'marketplace.search' }),
-  clearSearch: byRole('button', { name: 'clear' }),
   noPluginsText: byText('marketplace.plugin_list.no_plugins', { exact: false }),
   acceptTerms: byRole('checkbox', { name: 'marketplace.i_accept_the' }),
   installButton: byRole('button', { name: 'marketplace.install' }),

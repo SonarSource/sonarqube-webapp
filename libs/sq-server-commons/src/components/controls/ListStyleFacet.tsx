@@ -23,6 +23,7 @@ import { FormattedMessage } from 'react-intl';
 import { Text } from '@sonarsource/echoes-react';
 import { max, sortBy, values, without } from 'lodash';
 import * as React from 'react';
+import { DebouncedSearchInput } from '~shared/components/DebouncedSearchInput';
 import ListFooter from '~shared/components/controls/ListFooter';
 import { ListStyleFacetFooter } from '~shared/components/facet/ListStyleFacetFooter';
 import MultipleSelectionHint from '~shared/components/MultipleSelectionHint';
@@ -30,8 +31,7 @@ import { isDefined } from '~shared/helpers/types';
 import { MetricType } from '~shared/types/metrics';
 import { Paging } from '~shared/types/paging';
 import { RawQuery } from '~shared/types/router';
-import { FacetBox, FacetItem, FlagMessage, InputSearch } from '../../design-system';
-
+import { FacetBox, FacetItem, FlagMessage } from '../../design-system';
 import { queriesEqual } from '../../helpers/query';
 import { formatMeasure } from '~adapters/helpers/measures';
 import { FacetItemsList } from '../facets/FacetItemsList';
@@ -91,6 +91,7 @@ interface State<S> {
 }
 
 export class ListStyleFacet<S> extends React.Component<Props<S>, State<S>> {
+  intl = getIntl();
   mounted = false;
 
   static defaultProps = {
@@ -400,16 +401,13 @@ export class ListStyleFacet<S> extends React.Component<Props<S>, State<S>> {
   renderSearch() {
     const { minSearchLength, searchInputAriaLabel } = this.props;
     return (
-      <InputSearch
-        autoFocus={this.state.autoFocus}
+      <DebouncedSearchInput
+        ariaLabel={searchInputAriaLabel ?? this.intl.formatMessage({ id: 'search_verb' })}
         className="it__search-box-input sw:mb-4 sw:w-full"
+        hasAutoFocus={this.state.autoFocus}
         minLength={minSearchLength}
         onChange={this.search}
-        placeholder={this.props.searchPlaceholder}
-        searchInputAriaLabel={
-          searchInputAriaLabel ?? getIntl().formatMessage({ id: 'search_verb' })
-        }
-        size="auto"
+        placeholderLabel={this.props.searchPlaceholder}
         value={this.state.query}
       />
     );

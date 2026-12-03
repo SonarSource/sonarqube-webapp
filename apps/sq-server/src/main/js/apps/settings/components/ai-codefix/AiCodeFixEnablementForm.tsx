@@ -239,7 +239,6 @@ export function AiCodeFixEnablementForm() {
   const onSearch = useCallback(
     (searchParams: SelectListSearchParams) => {
       dispatch({ projects, searchParams, type: 'filter' });
-      return Promise.resolve();
     },
     [projects],
   );
@@ -452,7 +451,7 @@ export function AiCodeFixEnablementForm() {
                 onSelect={onProjectSelect}
                 onUnselect={onProjectUnselect}
                 renderElement={renderProjectElement}
-                searchInputSize="auto"
+                searchInputWidth="full"
                 selectedElements={projects
                   .filter((p) => formState.enabledProjectKeys?.includes(p.key))
                   .map((u) => u.key)}

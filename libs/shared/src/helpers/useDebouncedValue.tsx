@@ -35,7 +35,7 @@ const DEBOUNCE_DELAY = 300;
  *   const {data} = useDataQuery({query})
  * }, [query])
  *
- * return <InputSearch onChange={handleSearch} value={searchValue}/>
+ * return <SearchInput onChange={handleSearch} value={searchValue}/>
  * ```
  *
  */

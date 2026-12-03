@@ -132,7 +132,9 @@ const ui = {
   provisionedFilter: byRole('checkbox', {
     name: 'provisioning.only_provisioned',
   }),
-  searchFilter: byRole('searchbox', { name: 'search.search_by_name_or_key' }),
+  searchFilter: byRole('searchbox', {
+    name: 'search.search_by_name_or_key search_input.minimum_characters.3',
+  }),
 
   defaultVisibility: byText('settings.projects.default_visibility_of_new_projects'),
 

@@ -28,7 +28,7 @@ import {
 } from '@sonarsource/echoes-react';
 import { useMemo } from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
-import { InputSearch } from '~design-system';
+import { DebouncedSearchInput } from '~shared/components/DebouncedSearchInput';
 import { queryToSearchString } from '~shared/helpers/query';
 import { BitbucketRepository } from '~sq-server-commons/types/alm-integration';
 import { CreateProjectModes } from '~sq-server-commons/types/create-project';
@@ -41,7 +41,7 @@ export interface BitbucketImportRepositoryFormProps {
   onChangeSearchMode: (searchMode: BBSSearchMode) => void;
   onFetchMore: () => void;
   onImportRepositories: (repositories: BitbucketRepository[]) => void;
-  onSearch: (query: '') => void;
+  onSearch: (query: string) => void;
   repositories: BitbucketRepository[];
   searchMode: BBSSearchMode;
   searching: boolean;
@@ -118,11 +118,11 @@ export default function BitbucketImportRepositoryForm(
     <div>
       <div className="sw:mb-10 sw:w-abs-800 sw:flex">
         <div className="sw:flex-1">
-          <InputSearch
+          <DebouncedSearchInput
+            maxLength={200} // API limit
             onChange={onSearch}
-            placeholder={searchInputPlaceholder}
-            searchInputAriaLabel={searchInputPlaceholder}
-            size="full"
+            placeholderLabel={searchInputPlaceholder}
+            width="full"
           />
         </div>
         <div className="sw:ml-4 sw:flex-1 sw:flex sw:items-center">

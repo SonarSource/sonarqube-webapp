@@ -24,7 +24,8 @@ import { sortBy } from 'lodash';
 import { PureComponent } from 'react';
 import { FormattedMessage } from 'react-intl';
 import { OptionProps, SingleValueProps, components } from 'react-select';
-import { Checkbox, DatePicker, InputSearch, InputSelect } from '~design-system';
+import { Checkbox, DatePicker, InputSelect } from '~design-system';
+import { DebouncedSearchInput } from '~shared/components/DebouncedSearchInput';
 import { Visibility } from '~shared/types/component';
 import { Project } from '~sq-server-commons/api/project-management';
 import withAppStateContext from '~sq-server-commons/context/app-state/withAppStateContext';
@@ -235,6 +236,8 @@ class Search extends PureComponent<Props, State> {
   };
 
   render() {
+    const intl = getIntl();
+
     return (
       <div className="sw:mb-4">
         <div className="sw:flex sw:justify-start sw:items-center sw:flex-wrap sw:gap-2">
@@ -246,12 +249,12 @@ class Search extends PureComponent<Props, State> {
           {this.renderVisibilityFilter()}
           {this.renderTypeFilter()}
           <div className="sw:flex-grow">
-            <InputSearch
+            <DebouncedSearchInput
               minLength={3}
               onChange={this.props.onSearch}
-              placeholder={getIntl().formatMessage({ id: 'search.search_by_name_or_key' })}
-              size="auto"
+              placeholderLabel={intl.formatMessage({ id: 'search.search_by_name_or_key' })}
               value={this.props.query}
+              width="full"
             />
           </div>
           <div>

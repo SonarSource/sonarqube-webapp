@@ -21,7 +21,7 @@
 import { Select, ToggleButtonGroup } from '@sonarsource/echoes-react';
 import { useCallback } from 'react';
 import { useIntl } from 'react-intl';
-import { InputSearch } from '../../design-system';
+import { DebouncedSearchInput } from '~shared/components/DebouncedSearchInput';
 import { isPermissionDefinitionGroup } from '../../helpers/permissions';
 import {
   PermissionDefinition,
@@ -44,13 +44,13 @@ export default function SearchForm(props: Props) {
   const { filter, onFilter, onSearch, onSelectPermission, permissions, query, selectedPermission } =
     props;
 
-  const intl = useIntl();
+  const { formatMessage } = useIntl();
 
   const getPermissionOption = useCallback(
     (permission: PermissionDefinition | PermissionDefinitionGroup) => {
       if (isPermissionDefinitionGroup(permission)) {
         return {
-          label: intl.formatMessage({ id: `global_permissions.${permission.category}` }),
+          label: formatMessage({ id: `global_permissions.${permission.category}` }),
           value: permission.category,
         };
       }
@@ -60,13 +60,13 @@ export default function SearchForm(props: Props) {
         value: permission.key,
       };
     },
-    [intl],
+    [formatMessage],
   );
 
   const filterOptions = [
-    { value: 'all', label: intl.formatMessage({ id: 'all' }) },
-    { value: 'users', label: intl.formatMessage({ id: 'users.page' }) },
-    { value: 'groups', label: intl.formatMessage({ id: 'user_groups.page' }) },
+    { value: 'all', label: formatMessage({ id: 'all' }) },
+    { value: 'users', label: formatMessage({ id: 'users.page' }) },
+    { value: 'groups', label: formatMessage({ id: 'user_groups.page' }) },
   ];
 
   return (
@@ -74,24 +74,24 @@ export default function SearchForm(props: Props) {
       <ToggleButtonGroup onChange={onFilter} options={filterOptions} selected={filter} />
 
       <div className="sw:flex-1 sw:ml-2">
-        <InputSearch
+        <DebouncedSearchInput
           minLength={3}
           onChange={onSearch}
-          placeholder={intl.formatMessage({ id: 'search.search_for_users_or_groups' })}
-          size="medium"
+          placeholderLabel={formatMessage({ id: 'search.search_for_users_or_groups' })}
           value={query}
+          width="medium"
         />
       </div>
 
       {onSelectPermission && (
         <Select
-          ariaLabel={intl.formatMessage({ id: 'permissions.filter.label' })}
+          ariaLabel={formatMessage({ id: 'permissions.filter.label' })}
           className="sw:ml-2"
           data={permissions.map(getPermissionOption)}
           onChange={(v) => {
             onSelectPermission(v ?? undefined);
           }}
-          placeholder={intl.formatMessage({ id: 'permissions.filter.label' })}
+          placeholder={formatMessage({ id: 'permissions.filter.label' })}
           value={selectedPermission ?? null} // convert `undefined` to `null` to clear it properly
         />
       )}

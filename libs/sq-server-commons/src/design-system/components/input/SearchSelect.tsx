@@ -18,15 +18,16 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { SearchInputWidth } from '@sonarsource/echoes-react';
 import classNames from 'classnames';
 import { omit } from 'lodash';
 import React from 'react';
 import { GroupBase, InputProps } from 'react-select';
 import AsyncSelect, { AsyncProps } from 'react-select/async';
+import { DebouncedSearchInput } from '~shared/components/DebouncedSearchInput';
 import { Key } from '~shared/helpers/keyboard';
 import { INPUT_SIZES } from '../../helpers';
 import { SelectProps, selectStyle } from '../../sonar-aligned/components/input';
-import { InputSearch } from './InputSearch';
 
 type SearchSelectProps<
   Option,
@@ -89,10 +90,10 @@ export function SearchSelectInput<
     selectProps: { placeholder, isLoading, inputValue, minLength },
   } = props;
 
-  const onChange = (v: string, prevValue = '') => {
-    props.selectProps.onInputChange(v, {
+  const onChange = (value: string) => {
+    props.selectProps.onInputChange(value, {
       action: 'input-change',
-      prevInputValue: prevValue,
+      prevInputValue: inputValue,
     });
   };
 
@@ -106,17 +107,20 @@ export function SearchSelectInput<
   };
 
   return (
-    <InputSearch
-      {...omit(props, 'value', 'aria-label', 'id')}
-      autoFocus
-      inputId={props.id}
-      loading={isLoading && inputValue.length >= (minLength ?? 0)}
+    <DebouncedSearchInput
+      ariaLabel={props['aria-label']}
+      hasAutoFocus
+      id={props.id}
+      isDisabled={props.isDisabled}
+      isLoading={isLoading && inputValue.length >= (minLength ?? 0)}
       minLength={minLength}
+      onBlur={props.onBlur}
       onChange={onChange}
+      onFocus={props.onFocus}
       onKeyDown={handleKeyDown}
-      placeholder={placeholder as string}
-      searchInputAriaLabel={props['aria-label']}
-      size="full"
+      placeholderLabel={placeholder as string}
+      ref={props.innerRef}
+      width={SearchInputWidth.Full}
     />
   );
 }

@@ -66,7 +66,9 @@ export function getPageObject(user: UserEvent) {
     onlyUsersBtn: byRole('radio', { name: 'users.page' }),
     onlyGroupsBtn: byRole('radio', { name: 'user_groups.page' }),
     showAllBtn: byRole('radio', { name: 'all' }),
-    searchInput: byRole('searchbox', { name: 'search.search_for_users_or_groups' }),
+    searchInput: byRole('searchbox', {
+      name: 'search.search_for_users_or_groups search_input.minimum_characters.3',
+    }),
     loadMoreBtn: byRole('button', { name: 'show_more' }),
   };
 

@@ -26,6 +26,18 @@ import userEvent, { PointerEventsCheckLevel } from '@testing-library/user-event'
 // Fixes flaky tests timeouts until the CI has more CPU power
 configure({ asyncUtilTimeout: 10000 });
 
+// Unmounting test components leaves Echoes' toast store and repetition counters in memory.
+// Clear them before each test so notifications cannot leak into the next test
+beforeEach(() => {
+  // Use the real Echoes API to reset the store used by its toast provider.
+  // Load it here so dependencies such as react-intl respect the test file's mock configuration
+  const { toast } = jest.requireActual<typeof import('@sonarsource/echoes-react')>(
+    '@sonarsource/echoes-react',
+  );
+
+  toast.dismissAll();
+});
+
 expect.extend({
   async toHaveATooltipWithContent(received: any, content: string) {
     const user = userEvent.setup({ pointerEventsCheck: PointerEventsCheckLevel.Never });
