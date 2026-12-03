@@ -226,10 +226,6 @@ We force it to use the explicit version we declare (3.0.11)
 
 `sonarqube-scanner@4.3.8` still depends on `adm-zip@0.5.17`, which is reported as vulnerable on the SonarQube dependency-risks page. We keep the scanner on 4.3.8 because the repository imports it programmatically in the sq-cloud e2e helpers, and force `adm-zip@0.6.1` across transitive deps instead of taking a scanner major bump just to clear that archive dependency.
 
-### axios
-
-`sonarqube-scanner@4.3.8` pins axios to `1.17.0`, which is reported as vulnerable. The bare resolution forces all transitive dependents to use a more recent version that is not vulnerable.
-
 ### browserslist
 
 Several build-time dependencies (`autoprefixer`, `core-js-compat`, `webpack`, and the direct root dependency) can otherwise resolve different `browserslist` patch versions, including versions reported as vulnerable on the SonarQube dependency-risks page. We pin `browserslist@4.28.8` everywhere so the browser-targeting toolchain stays aligned on the same fixed version.
