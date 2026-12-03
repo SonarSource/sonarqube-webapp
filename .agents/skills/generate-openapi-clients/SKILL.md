@@ -1,6 +1,6 @@
 ---
 name: generate-openapi-clients
-description: Refresh the Enterprises and Organizations OpenAPI specifications and regenerate the SonarQube Cloud TypeScript client, or refresh the SonarQube Server Community and Enterprise OpenAPI specifications and regenerate their TypeScript clients.
+description: Refresh checked-in OpenAPI specifications and regenerate Cloud and Server TypeScript API clients.
 ---
 
 # Generate OpenAPI Clients
@@ -24,7 +24,7 @@ Use `gh` or an equivalent authenticated GitHub client to resolve the requested b
 
 Replace only the requested local source file. Do not add another service unless the user explicitly expands the scope.
 
-When adding a service, check its specification into the specs directory, add its merge input in `generate-client.mjs` with `tag: { name: 'source:<service>' }`, and update this source table with its repository, upstream path, local filename, gateway prefix, and merge prefix. Update the skill description to reflect the supported services. Add the exact `~sq-cloud-openapi/<service>/api` alias in the root and Cloud TypeScript configurations and Cloud Jest configuration.
+When adding a service, check its specification into the specs directory, add its merge input in `generate-client.mjs` with `tag: { name: 'source:<service>' }`, and update this source table with its repository, upstream path, local filename, gateway prefix, and merge prefix. Record the immutable revision and upstream link in a provenance note below the source table. Service API entry points use `~sq-cloud-openapi/*/api` wildcard aliases in root/Cloud TypeScript and Cloud Jest configurations; adding a service requires no new alias entries. Keep the shared types entry point explicit.
 
 ### Regenerate
 
@@ -33,7 +33,7 @@ When adding a service, check its specification into the specs directory, add its
 2. Run `yarn nx run sq-cloud-openapi:format-check`, `yarn nx run sq-cloud-openapi:lint`, `yarn nx run sq-cloud-openapi:ts-check`, and `yarn nx run sq-cloud:ts-check`.
 3. Report the immutable upstream revision used and review generated changes semantically.
 
-Every merged component and operation that declares an `operationId` is namespaced with its stable service prefix. Operations without an `operationId` are namespaced by their prepended gateway path. Naming must remain independent of input order. Do not deduplicate structurally equivalent generated types or add collision linting. Existing handwritten TanStack Query hooks remain outside this generator.
+Every merged component and operation that declares an `operationId` is namespaced with its stable service prefix. Operations without an `operationId` are namespaced by their prepended gateway path. Naming must remain independent of input order. Do not deduplicate structurally equivalent generated types or add collision linting. Existing handwritten TanStack Query hooks remain outside this generator. For the current migration scope, replace only calls that already use the default Axios client. Leave fetch-based calls, silent/custom Axios clients and their error handling handwritten; do not introduce transport overrides or compatibility clients.
 
 ## SonarQube Server
 
