@@ -84,6 +84,8 @@ const esModules = [
   'react-router',
   '@remix-run/route-pattern',
   'cookie-es',
+  // memoize-one v7+ is ESM-only
+  'memoize-one',
 ].join('|');
 
 /*
