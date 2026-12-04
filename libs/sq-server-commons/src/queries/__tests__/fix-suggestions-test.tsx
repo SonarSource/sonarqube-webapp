@@ -77,4 +77,21 @@ describe('useGetFixSuggestionsIssuesQuery', () => {
     expect(getFixSuggestionsIssues).not.toHaveBeenCalled();
     expect(result.current.data).toBeUndefined();
   });
+
+  it('does not fetch for a Hunter Agent issue recognised only by its rule key', async () => {
+    const issue = mockIssue(false, { rule: 'external_hunter-agent:some-rule' });
+
+    const { result } = renderHook(() => useGetFixSuggestionsIssuesQuery(issue), { wrapper });
+
+    expect(result.current.fetchStatus).toBe('idle');
+    expect(result.current.isPending).toBe(true);
+
+    // flush any pending microtasks so a wrongly-enabled query would have started
+    await act(async () => {
+      await Promise.resolve();
+    });
+
+    expect(getFixSuggestionsIssues).not.toHaveBeenCalled();
+    expect(result.current.data).toBeUndefined();
+  });
 });

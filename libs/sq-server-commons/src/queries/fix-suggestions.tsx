@@ -23,7 +23,7 @@ import { AxiosError } from 'axios';
 import { some } from 'lodash';
 import React, { useContext } from 'react';
 import { useIntl } from 'react-intl';
-import { isHunterAgentRuleEngine } from '~shared/helpers/issues';
+import { isHunterAgentIssue } from '~shared/helpers/issues';
 import {
   AIFeatureEnablement,
   getFeatureEnablement,
@@ -188,7 +188,7 @@ export function useGetFixSuggestionsIssuesQuery(issue: Issue) {
       hasFeature(Feature.FixSuggestions) &&
       isLoggedIn(currentUser) &&
       isCodeFixEnabled &&
-      !isHunterAgentRuleEngine(issue.externalRuleEngine),
+      !isHunterAgentIssue(issue),
     staleTime: Infinity,
   });
 }
