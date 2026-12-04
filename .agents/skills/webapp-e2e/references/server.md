@@ -26,7 +26,7 @@ Paths below are relative to `private/sq-server-e2e-tests`.
   intact, including the non-root path exercised by `enterprise-quality`.
 - Follow README prerequisites for distributions, test plugins, services and agents.
   Local suite commands support Playwright `--grep`; keep one worker and run suites
-  sequentially because the embedded database uses a fixed port.
+  sequentially because suites share mutable server state.
 
 ## Validation loop
 

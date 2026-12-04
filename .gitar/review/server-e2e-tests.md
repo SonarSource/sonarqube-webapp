@@ -68,8 +68,9 @@ Also apply the shared [E2E coverage and lifecycle policy](e2e-tests.md).
   API and factories are test-scoped; factory cleanup precedes shutdown.
   Do not start servers inline in specs, disable `baseURL`, or seed consent to
   bypass startup behavior. Document why a shared server cannot cover the case.
-- Keep one worker and sequential local suite execution: the embedded database
-  uses a fixed port. Parallel CI uses isolated suite jobs.
+- Keep one worker and sequential local suite execution because suites share mutable
+  server state. Each owned server uses distinct dynamically allocated web, search
+  and embedded database ports. Parallel CI uses isolated suite jobs.
 
 ## Cleanup and validation
 
