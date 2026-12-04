@@ -20,7 +20,7 @@
 
 import { queryOptions, useQuery } from '@tanstack/react-query';
 import { isEqual } from 'lodash';
-import memoizeOne from 'memoize-one';
+import { memoizeOne } from 'memoize-one';
 import { useMemo } from 'react';
 import { getMetricKeyForScope } from '~shared/helpers/metrics';
 import { sortDashboardHistory } from '~shared/helpers/dashboard-history';

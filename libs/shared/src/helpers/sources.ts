@@ -18,7 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import memoizeOne from 'memoize-one';
+import { memoizeOne } from 'memoize-one';
 import { SourceLine, SourceLineCoverageStatus, SourceLineMap } from '../types/source';
 
 export default function getCoverageStatus(s: SourceLine): SourceLineCoverageStatus | undefined {
