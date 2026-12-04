@@ -18,9 +18,9 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import ConfirmModal from '~sq-server-commons/components/controls/ConfirmModal';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 
 export interface DeleteModalProps {
   id?: string;
@@ -51,11 +51,13 @@ export default function DeleteModal({
   onCancel,
   projectCount,
 }: DeleteModalProps) {
+  const { formatMessage } = useIntl();
+
   return (
     <ConfirmModal
-      confirmButtonText={translate('delete')}
+      confirmButtonText={formatMessage({ id: 'delete' })}
       confirmData={id}
-      header={translate('settings.almintegration.delete.header')}
+      header={formatMessage({ id: 'settings.almintegration.delete.header' })}
       isDestructive
       isOpen={isOpen}
       onClose={onCancel}

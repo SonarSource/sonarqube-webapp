@@ -18,11 +18,12 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from './l10nBundle';
 import { ApplicationPeriod } from '../types/application';
 import { NewCodeDefinitionType } from '../types/new-code-definition';
 import { Period } from '../types/types';
 import { parseDate } from './dates';
-import { translate, translateWithParameters } from './l10n';
+import { translateWithParameters } from './l10n';
 
 export function getNewCodePeriodDate(period?: { date?: string }): Date | undefined {
   return period?.date ? parseDate(period.date) : undefined;
@@ -50,7 +51,7 @@ export function getNewCodePeriodLabel(
      */
     case 'previous_version':
       if (!parameter) {
-        return translate('overview.period.previous_version_only_date');
+        return getIntl().formatMessage({ id: 'overview.period.previous_version_only_date' });
       }
       break;
     case 'date':

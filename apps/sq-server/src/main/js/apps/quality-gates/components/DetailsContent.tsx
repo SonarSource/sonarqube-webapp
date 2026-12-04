@@ -20,14 +20,14 @@
 
 import { Heading, MessageCallout, MessageVariety, ToggleTip } from '@sonarsource/echoes-react';
 import * as React from 'react';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { useInvalidateQualityGateQuery } from '~sq-server-commons/queries/quality-gates';
 import { QualityGate } from '~sq-server-commons/types/types';
 import Conditions from './Conditions';
 import Projects from './Projects';
 import QualityGatePermissions from './QualityGatePermissions';
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 
 export interface DetailsContentProps {
   isFetching?: boolean;
@@ -35,6 +35,8 @@ export interface DetailsContentProps {
 }
 
 export function DetailsContent(props: DetailsContentProps) {
+  const { formatMessage } = useIntl();
+
   const { qualityGate, isFetching } = props;
   const actions = qualityGate.actions ?? {};
   const invalidateQueryCache = useInvalidateQualityGateQuery();
@@ -53,9 +55,9 @@ export function DetailsContent(props: DetailsContentProps) {
           <Heading as="h3" className="sw:flex sw:items-center sw:typo-lg-semibold sw:mb-4">
             <FormattedMessage id="quality_gates.projects" />
             <ToggleTip
-              ariaLabel={translate('toggle_tip.aria_label.quality_gate')}
+              ariaLabel={formatMessage({ id: 'toggle_tip.aria_label.quality_gate' })}
               className="sw:ml-2"
-              description={translate('quality_gates.projects.help')}
+              description={formatMessage({ id: 'quality_gates.projects.help' })}
             />
           </Heading>
 

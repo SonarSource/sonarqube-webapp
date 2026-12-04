@@ -18,13 +18,14 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import { Spinner } from '@sonarsource/echoes-react';
 import { useCallback, useEffect, useState } from 'react';
 import { Modal } from '~design-system';
 import ListFooter from '~shared/components/controls/ListFooter';
 import { Paging } from '~shared/types/paging';
 import { searchDeliveries } from '~sq-server-commons/api/webhooks';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 import { WebhookDelivery, WebhookResponse } from '~sq-server-commons/types/webhook';
 import DeliveryAccordion from './DeliveryAccordion';
 
@@ -36,6 +37,8 @@ interface Props {
 const PAGE_SIZE = 10;
 
 export default function DeliveriesForm({ onClose, webhook }: Props) {
+  const { formatMessage } = useIntl();
+
   const [deliveries, setDeliveries] = useState<WebhookDelivery[]>([]);
   const [loading, setLoading] = useState(true);
   const [paging, setPaging] = useState<Paging | undefined>(undefined);
@@ -98,7 +101,7 @@ export default function DeliveriesForm({ onClose, webhook }: Props) {
       body={formBody}
       headerTitle={header}
       onClose={onClose}
-      secondaryButtonLabel={translate('close')}
+      secondaryButtonLabel={formatMessage({ id: 'close' })}
     />
   );
 }

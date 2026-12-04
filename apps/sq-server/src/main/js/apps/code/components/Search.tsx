@@ -30,7 +30,7 @@ import { ComponentQualifier } from '~shared/types/component';
 import { Location, Router } from '~shared/types/router';
 import { getTree } from '~sq-server-commons/api/components';
 import { KeyboardKeys } from '~sq-server-commons/helpers/keycodes';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { BranchLike } from '~sq-server-commons/types/branch-like';
 import { ComponentMeasure } from '~sq-server-commons/types/types';
@@ -199,12 +199,12 @@ function getSearchPlaceholderLabel(qualifier: ComponentQualifier) {
   switch (qualifier) {
     case ComponentQualifier.Portfolio:
     case ComponentQualifier.SubPortfolio:
-      return translate('code.search_placeholder.portfolio');
+      return getIntl().formatMessage({ id: 'code.search_placeholder.portfolio' });
 
     case ComponentQualifier.Application:
-      return translate('code.search_placeholder.application');
+      return getIntl().formatMessage({ id: 'code.search_placeholder.application' });
 
     default:
-      return translate('code.search_placeholder');
+      return getIntl().formatMessage({ id: 'code.search_placeholder' });
   }
 }

@@ -20,6 +20,7 @@
 
 /* eslint-disable react-js/no-unused-prop-types */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { Text } from '@sonarsource/echoes-react';
 import { omit, sortBy, without } from 'lodash';
 import * as React from 'react';
@@ -36,7 +37,7 @@ import { getStandards, renderCWECategory } from '~shared/helpers/security-standa
 import { StandardsInformation, StandardsInformationKey } from '~shared/types/security';
 import { ListStyleFacet } from '~sq-server-commons/components/controls/ListStyleFacet';
 import { FacetItemsList } from '~sq-server-commons/components/facets/FacetItemsList';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 import { Facet, IssuesQuery } from '~sq-server-commons/types/issues';
 import { createEmptyStandardsInformation } from '~sq-server-commons/utils/compliance-standards';
 import { formatFacetStat } from '~sq-server-commons/utils/issues-utils';
@@ -242,8 +243,8 @@ export class StandardFacet extends React.PureComponent<Props, State> {
               }));
             }
           : undefined,
-        showMoreAriaLabel: translate('show_more'),
-        showLessAriaLabel: translate('show_less'),
+        showMoreAriaLabel: getIntl().formatMessage({ id: 'show_more' }),
+        showLessAriaLabel: getIntl().formatMessage({ id: 'show_less' }),
       });
     }
 
@@ -438,7 +439,7 @@ export class StandardFacet extends React.PureComponent<Props, State> {
             id={this.getFacetHeaderId(property)}
             inner
             key={property}
-            name={translate(`issues.facet.${name}`)}
+            name={getIntl().formatMessage({ id: `issues.facet.${name}` })}
             open={open}
             {...standard}
           >
@@ -447,7 +448,7 @@ export class StandardFacet extends React.PureComponent<Props, State> {
         ))}
 
         <ListStyleFacet<string>
-          facetHeader={translate('issues.facet.cwe')}
+          facetHeader={getIntl().formatMessage({ id: 'issues.facet.cwe' })}
           fetching={cweData?.fetching ?? false}
           getFacetItemText={(item) => renderCWECategory(this.state.standardsInfo, item)}
           getSearchResultText={(item) => renderCWECategory(this.state.standardsInfo, item)}
@@ -463,8 +464,8 @@ export class StandardFacet extends React.PureComponent<Props, State> {
           renderSearchResult={(item, query) =>
             highlightTerm(renderCWECategory(this.state.standardsInfo, item), query)
           }
-          searchInputAriaLabel={translate('search.search_for_cwe')}
-          searchPlaceholder={translate('search.search_for_cwe')}
+          searchInputAriaLabel={getIntl().formatMessage({ id: 'search.search_for_cwe' })}
+          searchPlaceholder={getIntl().formatMessage({ id: 'search.search_for_cwe' })}
           stats={cweData?.stats}
           values={cweData?.values ?? []}
         />
@@ -484,7 +485,7 @@ export class StandardFacet extends React.PureComponent<Props, State> {
         data-property={this.property}
         hasEmbeddedFacets
         id={this.getFacetHeaderId(this.property)}
-        name={translate('issues.facet', this.property)}
+        name={getIntl().formatMessage({ id: ['issues.facet', this.property].join('.') })}
         onClear={this.handleClear}
         onClick={this.handleHeaderClick}
         open={open}

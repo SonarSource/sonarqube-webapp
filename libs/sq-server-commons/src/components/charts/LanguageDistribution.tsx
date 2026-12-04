@@ -18,12 +18,13 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '../../helpers/l10nBundle';
 import { sortBy } from 'lodash';
 import { Languages } from '~shared/types/languages';
 import { MetricType } from '~shared/types/metrics';
 import withLanguages from '../../context/languages/withLanguages';
 import { Histogram } from '../../design-system';
-import { translate } from '../../helpers/l10n';
+
 import { formatMeasure } from '~adapters/helpers/measures';
 
 export interface LanguageDistributionProps {
@@ -67,7 +68,7 @@ function LanguageDistribution(props: LanguageDistributionProps) {
 
 function getLanguageName(languages: Languages, langKey: string) {
   if (langKey === '<null>') {
-    return translate('unknown');
+    return getIntl().formatMessage({ id: 'unknown' });
   }
   const lang = languages[langKey];
   return lang ? lang.name : langKey;

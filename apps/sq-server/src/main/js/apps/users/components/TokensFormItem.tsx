@@ -22,12 +22,12 @@ import styled from '@emotion/styled';
 import { Button, ButtonVariety, cssVar, IconWarning } from '@sonarsource/echoes-react';
 import classNames from 'classnames';
 import * as React from 'react';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { ContentCell, TableRow } from '~design-system';
 import DateFormatter from '~shared/components/intl/DateFormatter';
 import DateFromNow from '~shared/components/intl/DateFromNow';
 import ConfirmButton from '~sq-server-commons/components/controls/ConfirmButton';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 import { useRevokeTokenMutation } from '~sq-server-commons/queries/users';
 import { UserToken } from '~sq-server-commons/types/token';
 
@@ -40,6 +40,8 @@ interface Props {
 }
 
 export default function TokensFormItem(props: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const { token, deleteConfirmation, login } = props;
   const [showConfirmation, setShowConfirmation] = React.useState(false);
   const { mutateAsync, isPending } = useRevokeTokenMutation();
@@ -84,7 +86,10 @@ export default function TokensFormItem(props: Readonly<Props>) {
           )}
         </div>
       </ContentCell>
-      <ContentCell className={className} title={translate('users.tokens', token.type)}>
+      <ContentCell
+        className={className}
+        title={formatMessage({ id: ['users.tokens', token.type].join('.') })}
+      >
         <FormattedMessage id={['users.tokens', token.type, 'short'].join('.')} />
       </ContentCell>
       <ContentCell className={classNames('sw:w-[128px]', className)} title={token.project?.name}>
@@ -120,7 +125,7 @@ export default function TokensFormItem(props: Readonly<Props>) {
 
         {!token.isExpired && deleteConfirmation === 'modal' && (
           <ConfirmButton
-            confirmButtonText={translate('yes')}
+            confirmButtonText={formatMessage({ id: 'yes' })}
             isDestructive
             modalBody={
               <FormattedMessage
@@ -148,7 +153,7 @@ export default function TokensFormItem(props: Readonly<Props>) {
           <Button
             ariaLabel={
               showConfirmation
-                ? translate('users.tokens.sure')
+                ? formatMessage({ id: 'users.tokens.sure' })
                 : translateWithParameters('users.tokens.revoke_label', token.name)
             }
             isDisabled={isPending}

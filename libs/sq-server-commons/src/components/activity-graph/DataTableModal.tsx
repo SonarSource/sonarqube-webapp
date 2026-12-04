@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '../../helpers/l10nBundle';
 import styled from '@emotion/styled';
 import { cssVar } from '@sonarsource/echoes-react';
 import { filter, slice, sortBy } from 'lodash';
@@ -26,7 +27,7 @@ import { FormattedMessage } from 'react-intl';
 import DateFormatter from '~shared/components/intl/DateFormatter';
 import TimeFormatter from '~shared/components/intl/TimeFormatter';
 import { FlagMessage, Modal } from '../../design-system';
-import { translate, translateWithParameters } from '../../helpers/l10n';
+import { translateWithParameters } from '../../helpers/l10n';
 import { formatMeasure } from '~adapters/helpers/measures';
 import { ParsedAnalysis, Serie } from '../../types/project-activity';
 import EventInner from './EventInner';
@@ -179,7 +180,7 @@ export default function DataTableModal(props: DataTableModalProps) {
 }
 
 function renderModal(props: DataTableModalProps, children: React.ReactNode) {
-  const heading = translate('project_activity.graphs.data_table.title');
+  const heading = getIntl().formatMessage({ id: 'project_activity.graphs.data_table.title' });
   return (
     <Modal
       body={children}
@@ -187,7 +188,7 @@ function renderModal(props: DataTableModalProps, children: React.ReactNode) {
       isLarge
       onClose={props.onClose}
       primaryButton={null}
-      secondaryButtonLabel={translate('close')}
+      secondaryButtonLabel={getIntl().formatMessage({ id: 'close' })}
     />
   );
 }

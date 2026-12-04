@@ -18,13 +18,13 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { Text } from '@sonarsource/echoes-react';
 import classNames from 'classnames';
 import React from 'react';
 import { HotspotRating } from '~design-system';
 import Tooltip from '~sq-server-commons/components/controls/Tooltip';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { Hotspot, HotspotStatusOption } from '~sq-server-commons/types/security-hotspots';
 import Assignee from './Assignee';
 
@@ -35,10 +35,12 @@ interface Props {
 }
 
 export default function HotspotHeaderRightSection(props: Props) {
+  const { formatMessage } = useIntl();
+
   const { hotspot, categoryStandard } = props;
   return (
     <>
-      <HotspotHeaderInfo title={translate('hotspots.risk_exposure')}>
+      <HotspotHeaderInfo title={formatMessage({ id: 'hotspots.risk_exposure' })}>
         <div className="sw:flex sw:items-center">
           <HotspotRating className="sw:mr-1" rating={hotspot.rule.vulnerabilityProbability} />
           <Text isSubtle>
@@ -48,11 +50,14 @@ export default function HotspotHeaderRightSection(props: Props) {
           </Text>
         </div>
       </HotspotHeaderInfo>
-      <HotspotHeaderInfo title={translate('category')}>
+      <HotspotHeaderInfo title={formatMessage({ id: 'category' })}>
         <Text isSubtle>{categoryStandard}</Text>
       </HotspotHeaderInfo>
       {hotspot.codeVariants && hotspot.codeVariants.length > 0 && (
-        <HotspotHeaderInfo className="sw:truncate" title={translate('issues.facet.codeVariants')}>
+        <HotspotHeaderInfo
+          className="sw:truncate"
+          title={formatMessage({ id: 'issues.facet.codeVariants' })}
+        >
           <Text isSubtle>
             <Tooltip content={hotspot.codeVariants.join(', ')}>
               <span>{hotspot.codeVariants.join(', ')}</span>
@@ -60,7 +65,7 @@ export default function HotspotHeaderRightSection(props: Props) {
           </Text>
         </HotspotHeaderInfo>
       )}
-      <HotspotHeaderInfo title={translate('assignee')}>
+      <HotspotHeaderInfo title={formatMessage({ id: 'assignee' })}>
         <Assignee hotspot={hotspot} onAssigneeChange={props.onUpdateHotspot} />
       </HotspotHeaderInfo>
     </>

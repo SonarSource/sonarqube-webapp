@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { Layout } from '@sonarsource/echoes-react';
 import { maxBy } from 'lodash';
 import * as React from 'react';
@@ -26,7 +27,7 @@ import { withRouter } from '~shared/components/hoc/withRouter';
 import { Location, Router } from '~shared/types/router';
 import { fetchWebApi } from '~sq-server-commons/api/web-api';
 import { GlobalPageTemplate } from '~sq-server-commons/components/ui/GlobalPageTemplate';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { WebApi } from '~sq-server-commons/types/types';
 import '../styles/web-api.css';
 import {
@@ -168,13 +169,13 @@ export class WebApiApp extends React.PureComponent<Props, State> {
                 onToggleInternal={this.handleToggleInternal}
                 query={query}
               />
-              <nav aria-label={translate('api_documentation.domain_nav')}>
+              <nav aria-label={getIntl().formatMessage({ id: 'api_documentation.domain_nav' })}>
                 <Menu domains={this.state.domains} query={query} splat={splat} />
               </nav>
             </Layout.AsideLeft>
           }
           hidePageHeader
-          title={translate('api_documentation.page')}
+          title={getIntl().formatMessage({ id: 'api_documentation.page' })}
         >
           {domain && <Domain domain={domain} key={domain.path} query={query} />}
         </GlobalPageTemplate>

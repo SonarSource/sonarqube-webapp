@@ -18,11 +18,11 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { Button, ButtonVariety } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { FlagMessage, InputSelect, Modal } from '~design-system';
 import { setWorkerCount } from '~sq-server-commons/api/ce';
-import { translate } from '~sq-server-commons/helpers/l10n';
 
 import { FormattedMessage } from 'react-intl';
 
@@ -97,7 +97,9 @@ export default class WorkersForm extends React.PureComponent<Props, State> {
         body={
           <form id={WORKERS_FORM_ID} onSubmit={this.handleSubmit}>
             <InputSelect
-              aria-label={translate('background_tasks.change_number_of_workers')}
+              aria-label={getIntl().formatMessage({
+                id: 'background_tasks.change_number_of_workers',
+              })}
               className="sw:mt-2"
               isSearchable={false}
               onChange={this.handleWorkerCountChange}
@@ -110,7 +112,7 @@ export default class WorkersForm extends React.PureComponent<Props, State> {
             </FlagMessage>
           </form>
         }
-        headerTitle={translate('background_tasks.change_number_of_workers')}
+        headerTitle={getIntl().formatMessage({ id: 'background_tasks.change_number_of_workers' })}
         isOverflowVisible
         loading={submitting}
         onClose={this.handleClose}
@@ -124,7 +126,7 @@ export default class WorkersForm extends React.PureComponent<Props, State> {
             <FormattedMessage id="save" />
           </Button>
         }
-        secondaryButtonLabel={translate('cancel')}
+        secondaryButtonLabel={getIntl().formatMessage({ id: 'cancel' })}
       />
     );
   }

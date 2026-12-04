@@ -19,11 +19,11 @@
  */
 
 import { Heading, Link } from '@sonarsource/echoes-react';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { CodeSnippet } from '../../../../design-system';
 import { DocLink } from '../../../../helpers/doc-links';
 import { useDocUrl } from '../../../../helpers/docs';
-import { translate } from '../../../../helpers/l10n';
+
 import { Component } from '../../../../types/types';
 import InstanceMessage from '../../../common/InstanceMessage';
 import DoneNextSteps from '../DoneNextSteps';
@@ -35,6 +35,8 @@ export interface JavaMavenProps {
 }
 
 export default function JavaMaven(props: Readonly<JavaMavenProps>) {
+  const { formatMessage } = useIntl();
+
   const { baseUrl, component, token } = props;
   const command = [
     'mvn clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar',
@@ -52,7 +54,12 @@ export default function JavaMaven(props: Readonly<JavaMavenProps>) {
         <FormattedMessage id="onboarding.analysis.java.maven.header" />
       </Heading>
       <p className="sw:mb-2">
-        <InstanceMessage message={translate('onboarding.analysis.java.maven.text')} />
+        <InstanceMessage
+          message={formatMessage(
+            { id: 'onboarding.analysis.java.maven.text' },
+            { instance: '{instance}' },
+          )}
+        />
       </p>
       <CodeSnippet className="sw:p-4" snippet={command} />
       <p className="sw:mt-4">

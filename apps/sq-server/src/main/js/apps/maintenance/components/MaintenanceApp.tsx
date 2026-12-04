@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import styled from '@emotion/styled';
 import { Link, LinkStandalone, Spinner, Text } from '@sonarsource/echoes-react';
 import * as React from 'react';
@@ -35,7 +36,7 @@ import {
 import DocumentationLink from '~sq-server-commons/components/common/DocumentationLink';
 import InstanceMessage from '~sq-server-commons/components/common/InstanceMessage';
 import { DocLink } from '~sq-server-commons/helpers/doc-links';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { getReturnUrl } from '~sq-server-commons/helpers/urls';
 import { MigrationStatus } from '~sq-server-commons/types/system';
 import { MigrationConfirmation } from './MigrationConfirmation';
@@ -176,13 +177,15 @@ export default class MaintenanceApp extends React.PureComponent<Props, State> {
 
     return (
       <>
-        <Helmet defaultTitle={translate('maintenance.page')} defer={false} />
+        <Helmet defaultTitle={getIntl().formatMessage({ id: 'maintenance.page' })} defer={false} />
         <div className="sw:flex sw:justify-around sw:mt-32" id="bd">
           <Card className="sw:typo-default sw:p-10 sw:w-abs-400" id="nonav">
             {systemStatus === 'OFFLINE' && (
               <>
                 <MaintenanceTitle className="text-danger">
-                  <InstanceMessage message={translate('maintenance.is_offline')} />
+                  <InstanceMessage
+                    message={getIntl().formatMessage({ id: 'maintenance.is_offline' })}
+                  />
                 </MaintenanceTitle>
 
                 <MaintenanceText>
@@ -200,7 +203,7 @@ export default class MaintenanceApp extends React.PureComponent<Props, State> {
             {systemStatus === 'UP' && (
               <>
                 <MaintenanceTitle>
-                  <InstanceMessage message={translate('maintenance.is_up')} />
+                  <InstanceMessage message={getIntl().formatMessage({ id: 'maintenance.is_up' })} />
                 </MaintenanceTitle>
 
                 <MaintenanceText className="sw:text-center">
@@ -218,7 +221,9 @@ export default class MaintenanceApp extends React.PureComponent<Props, State> {
             {systemStatus === 'STARTING' && (
               <>
                 <MaintenanceTitle>
-                  <InstanceMessage message={translate('maintenance.is_starting')} />
+                  <InstanceMessage
+                    message={getIntl().formatMessage({ id: 'maintenance.is_starting' })}
+                  />
                 </MaintenanceTitle>
 
                 <MaintenanceSpinner>
@@ -230,7 +235,9 @@ export default class MaintenanceApp extends React.PureComponent<Props, State> {
             {systemStatus === 'DOWN' && (
               <>
                 <MaintenanceTitle className="text-danger">
-                  <InstanceMessage message={translate('maintenance.is_down')} />
+                  <InstanceMessage
+                    message={getIntl().formatMessage({ id: 'maintenance.is_down' })}
+                  />
                 </MaintenanceTitle>
 
                 <MaintenanceText>
@@ -249,7 +256,9 @@ export default class MaintenanceApp extends React.PureComponent<Props, State> {
               systemStatus === 'DB_MIGRATION_RUNNING') && (
               <>
                 <MaintenanceTitle>
-                  <InstanceMessage message={translate('maintenance.is_under_maintenance')} />
+                  <InstanceMessage
+                    message={getIntl().formatMessage({ id: 'maintenance.is_under_maintenance' })}
+                  />
                 </MaintenanceTitle>
 
                 <MaintenanceText>

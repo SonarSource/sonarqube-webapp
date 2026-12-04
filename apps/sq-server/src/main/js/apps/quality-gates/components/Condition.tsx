@@ -37,7 +37,7 @@ import { ActionCell, ContentCell, NumericalCell, TableRow } from '~design-system
 import { Metric } from '~shared/types/measures';
 import { MetricKey } from '~shared/types/metrics';
 import { useMetrics } from '~sq-server-commons/context/metrics/withMetricsContext';
-import { getLocalizedMetricName, translate } from '~sq-server-commons/helpers/l10n';
+import { getLocalizedMetricName } from '~sq-server-commons/helpers/l10n';
 import {
   getLocalizedMetricNameNoDiffMetric,
   getOperatorLabel,
@@ -71,6 +71,7 @@ export function Condition({
   const { mutateAsync: deleteCondition } = useDeleteConditionMutation(qualityGate.name);
   const metrics = useMetrics();
   const intl = useIntl();
+  const { formatMessage } = intl;
   const { data: isStandard } = useStandardExperienceModeQuery();
   const { op = 'GT', suffix, isDisabled } = condition;
 
@@ -85,7 +86,7 @@ export function Condition({
         {getLocalizedMetricNameNoDiffMetric(metric, metrics)}
         {isMetricFromOtherMode && canEdit && (
           <Badge className="sw:ml-2" variety="neutral">
-            {intl.formatMessage({
+            {formatMessage({
               id: `quality_gates.metric.${isStandard ? 'mqr' : 'standard'}_mode_short`,
             })}
           </Badge>
@@ -116,11 +117,11 @@ export function Condition({
               >
                 <ButtonIcon
                   Icon={IconRefresh}
-                  ariaLabel={intl.formatMessage(
+                  ariaLabel={formatMessage(
                     { id: 'quality_gates.mqr_mode_update.single_metric.tooltip.message' },
                     {
                       metric: getLocalizedMetricNameNoDiffMetric(metric, metrics),
-                      mode: intl.formatMessage({
+                      mode: formatMessage({
                         id: `settings.mode.${isStandard ? 'standard' : 'mqr'}.name`,
                       }),
                     },
@@ -133,7 +134,7 @@ export function Condition({
             {!isNonEditableMetric(condition.metric as MetricKey) && !isMetricFromOtherMode && (
               <EditConditionModal
                 condition={condition}
-                header={translate('quality_gates.update_condition')}
+                header={formatMessage({ id: 'quality_gates.update_condition' })}
                 metric={metric}
                 qualityGate={qualityGate}
               />
@@ -151,12 +152,12 @@ export function Condition({
                   <FormattedMessage id="delete" />
                 </Button>
               }
-              secondaryButtonLabel={translate('close')}
-              title={translate('quality_gates.delete_condition')}
+              secondaryButtonLabel={formatMessage({ id: 'close' })}
+              title={formatMessage({ id: 'quality_gates.delete_condition' })}
             >
               <ButtonIcon
                 Icon={IconDelete}
-                ariaLabel={intl.formatMessage(
+                ariaLabel={formatMessage(
                   { id: 'quality_gates.condition.delete' },
                   { metric: metric.name },
                 )}

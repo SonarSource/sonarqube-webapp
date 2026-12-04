@@ -20,9 +20,9 @@
 
 import { Button, ButtonIcon, ButtonVariety, IconDelete } from '@sonarsource/echoes-react';
 import * as React from 'react';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { GenericAvatar, Modal, UserGroupIcon } from '~design-system';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 import { useRemoveGroupMutation } from '~sq-server-commons/queries/quality-profiles';
 import { Group } from './ProfilePermissions';
 
@@ -32,6 +32,8 @@ interface Props {
 }
 
 export function ProfilePermissionsGroup({ group, profile }: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const [deleteDialogOpened, setDeleteDialogOpened] = React.useState(false);
   const { mutate: removeGroup } = useRemoveGroupMutation();
 
@@ -78,7 +80,7 @@ export function ProfilePermissionsGroup({ group, profile }: Readonly<Props>) {
               }}
             />
           }
-          headerTitle={translate('quality_profiles.permissions.remove.group')}
+          headerTitle={formatMessage({ id: 'quality_profiles.permissions.remove.group' })}
           onClose={() => {
             setDeleteDialogOpened(false);
           }}
@@ -87,7 +89,7 @@ export function ProfilePermissionsGroup({ group, profile }: Readonly<Props>) {
               <FormattedMessage id="remove" />
             </Button>
           }
-          secondaryButtonLabel={translate('cancel')}
+          secondaryButtonLabel={formatMessage({ id: 'cancel' })}
         />
       )}
     </div>

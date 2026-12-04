@@ -20,9 +20,8 @@
 
 import { IconCheckCircle, IconError, Text } from '@sonarsource/echoes-react';
 import * as React from 'react';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { FormField } from '../../design-system';
-import { translate } from '../../helpers/l10n';
 
 interface Props {
   children: (props: { isInvalid?: boolean; isValid?: boolean }) => React.ReactNode;
@@ -36,6 +35,8 @@ interface Props {
 }
 
 export default function ModalValidationField(props: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const { description, dirty, error, label, id, required } = props;
 
   const isValid = dirty && props.touched && error === undefined;
@@ -45,7 +46,7 @@ export default function ModalValidationField(props: Readonly<Props>) {
       htmlFor={id}
       label={label}
       required={required}
-      requiredAriaLabel={translate('field_required')}
+      requiredAriaLabel={formatMessage({ id: 'field_required' })}
     >
       <div className="sw:flex sw:items-center sw:justify-between">
         {props.children({ isInvalid: showError, isValid })}

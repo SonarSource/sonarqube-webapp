@@ -18,8 +18,9 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import { NewCodeLegend } from '../../design-system';
-import { translate } from '../../helpers/l10n';
+
 import { Serie } from '../../types/project-activity';
 import { GraphsLegendItem } from './GraphsLegendItem';
 
@@ -32,6 +33,8 @@ export default function GraphsLegendStatic({
   series,
   leakPeriodDate,
 }: Readonly<GraphsLegendStaticProps>) {
+  const { formatMessage } = useIntl();
+
   return (
     <ul className="activity-graph-legends sw:flex sw:justify-center sw:items-center sw:pb-4">
       {series.map((serie, idx) => (
@@ -45,10 +48,10 @@ export default function GraphsLegendStatic({
         </li>
       ))}
       {leakPeriodDate && (
-        <li key={translate('hotspot.filters.period.since_leak_period')}>
+        <li key={formatMessage({ id: 'hotspot.filters.period.since_leak_period' })}>
           <NewCodeLegend
             className="sw:mr-2"
-            text={translate('hotspot.filters.period.since_leak_period')}
+            text={formatMessage({ id: 'hotspot.filters.period.since_leak_period' })}
           />
         </li>
       )}

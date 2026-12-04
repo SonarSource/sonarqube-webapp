@@ -18,13 +18,14 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { Button, ButtonVariety, Spinner } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { FlagMessage, Modal } from '~design-system';
 import { SanitizeLevel } from '~shared/helpers/sanitize';
 import { dismissAnalysisWarning, getTask } from '~sq-server-commons/api/ce';
 import withCurrentUserContext from '~sq-server-commons/context/current-user/withCurrentUserContext';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { TaskWarning } from '~sq-server-commons/types/tasks';
 import { CurrentUser } from '~sq-server-commons/types/users';
 
@@ -112,7 +113,7 @@ export class AnalysisWarningsModal extends React.PureComponent<Props, State> {
     const { currentUser } = this.props;
     const { loading, dismissedWarning, warnings } = this.state;
 
-    const header = translate('warnings');
+    const header = getIntl().formatMessage({ id: 'warnings' });
 
     const body = (
       <Spinner isLoading={loading}>
@@ -156,7 +157,7 @@ export class AnalysisWarningsModal extends React.PureComponent<Props, State> {
         headerTitle={header}
         onClose={this.props.onClose}
         primaryButton={null}
-        secondaryButtonLabel={translate('close')}
+        secondaryButtonLabel={getIntl().formatMessage({ id: 'close' })}
       />
     );
   }

@@ -19,11 +19,11 @@
  */
 
 import { Link, MessageCallout, MessageVariety, Text } from '@sonarsource/echoes-react';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { useAlmIconSrc } from '~adapters/helpers/almIcons';
 import { InputSearch } from '~design-system';
 import ListFooter from '~shared/components/controls/ListFooter';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { queryToSearchString } from '~shared/helpers/query';
 import { BitbucketCloudRepository } from '~sq-server-commons/types/alm-integration';
 import { AlmKeys } from '~sq-server-commons/types/alm-settings';
@@ -48,6 +48,8 @@ function getRepositoryUrl(workspace: string, slug: string) {
 }
 
 export default function BitbucketCloudSearchForm(props: BitbucketCloudSearchFormProps) {
+  const { formatMessage } = useIntl();
+
   const { isLastPage, loadingMore, repositories = [], searching, searchQuery } = props;
 
   const iconUrl = useAlmIconSrc(AlmKeys.BitbucketServer);
@@ -84,7 +86,7 @@ export default function BitbucketCloudSearchForm(props: BitbucketCloudSearchForm
           loading={searching}
           minLength={3}
           onChange={props.onSearch}
-          placeholder={translate('onboarding.create_project.search_prompt')}
+          placeholder={formatMessage({ id: 'onboarding.create_project.search_prompt' })}
           size="full"
           value={searchQuery}
         />
@@ -103,7 +105,7 @@ export default function BitbucketCloudSearchForm(props: BitbucketCloudSearchForm
                 almIconSrc={iconUrl}
                 almKey={r.slug}
                 almUrl={getRepositoryUrl(r.workspace, r.slug)}
-                almUrlText={translate('onboarding.create_project.bitbucketcloud.link')}
+                almUrlText={formatMessage({ id: 'onboarding.create_project.bitbucketcloud.link' })}
                 hasBorder={false}
                 key={r.uuid}
                 onImport={props.onImport}

@@ -18,10 +18,10 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { FormFieldWidth, IconCheck, IconX, Text, TextInput } from '@sonarsource/echoes-react';
 import * as React from 'react';
-import { translate } from '../../helpers/l10n';
+
 import FocusOutHandler from '../controls/FocusOutHandler';
 
 const MIN_PASSWORD_LENGTH = 12;
@@ -35,6 +35,8 @@ export interface Props {
 }
 
 export default function UserPasswordInput(props: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const { onChange, size = FormFieldWidth.Full, value } = props;
 
   const [isFocused, setIsFocused] = React.useState(false);
@@ -72,8 +74,8 @@ export default function UserPasswordInput(props: Readonly<Props>) {
           <TextInput
             id="create-password"
             isRequired
-            label={translate('password')}
-            messageInvalid={translate('user.password.invalid')}
+            label={formatMessage({ id: 'password' })}
+            messageInvalid={formatMessage({ id: 'user.password.invalid' })}
             onChange={({ currentTarget }) => {
               onChange({
                 value: currentTarget.value,
@@ -97,8 +99,8 @@ export default function UserPasswordInput(props: Readonly<Props>) {
       <TextInput
         id="confirm-password"
         isRequired
-        label={translate('confirm_password')}
-        messageInvalid={translate('user.password.do_not_match')}
+        label={formatMessage({ id: 'confirm_password' })}
+        messageInvalid={formatMessage({ id: 'user.password.do_not_match' })}
         onChange={({ currentTarget }) => {
           setConfirmValue(currentTarget.value);
           onChange({
@@ -121,6 +123,8 @@ export default function UserPasswordInput(props: Readonly<Props>) {
 }
 
 function PasswordConstraint({ value }: Readonly<{ value: string }>) {
+  const { formatMessage } = useIntl();
+
   return (
     <div className="sw:mt-2">
       <Text isSubtle>
@@ -129,23 +133,23 @@ function PasswordConstraint({ value }: Readonly<{ value: string }>) {
       <ul className="sw:list-none sw:p-0 sw:mt-1">
         <Condition
           condition={contains12Characters(value)}
-          label={translate('user.password.condition.12_characters')}
+          label={formatMessage({ id: 'user.password.condition.12_characters' })}
         />
         <Condition
           condition={containsUppercase(value)}
-          label={translate('user.password.condition.1_upper_case')}
+          label={formatMessage({ id: 'user.password.condition.1_upper_case' })}
         />
         <Condition
           condition={containsLowercase(value)}
-          label={translate('user.password.condition.1_lower_case')}
+          label={formatMessage({ id: 'user.password.condition.1_lower_case' })}
         />
         <Condition
           condition={containsDigit(value)}
-          label={translate('user.password.condition.1_number')}
+          label={formatMessage({ id: 'user.password.condition.1_number' })}
         />
         <Condition
           condition={containsSpecialCharacter(value)}
-          label={translate('user.password.condition.1_special_character')}
+          label={formatMessage({ id: 'user.password.condition.1_special_character' })}
         />
       </ul>
     </div>

@@ -20,12 +20,12 @@
 
 import { Button, Spinner } from '@sonarsource/echoes-react';
 import React, { FormEvent } from 'react';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { ExtendedSettingDefinition } from '~shared/types/settings';
 import DocumentationLink from '~sq-server-commons/components/common/DocumentationLink';
 import ConfirmModal from '~sq-server-commons/components/controls/ConfirmModal';
 import { DocLink } from '~sq-server-commons/helpers/doc-links';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { useIdentityProviderQuery } from '~sq-server-commons/queries/identity-provider/common';
 import { useToggleScimMutation } from '~sq-server-commons/queries/identity-provider/scim';
 import { useSaveValueMutation } from '~sq-server-commons/queries/settings';
@@ -50,6 +50,8 @@ const CONFIG_TEST_PATH = '/saml/validation_init';
 const SAML_EXCLUDED_FIELD = [SAML_ENABLED_FIELD, SAML_SCIM_DEPRECATED];
 
 export default function SamlAuthenticationTab(props: SamlAuthenticationProps) {
+  const { formatMessage } = useIntl();
+
   const { definitions } = props;
   const [showEditModal, setShowEditModal] = React.useState(false);
   const [showConfirmProvisioningModal, setShowConfirmProvisioningModal] = React.useState(false);
@@ -119,7 +121,7 @@ export default function SamlAuthenticationTab(props: SamlAuthenticationProps) {
         <TabHeader
           onCreate={handleCreateConfiguration}
           showCreate={!hasConfiguration}
-          title={translate('settings.authentication.saml.configuration')}
+          title={formatMessage({ id: 'settings.authentication.saml.configuration' })}
         />
 
         {!hasConfiguration && (
@@ -180,16 +182,22 @@ export default function SamlAuthenticationTab(props: SamlAuthenticationProps) {
                   }}
                 />
               }
-              autoTitle={translate('settings.authentication.saml.form.provisioning_with_scim')}
-              disabledConfigText={translate('settings.authentication.saml.enable_first')}
+              autoTitle={formatMessage({
+                id: 'settings.authentication.saml.form.provisioning_with_scim',
+              })}
+              disabledConfigText={formatMessage({
+                id: 'settings.authentication.saml.enable_first',
+              })}
               enabled={samlEnabled}
               hasDifferentProvider={hasDifferentProvider}
               hasFeatureEnabled={hasScim}
               hasUnsavedChanges={hasScimConfigChange}
-              jitDescription={translate(
-                'settings.authentication.saml.form.provisioning_at_login.sub',
-              )}
-              jitTitle={translate('settings.authentication.saml.form.provisioning_at_login')}
+              jitDescription={formatMessage({
+                id: 'settings.authentication.saml.form.provisioning_at_login.sub',
+              })}
+              jitTitle={formatMessage({
+                id: 'settings.authentication.saml.form.provisioning_at_login',
+              })}
               onCancel={() => {
                 setNewScimStatus(undefined);
                 setNewGroupSetting();
@@ -210,11 +218,12 @@ export default function SamlAuthenticationTab(props: SamlAuthenticationProps) {
               }
             />
             <ConfirmModal
-              confirmButtonText={translate('yes')}
-              header={translate(
-                'settings.authentication.saml.confirm',
-                newScimStatus ? 'scim' : 'jit',
-              )}
+              confirmButtonText={formatMessage({ id: 'yes' })}
+              header={formatMessage({
+                id: ['settings.authentication.saml.confirm', newScimStatus ? 'scim' : 'jit'].join(
+                  '.',
+                ),
+              })}
               isDestructive={!newScimStatus}
               isOpen={showConfirmProvisioningModal}
               onClose={() => {

@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import {
   ButtonIcon,
   ButtonSize,
@@ -28,7 +29,7 @@ import {
 import * as React from 'react';
 import { ActionCell, Avatar, ContentCell, TableRow } from '~design-system';
 import DateFromNow from '~shared/components/intl/DateFromNow';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 import { useUserGroupsCountQuery } from '~sq-server-commons/queries/group-memberships';
 import { useUserTokensQuery } from '~sq-server-commons/queries/users';
 import { IdentityProvider, Provider } from '~sq-server-commons/types/types';
@@ -48,6 +49,8 @@ export interface UserListItemProps {
 }
 
 export default function UserListItem(props: Readonly<UserListItemProps>) {
+  const { formatMessage } = useIntl();
+
   const { identityProvider, user, manageProvider } = props;
   const {
     id,
@@ -104,8 +107,8 @@ export default function UserListItem(props: Readonly<UserListItemProps>) {
             size={ButtonSize.Medium}
             tooltipContent={
               manageProvider === undefined
-                ? translate('users.update_groups')
-                : translate('users.view_groups')
+                ? formatMessage({ id: 'users.update_groups' })
+                : formatMessage({ id: 'users.view_groups' })
             }
             variety={ButtonVariety.DefaultGhost}
           />

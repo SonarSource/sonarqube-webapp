@@ -21,10 +21,10 @@
 import { ButtonIcon, ButtonVariety, IconDelete } from '@sonarsource/echoes-react';
 import ConfirmButton from '~sq-server-commons/components/controls/ConfirmButton';
 import withAppStateContext from '~sq-server-commons/context/app-state/withAppStateContext';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { AppState } from '~sq-server-commons/types/appstate';
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 
 export interface Props {
   appState: AppState;
@@ -33,6 +33,8 @@ export interface Props {
 }
 
 function StatPendingCount({ appState, onCancelAllPending, pendingCount }: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   if (pendingCount === undefined) {
     return null;
   }
@@ -43,17 +45,17 @@ function StatPendingCount({ appState, onCancelAllPending, pendingCount }: Readon
       <FormattedMessage id="background_tasks.pending" />
       {appState.canAdmin && pendingCount > 0 && (
         <ConfirmButton
-          cancelButtonText={translate('close')}
-          confirmButtonText={translate('background_tasks.cancel_all_tasks.submit')}
+          cancelButtonText={formatMessage({ id: 'close' })}
+          confirmButtonText={formatMessage({ id: 'background_tasks.cancel_all_tasks.submit' })}
           isDestructive
-          modalBody={translate('background_tasks.cancel_all_tasks.text')}
-          modalHeader={translate('background_tasks.cancel_all_tasks')}
+          modalBody={formatMessage({ id: 'background_tasks.cancel_all_tasks.text' })}
+          modalHeader={formatMessage({ id: 'background_tasks.cancel_all_tasks' })}
           onConfirm={onCancelAllPending}
         >
           {({ onClick }) => (
             <ButtonIcon
               Icon={IconDelete}
-              ariaLabel={translate('background_tasks.cancel_all_tasks')}
+              ariaLabel={formatMessage({ id: 'background_tasks.cancel_all_tasks' })}
               className="sw:ml-1"
               onClick={onClick}
               variety={ButtonVariety.DangerGhost}

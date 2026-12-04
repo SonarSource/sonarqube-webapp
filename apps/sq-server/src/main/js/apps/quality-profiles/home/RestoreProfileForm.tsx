@@ -22,7 +22,7 @@ import { Form, ModalForm, toast } from '@sonarsource/echoes-react';
 import { useIntl } from 'react-intl';
 import { FileInput, FormField } from '~design-system';
 import MandatoryFieldsExplanation from '~sq-server-commons/components/ui/MandatoryFieldsExplanation';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { useRestoreProfileMutation } from '~sq-server-commons/queries/quality-profiles';
 
 interface Props {
@@ -31,6 +31,7 @@ interface Props {
 
 export function RestoreProfileForm({ children }: Readonly<Props>) {
   const intl = useIntl();
+  const { formatMessage } = intl;
   const { mutate: restoreProfile, isPending } = useRestoreProfileMutation();
 
   function handleFormSubmit(event: React.SyntheticEvent<HTMLFormElement>) {
@@ -49,7 +50,7 @@ export function RestoreProfileForm({ children }: Readonly<Props>) {
   function renderAlert(profile: { name: string }, ruleFailures: number, ruleSuccesses: number) {
     if (ruleFailures > 0) {
       toast.error({
-        description: intl.formatMessage(
+        description: formatMessage(
           { id: `quality_profiles.restore_profile.warning` },
           {
             profileName: profile.name,
@@ -61,7 +62,7 @@ export function RestoreProfileForm({ children }: Readonly<Props>) {
       });
     } else {
       toast.success({
-        description: intl.formatMessage(
+        description: formatMessage(
           { id: `quality_profiles.restore_profile.success` },
           {
             profileName: profile.name,
@@ -78,13 +79,13 @@ export function RestoreProfileForm({ children }: Readonly<Props>) {
       content={
         <Form.Section>
           <MandatoryFieldsExplanation className="modal-field" />
-          <FormField htmlFor="restore-profile-backup" label={intl.formatMessage({ id: 'backup' })}>
+          <FormField htmlFor="restore-profile-backup" label={formatMessage({ id: 'backup' })}>
             <FileInput
-              chooseLabel={intl.formatMessage({ id: 'choose_file' })}
-              clearLabel={intl.formatMessage({ id: 'clear_file' })}
+              chooseLabel={formatMessage({ id: 'choose_file' })}
+              clearLabel={formatMessage({ id: 'clear_file' })}
               id="restore-profile-backup"
               name="backup"
-              noFileLabel={intl.formatMessage({ id: 'no_file_selected' })}
+              noFileLabel={formatMessage({ id: 'no_file_selected' })}
               required
             />
           </FormField>
@@ -92,9 +93,9 @@ export function RestoreProfileForm({ children }: Readonly<Props>) {
       }
       isSubmitDisabled={isPending}
       onSubmit={handleFormSubmit}
-      secondaryButtonLabel={translate('cancel')}
-      submitButtonLabel={translate('restore')}
-      title={intl.formatMessage({ id: 'quality_profiles.restore_profile' })}
+      secondaryButtonLabel={formatMessage({ id: 'cancel' })}
+      submitButtonLabel={formatMessage({ id: 'restore' })}
+      title={formatMessage({ id: 'quality_profiles.restore_profile' })}
     >
       {children}
     </ModalForm>

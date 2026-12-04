@@ -18,12 +18,12 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { FormattedMessage } from 'react-intl';
 import * as React from 'react';
 import Facet, { BasicProps } from '~sq-server-commons/components/facets/Facet';
 import IssueTypeIcon from '~sq-server-commons/components/icon-mappers/IssueTypeIcon';
 import { RULE_TYPES } from '~sq-server-commons/helpers/constants';
-import { translate } from '~sq-server-commons/helpers/l10n';
 
 export default class TypeFacet extends React.PureComponent<BasicProps> {
   renderName = (type: string) => (
@@ -33,7 +33,8 @@ export default class TypeFacet extends React.PureComponent<BasicProps> {
     </>
   );
 
-  renderTextName = (type: string) => translate('issue.type', type);
+  renderTextName = (type: string) =>
+    getIntl().formatMessage({ id: ['issue.type', type].join('.') });
 
   render() {
     return (

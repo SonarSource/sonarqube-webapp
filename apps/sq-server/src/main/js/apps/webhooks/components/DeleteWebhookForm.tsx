@@ -21,10 +21,10 @@
 import { Button, ButtonVariety } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { Modal } from '~design-system';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 import { WebhookResponse } from '~sq-server-commons/types/webhook';
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 
 interface Props {
   onClose: () => void;
@@ -35,7 +35,9 @@ interface Props {
 const FORM_ID = 'delete-webhook-modal';
 
 export default function DeleteWebhookForm({ onClose, onSubmit, webhook }: Props) {
-  const header = translate('webhooks.delete');
+  const { formatMessage } = useIntl();
+
+  const header = formatMessage({ id: 'webhooks.delete' });
 
   const onFormSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -59,7 +61,7 @@ export default function DeleteWebhookForm({ onClose, onSubmit, webhook }: Props)
           <FormattedMessage id="delete" />
         </Button>
       }
-      secondaryButtonLabel={translate('cancel')}
+      secondaryButtonLabel={formatMessage({ id: 'cancel' })}
     />
   );
 }

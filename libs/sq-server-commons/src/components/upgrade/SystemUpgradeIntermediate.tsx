@@ -18,12 +18,13 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '../../helpers/l10nBundle';
 import { FormattedMessage } from 'react-intl';
 import { Divider, Text } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import DateFormatter from '~shared/components/intl/DateFormatter';
 import { Accordion, Link } from '../../design-system';
-import { translate } from '../../helpers/l10n';
+
 import { ProductName, SystemUpgrade } from '../../types/system';
 
 interface Props {
@@ -57,8 +58,8 @@ export default class SystemUpgradeIntermediate extends React.PureComponent<Props
         <Accordion
           header={
             showMore
-              ? translate('system.hide_intermediate_versions')
-              : translate('system.show_intermediate_versions')
+              ? getIntl().formatMessage({ id: 'system.hide_intermediate_versions' })
+              : getIntl().formatMessage({ id: 'system.show_intermediate_versions' })
           }
           onClick={this.toggleIntermediatVersions}
           open={showMore}

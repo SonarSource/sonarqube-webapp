@@ -18,9 +18,10 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import { Text } from '@sonarsource/echoes-react';
 import { NumberedList, NumberedListItem } from '../../../../design-system';
-import { translate, translateWithParameters } from '../../../../helpers/l10n';
+import { translateWithParameters } from '../../../../helpers/l10n';
 import SentenceWithHighlights from '../../components/SentenceWithHighlights';
 import { BuildTools } from '../../types';
 import JavaToolInstallation from '../JavaToolInstallation';
@@ -34,6 +35,8 @@ export interface JavaGradleProps {
 }
 
 export default function JavaGradle(props: JavaGradleProps) {
+  const { formatMessage } = useIntl();
+
   const { projectKey, projectName } = props;
 
   return (
@@ -58,7 +61,7 @@ export default function JavaGradle(props: JavaGradleProps) {
         <NumberedListItem>
           {translateWithParameters(
             'onboarding.tutorial.with.azure_pipelines.BranchAnalysis.java',
-            translate('onboarding.build', BuildTools.Gradle),
+            formatMessage({ id: ['onboarding.build', BuildTools.Gradle].join('.') }),
           )}
           <Text as="ul" className="sw:max-w-full sw:ml-6 sw:mb-4">
             <li>

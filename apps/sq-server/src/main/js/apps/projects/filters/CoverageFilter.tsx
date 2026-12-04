@@ -18,10 +18,11 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { CoverageIndicator } from '~design-system';
 import { MetricKey } from '~shared/types/metrics';
 import { RawQuery } from '~shared/types/router';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 import {
   getCoverageRatingAverageValue,
   getCoverageRatingLabel,
@@ -29,7 +30,7 @@ import {
 import { Facet } from '../types';
 import RangeFacetBase from './RangeFacetBase';
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 
 export interface Props {
   facet?: Facet;
@@ -42,13 +43,15 @@ export interface Props {
 const NO_DATA_OPTION = 6;
 
 export default function CoverageFilter(props: Props) {
+  const { formatMessage } = useIntl();
+
   const { facet, maxFacetValue, property = MetricKey.coverage, value } = props;
 
   return (
     <RangeFacetBase
       facet={facet}
       getFacetValueForOption={getFacetValueForOption}
-      header={translate('metric_domain.Coverage')}
+      header={formatMessage({ id: 'metric_domain.Coverage' })}
       highlightUnder={1}
       highlightUnderMax={5}
       maxFacetValue={maxFacetValue}
@@ -69,10 +72,12 @@ function getFacetValueForOption(facet: Facet, option: number): number {
 
 function renderAccessibleLabel(option: number) {
   return option < NO_DATA_OPTION
-    ? translate('projects.facets.coverage.label', option.toString())
+    ? getIntl().formatMessage({
+        id: ['projects.facets.coverage.label', option.toString()].join('.'),
+      })
     : translateWithParameters(
         'projects.facets.label_no_data_x',
-        translate('metric_domain.Coverage'),
+        getIntl().formatMessage({ id: 'metric_domain.Coverage' }),
       );
 }
 

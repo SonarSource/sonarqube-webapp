@@ -18,7 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { SubnavigationItem, SubnavigationSubheading } from '~design-system';
 import { DeprecatedBadge } from '~shared/components/badges/DeprecatedBadge';
 import { MeasureEnhanced } from '~shared/types/measures';
@@ -28,7 +28,6 @@ import {
   getLocalizedMetricDomain,
   getLocalizedMetricName,
   hasMessage,
-  translate,
 } from '~sq-server-commons/helpers/l10n';
 import { useStandardExperienceModeQuery } from '~sq-server-commons/queries/mode';
 import { useBubbleChartMetrics } from '../hooks';
@@ -52,10 +51,12 @@ interface Props {
 }
 
 export default function DomainSubnavigation(props: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const { componentKey, domain, onChange, open, selected, showFullMeasures, measures } = props;
   const { data: isStandardMode = false } = useStandardExperienceModeQuery();
   const helperMessageKey = `component_measures.domain_subnavigation.${domain.name}.help`;
-  const helper = hasMessage(helperMessageKey) ? translate(helperMessageKey) : undefined;
+  const helper = hasMessage(helperMessageKey) ? formatMessage({ id: helperMessageKey }) : undefined;
   const items = addMeasureCategories(domain.name, domain.measures);
   const bubbles = useBubbleChartMetrics(measures);
   const hasCategories = items.some((item) => typeof item === 'string');

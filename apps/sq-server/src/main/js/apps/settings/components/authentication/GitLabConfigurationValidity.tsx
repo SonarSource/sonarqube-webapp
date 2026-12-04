@@ -18,7 +18,8 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { translate } from '~sq-server-commons/helpers/l10n';
+import { useIntl } from 'react-intl';
+
 import { GitlabConfiguration } from '~sq-server-commons/types/provisioning';
 import TestConfiguration from './TestConfiguration';
 
@@ -31,10 +32,12 @@ interface Props {
 }
 
 export default function GitLabConfigurationValidity(props: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const { configuration, loading } = props;
   const message =
     configuration?.errorMessage ??
-    translate(`${intlPrefix}.valid.${configuration?.provisioningType}`);
+    formatMessage({ id: `${intlPrefix}.valid.${configuration?.provisioningType}` });
   const variant = configuration?.errorMessage ? 'danger' : 'success';
 
   return (

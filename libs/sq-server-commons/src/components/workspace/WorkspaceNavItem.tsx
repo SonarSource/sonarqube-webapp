@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '../../helpers/l10nBundle';
 import styled from '@emotion/styled';
 import {
   ButtonIcon,
@@ -30,7 +31,6 @@ import {
 } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { getCurrentRootTheme } from '~shared/helpers/css';
-import { translate } from '../../helpers/l10n';
 
 export interface Props {
   children: React.ReactNode;
@@ -59,7 +59,7 @@ export default class WorkspaceNavItem extends React.PureComponent<Props> {
           </StyledWorkSpaceNavItemButton>
           <ButtonIcon
             Icon={IconX}
-            ariaLabel={translate('workspace.close')}
+            ariaLabel={getIntl().formatMessage({ id: 'workspace.close' })}
             className="js-close sw:absolute sw:top-0 sw:right-0 sw:mx-25"
             onClick={this.props.onClose}
             size={ButtonSize.Medium}

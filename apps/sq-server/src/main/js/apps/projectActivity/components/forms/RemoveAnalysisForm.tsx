@@ -20,11 +20,11 @@
 
 import { Button, ButtonVariety } from '@sonarsource/echoes-react';
 import { Modal } from '~design-system';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { useDeleteAnalysisMutation } from '~sq-server-commons/queries/project-analyses';
 import { ParsedAnalysis } from '~sq-server-commons/types/project-activity';
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 
 interface Props {
   analysis: ParsedAnalysis;
@@ -32,6 +32,8 @@ interface Props {
 }
 
 export default function RemoveAnalysisForm({ analysis, onClose }: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const { mutate: deleteAnalysis } = useDeleteAnalysisMutation(onClose);
 
   return (
@@ -41,7 +43,7 @@ export default function RemoveAnalysisForm({ analysis, onClose }: Readonly<Props
           <FormattedMessage id="project_activity.delete_analysis.question" />
         </p>
       }
-      headerTitle={translate('project_activity.delete_analysis')}
+      headerTitle={formatMessage({ id: 'project_activity.delete_analysis' })}
       onClose={onClose}
       primaryButton={
         <Button
@@ -54,7 +56,7 @@ export default function RemoveAnalysisForm({ analysis, onClose }: Readonly<Props
           <FormattedMessage id="delete" />
         </Button>
       }
-      secondaryButtonLabel={translate('cancel')}
+      secondaryButtonLabel={formatMessage({ id: 'cancel' })}
     />
   );
 }

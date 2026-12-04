@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { Select } from '@sonarsource/echoes-react';
 import { groupBy, sortBy } from 'lodash';
 import * as React from 'react';
@@ -26,7 +27,7 @@ import { isDefined } from '~shared/helpers/types';
 import { Metric } from '~shared/types/measures';
 import { MetricKey } from '~shared/types/metrics';
 import withMetricsContext from '~sq-server-commons/context/metrics/withMetricsContext';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import {
   getLocalizedMetricNameNoDiffMetric,
   STANDARD_CONDITIONS_MAP,
@@ -48,6 +49,7 @@ export function MetricSelect({
   similarMetricFromAnotherMode,
 }: Readonly<Props>) {
   const intl = useIntl();
+  const { formatMessage } = intl;
 
   const handleChange = (key: string | null) => {
     if (isDefined(key)) {
@@ -65,19 +67,19 @@ export function MetricSelect({
 
   return (
     <Select
-      ariaLabel={intl.formatMessage({ id: 'quality_gates.conditions.fails_when' })}
+      ariaLabel={formatMessage({ id: 'quality_gates.conditions.fails_when' })}
       data={options}
       isNotClearable
       isSearchable
       messageInvalid={
         Boolean(similarMetricFromAnotherMode) &&
-        intl.formatMessage(
+        formatMessage(
           { id: 'quality_gates.add_condition.metric_from_other_mode' },
           {
             isStandardMode: Boolean(
               STANDARD_CONDITIONS_MAP[similarMetricFromAnotherMode as MetricKey],
             ),
-            metric: intl.formatMessage({ id: `metric.${similarMetricFromAnotherMode}.name` }),
+            metric: formatMessage({ id: `metric.${similarMetricFromAnotherMode}.name` }),
           },
         )
       }
@@ -103,7 +105,7 @@ function groupByDomain(metricsArray: Metric[], metrics: Record<string, Metric>) 
         (m) => m.label,
       );
 
-      return { group: translate('metric_domain', group), items };
+      return { group: getIntl().formatMessage({ id: ['metric_domain', group].join('.') }), items };
     }),
     (g) => g.group,
   );

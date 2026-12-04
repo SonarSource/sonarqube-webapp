@@ -24,7 +24,7 @@ import { FormattedMessage, useIntl } from 'react-intl';
 import { DateRangePicker } from '~design-system';
 import { AdminPageTemplate } from '~sq-server-commons/components/ui/AdminPageTemplate';
 import { now } from '~sq-server-commons/helpers/dates';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { queryToSearchString } from '~shared/helpers/query';
 import { HousekeepingPolicy, RangeOption } from '~sq-server-commons/types/audit-logs';
 import '../style.css';
@@ -82,7 +82,9 @@ export default function AuditAppRenderer(props: Readonly<AuditAppRendererProps>)
             <FormattedMessage
               id="audit_logs.page.description.2"
               values={{
-                housekeeping: translate('audit_logs.housekeeping_policy', housekeepingPolicy),
+                housekeeping: formatMessage({
+                  id: ['audit_logs.housekeeping_policy', housekeepingPolicy].join('.'),
+                }),
                 link: (
                   <Link
                     to={{

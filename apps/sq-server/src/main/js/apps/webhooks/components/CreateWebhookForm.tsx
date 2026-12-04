@@ -18,10 +18,11 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import { isWebUri } from 'valid-url';
 import InputValidationField from '~sq-server-commons/components/controls/InputValidationField';
 import ValidationModal from '~sq-server-commons/components/controls/ValidationModal';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { WebhookBasePayload, WebhookResponse } from '~sq-server-commons/types/webhook';
 import UpdateWebhookSecretField from './UpdateWebhookSecretField';
 
@@ -32,25 +33,31 @@ interface Props {
 }
 
 export default function CreateWebhookForm({ webhook, onClose, onDone }: Props) {
+  const { formatMessage } = useIntl();
+
   const isUpdate = !!webhook;
-  const modalHeader = isUpdate ? translate('webhooks.update') : translate('webhooks.create');
-  const confirmButtonText = isUpdate ? translate('update_verb') : translate('create');
+  const modalHeader = isUpdate
+    ? formatMessage({ id: 'webhooks.update' })
+    : formatMessage({ id: 'webhooks.create' });
+  const confirmButtonText = isUpdate
+    ? formatMessage({ id: 'update_verb' })
+    : formatMessage({ id: 'create' });
 
   function handleValidate(data: WebhookBasePayload) {
     const { name, secret, url } = data;
     const errors: { name?: string; secret?: string; url?: string } = {};
     if (!name.trim()) {
-      errors.name = translate('webhooks.name.required');
+      errors.name = formatMessage({ id: 'webhooks.name.required' });
     }
     if (!url.trim()) {
-      errors.url = translate('webhooks.url.required');
+      errors.url = formatMessage({ id: 'webhooks.url.required' });
     } else if (!url.startsWith('http://') && !url.startsWith('https://')) {
-      errors.url = translate('webhooks.url.bad_protocol');
+      errors.url = formatMessage({ id: 'webhooks.url.bad_protocol' });
     } else if (!isWebUri(url)) {
-      errors.url = translate('webhooks.url.bad_format');
+      errors.url = formatMessage({ id: 'webhooks.url.bad_format' });
     }
     if (secret && (secret.length > 200 || secret.length < 16)) {
-      errors.secret = translate('webhooks.secret.bad_format');
+      errors.secret = formatMessage({ id: 'webhooks.secret.bad_format' });
     }
     return errors;
   }
@@ -76,7 +83,7 @@ export default function CreateWebhookForm({ webhook, onClose, onDone }: Props) {
             disabled={isSubmitting}
             error={errors.name}
             id="webhook-name"
-            label={translate('webhooks.name')}
+            label={formatMessage({ id: 'webhooks.name' })}
             name="name"
             onBlur={handleBlur}
             onChange={handleChange}
@@ -86,12 +93,12 @@ export default function CreateWebhookForm({ webhook, onClose, onDone }: Props) {
             value={values.name}
           />
           <InputValidationField
-            description={translate('webhooks.url.description')}
+            description={formatMessage({ id: 'webhooks.url.description' })}
             dirty={dirty}
             disabled={isSubmitting}
             error={errors.url}
             id="webhook-url"
-            label={translate('webhooks.url')}
+            label={formatMessage({ id: 'webhooks.url' })}
             name="url"
             onBlur={handleBlur}
             onChange={handleChange}
@@ -101,15 +108,15 @@ export default function CreateWebhookForm({ webhook, onClose, onDone }: Props) {
             value={values.url}
           />
           <UpdateWebhookSecretField
-            description={`${translate('webhooks.secret.description')}${
-              isUpdate ? ` ${translate('webhooks.secret.description.update')}` : ''
+            description={`${formatMessage({ id: 'webhooks.secret.description' })}${
+              isUpdate ? ` ${formatMessage({ id: 'webhooks.secret.description.update' })}` : ''
             }`}
             dirty={dirty}
             disabled={isSubmitting}
             error={errors.secret}
             id="webhook-secret"
             isUpdateForm={isUpdate}
-            label={translate('webhooks.secret')}
+            label={formatMessage({ id: 'webhooks.secret' })}
             name="secret"
             onBlur={handleBlur}
             onChange={handleChange}

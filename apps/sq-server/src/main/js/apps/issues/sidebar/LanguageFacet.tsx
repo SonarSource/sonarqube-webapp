@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { omit, uniqBy } from 'lodash';
 import * as React from 'react';
 import { highlightTerm } from '~shared/helpers/search';
@@ -26,7 +27,7 @@ import { ListStyleFacet } from '~sq-server-commons/components/controls/ListStyle
 import withLanguages, {
   WithLanguagesProps,
 } from '~sq-server-commons/context/languages/withLanguages';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { Facet, IssuesQuery, ReferencedLanguage } from '~sq-server-commons/types/issues';
 
 interface Props extends WithLanguagesProps {
@@ -93,7 +94,7 @@ class LanguageFacetClass extends React.PureComponent<Props> {
       <ListStyleFacet<Language>
         disabled={this.props.disabled}
         disabledHelper={this.props.disabledHelper}
-        facetHeader={translate('issues.facet.languages')}
+        facetHeader={getIntl().formatMessage({ id: 'issues.facet.languages' })}
         fetching={this.props.fetching ?? false}
         getFacetItemText={this.getLanguageName}
         getSearchResultKey={(language) => language.key}
@@ -109,8 +110,8 @@ class LanguageFacetClass extends React.PureComponent<Props> {
         query={this.props.query ? omit(this.props.query, 'languages') : undefined}
         renderFacetItem={this.getLanguageName}
         renderSearchResult={this.renderSearchResult}
-        searchInputAriaLabel={translate('search.search_for_languages')}
-        searchPlaceholder={translate('search.search_for_languages')}
+        searchInputAriaLabel={getIntl().formatMessage({ id: 'search.search_for_languages' })}
+        searchPlaceholder={getIntl().formatMessage({ id: 'search.search_for_languages' })}
         stats={this.props.stats}
         values={this.props.selectedLanguages}
       />

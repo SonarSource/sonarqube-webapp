@@ -20,10 +20,10 @@
 
 import { Heading, Select, Text } from '@sonarsource/echoes-react';
 import { Metric } from '~shared/types/measures';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { getOperatorLabel, getPossibleOperators } from '~sq-server-commons/helpers/quality-gates';
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 
 interface Props {
   isDisabled?: boolean;
@@ -33,6 +33,8 @@ interface Props {
 }
 
 export default function ConditionOperator(props: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const operators = getPossibleOperators(props.metric);
 
   if (!Array.isArray(operators)) {
@@ -58,7 +60,7 @@ export default function ConditionOperator(props: Readonly<Props>) {
       id="condition-operator"
       isDisabled={props.isDisabled}
       isNotClearable
-      label={translate('quality_gates.conditions.operator')}
+      label={formatMessage({ id: 'quality_gates.conditions.operator' })}
       onChange={props.onOperatorChange}
       value={operatorOptions.find((o) => o.value === props.op)?.value}
       width="small"

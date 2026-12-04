@@ -32,7 +32,7 @@ import { IssueSeverity } from '~shared/types/issues';
 import { setIssueSeverity } from '../../../api/issues';
 import { useComponent } from '../../../context/componentContext/withComponentContext';
 import { addGlobalSuccessMessage, BasicSeparator } from '../../../design-system';
-import { translate, translateWithParameters } from '../../../helpers/l10n';
+import { translateWithParameters } from '../../../helpers/l10n';
 import { getIssuesUrl } from '../../../helpers/urls';
 import { getComponentIssuesUrl } from '~shared/helpers/urls';
 import { BranchLike } from '../../../types/branch-like';
@@ -80,6 +80,7 @@ export default function IssueView(props: Readonly<Props>) {
     togglePopup,
   } = props;
   const intl = useIntl();
+  const { formatMessage } = intl;
   const nodeRef = useRef<HTMLLIElement>(null);
   const { component } = useComponent();
   const location = useLocation();
@@ -133,21 +134,27 @@ export default function IssueView(props: Readonly<Props>) {
                       : getIssuesUrl(linkQuery)
                   }
                 >
-                  {intl.formatMessage(
+                  {formatMessage(
                     {
                       id: `issue.severity.updated_notification.link.${!quality ? 'standard' : 'mqr'}`,
                     },
                     {
-                      type: translate('issue.type', issue.type).toLowerCase(),
+                      type: formatMessage({
+                        id: ['issue.type', issue.type].join('.'),
+                      }).toLowerCase(),
                     },
                   )}
                 </Link>
               ),
               quality: quality
-                ? intl.formatMessage({ id: SOFTWARE_QUALITY_LABELS[quality] })
+                ? formatMessage({ id: SOFTWARE_QUALITY_LABELS[quality] })
                 : undefined,
-              before: translate(quality ? 'severity_impact' : 'severity', severityBefore ?? ''),
-              after: translate(quality ? 'severity_impact' : 'severity', severity),
+              before: formatMessage({
+                id: [quality ? 'severity_impact' : 'severity', severityBefore ?? ''].join('.'),
+              }),
+              after: formatMessage({
+                id: [quality ? 'severity_impact' : 'severity', severity].join('.'),
+              }),
             }}
           />,
         );
@@ -183,7 +190,7 @@ export default function IssueView(props: Readonly<Props>) {
               ariaLabel={translateWithParameters('issues.action_select.label', issue.message)}
               checked={checked ?? false}
               onCheck={handleCheck}
-              title={translate('issues.action_select')}
+              title={formatMessage({ id: 'issues.action_select' })}
             />
           </span>
         )}

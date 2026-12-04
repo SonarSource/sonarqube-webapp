@@ -18,9 +18,10 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import { sortBy } from 'lodash';
 import { Card, Table, TableRow } from '~design-system';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import {
   PendingPlugin,
   Plugin,
@@ -56,6 +57,8 @@ function getPluginStatus(plugin: Plugin, pending: PluginsListProps['pending']): 
 }
 
 export default function PluginsList(props: Readonly<PluginsListProps>) {
+  const { formatMessage } = useIntl();
+
   const { pending, plugins, readOnly } = props;
   const installedPlugins = plugins.filter(isInstalledPlugin);
 
@@ -64,7 +67,7 @@ export default function PluginsList(props: Readonly<PluginsListProps>) {
   return (
     <Card id="marketplace-plugins">
       <Table
-        aria-label={translate('marketplace.page.plugins')}
+        aria-label={formatMessage({ id: 'marketplace.page.plugins' })}
         columnCount={columns.length}
         columnWidths={columns}
       >

@@ -33,11 +33,11 @@ import { SanitizeLevel } from '~shared/helpers/sanitize';
 import { RuleDetails } from '~shared/types/rules';
 import RuleTabViewer from '~sq-server-commons/components/rules/RuleTabViewer';
 import { highlightHtmlCode } from '~sq-server-commons/helpers/highlightHtmlCode';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 import { useUpdateRuleMutation } from '~sq-server-commons/queries/rules';
 import RemoveExtendedDescriptionModal from './RemoveExtendedDescriptionModal';
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { HtmlFormatter } from '~shared/components/typography/HtmlFormatter';
 
 interface Props {
@@ -46,6 +46,8 @@ interface Props {
 }
 
 export default function RuleDetailsDescription(props: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const { ruleDetails, canWrite } = props;
   const [description, setDescription] = React.useState('');
   const [descriptionForm, setDescriptionForm] = React.useState(false);
@@ -90,7 +92,7 @@ export default function RuleDetailsDescription(props: Readonly<Props>) {
 
   const renderForm = () => (
     <Form
-      aria-label={translate('coding_rules.detail.extend_description.form')}
+      aria-label={formatMessage({ id: 'coding_rules.detail.extend_description.form' })}
       className="sw:my-6"
       onSubmit={(event: React.SyntheticEvent<HTMLFormElement>) => {
         event.preventDefault();
@@ -98,7 +100,7 @@ export default function RuleDetailsDescription(props: Readonly<Props>) {
       }}
     >
       <TextArea
-        aria-label={translate('coding_rules.extend_description')}
+        aria-label={formatMessage({ id: 'coding_rules.extend_description' })}
         className="sw:mb-2 sw:resize-y"
         id="coding-rules-detail-extend-description-text"
         onChange={({ currentTarget: { value } }: React.SyntheticEvent<HTMLTextAreaElement>) => {

@@ -34,7 +34,7 @@ import * as React from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
 import { FileInput, FormField } from '~design-system';
 import { Location } from '~shared/types/router';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { parseAsOptionalString } from '~sq-server-commons/helpers/query';
 import {
   useCopyProfileMutation,
@@ -57,6 +57,7 @@ export function CreateProfileForm(props: Readonly<Props>) {
   const { children, languages, profiles, onCreate } = props;
 
   const intl = useIntl();
+  const { formatMessage } = intl;
 
   type ActionOptions = ProfileActionModals.Copy | ProfileActionModals.Extend | 'blank';
 
@@ -161,7 +162,7 @@ export function CreateProfileForm(props: Readonly<Props>) {
   const canSubmit =
     (action === 'blank' && isValidName && isValidLanguage) ||
     (action !== 'blank' && isValidLanguage && isValidName && isValidProfile);
-  const header = intl.formatMessage({ id: 'quality_profiles.new_profile' });
+  const header = formatMessage({ id: 'quality_profiles.new_profile' });
 
   const languageQueryFilter = parseAsOptionalString(props.location.query.language);
   const selectedLanguage = language ?? languageQueryFilter;
@@ -173,7 +174,7 @@ export function CreateProfileForm(props: Readonly<Props>) {
   const profileOptions = sortBy(profilesForSelectedLanguage, 'name').map((p) => ({
     ...p,
     label: p.isBuiltIn
-      ? `${p.name} (${intl.formatMessage({ id: 'quality_profiles.built_in' })})`
+      ? `${p.name} (${formatMessage({ id: 'quality_profiles.built_in' })})`
       : p.name,
     value: p.key,
   }));
@@ -201,23 +202,23 @@ export function CreateProfileForm(props: Readonly<Props>) {
               <FormattedMessage id="quality_profiles.chose_creation_type" />
             </Text>
             <SelectionCards
-              ariaLabel={intl.formatMessage({ id: 'quality_profiles.chose_creation_type' })}
+              ariaLabel={formatMessage({ id: 'quality_profiles.chose_creation_type' })}
               onChange={(v) => {
                 setAction(v as ActionOptions);
               }}
               options={[
                 {
                   value: ProfileActionModals.Extend,
-                  label: intl.formatMessage({ id: 'quality_profiles.creation_from_extend' }),
+                  label: formatMessage({ id: 'quality_profiles.creation_from_extend' }),
                   helpText: (
                     <>
                       <p className="sw:mb-2">
-                        {intl.formatMessage({
+                        {formatMessage({
                           id: 'quality_profiles.creation_from_extend_description_1',
                         })}
                       </p>
                       <p>
-                        {intl.formatMessage({
+                        {formatMessage({
                           id: 'quality_profiles.creation_from_extend_description_2',
                         })}
                       </p>
@@ -226,16 +227,16 @@ export function CreateProfileForm(props: Readonly<Props>) {
                 },
                 {
                   value: ProfileActionModals.Copy,
-                  label: intl.formatMessage({ id: 'quality_profiles.creation_from_copy' }),
+                  label: formatMessage({ id: 'quality_profiles.creation_from_copy' }),
                   helpText: (
                     <>
                       <p className="sw:mb-2">
-                        {intl.formatMessage({
+                        {formatMessage({
                           id: 'quality_profiles.creation_from_copy_description_1',
                         })}
                       </p>
                       <p>
-                        {intl.formatMessage({
+                        {formatMessage({
                           id: 'quality_profiles.creation_from_copy_description_2',
                         })}
                       </p>
@@ -244,8 +245,8 @@ export function CreateProfileForm(props: Readonly<Props>) {
                 },
                 {
                   value: 'blank',
-                  label: intl.formatMessage({ id: 'quality_profiles.creation_from_blank' }),
-                  helpText: intl.formatMessage({
+                  label: formatMessage({ id: 'quality_profiles.creation_from_blank' }),
+                  helpText: formatMessage({
                     id: 'quality_profiles.creation_from_blank_description',
                   }),
                 },
@@ -256,11 +257,11 @@ export function CreateProfileForm(props: Readonly<Props>) {
             {!isLoadingInheritance && showBuiltInWarning && (
               <MessageCallout className="sw:block sw:my-4" variety={MessageVariety.Info}>
                 <div className="sw:flex sw:flex-col">
-                  {intl.formatMessage({
+                  {formatMessage({
                     id: 'quality_profiles.no_built_in_updates_warning.new_profile',
                   })}
                   <span className="sw:mt-1">
-                    {intl.formatMessage({
+                    {formatMessage({
                       id: 'quality_profiles.no_built_in_updates_warning.new_profile.2',
                     })}
                   </span>
@@ -273,7 +274,7 @@ export function CreateProfileForm(props: Readonly<Props>) {
               id="create-profile-language-input"
               isRequired
               isSearchable
-              label={intl.formatMessage({ id: 'language' })}
+              label={formatMessage({ id: 'language' })}
               name="language"
               onChange={handleLanguageChange}
               value={selectedLanguage}
@@ -281,7 +282,7 @@ export function CreateProfileForm(props: Readonly<Props>) {
 
             {action !== 'blank' && (
               <Select
-                ariaLabel={intl.formatMessage({
+                ariaLabel={formatMessage({
                   id:
                     action === ProfileActionModals.Copy
                       ? 'quality_profiles.creation.choose_copy_quality_profile'
@@ -292,7 +293,7 @@ export function CreateProfileForm(props: Readonly<Props>) {
                 id="create-profile-parent-input"
                 isRequired
                 isSearchable
-                label={intl.formatMessage({ id: 'quality_profiles.parent' })}
+                label={formatMessage({ id: 'quality_profiles.parent' })}
                 name="parentKey"
                 onChange={handleQualityProfileChange}
                 value={profile?.key}
@@ -302,7 +303,7 @@ export function CreateProfileForm(props: Readonly<Props>) {
               autoFocus
               id="create-profile-name"
               isRequired
-              label={intl.formatMessage({ id: 'name' })}
+              label={formatMessage({ id: 'name' })}
               maxLength={50}
               name="name"
               onChange={handleNameChange}
@@ -320,14 +321,14 @@ export function CreateProfileForm(props: Readonly<Props>) {
                   label={importer.name}
                 >
                   <FileInput
-                    chooseLabel={intl.formatMessage({ id: 'choose_file' })}
-                    clearLabel={intl.formatMessage({ id: 'clear_file' })}
+                    chooseLabel={formatMessage({ id: 'choose_file' })}
+                    clearLabel={formatMessage({ id: 'clear_file' })}
                     id={`create-profile-form-backup-${importer.key}`}
                     name={`backup_${importer.key}`}
-                    noFileLabel={intl.formatMessage({ id: 'no_file_selected' })}
+                    noFileLabel={formatMessage({ id: 'no_file_selected' })}
                   />
                   <Text isSubtle>
-                    {intl.formatMessage({ id: 'quality_profiles.optional_configuration_file' })}
+                    {formatMessage({ id: 'quality_profiles.optional_configuration_file' })}
                   </Text>
                 </FormField>
               ))}
@@ -337,8 +338,8 @@ export function CreateProfileForm(props: Readonly<Props>) {
       }
       isSubmitDisabled={!canSubmit || submitting || isLoading}
       onSubmit={handleFormSubmit}
-      secondaryButtonLabel={intl.formatMessage({ id: 'cancel' })}
-      submitButtonLabel={translate('create')}
+      secondaryButtonLabel={formatMessage({ id: 'cancel' })}
+      submitButtonLabel={formatMessage({ id: 'create' })}
       title={header}
     >
       {children}

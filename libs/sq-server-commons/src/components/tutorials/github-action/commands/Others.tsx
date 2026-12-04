@@ -18,10 +18,10 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import * as React from 'react';
 import { NumberedListItem } from '../../../../design-system';
-import { translate } from '../../../../helpers/l10n';
+
 import { Component } from '../../../../types/types';
 import CreateYmlFile from '../../components/CreateYmlFile';
 import DefaultProjectKey from '../../components/DefaultProjectKey';
@@ -65,6 +65,8 @@ function otherYamlSteps(buildSteps: string, branchesEnabled: boolean) {
 }
 
 export default function Others(props: OthersProps) {
+  const { formatMessage } = useIntl();
+
   const runsOn = {
     [OSs.Linux]: 'ubuntu-latest',
     [OSs.MacOS]: 'macos-latest',
@@ -83,7 +85,7 @@ export default function Others(props: OthersProps) {
         </span>
         <RenderOptions
           checked={os}
-          label={translate('onboarding.build.other.os')}
+          label={formatMessage({ id: 'onboarding.build.other.os' })}
           onCheck={(value: OSs) => {
             setOs(value);
           }}

@@ -18,12 +18,13 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { Button, ButtonVariety } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { FlagMessage, Modal } from '~design-system';
 import { Project, bulkDeleteProjects } from '~sq-server-commons/api/project-management';
 import { toISO8601WithOffsetString } from '~sq-server-commons/helpers/dates';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 import { FormattedMessage } from 'react-intl';
 
 export interface Props {
@@ -92,7 +93,9 @@ export default class DeleteModal extends React.PureComponent<Props, State> {
   );
 
   render() {
-    const header = translate('qualifiers.delete', this.props.qualifier);
+    const header = getIntl().formatMessage({
+      id: ['qualifiers.delete', this.props.qualifier].join('.'),
+    });
 
     return (
       <Modal
@@ -119,7 +122,7 @@ export default class DeleteModal extends React.PureComponent<Props, State> {
             <FormattedMessage id="delete" />
           </Button>
         }
-        secondaryButtonLabel={translate('cancel')}
+        secondaryButtonLabel={getIntl().formatMessage({ id: 'cancel' })}
       />
     );
   }

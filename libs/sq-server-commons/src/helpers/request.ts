@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from './l10nBundle';
 import { AxiosResponse } from 'axios';
 import { isNil, omitBy } from 'lodash';
 import { getBackendErrorSummary } from '~shared/helpers/backend-errors';
@@ -26,7 +27,7 @@ import { HttpStatus } from '~shared/types/request';
 import { getCookie } from './cookies';
 import { getCachedCSRFToken, setCachedCSRFToken } from './csrf-token';
 import handleRequiredAuthentication from './handleRequiredAuthentication';
-import { translate } from './l10n';
+
 import { stringify } from './stringify-queryparams';
 import { getBaseUrl } from './system';
 
@@ -226,14 +227,14 @@ export function parseText(response: Response): Promise<string> {
  * Parse error response of failed request
  */
 export function parseError(response: Response): Promise<string> {
-  const DEFAULT_MESSAGE = translate('default_error_message');
+  const DEFAULT_MESSAGE = getIntl().formatMessage({ id: 'default_error_message' });
   return parseJSON(response)
     .then(parseErrorResponse)
     .catch(() => DEFAULT_MESSAGE);
 }
 
 export function parseErrorResponse(response?: AxiosResponse | Response): string {
-  const DEFAULT_MESSAGE = translate('default_error_message');
+  const DEFAULT_MESSAGE = getIntl().formatMessage({ id: 'default_error_message' });
   if (!response) {
     return DEFAULT_MESSAGE;
   }

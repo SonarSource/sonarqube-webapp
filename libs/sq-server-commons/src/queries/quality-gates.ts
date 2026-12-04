@@ -42,7 +42,7 @@ import {
   updateCondition,
 } from '../api/quality-gates';
 import { addGlobalSuccessMessage } from '../design-system';
-import { translate } from '../helpers/l10n';
+
 import { getCorrectCaycCondition } from '../helpers/quality-gates';
 import { Condition, QualityGate } from '../types/types';
 import { invalidateProjectsListQuery } from './projects';
@@ -230,6 +230,8 @@ export function useDissociateGateWithProjectMutation() {
 }
 
 export function useFixQualityGateMutation(gateName: string) {
+  const { formatMessage } = useIntl();
+
   const queryClient = useQueryClient();
 
   return useMutation({
@@ -262,12 +264,14 @@ export function useFixQualityGateMutation(gateName: string) {
         queryKey: qualityQuery.detail(gateName),
       });
       queryClient.invalidateQueries({ queryKey: qualityQuery.list() });
-      addGlobalSuccessMessage(translate('quality_gates.conditions_updated'));
+      addGlobalSuccessMessage(formatMessage({ id: 'quality_gates.conditions_updated' }));
     },
   });
 }
 
 export function useCreateConditionMutation(gateName: string) {
+  const { formatMessage } = useIntl();
+
   const queryClient = useQueryClient();
 
   return useMutation({
@@ -287,12 +291,14 @@ export function useCreateConditionMutation(gateName: string) {
         queryKey: qualityQuery.detail(gateName),
       });
       queryClient.invalidateQueries({ queryKey: qualityQuery.list() });
-      addGlobalSuccessMessage(translate('quality_gates.condition_added'));
+      addGlobalSuccessMessage(formatMessage({ id: 'quality_gates.condition_added' }));
     },
   });
 }
 
 export function useUpdateConditionMutation(gateName: string) {
+  const { formatMessage } = useIntl();
+
   const queryClient = useQueryClient();
 
   return useMutation({
@@ -304,7 +310,7 @@ export function useUpdateConditionMutation(gateName: string) {
       queryClient.invalidateQueries({
         queryKey: qualityQuery.detail(gateName),
       });
-      addGlobalSuccessMessage(translate('quality_gates.condition_updated'));
+      addGlobalSuccessMessage(formatMessage({ id: 'quality_gates.condition_updated' }));
     },
   });
 }
@@ -312,6 +318,7 @@ export function useUpdateConditionMutation(gateName: string) {
 export function useUpdateOrDeleteConditionsMutation(gateName: string, isSingleMetric = false) {
   const queryClient = useQueryClient();
   const intl = useIntl();
+  const { formatMessage } = intl;
 
   return useMutation({
     mutationFn: (
@@ -333,7 +340,7 @@ export function useUpdateOrDeleteConditionsMutation(gateName: string, isSingleMe
         queryKey: qualityQuery.detail(gateName),
       });
       addGlobalSuccessMessage(
-        intl.formatMessage(
+        formatMessage(
           {
             id: isSingleMetric
               ? 'quality_gates.condition_updated'
@@ -352,6 +359,8 @@ export function useUpdateOrDeleteConditionsMutation(gateName: string, isSingleMe
 }
 
 export function useDeleteConditionMutation(gateName: string) {
+  const { formatMessage } = useIntl();
+
   const queryClient = useQueryClient();
 
   return useMutation({
@@ -365,7 +374,7 @@ export function useDeleteConditionMutation(gateName: string) {
       queryClient.invalidateQueries({
         queryKey: qualityQuery.detail(gateName),
       });
-      addGlobalSuccessMessage(translate('quality_gates.condition_deleted'));
+      addGlobalSuccessMessage(formatMessage({ id: 'quality_gates.condition_deleted' }));
     },
   });
 }

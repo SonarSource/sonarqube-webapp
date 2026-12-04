@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import {
   ButtonVariety,
   DropdownMenu,
@@ -27,10 +28,12 @@ import {
 } from '@sonarsource/echoes-react';
 import { useCallback, useEffect, useState } from 'react';
 import { CustomEvents } from '../../helpers/constants';
-import { translate } from '../../helpers/l10n';
+
 import { EmbedDocsPopup } from './EmbedDocsPopup';
 
 export default function EmbedDocsPopupHelper() {
+  const { formatMessage } = useIntl();
+
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -66,7 +69,7 @@ export default function EmbedDocsPopupHelper() {
     >
       <Layout.GlobalNavigation.Action
         Icon={IconQuestionMark}
-        ariaLabel={translate('help')}
+        ariaLabel={formatMessage({ id: 'help' })}
         isIconFilled
         variety={ButtonVariety.DefaultGhost}
       />

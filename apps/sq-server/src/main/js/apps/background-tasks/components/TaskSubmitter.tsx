@@ -19,12 +19,11 @@
  */
 
 import { Text } from '@sonarsource/echoes-react';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { ContentCell } from '~design-system';
 import DateFormatter from '~shared/components/intl/DateFormatter';
 import TimeFormatter from '~shared/components/intl/TimeFormatter';
 import { isValidDate, parseDate } from '~sq-server-commons/helpers/dates';
-import { translate } from '~sq-server-commons/helpers/l10n';
 
 interface Props {
   submittedAt: string;
@@ -32,7 +31,9 @@ interface Props {
 }
 
 export default function TaskSubmitter(props: Readonly<Props>) {
-  const { submitter = translate('anonymous'), submittedAt } = props;
+  const { formatMessage } = useIntl();
+
+  const { submitter = formatMessage({ id: 'anonymous' }), submittedAt } = props;
 
   return (
     <ContentCell>

@@ -18,13 +18,14 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { Spinner } from '@sonarsource/echoes-react';
 import { noop } from 'lodash';
 import * as React from 'react';
 import { Modal } from '~design-system';
 import { isDefined } from '~shared/helpers/types';
 import { getTask } from '~sq-server-commons/api/ce';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { Task } from '~sq-server-commons/types/tasks';
 
 interface Props {
@@ -68,13 +69,13 @@ export default class ScannerContext extends React.PureComponent<Props, State> {
             <pre className="it__task-scanner-context">{scannerContext}</pre>
           </Spinner>
         }
-        headerTitle={`${translate('background_tasks.scanner_context')}: ${
+        headerTitle={`${getIntl().formatMessage({ id: 'background_tasks.scanner_context' })}: ${
           task.componentName
-        } [${translate('background_task.type', task.type)}]`}
+        } [${getIntl().formatMessage({ id: ['background_task.type', task.type].join('.') })}]`}
         isLarge
         isScrollable
         onClose={this.props.onClose}
-        secondaryButtonLabel={translate('close')}
+        secondaryButtonLabel={getIntl().formatMessage({ id: 'close' })}
       />
     );
   }

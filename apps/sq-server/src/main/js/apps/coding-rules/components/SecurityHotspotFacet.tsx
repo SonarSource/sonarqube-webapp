@@ -18,16 +18,19 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import Facet, { BasicProps } from '~sq-server-commons/components/facets/Facet';
-import { translate } from '~sq-server-commons/helpers/l10n';
 
 export default function SecurityHotspotsFacet(props: Readonly<BasicProps>) {
-  const renderTextName = () => translate('coding_rules.facet.security_hotspots.show_only');
+  const { formatMessage } = useIntl();
+
+  const renderTextName = () =>
+    formatMessage({ id: 'coding_rules.facet.security_hotspots.show_only' });
 
   return (
     <Facet
       {...props}
-      headerName={translate('coding_rules.filters.security_hotspots')}
+      headerName={formatMessage({ id: 'coding_rules.filters.security_hotspots' })}
       options={['SECURITY_HOTSPOT']}
       property="types"
       renderName={renderTextName}

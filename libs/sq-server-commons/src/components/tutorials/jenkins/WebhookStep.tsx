@@ -20,9 +20,9 @@
 
 /* eslint-disable react-js/no-unused-prop-types */
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { NumberedList, TutorialStep } from '../../../design-system';
-import { translate } from '../../../helpers/l10n';
+
 import {
   AlmKeys,
   AlmSettingsInstance,
@@ -72,10 +72,16 @@ function renderAlmSpecificInstructions(props: WebhookStepProps) {
 }
 
 export default function WebhookStep(props: WebhookStepProps) {
+  const { formatMessage } = useIntl();
+
   const { alm } = props;
 
   return (
-    <TutorialStep title={translate('onboarding.tutorial.with.jenkins.webhook', alm, 'title')}>
+    <TutorialStep
+      title={formatMessage({
+        id: ['onboarding.tutorial.with.jenkins.webhook', alm, 'title'].join('.'),
+      })}
+    >
       <p className="sw:mb-4">
         <FormattedMessage id="onboarding.tutorial.with.jenkins.webhook.intro.sentence" />
       </p>

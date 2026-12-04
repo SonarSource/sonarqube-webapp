@@ -30,7 +30,7 @@ import {
 import { FormattedMessage, useIntl } from 'react-intl';
 import Avatar from '~adapters/components/ui/Avatar';
 import { ContentCell, GenericAvatar } from '~design-system';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { Group, isUser } from '~sq-server-commons/types/quality-gates';
 import { UserBase } from '~sq-server-commons/types/users';
 
@@ -82,11 +82,11 @@ export default function PermissionItem(props: PermissionItemProps) {
               <FormattedMessage id="remove" />
             </Button>
           }
-          secondaryButtonLabel={translate('close')}
+          secondaryButtonLabel={formatMessage({ id: 'close' })}
           title={
             isUser(item)
-              ? translate('quality_gates.permissions.remove.user')
-              : translate('quality_gates.permissions.remove.group')
+              ? formatMessage({ id: 'quality_gates.permissions.remove.user' })
+              : formatMessage({ id: 'quality_gates.permissions.remove.group' })
           }
         >
           <ButtonIcon

@@ -28,7 +28,7 @@ import {
 import * as React from 'react';
 import { useIntl } from 'react-intl';
 import EventInner from '~sq-server-commons/components/activity-graph/EventInner';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import {
   AnalysisEvent,
   ProjectAnalysisEventCategory,
@@ -46,6 +46,7 @@ export interface EventProps {
 function Event(props: Readonly<EventProps>) {
   const { analysisKey, event, canAdmin, isFirst } = props;
   const intl = useIntl();
+  const { formatMessage } = intl;
 
   const [changing, setChanging] = React.useState(false);
   const [deleting, setDeleting] = React.useState(false);
@@ -56,11 +57,11 @@ function Event(props: Readonly<EventProps>) {
   const canDelete = isOther || (isVersion && !isFirst);
   const showActions = canAdmin && (canChange || canDelete);
 
-  const editEventLabel = intl.formatMessage(
+  const editEventLabel = formatMessage(
     { id: 'project_activity.events.tooltip.edit' },
     { event: `${event.category} ${event.name}` },
   );
-  const deleteEventLabel = intl.formatMessage(
+  const deleteEventLabel = formatMessage(
     { id: 'project_activity.events.tooltip.delete' },
     { event: `${event.category} ${event.name}` },
   );
@@ -107,8 +108,8 @@ function Event(props: Readonly<EventProps>) {
           event={event}
           header={
             isVersion
-              ? translate('project_activity.change_version')
-              : translate('project_activity.change_custom_event')
+              ? formatMessage({ id: 'project_activity.change_version' })
+              : formatMessage({ id: 'project_activity.change_custom_event' })
           }
           onClose={() => {
             setChanging(false);
@@ -122,15 +123,15 @@ function Event(props: Readonly<EventProps>) {
           event={event}
           header={
             isVersion
-              ? translate('project_activity.remove_version')
-              : translate('project_activity.remove_custom_event')
+              ? formatMessage({ id: 'project_activity.remove_version' })
+              : formatMessage({ id: 'project_activity.remove_custom_event' })
           }
           onClose={() => {
             setDeleting(false);
           }}
-          removeEventQuestion={translate(
-            `project_activity.${isVersion ? 'remove_version' : 'remove_custom_event'}.question`,
-          )}
+          removeEventQuestion={formatMessage({
+            id: `project_activity.${isVersion ? 'remove_version' : 'remove_custom_event'}.question`,
+          })}
         />
       )}
     </div>

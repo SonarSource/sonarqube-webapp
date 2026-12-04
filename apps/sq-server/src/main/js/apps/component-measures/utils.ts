@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { groupBy, memoize, sortBy, toPairs } from 'lodash';
 import { isBranch, isPullRequest } from '~shared/helpers/branch-like';
 import { ISSUE_SEVERITY_METRICS } from '~shared/helpers/metrics';
@@ -37,7 +38,7 @@ import {
   OLD_TAXONOMY_RATINGS,
   SOFTWARE_QUALITY_RATING_METRICS,
 } from '~sq-server-commons/helpers/constants';
-import { getLocalizedMetricName, translate } from '~sq-server-commons/helpers/l10n';
+import { getLocalizedMetricName } from '~sq-server-commons/helpers/l10n';
 import {
   areCCTMeasuresComputed,
   areLeakCCTMeasuresComputed,
@@ -170,10 +171,10 @@ export function getMetricSubnavigationName(
 ) {
   // MQR mode and old taxonomy metrics, we return "Issues" for them anyway
   if (!isStandardMode && OLD_TAXONOMY_METRICS.includes(metric.key as MetricKey)) {
-    return translate('component_measures.awaiting_analysis.name');
+    return getIntl().formatMessage({ id: 'component_measures.awaiting_analysis.name' });
   }
   if (!isStandardMode && LEAK_OLD_TAXONOMY_METRICS.includes(metric.key as MetricKey)) {
-    return translate('component_measures.leak_awaiting_analysis.name');
+    return getIntl().formatMessage({ id: 'component_measures.leak_awaiting_analysis.name' });
   }
 
   if (
@@ -185,9 +186,9 @@ export function getMetricSubnavigationName(
       ...LEAK_OLD_TAXONOMY_METRICS,
     ].includes(metric.key as MetricKey)
   ) {
-    return translate(
-      `component_measures.metric.${metric.key}.${isDiff ? 'detailed_name' : 'name'}`,
-    );
+    return getIntl().formatMessage({
+      id: `component_measures.metric.${metric.key}.${isDiff ? 'detailed_name' : 'name'}`,
+    });
   }
   return translateFn(metric);
 }

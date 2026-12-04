@@ -22,10 +22,10 @@ import { Button, ButtonVariety, Spinner } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { useState } from 'react';
 import { Modal } from '~design-system';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 import { PermissionTemplate } from '~sq-server-commons/types/types';
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 
 interface Props {
   onClose: () => void;
@@ -34,8 +34,10 @@ interface Props {
 }
 
 export default function DeleteForm({ onClose, onSubmit, permissionTemplate: t }: Props) {
+  const { formatMessage } = useIntl();
+
   const [submitting, setSubmitting] = useState(false);
-  const header = translate('permission_template.delete_confirm_title');
+  const header = formatMessage({ id: 'permission_template.delete_confirm_title' });
 
   const handleClick = React.useCallback(() => {
     setSubmitting(true);
@@ -58,7 +60,7 @@ export default function DeleteForm({ onClose, onSubmit, permissionTemplate: t }:
           </Button>
         </>
       }
-      secondaryButtonLabel={translate('cancel')}
+      secondaryButtonLabel={formatMessage({ id: 'cancel' })}
     />
   );
 }

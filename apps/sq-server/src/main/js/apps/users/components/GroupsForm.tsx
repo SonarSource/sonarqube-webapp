@@ -21,13 +21,13 @@
 import { Text } from '@sonarsource/echoes-react';
 import { find } from 'lodash';
 import * as React from 'react';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { FlagMessage, Modal } from '~design-system';
 import SelectList, {
   SelectListFilter,
   SelectListSearchParams,
 } from '~sq-server-commons/components/controls/SelectList';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import {
   useAddGroupMembershipMutation,
   useRemoveGroupMembershipMutation,
@@ -44,6 +44,8 @@ interface Props {
 }
 
 export default function GroupsForm(props: Props) {
+  const { formatMessage } = useIntl();
+
   const { user } = props;
   const [query, setQuery] = React.useState<string>('');
   const [filter, setFilter] = React.useState<SelectListFilter>(SelectListFilter.Selected);
@@ -111,7 +113,7 @@ export default function GroupsForm(props: Props) {
     );
   };
 
-  const header = translate('users.update_groups');
+  const header = formatMessage({ id: 'users.update_groups' });
 
   return (
     <Modal
@@ -145,7 +147,7 @@ export default function GroupsForm(props: Props) {
       headerTitle={header}
       onClose={props.onClose}
       primaryButton={null}
-      secondaryButtonLabel={translate('done')}
+      secondaryButtonLabel={formatMessage({ id: 'done' })}
     />
   );
 }

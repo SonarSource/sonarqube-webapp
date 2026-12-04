@@ -20,10 +20,10 @@
 
 import { Button, ButtonGroup, ButtonVariety, Text } from '@sonarsource/echoes-react';
 import * as React from 'react';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { Checkbox, Modal } from '~design-system';
 import { save } from '~shared/helpers/storage';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 import { formatMeasure } from '~adapters/helpers/measures';
 import { HotspotStatusOption } from '~sq-server-commons/types/security-hotspots';
 import { SHOW_STATUS_DIALOG_STORAGE_KEY } from '../constants';
@@ -36,6 +36,8 @@ export interface StatusUpdateSuccessModalProps {
 }
 
 export default function StatusUpdateSuccessModal(props: StatusUpdateSuccessModalProps) {
+  const { formatMessage } = useIntl();
+
   const { hotspotsReviewedMeasure, lastStatusChangedTo } = props;
 
   const [isChecked, setIsChecked] = React.useState(false);
@@ -45,10 +47,12 @@ export default function StatusUpdateSuccessModal(props: StatusUpdateSuccessModal
   }
 
   const closingHotspots = lastStatusChangedTo !== HotspotStatusOption.TO_REVIEW;
-  const statusLabel = translate('hotspots.status_option', lastStatusChangedTo);
+  const statusLabel = formatMessage({
+    id: ['hotspots.status_option', lastStatusChangedTo].join('.'),
+  });
   const modalTitle = closingHotspots
-    ? translate('hotspots.congratulations')
-    : translate('hotspots.update.success');
+    ? formatMessage({ id: 'hotspots.congratulations' })
+    : formatMessage({ id: 'hotspots.update.success' });
 
   const handleCheckboxChange = (value: boolean) => {
     setIsChecked(value);

@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import {
   Button,
   Form,
@@ -31,7 +32,6 @@ import { FormattedMessage } from 'react-intl';
 import { RequiredIcon } from '~design-system';
 import { ComponentQualifier, Visibility } from '~shared/types/component';
 import { createApplication } from '~sq-server-commons/api/application';
-import { translate } from '~sq-server-commons/helpers/l10n';
 
 interface Props {
   onCreate: (application: { key: string; qualifier: ComponentQualifier }) => Promise<void>;
@@ -93,7 +93,8 @@ export default class CreateApplicationForm extends React.PureComponent<Props, St
 
   render() {
     const { name, description, key, submitting, visibility } = this.state;
-    const header = translate('qualifiers.create.APP');
+    const intl = getIntl();
+    const header = intl.formatMessage({ id: 'qualifiers.create.APP' });
     const submitDisabled = !this.state.name.length;
 
     return (
@@ -104,7 +105,7 @@ export default class CreateApplicationForm extends React.PureComponent<Props, St
               autoFocus
               id="view-edit-name"
               isRequired
-              label={translate('name')}
+              label={intl.formatMessage({ id: 'name' })}
               maxLength={100}
               name="name"
               onChange={this.handleNameChange}
@@ -114,7 +115,7 @@ export default class CreateApplicationForm extends React.PureComponent<Props, St
 
             <TextArea
               id="view-edit-description"
-              label={translate('description')}
+              label={intl.formatMessage({ id: 'description' })}
               name="description"
               onChange={this.handleDescriptionChange}
               value={description}
@@ -122,9 +123,11 @@ export default class CreateApplicationForm extends React.PureComponent<Props, St
 
             <TextInput
               autoComplete="off"
-              helpText={translate('onboarding.create_application.key.description')}
+              helpText={intl.formatMessage({
+                id: 'onboarding.create_application.key.description',
+              })}
               id="view-edit-key"
-              label={translate('key')}
+              label={intl.formatMessage({ id: 'key' })}
               maxLength={256}
               name="key"
               onChange={this.handleKeyChange}
@@ -134,10 +137,10 @@ export default class CreateApplicationForm extends React.PureComponent<Props, St
 
             <RadioButtonGroup
               alignment="horizontal"
-              label={translate('visibility')}
+              label={intl.formatMessage({ id: 'visibility' })}
               onChange={this.handleVisibilityChange}
               options={[Visibility.Public, Visibility.Private].map((value) => ({
-                label: translate('visibility', value),
+                label: intl.formatMessage({ id: ['visibility', value].join('.') }),
                 value,
               }))}
               value={visibility}
@@ -154,8 +157,8 @@ export default class CreateApplicationForm extends React.PureComponent<Props, St
         isSubmitDisabled={submitDisabled}
         isSubmitting={submitting}
         onSubmit={this.handleFormSubmit}
-        secondaryButtonLabel={translate('cancel')}
-        submitButtonLabel={translate('create')}
+        secondaryButtonLabel={intl.formatMessage({ id: 'cancel' })}
+        submitButtonLabel={intl.formatMessage({ id: 'create' })}
         title={header}
       >
         <Button>

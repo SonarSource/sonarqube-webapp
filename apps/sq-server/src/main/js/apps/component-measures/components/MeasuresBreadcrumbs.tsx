@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { LinkHighlight, LinkStandalone } from '@sonarsource/echoes-react';
 import classNames from 'classnames';
 import * as React from 'react';
@@ -29,7 +30,7 @@ import { ComponentQualifier } from '~shared/types/component';
 import { getBreadcrumbs } from '~sq-server-commons/api/components';
 import { isSameBranchLike } from '~sq-server-commons/helpers/branch-like';
 import { KeyboardKeys } from '~sq-server-commons/helpers/keycodes';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { collapsePath, limitComponentName } from '~sq-server-commons/helpers/path';
 import { BranchLike } from '~sq-server-commons/types/branch-like';
 import {
@@ -119,7 +120,7 @@ export default class MeasuresBreadcrumbs extends React.PureComponent<Props, Stat
           !isProject(lastBreadcrumb.qualifier) &&
           lastBreadcrumb.path && <ClipboardIconButton copyValue={lastBreadcrumb.path} />
         }
-        ariaLabel={translate('breadcrumbs')}
+        ariaLabel={getIntl().formatMessage({ id: 'breadcrumbs' })}
         className={classNames(this.props.className)}
         maxWidth={500}
       >

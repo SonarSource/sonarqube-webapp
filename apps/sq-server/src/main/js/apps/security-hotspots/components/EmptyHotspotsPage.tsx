@@ -22,8 +22,8 @@ import { Text } from '@sonarsource/echoes-react';
 import { Image } from '~shared/components/common/Image';
 import DocumentationLink from '~sq-server-commons/components/common/DocumentationLink';
 import { DocLink } from '~sq-server-commons/helpers/doc-links';
-import { translate } from '~sq-server-commons/helpers/l10n';
-import { FormattedMessage } from 'react-intl';
+
+import { FormattedMessage, useIntl } from 'react-intl';
 
 export interface EmptyHotspotsPageProps {
   emptyTranslationKey: string;
@@ -33,12 +33,14 @@ export interface EmptyHotspotsPageProps {
 }
 
 export default function EmptyHotspotsPage(props: EmptyHotspotsPageProps) {
+  const { formatMessage } = useIntl();
+
   const { filtered, filterByFile, emptyTranslationKey, isStaticListOfHotspots } = props;
 
   return (
     <div className="sw:items-center sw:justify-center sw:flex-col sw:flex sw:pt-16">
       <Image
-        alt={translate('hotspots.page')}
+        alt={formatMessage({ id: 'hotspots.page' })}
         className="sw:mt-8"
         height={100}
         src={`/images/${filtered && !filterByFile ? 'filter-large' : 'hotspot-large'}.svg`}

@@ -25,7 +25,7 @@ import { TextAccordion } from '~design-system';
 import { longFormatterOption } from '~shared/components/intl/DateFormatter';
 import DateTimeFormatter from '~shared/components/intl/DateTimeFormatter';
 import { getDelivery } from '~sq-server-commons/api/webhooks';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { WebhookDelivery } from '~sq-server-commons/types/webhook';
 import DeliveryItem from './DeliveryItem';
 
@@ -39,6 +39,7 @@ export default function DeliveryAccordion({ delivery }: Props) {
   const [payload, setPayload] = useState<string | undefined>(undefined);
 
   const intl = useIntl();
+  const { formatMessage } = intl;
 
   async function fetchPayload() {
     setLoading(true);
@@ -65,7 +66,7 @@ export default function DeliveryAccordion({ delivery }: Props) {
       renderHeader={() =>
         delivery.success ? (
           <span
-            aria-label={translate('success')}
+            aria-label={formatMessage({ id: 'success' })}
             className="sw:pt-4 sw:pb-2 sw:pr-4 sw:float-right it__success"
             role="img"
           >
@@ -73,7 +74,7 @@ export default function DeliveryAccordion({ delivery }: Props) {
           </span>
         ) : (
           <span
-            aria-label={translate('error')}
+            aria-label={formatMessage({ id: 'error' })}
             className="sw:pt-4 sw:pb-2 sw:pr-4 sw:float-right js-error"
             role="img"
           >

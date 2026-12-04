@@ -18,13 +18,14 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { omit } from 'lodash';
 import * as React from 'react';
 import { highlightTerm } from '~shared/helpers/search';
 import { ComponentQualifier } from '~shared/types/component';
 import { searchIssueTags } from '~sq-server-commons/api/issues';
 import { ListStyleFacet } from '~sq-server-commons/components/controls/ListStyleFacet';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { Facet, IssuesQuery } from '~sq-server-commons/types/issues';
 import { Component } from '~sq-server-commons/types/types';
 
@@ -76,7 +77,7 @@ export class TagFacet extends React.PureComponent<Props> {
   render() {
     return (
       <ListStyleFacet<string>
-        facetHeader={translate('issues.facet.tags')}
+        facetHeader={getIntl().formatMessage({ id: 'issues.facet.tags' })}
         fetching={this.props.fetching}
         getFacetItemText={this.getTagName}
         loadSearchResultCount={this.loadSearchResultCount}
@@ -87,7 +88,7 @@ export class TagFacet extends React.PureComponent<Props> {
         property="tags"
         query={omit(this.props.query, 'tags')}
         renderSearchResult={highlightTerm}
-        searchPlaceholder={translate('search.search_for_tags')}
+        searchPlaceholder={getIntl().formatMessage({ id: 'search.search_for_tags' })}
         stats={this.props.stats}
         values={this.props.tags}
       />

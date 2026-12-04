@@ -18,12 +18,11 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { Display, Text, ToggleTip } from '@sonarsource/echoes-react';
 import { ReactNode } from 'react';
 import { QGStatus } from '~shared/types/common';
 import { QualityGateIndicator } from '../../design-system';
-import { translate } from '../../helpers/l10n';
 
 interface Props {
   status?: QGStatus;
@@ -32,6 +31,8 @@ interface Props {
 }
 
 export default function QualityGateStatus(props: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const { status = 'NONE', statusSuffix } = props;
 
   return (
@@ -43,10 +44,10 @@ export default function QualityGateStatus(props: Readonly<Props>) {
             <FormattedMessage id="overview.quality_gate" />
           </Text>
           <ToggleTip
-            ariaLabel={translate('toggle_tip.aria_label.quality_gate')}
+            ariaLabel={formatMessage({ id: 'toggle_tip.aria_label.quality_gate' })}
             className="sw:ml-2"
-            description={translate('overview.quality_gate.help')}
-            title={translate('overview.quality_gate')}
+            description={formatMessage({ id: 'overview.quality_gate.help' })}
+            title={formatMessage({ id: 'overview.quality_gate' })}
           />
         </div>
         <div className="sw:flex sw:items-center sw:gap-2">

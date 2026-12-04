@@ -21,12 +21,12 @@
 import { Link, Spinner } from '@sonarsource/echoes-react';
 import { isBefore, sub } from 'date-fns';
 import * as React from 'react';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { Card, FlagMessage, Tabs } from '~design-system';
 import { ComponentQualifier } from '~shared/types/component';
 import DocumentationLink from '~sq-server-commons/components/common/DocumentationLink';
 import { DocLink } from '~sq-server-commons/helpers/doc-links';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { isDiffMetric } from '~sq-server-commons/helpers/measures';
 import { CodeScope } from '~sq-server-commons/helpers/urls';
 import { Analysis, ProjectAnalysisEventCategory } from '~sq-server-commons/types/project-activity';
@@ -46,6 +46,8 @@ export interface MeasuresPanelProps {
 const SQ_UPGRADE_NOTIFICATION_TIMEOUT = { weeks: 3 };
 
 export default function TabsPanel(props: React.PropsWithChildren<MeasuresPanelProps>) {
+  const { formatMessage } = useIntl();
+
   const { analyses, component, loading, qgStatuses = [], isNewCode, children } = props;
 
   const { failingConditionsOnNewCode, failingConditionsOnOverallCode } =
@@ -95,12 +97,12 @@ export default function TabsPanel(props: React.PropsWithChildren<MeasuresPanelPr
   const tabs = [
     {
       value: CodeScope.New,
-      label: translate('overview.new_code'),
+      label: formatMessage({ id: 'overview.new_code' }),
       counter: failingConditionsOnNewCode,
     },
     {
       value: CodeScope.Overall,
-      label: translate('overview.overall_code'),
+      label: formatMessage({ id: 'overview.overall_code' }),
       counter: failingConditionsOnOverallCode,
     },
   ];
@@ -144,9 +146,7 @@ export default function TabsPanel(props: React.PropsWithChildren<MeasuresPanelPr
             {component.qualifier === ComponentQualifier.Application && component.needIssueSync && (
               <FlagMessage className="sw:mt-4" variant="info">
                 <span>
-                  {`${translate('indexation.in_progress')} ${translate(
-                    'indexation.details_unavailable',
-                  )}`}
+                  {`${formatMessage({ id: 'indexation.in_progress' })} ${formatMessage({ id: 'indexation.details_unavailable' })}`}
                   <DocumentationLink
                     className="sw:ml-1 sw:whitespace-nowrap"
                     to={DocLink.InstanceAdminReindexation}

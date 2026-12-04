@@ -18,17 +18,19 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import { Helmet } from 'react-helmet-async';
 import { CellComponent, ContentCell, Table, TableRow, Title } from '~design-system';
 import { HtmlFormatter } from '~shared/components/typography/HtmlFormatter';
-import { translate } from '~sq-server-commons/helpers/l10n';
 
 const COLUMNS = ['50%', '50%'];
 
 export default function FormattingHelp() {
+  const { formatMessage } = useIntl();
+
   return (
     <div className="sw:typo-lg sw:p-6 sw:h-screen">
-      <Helmet defer={false} title={translate('formatting.page')} />
+      <Helmet defer={false} title={formatMessage({ id: 'formatting.page' })} />
       <Title>Formatting Syntax</Title>
       <Table
         columnCount={COLUMNS.length}

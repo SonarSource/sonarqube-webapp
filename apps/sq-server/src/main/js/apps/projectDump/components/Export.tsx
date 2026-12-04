@@ -23,7 +23,7 @@ import { noop } from 'lodash';
 import { FlagMessage, Link } from '~design-system';
 import DateFromNow from '~shared/components/intl/DateFromNow';
 import DateTimeFormatter from '~shared/components/intl/DateTimeFormatter';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 import { useLastActivityQuery } from '~sq-server-commons/queries/ce';
 import {
   useProjectDumpStatusQuery,
@@ -33,7 +33,7 @@ import { DumpTask } from '~sq-server-commons/types/project-dump';
 import { TaskStatuses, TaskTypes } from '~sq-server-commons/types/tasks';
 import { getImportExportActivityParams } from '../utils';
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 
 interface Props {
   componentKey: string;
@@ -42,6 +42,8 @@ const PROGRESS_STATUS = [TaskStatuses.Pending, TaskStatuses.InProgress];
 const REFRESH_INTERVAL = 5000;
 
 export default function Export({ componentKey }: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const { data: task, refetch: refetchLastActivity } = useLastActivityQuery(
     getImportExportActivityParams(componentKey, TaskTypes.ProjectExport),
     {
@@ -157,7 +159,7 @@ export default function Export({ componentKey }: Readonly<Props>) {
           <FormattedMessage id="project_dump.export_form_description" />
         </div>
         <Button
-          ariaLabel={translate('project_dump.do_export')}
+          ariaLabel={formatMessage({ id: 'project_dump.do_export' })}
           className="sw:mt-4"
           onClick={handleExport}
         >

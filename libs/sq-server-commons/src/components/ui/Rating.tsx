@@ -18,10 +18,11 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import classNames from 'classnames';
 import * as React from 'react';
 import { MetricType } from '~shared/types/metrics';
-import { translate, translateWithParameters } from '../../helpers/l10n';
+import { translateWithParameters } from '../../helpers/l10n';
 import { formatMeasure } from '~adapters/helpers/measures';
 import './Rating.css';
 
@@ -33,10 +34,12 @@ interface Props extends React.AriaAttributes {
 }
 
 export default function Rating({ className, muted = false, value, ...ariaAttrs }: Props) {
+  const { formatMessage } = useIntl();
+
   if (value === undefined) {
     return (
       <span
-        aria-label={translate('metric.no_rating')}
+        aria-label={formatMessage({ id: 'metric.no_rating' })}
         className={classNames('no-rating', { 'rating-muted': muted }, className)}
         {...ariaAttrs}
       >

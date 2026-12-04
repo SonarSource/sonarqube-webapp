@@ -21,11 +21,11 @@
 import { Button, ButtonVariety } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { InputField, Modal } from '~design-system';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { useChangeEventMutation } from '~sq-server-commons/queries/project-analyses';
 import { AnalysisEvent } from '~sq-server-commons/types/project-activity';
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 
 interface Props {
   event: AnalysisEvent;
@@ -34,6 +34,8 @@ interface Props {
 }
 
 export default function ChangeEventForm(props: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const { event, header, onClose } = props;
   const [name, setName] = React.useState(event.name);
 
@@ -80,7 +82,7 @@ export default function ChangeEventForm(props: Readonly<Props>) {
           <FormattedMessage id="change_verb" />
         </Button>
       }
-      secondaryButtonLabel={translate('cancel')}
+      secondaryButtonLabel={formatMessage({ id: 'cancel' })}
     />
   );
 }

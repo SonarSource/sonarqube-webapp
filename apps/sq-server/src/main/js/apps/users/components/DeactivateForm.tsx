@@ -20,11 +20,11 @@
 
 import { Button, ButtonVariety, Text } from '@sonarsource/echoes-react';
 import * as React from 'react';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { Checkbox, FlagMessage, Link, Modal } from '~design-system';
 import { DocLink } from '~sq-server-commons/helpers/doc-links';
 import { useDocUrl } from '~sq-server-commons/helpers/docs';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 import { useDeactivateUserMutation } from '~sq-server-commons/queries/users';
 import { RestUserDetailed } from '~sq-server-commons/types/users';
 
@@ -36,6 +36,8 @@ export interface Props {
 const DEACTIVATE_FORM_ID = 'deactivate-user-form';
 
 export default function DeactivateForm(props: Props) {
+  const { formatMessage } = useIntl();
+
   const { user } = props;
   const [anonymize, setAnonymize] = React.useState(false);
 
@@ -51,7 +53,7 @@ export default function DeactivateForm(props: Props) {
     );
   };
 
-  const header = translate('users.deactivate_user');
+  const header = formatMessage({ id: 'users.deactivate_user' });
   const docUrl = useDocUrl(DocLink.AuthOverview);
 
   return (
@@ -100,7 +102,7 @@ export default function DeactivateForm(props: Props) {
           <FormattedMessage id="users.deactivate" />
         </Button>
       }
-      secondaryButtonLabel={translate('cancel')}
+      secondaryButtonLabel={formatMessage({ id: 'cancel' })}
     />
   );
 }

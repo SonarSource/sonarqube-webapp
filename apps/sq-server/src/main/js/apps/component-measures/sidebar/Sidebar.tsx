@@ -18,13 +18,13 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { Layout } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { SubnavigationGroup, SubnavigationItem } from '~design-system';
 import A11ySkipTarget from '~shared/components/a11y/A11ySkipTarget';
 import { MeasureEnhanced } from '~shared/types/measures';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { useStandardExperienceModeQuery } from '~sq-server-commons/queries/mode';
 import { Domain } from '~sq-server-commons/types/measures';
 import { PROJECT_OVERVIEW, Query, isProjectOverview, populateDomainsFromMeasures } from '../utils';
@@ -39,6 +39,8 @@ interface Props {
 }
 
 export default function Sidebar(props: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const { showFullMeasures, updateQuery, componentKey, selectedMetric, measures } = props;
   const { data: isStandardMode } = useStandardExperienceModeQuery();
   const domains = populateDomainsFromMeasures(measures, isStandardMode);
@@ -57,12 +59,12 @@ export default function Sidebar(props: Readonly<Props>) {
   return (
     <Layout.AsideLeft size="medium">
       <section
-        aria-label={translate('component_measures.navigation')}
+        aria-label={formatMessage({ id: 'component_measures.navigation' })}
         className="sw:flex sw:flex-col sw:gap-4"
       >
         <A11ySkipTarget
           anchor="measures_filters"
-          label={translate('component_measures.skip_to_navigation')}
+          label={formatMessage({ id: 'component_measures.skip_to_navigation' })}
           weight={10}
         />
         <SubnavigationGroup>

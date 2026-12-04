@@ -20,7 +20,7 @@
 
 import { Badge, Divider, SelectionCards } from '@sonarsource/echoes-react';
 import { FormattedMessage, useIntl } from 'react-intl';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { AuthMethod } from '~sq-server-commons/types/system';
 import { EmailNotificationFormField } from './EmailNotificationFormField';
 import {
@@ -38,6 +38,7 @@ export function AuthenticationSelector(props: Readonly<EmailNotificationGroupPro
   const { configuration, onChange } = props;
 
   const intl = useIntl();
+  const { formatMessage } = intl;
 
   const isOAuth = configuration?.authMethod === AuthMethod.OAuth;
 
@@ -45,7 +46,7 @@ export function AuthenticationSelector(props: Readonly<EmailNotificationGroupPro
     <div className="sw:pt-6">
       <SelectionCards
         alignment="horizontal"
-        ariaLabel={intl.formatMessage({ id: 'email_notification.form.auth_type' })}
+        ariaLabel={formatMessage({ id: 'email_notification.form.auth_type' })}
         className="sw:mb-8"
         onChange={(v: AuthMethod) => {
           onChange({ authMethod: v });
@@ -53,12 +54,12 @@ export function AuthenticationSelector(props: Readonly<EmailNotificationGroupPro
         options={[
           {
             value: AuthMethod.Basic,
-            label: intl.formatMessage({ id: 'email_notification.form.basic_auth.title' }),
-            helpText: intl.formatMessage({ id: 'email_notification.form.basic_auth.description' }),
+            label: formatMessage({ id: 'email_notification.form.basic_auth.title' }),
+            helpText: formatMessage({ id: 'email_notification.form.basic_auth.description' }),
           },
           {
             value: AuthMethod.OAuth,
-            label: intl.formatMessage({ id: 'email_notification.form.oauth_auth.title' }),
+            label: formatMessage({ id: 'email_notification.form.oauth_auth.title' }),
             helpText: (
               <p>
                 <FormattedMessage id="email_notification.form.oauth_auth.description" />
@@ -80,9 +81,9 @@ export function AuthenticationSelector(props: Readonly<EmailNotificationGroupPro
 
       <Divider className="sw:my-1" />
       <EmailNotificationFormField
-        description={translate('email_notification.form.username.description')}
+        description={formatMessage({ id: 'email_notification.form.username.description' })}
         id={USERNAME}
-        name={translate('email_notification.form.username')}
+        name={formatMessage({ id: 'email_notification.form.username' })}
         onChange={(value) => {
           onChange({ username: value });
         }}
@@ -93,9 +94,11 @@ export function AuthenticationSelector(props: Readonly<EmailNotificationGroupPro
       {isOAuth ? (
         <>
           <EmailNotificationFormField
-            description={translate('email_notification.form.oauth_authentication_host.description')}
+            description={formatMessage({
+              id: 'email_notification.form.oauth_authentication_host.description',
+            })}
             id={OAUTH_AUTHENTICATION_HOST}
-            name={translate('email_notification.form.oauth_authentication_host')}
+            name={formatMessage({ id: 'email_notification.form.oauth_authentication_host' })}
             onChange={(value) => {
               onChange({ oauthAuthenticationHost: value });
             }}
@@ -104,10 +107,12 @@ export function AuthenticationSelector(props: Readonly<EmailNotificationGroupPro
           />
           <Divider className="sw:my-1" />
           <EmailNotificationFormField
-            description={translate('email_notification.form.oauth_client_id.description')}
+            description={formatMessage({
+              id: 'email_notification.form.oauth_client_id.description',
+            })}
             hasValue={configuration.isOauthClientIdSet}
             id={OAUTH_CLIENT_ID}
-            name={translate('email_notification.form.oauth_client_id')}
+            name={formatMessage({ id: 'email_notification.form.oauth_client_id' })}
             onChange={(value) => {
               onChange({ oauthClientId: value });
             }}
@@ -117,10 +122,12 @@ export function AuthenticationSelector(props: Readonly<EmailNotificationGroupPro
           />
           <Divider className="sw:my-1" />
           <EmailNotificationFormField
-            description={translate('email_notification.form.oauth_client_secret.description')}
+            description={formatMessage({
+              id: 'email_notification.form.oauth_client_secret.description',
+            })}
             hasValue={configuration.isOauthClientSecretSet}
             id={OAUTH_CLIENT_SECRET}
-            name={translate('email_notification.form.oauth_client_secret')}
+            name={formatMessage({ id: 'email_notification.form.oauth_client_secret' })}
             onChange={(value) => {
               onChange({ oauthClientSecret: value });
             }}
@@ -131,9 +138,11 @@ export function AuthenticationSelector(props: Readonly<EmailNotificationGroupPro
           />
           <Divider className="sw:my-1" />
           <EmailNotificationFormField
-            description={translate('email_notification.form.oauth_tenant.description')}
+            description={formatMessage({
+              id: 'email_notification.form.oauth_tenant.description',
+            })}
             id={OAUTH_TENANT}
-            name={translate('email_notification.form.oauth_tenant')}
+            name={formatMessage({ id: 'email_notification.form.oauth_tenant' })}
             onChange={(value) => {
               onChange({ oauthTenant: value });
             }}
@@ -142,11 +151,11 @@ export function AuthenticationSelector(props: Readonly<EmailNotificationGroupPro
           />
           <Divider className="sw:my-1" />
           <EmailNotificationFormField
-            description={intl.formatMessage({
+            description={formatMessage({
               id: 'email_notification.form.oauth_scope.description',
             })}
             id={OAUTH_SCOPE}
-            name={intl.formatMessage({ id: 'email_notification.form.oauth_scope' })}
+            name={formatMessage({ id: 'email_notification.form.oauth_scope' })}
             onChange={(value) => {
               onChange({ oauthScope: value });
             }}
@@ -155,10 +164,12 @@ export function AuthenticationSelector(props: Readonly<EmailNotificationGroupPro
         </>
       ) : (
         <EmailNotificationFormField
-          description={translate('email_notification.form.basic_password.description')}
+          description={formatMessage({
+            id: 'email_notification.form.basic_password.description',
+          })}
           hasValue={configuration.isBasicPasswordSet}
           id={BASIC_PASSWORD}
-          name={translate('email_notification.form.basic_password')}
+          name={formatMessage({ id: 'email_notification.form.basic_password' })}
           onChange={(value) => {
             onChange({ basicPassword: value });
           }}

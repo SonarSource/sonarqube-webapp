@@ -26,7 +26,7 @@ import { IssueMessageHighlighting } from '~shared/components/issues/IssueMessage
 import { getBranchLikeQuery } from '~shared/helpers/branch-like';
 import { ComponentContext } from '../../../context/componentContext/ComponentContext';
 import { StandoutLink } from '../../../design-system/components/Link';
-import { translate } from '../../../helpers/l10n';
+
 import { getIssuesUrl } from '../../../helpers/urls';
 import { getComponentIssuesUrl } from '~shared/helpers/urls';
 import { BranchLike } from '../../../types/branch-like';
@@ -41,6 +41,7 @@ export interface IssueMessageProps {
 
 export default function IssueMessage(props: IssueMessageProps) {
   const intl = useIntl();
+  const { formatMessage } = intl;
   const { issue, branchLike, displayWhyIsThisAnIssue } = props;
   const location = useLocation();
   const query = parseQuery(location.query);
@@ -71,7 +72,7 @@ export default function IssueMessage(props: IssueMessageProps) {
   return (
     <>
       <LinkStandalone
-        aria-label={intl.formatMessage(
+        aria-label={formatMessage(
           {
             id: 'issue.label',
           },
@@ -85,7 +86,7 @@ export default function IssueMessage(props: IssueMessageProps) {
 
       {displayWhyIsThisAnIssue && (
         <StandoutLink
-          aria-label={translate('issue.why_this_issue.long')}
+          aria-label={formatMessage({ id: 'issue.why_this_issue.long' })}
           className="sw:ml-2"
           target="_blank"
           to={whyIsThisAnIssueUrl}

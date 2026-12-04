@@ -18,10 +18,11 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import { Select } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { Metric } from '~shared/types/measures';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { MeasurePageView } from '~sq-server-commons/types/measures';
 import { hasList, hasTree, hasTreemap } from '../utils';
 
@@ -33,30 +34,32 @@ export interface MeasureViewSelectProps {
 }
 
 export default function MeasureViewSelect(props: Readonly<MeasureViewSelectProps>) {
+  const { formatMessage } = useIntl();
+
   const { metric, view, className, handleViewChange } = props;
 
   const measureViewOptions = React.useMemo(() => {
     const options = [];
     if (hasTree(metric.key)) {
       options.push({
-        label: translate('component_measures.tab.tree'),
+        label: formatMessage({ id: 'component_measures.tab.tree' }),
         value: MeasurePageView.tree,
       });
     }
     if (hasList(metric.key)) {
       options.push({
-        label: translate('component_measures.tab.list'),
+        label: formatMessage({ id: 'component_measures.tab.list' }),
         value: MeasurePageView.list,
       });
     }
     if (hasTreemap(metric.key, metric.type)) {
       options.push({
-        label: translate('component_measures.tab.treemap'),
+        label: formatMessage({ id: 'component_measures.tab.treemap' }),
         value: MeasurePageView.treemap,
       });
     }
     return options;
-  }, [metric]);
+  }, [metric, formatMessage]);
 
   return (
     <Select

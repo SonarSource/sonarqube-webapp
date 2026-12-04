@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import { queryOptions, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { isEqual, keyBy, partition, pick, unionBy } from 'lodash';
 import { useContext } from 'react';
@@ -33,7 +34,7 @@ import {
 } from '../../api/github-provisioning';
 import { AvailableFeaturesContext } from '../../context/available-features/AvailableFeaturesContext';
 import { addGlobalSuccessMessage } from '../../design-system';
-import { translate } from '../../helpers/l10n';
+
 import { Feature } from '../../types/features';
 import { DevopsRolesMapping } from '../../types/provisioning';
 
@@ -109,6 +110,8 @@ export const useGithubRolesMappingQuery = createQueryHook(() => {
 });
 
 export function useGithubRolesMappingMutation() {
+  const { formatMessage } = useIntl();
+
   const client = useQueryClient();
   const queryKey = ['identity_provider', 'github_mapping'];
   return useMutation({
@@ -144,7 +147,9 @@ export function useGithubRolesMappingMutation() {
         client.setQueryData(queryKey, newData);
       }
       addGlobalSuccessMessage(
-        translate('settings.authentication.github.configuration.roles_mapping.save_success'),
+        formatMessage({
+          id: 'settings.authentication.github.configuration.roles_mapping.save_success',
+        }),
       );
     },
   });

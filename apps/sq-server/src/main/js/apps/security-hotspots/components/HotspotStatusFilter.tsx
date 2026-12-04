@@ -19,9 +19,9 @@
  */
 
 import { Link } from '@sonarsource/echoes-react';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { ToggleButton } from '~design-system';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { HotspotFilters, HotspotStatusFilter } from '~sq-server-commons/types/security-hotspots';
 
 export interface FilterBarProps {
@@ -31,22 +31,32 @@ export interface FilterBarProps {
   onShowAllHotspots: VoidFunction;
 }
 
-const statusOptions: Array<{ label: string; value: HotspotStatusFilter }> = [
-  { value: HotspotStatusFilter.TO_REVIEW, label: translate('hotspot.filters.status.to_review') },
-  {
-    value: HotspotStatusFilter.ACKNOWLEDGED,
-    label: translate('hotspot.filters.status.acknowledged'),
-  },
-  { value: HotspotStatusFilter.FIXED, label: translate('hotspot.filters.status.fixed') },
-  { value: HotspotStatusFilter.SAFE, label: translate('hotspot.filters.status.safe') },
-];
-
 export enum AssigneeFilterOption {
   ALL = 'all',
   ME = 'me',
 }
 
 export default function HotspotFilterByStatus(props: FilterBarProps) {
+  const { formatMessage } = useIntl();
+  const statusOptions: Array<{ label: string; value: HotspotStatusFilter }> = [
+    {
+      value: HotspotStatusFilter.TO_REVIEW,
+      label: formatMessage({ id: 'hotspot.filters.status.to_review' }),
+    },
+    {
+      value: HotspotStatusFilter.ACKNOWLEDGED,
+      label: formatMessage({ id: 'hotspot.filters.status.acknowledged' }),
+    },
+    {
+      value: HotspotStatusFilter.FIXED,
+      label: formatMessage({ id: 'hotspot.filters.status.fixed' }),
+    },
+    {
+      value: HotspotStatusFilter.SAFE,
+      label: formatMessage({ id: 'hotspot.filters.status.safe' }),
+    },
+  ];
+
   const { filters, isStaticListOfHotspots } = props;
 
   return (
@@ -64,7 +74,7 @@ export default function HotspotFilterByStatus(props: FilterBarProps) {
         />
       ) : (
         <ToggleButton
-          aria-label={translate('hotspot.filters.status')}
+          aria-label={formatMessage({ id: 'hotspot.filters.status' })}
           onChange={(status: HotspotStatusFilter) => {
             props.onChangeFilters({ status });
           }}

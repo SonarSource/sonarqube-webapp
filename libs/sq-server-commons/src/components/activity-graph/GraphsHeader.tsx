@@ -18,11 +18,11 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { ButtonGroup, Select } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { Metric } from '~shared/types/measures';
-import { translate } from '../../helpers/l10n';
+
 import { GraphType } from '../../types/project-activity';
 import AddGraphMetric from './AddGraphMetric';
 import { getGraphTypes, isCustomGraph } from './utils';
@@ -39,6 +39,8 @@ interface Props {
 }
 
 export default function GraphsHeader(props: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const {
     className,
     graph,
@@ -69,7 +71,7 @@ export default function GraphsHeader(props: Readonly<Props>) {
         <Select
           data={getGraphTypes(noCustomGraph).map((type) => ({
             value: type,
-            label: translate('project_activity.graphs', type),
+            label: formatMessage({ id: ['project_activity.graphs', type].join('.') }),
           }))}
           hasDropdownAutoWidth
           id="graph-type"

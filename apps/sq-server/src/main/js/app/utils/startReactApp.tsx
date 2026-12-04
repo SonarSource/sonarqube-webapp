@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { EchoesProvider } from '@sonarsource/echoes-react';
 import '@sonarsource/echoes-react/styles/sonar.css';
 import { QueryClientProvider } from '@tanstack/react-query';
@@ -50,7 +51,7 @@ import {
 } from '~sq-server-commons/context/available-features/AvailableFeaturesContext';
 import CurrentUserContextProvider from '~sq-server-commons/context/current-user/CurrentUserContextProvider';
 import IndexationContextProvider from '~sq-server-commons/context/indexation/IndexationContextProvider';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { getBaseUrl } from '~sq-server-commons/helpers/system';
 import { queryClient } from '~sq-server-commons/queries/queryClient';
 import { AppState } from '~sq-server-commons/types/appstate';
@@ -460,7 +461,9 @@ export default function startReactApp(
                       to ensure it watches the theme properly */}
                       <GlobalStyles />
                     </ThemeController>
-                    <Helmet titleTemplate={translate('page_title.template.default')} />
+                    <Helmet
+                      titleTemplate={getIntl().formatMessage({ id: 'page_title.template.default' })}
+                    />
 
                     <RouterProvider
                       router={router({

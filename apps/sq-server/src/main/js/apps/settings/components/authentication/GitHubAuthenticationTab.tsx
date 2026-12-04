@@ -26,7 +26,7 @@ import { FlagMessage } from '~design-system';
 import DocumentationLink from '~sq-server-commons/components/common/DocumentationLink';
 import { AvailableFeaturesContext } from '~sq-server-commons/context/available-features/AvailableFeaturesContext';
 import { DocLink } from '~sq-server-commons/helpers/doc-links';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import {
   useDeleteGitHubConfigurationMutation,
   useSearchGitHubConfigurationsQuery,
@@ -50,7 +50,7 @@ import GitHubConfigurationValidity from './GitHubConfigurationValidity';
 import GitHubMappingModal from './GitHubMappingModal';
 import ProvisioningSection from './ProvisioningSection';
 import TabHeader from './TabHeader';
-import { GITHUB_PROVISIONING_FIELDS_DEFINITIONS } from './utils';
+import { getGitHubProvisioningFieldsDefinitions } from './utils';
 
 type ChangesForm = Partial<
   Pick<GitHubConfigurationPayload, 'allowUsersToSignUp' | 'projectVisibility' | 'provisioningType'>
@@ -86,8 +86,9 @@ export default function GitHubAuthenticationTab() {
 
   const hasDifferentProvider =
     identityProvider?.provider !== undefined && identityProvider.provider !== Provider.Github;
-  const allowUsersToSignUpDefinition = GITHUB_PROVISIONING_FIELDS_DEFINITIONS.allowUsersToSignUp;
-  const projectVisibilityDefinition = GITHUB_PROVISIONING_FIELDS_DEFINITIONS.projectVisibility;
+  const provisioningDefinitions = getGitHubProvisioningFieldsDefinitions();
+  const allowUsersToSignUpDefinition = provisioningDefinitions.allowUsersToSignUp;
+  const projectVisibilityDefinition = provisioningDefinitions.projectVisibility;
 
   const provisioningType = changes?.provisioningType ?? gitHubConfiguration?.provisioningType;
   const allowUsersToSignUp = changes?.allowUsersToSignUp ?? gitHubConfiguration?.allowUsersToSignUp;
@@ -201,7 +202,7 @@ export default function GitHubAuthenticationTab() {
             setIsFormOpen(true);
           }}
           showCreate={!hasConfiguration || hasLegacyConfiguration}
-          title={translate('settings.authentication.github.configuration')}
+          title={formatMessage({ id: 'settings.authentication.github.configuration' })}
         />
         {!hasConfiguration && (
           <div>
@@ -306,9 +307,13 @@ export default function GitHubAuthenticationTab() {
                   </div>
                 </>
               }
-              autoTitle={translate('settings.authentication.github.form.provisioning_with_github')}
+              autoTitle={formatMessage({
+                id: 'settings.authentication.github.form.provisioning_with_github',
+              })}
               canSync={canSyncNow}
-              disabledConfigText={translate('settings.authentication.github.enable_first')}
+              disabledConfigText={formatMessage({
+                id: 'settings.authentication.github.enable_first',
+              })}
               enabled={isConfigurationEnabled}
               hasDifferentProvider={hasDifferentProvider}
               hasFeatureEnabled={hasGithubProvisioning}
@@ -340,7 +345,7 @@ export default function GitHubAuthenticationTab() {
                   settingValue={allowUsersToSignUp}
                 />
               }
-              jitTitle={translate('settings.authentication.form.provisioning_at_login')}
+              jitTitle={formatMessage({ id: 'settings.authentication.form.provisioning_at_login' })}
               onCancel={() => {
                 setChanges(undefined);
                 onChangeProvisioningType();

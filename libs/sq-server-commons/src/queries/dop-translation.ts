@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import {
   queryOptions,
   useMutation,
@@ -35,7 +36,7 @@ import {
   updateGitHubConfiguration,
 } from '../api/dop-translation';
 import { addGlobalSuccessMessage } from '../design-system';
-import { translate } from '../helpers/l10n';
+
 import { AlmKeys } from '../types/alm-settings';
 import {
   InstallationCheckStatus,
@@ -102,6 +103,8 @@ export function useCreateGitHubConfigurationMutation() {
 }
 
 export function useUpdateGitHubConfigurationMutation() {
+  const { formatMessage } = useIntl();
+
   const client = useQueryClient();
   const { canSyncNow, synchronizeNow } = useSyncWithGitHubNow();
   return useMutation({
@@ -126,7 +129,9 @@ export function useUpdateGitHubConfigurationMutation() {
       if (canSyncNow && gitHubConfiguration.provisioningType === ProvisioningType.auto) {
         synchronizeNow();
       }
-      addGlobalSuccessMessage(translate('settings.authentication.form.settings.save_success'));
+      addGlobalSuccessMessage(
+        formatMessage({ id: 'settings.authentication.form.settings.save_success' }),
+      );
     },
   });
 }

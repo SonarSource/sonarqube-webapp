@@ -19,11 +19,11 @@
  */
 
 import { Text, ToggleTip } from '@sonarsource/echoes-react';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { Metric } from '~shared/types/measures';
 import { MetricKey } from '~shared/types/metrics';
 import withMetricsContext from '~sq-server-commons/context/metrics/withMetricsContext';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { getLocalizedMetricNameNoDiffMetric } from '~sq-server-commons/helpers/quality-gates';
 import { formatMeasure } from '~adapters/helpers/measures';
 import { Condition } from '~sq-server-commons/types/types';
@@ -41,11 +41,13 @@ const METRICS_WITH_ADDITIONAL_OPERATOR = [
 ];
 
 function OverallBuiltInCondition({ condition, metric, metrics }: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const renderOperator = () => {
     if (!METRICS_WITH_ADDITIONAL_OPERATOR.includes(metric.key as MetricKey)) {
       return '';
     }
-    return translate('quality_gates.operator.least');
+    return formatMessage({ id: 'quality_gates.operator.least' });
   };
 
   return (
@@ -66,9 +68,9 @@ function OverallBuiltInCondition({ condition, metric, metrics }: Readonly<Props>
           }}
         />
         <ToggleTip
-          ariaLabel={translate('toggle_tip.aria_label.threshold')}
+          ariaLabel={formatMessage({ id: 'toggle_tip.aria_label.threshold' })}
           className="sw:ml-2"
-          description={translate('quality_gates.conditions.cayc.threshold.hint')}
+          description={formatMessage({ id: 'quality_gates.conditions.threshold.hint' })}
         />
       </BuiltInStyledContentCell>
     </BuiltInStyledItem>

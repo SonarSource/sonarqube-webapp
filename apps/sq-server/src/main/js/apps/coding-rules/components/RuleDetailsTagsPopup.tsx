@@ -18,11 +18,11 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { difference, uniq, without } from 'lodash';
 import * as React from 'react';
 import { MultiSelector } from '~design-system';
 import { getRuleTags } from '~sq-server-commons/api/rules';
-import { translate } from '~sq-server-commons/helpers/l10n';
 
 export interface Props {
   setTags: (tags: string[]) => void;
@@ -77,20 +77,20 @@ export default class RuleDetailsTagsPopup extends React.PureComponent<Props, Sta
     const selectedTags = [...sysTags, ...tags];
     return (
       <MultiSelector
-        createElementLabel={translate('coding_rules.create_tag')}
+        createElementLabel={getIntl().formatMessage({ id: 'coding_rules.create_tag' })}
         elements={availableTags}
-        headerLabel={translate('tags')}
-        noResultsLabel={translate('no_results')}
+        headerLabel={getIntl().formatMessage({ id: 'tags' })}
+        noResultsLabel={getIntl().formatMessage({ id: 'no_results' })}
         onSearch={this.onSearch}
         onSelect={this.onSelect}
         onUnselect={this.onUnselect}
         renderTooltip={(element: string, disabled: boolean) => {
           if (sysTags.includes(element) && disabled) {
-            return translate('coding_rules.system_tags_tooltip');
+            return getIntl().formatMessage({ id: 'coding_rules.system_tags_tooltip' });
           }
           return null;
         }}
-        searchInputAriaLabel={translate('search.search_for_tags')}
+        searchInputAriaLabel={getIntl().formatMessage({ id: 'search.search_for_tags' })}
         selectedElements={selectedTags}
         selectedElementsDisabled={sysTags}
       />

@@ -22,10 +22,10 @@ import { Checkbox } from '@sonarsource/echoes-react';
 import { InputSearch } from '~design-system';
 import DocumentationLink from '~sq-server-commons/components/common/DocumentationLink';
 import { DocLink } from '~sq-server-commons/helpers/doc-links';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { Query } from '../utils';
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 
 interface Props {
   onSearch: (search: string) => void;
@@ -35,6 +35,8 @@ interface Props {
 }
 
 export default function Search(props: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const { query, onToggleInternal, onToggleDeprecated } = props;
 
   return (
@@ -43,15 +45,15 @@ export default function Search(props: Readonly<Props>) {
         <InputSearch
           className="sw:w-full"
           onChange={props.onSearch}
-          placeholder={translate('api_documentation.search')}
+          placeholder={formatMessage({ id: 'api_documentation.search' })}
           value={query.search}
         />
       </div>
       <div className="sw:mt-4 sw:px-1 sw:max-w-[18rem]">
         <Checkbox
           checked={query.internal}
-          helpText={translate('api_documentation.internal_tooltip')}
-          label={translate('api_documentation.show_internal')}
+          helpText={formatMessage({ id: 'api_documentation.internal_tooltip' })}
+          label={formatMessage({ id: 'api_documentation.show_internal' })}
           onCheck={onToggleInternal}
         />
       </div>
@@ -63,7 +65,7 @@ export default function Search(props: Readonly<Props>) {
               <FormattedMessage id="api_documentation.show_deprecated.learn_more" />
             </DocumentationLink>
           }
-          label={translate('api_documentation.show_deprecated')}
+          label={formatMessage({ id: 'api_documentation.show_deprecated' })}
           onCheck={onToggleDeprecated}
         />
       </div>

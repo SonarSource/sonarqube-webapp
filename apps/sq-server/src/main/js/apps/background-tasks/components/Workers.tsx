@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import {
   ButtonIcon,
   ButtonVariety,
@@ -30,7 +31,7 @@ import * as React from 'react';
 import { FormattedMessage } from 'react-intl';
 import { getWorkers } from '~sq-server-commons/api/ce';
 import Tooltip from '~sq-server-commons/components/controls/Tooltip';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import NoWorkersSupportPopup from './NoWorkersSupportPopup';
 import WorkersForm from './WorkersForm';
 
@@ -113,7 +114,7 @@ export default class Workers extends React.PureComponent<{}, State> {
         {!loading && canSetWorkerCount && (
           <ButtonIcon
             Icon={IconEdit}
-            ariaLabel={translate('background_tasks.change_number_of_workers')}
+            ariaLabel={getIntl().formatMessage({ id: 'background_tasks.change_number_of_workers' })}
             className="js-edit sw:ml-2"
             onClick={this.handleChangeClick}
             variety={ButtonVariety.DefaultGhost}

@@ -27,7 +27,7 @@ import {
   Text,
 } from '@sonarsource/echoes-react';
 import { useMemo } from 'react';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { QualifierIcon } from '~design-system';
 import { getBranchLikeQuery } from '~shared/helpers/branch-like';
 import { isApplication, isPortfolioLike, isProject } from '~shared/helpers/component';
@@ -35,7 +35,7 @@ import { isDefined } from '~shared/helpers/types';
 import { ComponentQualifier } from '~shared/types/component';
 import { MetricKey } from '~shared/types/metrics';
 import { ContainsAICodeBadge } from '~sq-server-commons/components/shared/ContainsAICodeBadge';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { CodeScope, getComponentOverviewUrl } from '~sq-server-commons/helpers/urls';
 import { queryToSearchString } from '~shared/helpers/query';
 import { BranchLike } from '~sq-server-commons/types/branch-like';
@@ -63,7 +63,9 @@ export default function ComponentName({
   showIcon = true,
   unclickable = false,
 }: Readonly<Props>) {
-  const ariaLabel = unclickable ? translate('code.parent_folder') : undefined;
+  const { formatMessage } = useIntl();
+
+  const ariaLabel = unclickable ? formatMessage({ id: 'code.parent_folder' }) : undefined;
 
   if (
     [
@@ -136,18 +138,20 @@ type AIBadgeWithTooltipProps = {
 };
 
 function AIBadgeWithTooltip({ componentQualifier }: Readonly<AIBadgeWithTooltipProps>) {
+  const { formatMessage } = useIntl();
+
   const content = useMemo(() => {
     switch (componentQualifier) {
       case ComponentQualifier.Application:
-        return translate('code.ai_badge_tooltip.application');
+        return formatMessage({ id: 'code.ai_badge_tooltip.application' });
       case ComponentQualifier.Project:
-        return translate('code.ai_badge_tooltip.project');
+        return formatMessage({ id: 'code.ai_badge_tooltip.project' });
       case ComponentQualifier.SubPortfolio:
-        return translate('code.ai_badge_tooltip.sub_portfolio');
+        return formatMessage({ id: 'code.ai_badge_tooltip.sub_portfolio' });
       default:
         return componentQualifier satisfies never;
     }
-  }, [componentQualifier]);
+  }, [componentQualifier, formatMessage]);
 
   return (
     <Popover description={content}>

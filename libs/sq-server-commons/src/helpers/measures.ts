@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from './l10nBundle';
 import { isDefined } from '~shared/helpers/types';
 import { Measure, MeasureEnhanced, Metric } from '~shared/types/measures';
 import { MetricKey, MetricType } from '~shared/types/metrics';
@@ -30,7 +31,6 @@ import {
   LEAK_CCT_SOFTWARE_QUALITY_METRICS,
   LEAK_OLD_TAXONOMY_METRICS,
 } from './constants';
-import { translate } from './l10n';
 
 export const MEASURES_REDIRECTION: Partial<Record<MetricKey, MetricKey>> = {
   [MetricKey.wont_fix_issues]: MetricKey.accepted_issues,
@@ -215,7 +215,7 @@ export function formatRating(value: string | number | undefined): RatingValue | 
 
 /** Return a localized metric name */
 export function localizeMetric(metricKey: string): string {
-  return translate('metric', metricKey, 'name');
+  return getIntl().formatMessage({ id: ['metric', metricKey, 'name'].join('.') });
 }
 
 /** Return corresponding "short" for better display in UI */

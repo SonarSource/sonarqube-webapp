@@ -40,7 +40,7 @@ import SelectList, {
   SelectListFilter,
   SelectListSearchParams,
 } from '~sq-server-commons/components/controls/SelectList';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { getAiCodeFixTermsOfServiceUrl } from '~sq-server-commons/helpers/urls';
 import {
   CUSTOM_PROVIDER_TYPE,
@@ -341,7 +341,7 @@ export function AiCodeFixEnablementForm() {
               }}
             />
           }
-          label={translate('property.aicodefix.admin.checkbox.label')}
+          label={formatMessage({ id: 'property.aicodefix.admin.checkbox.label' })}
           onCheck={() => {
             setValidations({ error: {} });
             dispatch({ type: 'toggle-enablement' });
@@ -352,11 +352,11 @@ export function AiCodeFixEnablementForm() {
           <div className="sw:ml-6 sw:gap-4 sw:flex sw:flex-col sw:mt-4">
             <Select
               data={providerOptionsGrouped}
-              helpText={translate('aicodefix.admin.provider.help')}
+              helpText={formatMessage({ id: 'aicodefix.admin.provider.help' })}
               id="llm-provider-select"
               isNotClearable
               isRequired
-              label={translate('aicodefix.admin.provider.title')}
+              label={formatMessage({ id: 'aicodefix.admin.provider.title' })}
               onChange={(value) => {
                 if (value === null) {
                   return;
@@ -403,19 +403,27 @@ export function AiCodeFixEnablementForm() {
             <RadioButtonGroup
               id="ai-code-fix-enablement"
               isRequired
-              label={translate('property.aicodefix.admin.enable.title')}
+              label={formatMessage({ id: 'property.aicodefix.admin.enable.title' })}
               onChange={() => {
                 dispatch({ type: 'switch-enablement' });
               }}
               options={[
                 {
-                  helpText: translate('property.aicodefix.admin.enable.all.projects.help'),
-                  label: translate('property.aicodefix.admin.enable.all.projects.label'),
+                  helpText: formatMessage({
+                    id: 'property.aicodefix.admin.enable.all.projects.help',
+                  }),
+                  label: formatMessage({
+                    id: 'property.aicodefix.admin.enable.all.projects.label',
+                  }),
                   value: AiCodeFixFeatureEnablement.allProjects,
                 },
                 {
-                  helpText: translate('property.aicodefix.admin.enable.some.projects.help'),
-                  label: translate('property.aicodefix.admin.enable.some.projects.label'),
+                  helpText: formatMessage({
+                    id: 'property.aicodefix.admin.enable.some.projects.help',
+                  }),
+                  label: formatMessage({
+                    id: 'property.aicodefix.admin.enable.some.projects.label',
+                  }),
                   value: AiCodeFixFeatureEnablement.someProjects,
                 },
               ]}
@@ -435,9 +443,9 @@ export function AiCodeFixEnablementForm() {
                 elements={formState.projectsToDisplay}
                 elementsTotalCount={formState.projectsToDisplay.length}
                 initialSearchParam={SelectListFilter.All}
-                labelAll={translate('all')}
-                labelSelected={translate('selected')}
-                labelUnselected={translate('unselected')}
+                labelAll={formatMessage({ id: 'all' })}
+                labelSelected={formatMessage({ id: 'selected' })}
+                labelUnselected={formatMessage({ id: 'unselected' })}
                 loading={isLoading}
                 needToReload={false}
                 onSearch={onSearch}
@@ -472,14 +480,16 @@ export function AiCodeFixEnablementForm() {
               </Button>
 
               <ModalAlert
-                description={translate('aicodefix.cancel.modal.description')}
+                description={formatMessage({ id: 'aicodefix.cancel.modal.description' })}
                 primaryButton={
                   <Button onClick={handleCancel} variety="primary">
                     <FormattedMessage id="confirm" />
                   </Button>
                 }
-                secondaryButtonLabel={translate('aicodefix.cancel.modal.continue_editing')}
-                title={translate('aicodefix.cancel.modal.title')}
+                secondaryButtonLabel={formatMessage({
+                  id: 'aicodefix.cancel.modal.continue_editing',
+                })}
+                title={formatMessage({ id: 'aicodefix.cancel.modal.title' })}
               >
                 <Button className="sw:ml-3" variety={ButtonVariety.Default}>
                   <FormattedMessage id="cancel" />

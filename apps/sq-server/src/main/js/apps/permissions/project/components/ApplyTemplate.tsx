@@ -18,11 +18,12 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { Button, ButtonVariety } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { FlagMessage, FormField, InputSelect, LabelValueSelectOption, Modal } from '~design-system';
 import { applyTemplateToProject, getPermissionTemplates } from '~sq-server-commons/api/permissions';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 import { PermissionTemplate } from '~sq-server-commons/types/types';
 
 import { FormattedMessage } from 'react-intl';
@@ -119,7 +120,7 @@ export default class ApplyTemplate extends React.PureComponent<Props, State> {
               {!this.state.done && !this.state.loading && (
                 <FormField
                   htmlFor="project-permissions-template-input"
-                  label={translate('template')}
+                  label={getIntl().formatMessage({ id: 'template' })}
                   required
                 >
                   {this.state.permissionTemplates && (
@@ -153,7 +154,7 @@ export default class ApplyTemplate extends React.PureComponent<Props, State> {
             </Button>
           )
         }
-        secondaryButtonLabel={translate(this.state.done ? 'close' : 'cancel')}
+        secondaryButtonLabel={getIntl().formatMessage({ id: this.state.done ? 'close' : 'cancel' })}
       />
     );
   }

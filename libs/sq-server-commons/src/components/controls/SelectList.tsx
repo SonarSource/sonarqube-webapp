@@ -18,11 +18,12 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '../../helpers/l10nBundle';
 import { ToggleButtonGroup } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import ListFooter from '~shared/components/controls/ListFooter';
 import { InputSearch, InputSizeKeys } from '../../design-system';
-import { translate } from '../../helpers/l10n';
+
 import SelectListListContainer from './SelectListListContainer';
 
 export enum SelectListFilter {
@@ -156,9 +157,9 @@ export default class SelectList extends React.PureComponent<Props, State> {
 
   render() {
     const {
-      labelSelected = translate('selected'),
-      labelUnselected = translate('unselected'),
-      labelAll = translate('all'),
+      labelSelected = getIntl().formatMessage({ id: 'selected' }),
+      labelUnselected = getIntl().formatMessage({ id: 'unselected' }),
+      labelAll = getIntl().formatMessage({ id: 'all' }),
       autoFocusSearch = true,
       searchInputSize,
     } = this.props;
@@ -184,7 +185,7 @@ export default class SelectList extends React.PureComponent<Props, State> {
             autoFocus={autoFocusSearch}
             loading={this.props.loading ?? this.state.loading}
             onChange={this.handleQueryChange}
-            placeholder={translate('search_verb')}
+            placeholder={getIntl().formatMessage({ id: 'search_verb' })}
             size={searchInputSize}
             value={this.state.lastSearchParams.query}
           />

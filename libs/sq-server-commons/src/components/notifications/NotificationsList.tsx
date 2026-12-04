@@ -18,13 +18,14 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '../../helpers/l10nBundle';
 import { Checkbox, Label, Spinner, Text } from '@sonarsource/echoes-react';
 import classNames from 'classnames';
 import { useCallback } from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
 import { Switch } from '~adapters/components/common/Switch';
 import { CellComponent, Table, TableRowInteractive } from '../../design-system';
-import { hasMessage, translate } from '../../helpers/l10n';
+import { hasMessage } from '../../helpers/l10n';
 import {
   useAddNotificationMutation,
   useNotificationsQuery,
@@ -42,7 +43,9 @@ function getDispatcherLabel(dispatcher: string, project?: string) {
   const projectMessageKey = [...globalMessageKey, 'project'];
   const shouldUseProjectMessage = project !== undefined && hasMessage(...projectMessageKey);
 
-  return shouldUseProjectMessage ? translate(...projectMessageKey) : translate(...globalMessageKey);
+  return shouldUseProjectMessage
+    ? getIntl().formatMessage({ id: [...projectMessageKey].join('.') })
+    : getIntl().formatMessage({ id: [...globalMessageKey].join('.') });
 }
 
 export default function NotificationsList({
@@ -51,6 +54,7 @@ export default function NotificationsList({
   className = '',
 }: Readonly<Props>) {
   const intl = useIntl();
+  const { formatMessage } = intl;
   const { data, isLoading } = useNotificationsQuery('user');
   const { mutate: add, isPending: isPendingAdd } = useAddNotificationMutation();
   const { mutate: remove, isPending: isPendingRemove } = useRemoveNotificationMutation();
@@ -123,7 +127,7 @@ export default function NotificationsList({
                 <CellComponent className="sw:py-0 sw:border-0" key={channel}>
                   <div className="sw:justify-end sw:flex sw:items-center">
                     <Checkbox
-                      ariaLabel={intl.formatMessage(
+                      ariaLabel={formatMessage(
                         { id: 'notification.dispatcher.description_x' },
                         { project: getDispatcherLabel(type, projectKey) },
                       )}
@@ -149,10 +153,7 @@ export default function NotificationsList({
       <ul
         aria-label={
           projectName
-            ? intl.formatMessage(
-                { id: 'notification.dispatcher.group.label' },
-                { project: projectName },
-              )
+            ? formatMessage({ id: 'notification.dispatcher.group.label' }, { project: projectName })
             : ''
         }
       >

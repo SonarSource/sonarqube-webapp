@@ -18,9 +18,10 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import { RuleDetails } from '~shared/types/rules';
 import TagsList from '~sq-server-commons/components/tags/TagsList';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import RuleDetailsTagsPopup from './RuleDetailsTagsPopup';
 
 interface Props {
@@ -31,6 +32,8 @@ interface Props {
 }
 
 export default function RuleDetailsHeaderActions(props: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const { canWrite, ruleDetails, onTagsChange } = props;
   const { sysTags = [], tags = [] } = ruleDetails;
   const allTags = [...sysTags, ...tags];
@@ -50,7 +53,7 @@ export default function RuleDetailsHeaderActions(props: Readonly<Props>) {
             <RuleDetailsTagsPopup setTags={onTagsChange} sysTags={sysTags} tags={tags} />
           ) : undefined
         }
-        tags={allTags.length > 0 ? allTags : [translate('coding_rules.no_tags')]}
+        tags={allTags.length > 0 ? allTags : [formatMessage({ id: 'coding_rules.no_tags' })]}
         tagsToDisplay={TAGS_TO_DISPLAY}
       />
     </span>

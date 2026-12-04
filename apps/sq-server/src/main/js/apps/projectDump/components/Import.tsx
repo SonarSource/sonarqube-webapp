@@ -25,7 +25,7 @@ import { FlagMessage, Link } from '~design-system';
 import DateFromNow from '~shared/components/intl/DateFromNow';
 import DateTimeFormatter from '~shared/components/intl/DateTimeFormatter';
 import { StaleTime } from '~shared/queries/common';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 import { getComponentBackgroundTaskUrl } from '~sq-server-commons/helpers/urls';
 import { useLastActivityQuery } from '~sq-server-commons/queries/ce';
 import {
@@ -36,7 +36,7 @@ import { DumpTask } from '~sq-server-commons/types/project-dump';
 import { TaskStatuses, TaskTypes } from '~sq-server-commons/types/tasks';
 import { getImportExportActivityParams } from '../utils';
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 
 interface Props {
   componentKey: string;
@@ -46,6 +46,8 @@ const PROGRESS_STATUS = [TaskStatuses.Pending, TaskStatuses.InProgress];
 const REFRESH_INTERVAL = 5000;
 
 export default function Import(props: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const { componentKey, importEnabled } = props;
 
   const {
@@ -108,7 +110,7 @@ export default function Import(props: Readonly<Props>) {
           <FormattedMessage id="project_dump.import_form_description" />
         </div>
         <Button
-          ariaLabel={translate('project_dump.do_import')}
+          ariaLabel={formatMessage({ id: 'project_dump.do_import' })}
           className="sw:mt-4"
           onClick={handleImport}
         >

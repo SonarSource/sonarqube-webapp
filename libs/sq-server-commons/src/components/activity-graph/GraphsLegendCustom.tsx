@@ -18,9 +18,11 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '../../helpers/l10nBundle';
+import { useIntl } from 'react-intl';
 import { isCoverageMetric } from '~shared/helpers/metrics';
 import { NewCodeLegend } from '../../design-system';
-import { translate } from '../../helpers/l10n';
+
 import { Serie } from '../../types/project-activity';
 import Tooltip from '../controls/Tooltip';
 import { GraphsLegendItem } from './GraphsLegendItem';
@@ -33,14 +35,16 @@ export interface GraphsLegendCustomProps {
 }
 
 function getNoHistoryMessage(metricKey: string) {
-  return translate(
-    isCoverageMetric(metricKey)
+  return getIntl().formatMessage({
+    id: isCoverageMetric(metricKey)
       ? 'project_activity.graphs.custom.metric_no_history.coverage'
       : 'project_activity.graphs.custom.metric_no_history',
-  );
+  });
 }
 
 export default function GraphsLegendCustom(props: GraphsLegendCustomProps) {
+  const { formatMessage } = useIntl();
+
   const { leakPeriodDate, series, removeMetric } = props;
 
   return (
@@ -76,10 +80,10 @@ export default function GraphsLegendCustom(props: GraphsLegendCustomProps) {
         );
       })}
       {leakPeriodDate && (
-        <li key={translate('hotspot.filters.period.since_leak_period')}>
+        <li key={formatMessage({ id: 'hotspot.filters.period.since_leak_period' })}>
           <NewCodeLegend
             className="sw:ml-3 sw:mr-4"
-            text={translate('hotspot.filters.period.since_leak_period')}
+            text={formatMessage({ id: 'hotspot.filters.period.since_leak_period' })}
           />
         </li>
       )}

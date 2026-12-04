@@ -18,12 +18,13 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import * as React from 'react';
 import { ToggleButton } from '~design-system';
 import { isJupyterNotebookFile } from '~shared/helpers/component';
 import CrossComponentSourceViewer from '~sq-server-commons/components/issues/crossComponentSourceViewer/CrossComponentSourceViewer';
 import { IssueSourceViewerScrollContext } from '~sq-server-commons/components/issues/IssueSourceViewerScrollContext';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { BranchLike } from '~sq-server-commons/types/branch-like';
 import { Issue } from '~sq-server-commons/types/types';
 import { getLocations, getSelectedLocation } from '~sq-server-commons/utils/issues-utils';
@@ -41,6 +42,8 @@ export interface IssuesSourceViewerProps {
 }
 
 export default function IssuesSourceViewer(props: Readonly<IssuesSourceViewerProps>) {
+  const { formatMessage } = useIntl();
+
   const {
     openIssue,
     selectedFlowIndex,
@@ -108,8 +111,8 @@ export default function IssuesSourceViewer(props: Readonly<IssuesSourceViewerPro
               setTab(value);
             }}
             options={[
-              { label: translate('preview'), value: 'preview' },
-              { label: translate('code'), value: 'code' },
+              { label: formatMessage({ id: 'preview' }), value: 'preview' },
+              { label: formatMessage({ id: 'code' }), value: 'code' },
             ]}
             value={tab}
           />

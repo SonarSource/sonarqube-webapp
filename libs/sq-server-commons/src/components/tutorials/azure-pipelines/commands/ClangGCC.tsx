@@ -18,11 +18,11 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { Text } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { CodeSnippet, NumberedList, NumberedListItem } from '../../../../design-system';
-import { translate } from '../../../../helpers/l10n';
+
 import { getHostUrl } from '../../../../helpers/urls';
 import { CompilationInfo } from '../../components/CompilationInfo';
 import GithubCFamilyExampleRepositories from '../../components/GithubCFamilyExampleRepositories';
@@ -49,6 +49,8 @@ type OsConstant = {
 };
 
 export default function ClangGCC(props: ClangGCCProps) {
+  const { formatMessage } = useIntl();
+
   const { config, projectKey } = props;
   const [os, setOs] = React.useState<OSs>(OSs.Linux);
   const [arch, setArch] = React.useState<Arch>(Arch.X86_64);
@@ -91,7 +93,7 @@ unzip build-wrapper.zip`,
       </div>
       <RenderOptions
         checked={os}
-        label={translate('onboarding.tutorial.with.azure_pipelines.os')}
+        label={formatMessage({ id: 'onboarding.tutorial.with.azure_pipelines.os' })}
         onCheck={(value: OSs) => {
           setOs(value);
         }}
@@ -105,7 +107,7 @@ unzip build-wrapper.zip`,
           </div>
           <RenderOptions
             checked={arch}
-            label={translate('onboarding.tutorial.with.azure_pipelines.architecture')}
+            label={formatMessage({ id: 'onboarding.tutorial.with.azure_pipelines.architecture' })}
             onCheck={(value: Arch) => {
               setArch(value);
             }}

@@ -18,13 +18,13 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { Button, ButtonVariety } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { useState } from 'react';
 import { FormField, InputField, InputTextArea, Modal } from '~design-system';
 import MandatoryFieldsExplanation from '~sq-server-commons/components/ui/MandatoryFieldsExplanation';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { useCreateGroupMutation, useUpdateGroupMutation } from '~sq-server-commons/queries/groups';
 import { Group } from '~sq-server-commons/types/types';
 
@@ -41,6 +41,8 @@ type Props =
     };
 
 export default function GroupForm(props: Props) {
+  const { formatMessage } = useIntl();
+
   const { group, create } = props;
 
   const [name, setName] = useState<string>(create ? '' : group.name);
@@ -74,7 +76,7 @@ export default function GroupForm(props: Props) {
       body={
         <>
           <MandatoryFieldsExplanation className="sw:block sw:mb-4" />
-          <FormField htmlFor="create-group-name" label={translate('name')} required>
+          <FormField htmlFor="create-group-name" label={formatMessage({ id: 'name' })} required>
             <InputField
               autoFocus
               id="create-group-name"
@@ -89,7 +91,10 @@ export default function GroupForm(props: Props) {
               value={name}
             />
           </FormField>
-          <FormField htmlFor="create-group-description" label={translate('description')}>
+          <FormField
+            htmlFor="create-group-description"
+            label={formatMessage({ id: 'description' })}
+          >
             <InputTextArea
               id="create-group-description"
               name="description"
@@ -102,7 +107,11 @@ export default function GroupForm(props: Props) {
           </FormField>
         </>
       }
-      headerTitle={create ? translate('groups.create_group') : translate('groups.update_group')}
+      headerTitle={
+        create
+          ? formatMessage({ id: 'groups.create_group' })
+          : formatMessage({ id: 'groups.update_group' })
+      }
       onClose={props.onClose}
       primaryButton={
         <Button
@@ -113,7 +122,7 @@ export default function GroupForm(props: Props) {
           {create ? <FormattedMessage id="create" /> : <FormattedMessage id="update_verb" />}
         </Button>
       }
-      secondaryButtonLabel={translate('cancel')}
+      secondaryButtonLabel={formatMessage({ id: 'cancel' })}
     />
   );
 }

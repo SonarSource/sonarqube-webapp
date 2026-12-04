@@ -18,20 +18,19 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import { SelectAsync, SelectOption } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { searchAssignees } from '~adapters/api/users';
 import Avatar from '~adapters/components/ui/Avatar';
 import { isDefined } from '~shared/helpers/types';
 import { CurrentUserContext } from '~sq-server-commons/context/current-user/CurrentUserContext';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 import { Issue } from '~sq-server-commons/types/types';
 import { RestUser, UserActive, isLoggedIn, isUserActive } from '~sq-server-commons/types/users';
 
 // exported for test
 export const MIN_QUERY_LENGTH = 2;
-
-const UNASSIGNED: Option = { value: '', label: translate('unassigned') };
 
 interface Option extends SelectOption {
   Icon?: React.JSX.Element;
@@ -56,6 +55,12 @@ function userToOption(user: RestUser | UserActive) {
 }
 
 export default function AssigneeSelect(props: Readonly<AssigneeSelectProps>) {
+  const { formatMessage } = useIntl();
+  const UNASSIGNED = React.useMemo(
+    () => ({ value: '', label: formatMessage({ id: 'unassigned' }) }),
+    [formatMessage],
+  );
+
   const { className, issues, inputId, label, selectedAssigneeKey } = props;
 
   const { currentUser } = React.useContext(CurrentUserContext);
@@ -67,33 +72,30 @@ export default function AssigneeSelect(props: Readonly<AssigneeSelectProps>) {
       isLoggedIn(currentUser) && issues.some((issue) => currentUser.login !== issue.assignee);
 
     return allowCurrentUserSelection ? [UNASSIGNED, userToOption(currentUser)] : [UNASSIGNED];
-  }, [currentUser, issues]);
+  }, [currentUser, issues, UNASSIGNED]);
 
-  const handleAssigneeSearch = React.useCallback(
-    async (query: string) => {
-      if (query.length < MIN_QUERY_LENGTH) {
-        setOptions(defaultOptions);
-        return;
-      }
+  const handleAssigneeSearch = React.useCallback(async (query: string) => {
+    if (query.length < MIN_QUERY_LENGTH) {
+      setOptions(undefined);
+      return;
+    }
 
-      const assignees = await searchAssignees({ q: query }).then(({ results }) =>
-        results.map(userToOption),
-      );
+    const assignees = await searchAssignees({ q: query }).then(({ results }) =>
+      results.map(userToOption),
+    );
 
-      setOptions(assignees);
-    },
-    [defaultOptions],
-  );
+    setOptions(assignees);
+  }, []);
 
   return (
     <SelectAsync
-      ariaLabel={translate('issue_bulk_change.assignee.change')}
+      ariaLabel={formatMessage({ id: 'issue_bulk_change.assignee.change' })}
       className={className}
       data={options ?? defaultOptions}
       helpText={translateWithParameters('select.search.tooShort', MIN_QUERY_LENGTH)}
       id={inputId}
       label={label}
-      labelNotFound={translate('select.search.noMatches')}
+      labelNotFound={formatMessage({ id: 'select.search.noMatches' })}
       onChange={props.onAssigneeSelect}
       onSearch={handleAssigneeSearch}
       optionComponent={AssigneeOption}

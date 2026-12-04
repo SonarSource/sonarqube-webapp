@@ -19,11 +19,11 @@
  */
 
 import * as React from 'react';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import Tooltip from '~sq-server-commons/components/controls/Tooltip';
 import withAppStateContext from '~sq-server-commons/context/app-state/withAppStateContext';
 import { getEdition, getEditionUrl } from '~sq-server-commons/helpers/editions';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { AlmKeys } from '~sq-server-commons/types/alm-settings';
 import { AppState } from '~sq-server-commons/types/appstate';
 import { EditionKey } from '~sq-server-commons/types/editions';
@@ -36,6 +36,8 @@ export interface CreationTooltipProps {
 }
 
 export function CreationTooltip(props: CreationTooltipProps) {
+  const { formatMessage } = useIntl();
+
   const {
     alm,
     appState: { edition },
@@ -63,7 +65,7 @@ export function CreationTooltip(props: CreationTooltipProps) {
                   <FormattedMessage id="settings.almintegration.create.tooltip.link" />
                 </a>
               ),
-              alm: translate('alm', alm),
+              alm: formatMessage({ id: ['alm', alm].join('.') }),
             }}
           />
         ) : null

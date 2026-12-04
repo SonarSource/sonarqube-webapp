@@ -18,9 +18,10 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import * as React from 'react';
 import { BasicSeparator, TutorialStep, TutorialStepList } from '../../../design-system';
-import { translate } from '../../../helpers/l10n';
+
 import { AlmKeys, AlmSettingsInstance } from '../../../types/alm-settings';
 import { Component } from '../../../types/types';
 import { LoggedInUser } from '../../../types/users';
@@ -41,6 +42,8 @@ export interface GitHubActionTutorialProps {
 }
 
 export default function GitHubActionTutorial(props: Readonly<GitHubActionTutorialProps>) {
+  const { formatMessage } = useIntl();
+
   const {
     almBinding,
     baseUrl,
@@ -60,7 +63,9 @@ export default function GitHubActionTutorial(props: Readonly<GitHubActionTutoria
 
   return (
     <TutorialStepList className="sw:mb-8">
-      <TutorialStep title={translate('onboarding.tutorial.with.github_action.create_secret.title')}>
+      <TutorialStep
+        title={formatMessage({ id: 'onboarding.tutorial.with.github_action.create_secret.title' })}
+      >
         <SecretStep
           almBinding={almBinding}
           baseUrl={baseUrl}
@@ -69,7 +74,9 @@ export default function GitHubActionTutorial(props: Readonly<GitHubActionTutoria
           monorepo={monorepo}
         />
       </TutorialStep>
-      <TutorialStep title={translate('onboarding.tutorial.with.github_action.yaml.title')}>
+      <TutorialStep
+        title={formatMessage({ id: 'onboarding.tutorial.with.github_action.yaml.title' })}
+      >
         <YamlFileStep
           ci={TutorialModes.GitHubActions}
           component={component}

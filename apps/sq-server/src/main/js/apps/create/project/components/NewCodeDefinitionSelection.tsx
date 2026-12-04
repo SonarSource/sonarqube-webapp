@@ -44,7 +44,7 @@ import NewCodeDefinitionSelector from '~sq-server-commons/components/new-code-de
 import { GlobalPageTemplate } from '~sq-server-commons/components/ui/GlobalPageTemplate';
 import { DocLink } from '~sq-server-commons/helpers/doc-links';
 import { useDocUrl } from '~sq-server-commons/helpers/docs';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import {
   MutationArg,
   useImportProjectMutation,
@@ -83,7 +83,7 @@ export default function NewCodeDefinitionSelection(props: Props) {
 
   usePrompt({
     when: isImporting,
-    message: translate('onboarding.create_project.please_dont_leave'),
+    message: formatMessage({ id: 'onboarding.create_project.please_dont_leave' }),
   });
 
   const projectCount = importProjects.projects.length;

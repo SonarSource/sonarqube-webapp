@@ -18,13 +18,14 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { Button, ButtonVariety } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { FormattedMessage } from 'react-intl';
 import { Modal } from '~design-system';
 import { grantPermissionToUser } from '~sq-server-commons/api/permissions';
 import { Project } from '~sq-server-commons/api/project-management';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { LoggedInUser } from '~sq-server-commons/types/users';
 
 interface Props {
@@ -74,7 +75,7 @@ export default class RestoreAccessModal extends React.PureComponent<Props, State
 
   render() {
     const { loading } = this.state;
-    const header = translate('global_permissions.restore_access');
+    const header = getIntl().formatMessage({ id: 'global_permissions.restore_access' });
 
     return (
       <Modal
@@ -111,7 +112,7 @@ export default class RestoreAccessModal extends React.PureComponent<Props, State
             <FormattedMessage id="restore" />
           </Button>
         }
-        secondaryButtonLabel={translate('cancel')}
+        secondaryButtonLabel={getIntl().formatMessage({ id: 'cancel' })}
       />
     );
   }

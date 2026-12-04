@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import styled from '@emotion/styled';
 import { Text, cssVar } from '@sonarsource/echoes-react';
 import { sortBy } from 'lodash';
@@ -26,7 +27,7 @@ import { FacetBox, FacetItem } from '~design-system';
 import { FacetHelp } from '~sq-server-commons/components/facets/FacetHelp';
 import { FacetItemsList } from '~sq-server-commons/components/facets/FacetItemsList';
 import { DocLink } from '~sq-server-commons/helpers/doc-links';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { CodingRulesQuery } from '~sq-server-commons/types/coding-rules';
 import { BaseProfile } from '~sq-server-commons/types/quality-profiles';
 import { FacetKey } from '~sq-server-commons/utils/coding-rules-query';
@@ -85,7 +86,9 @@ export default class ProfileFacet extends React.PureComponent<Props> {
 
   getTooltip = (profile: BaseProfile) => {
     const base = `${profile.name} ${profile.languageName}`;
-    return profile.isBuiltIn ? `${base} (${translate('quality_profiles.built_in')})` : base;
+    return profile.isBuiltIn
+      ? `${base} (${getIntl().formatMessage({ id: 'quality_profiles.built_in' })})`
+      : base;
   };
 
   renderName = (profile: BaseProfile) => (
@@ -93,7 +96,7 @@ export default class ProfileFacet extends React.PureComponent<Props> {
       {profile.name}
       <Text className="sw:ml-1" isSubtle>
         {profile.languageName}
-        {profile.isBuiltIn && ` (${translate('quality_profiles.built_in')})`}
+        {profile.isBuiltIn && ` (${getIntl().formatMessage({ id: 'quality_profiles.built_in' })})`}
       </Text>
     </>
   );
@@ -181,12 +184,14 @@ export default class ProfileFacet extends React.PureComponent<Props> {
               </>
             }
             link={DocLink.InstanceAdminQualityProfiles}
-            linkText={translate('coding_rules.facet.qprofile.help.learn_more')}
-            title={translate('coding_rules.facet.qprofile.help.title')}
+            linkText={getIntl().formatMessage({
+              id: 'coding_rules.facet.qprofile.help.learn_more',
+            })}
+            title={getIntl().formatMessage({ id: 'coding_rules.facet.qprofile.help.title' })}
           />
         }
         id={headerId}
-        name={translate('coding_rules.facet.qprofile')}
+        name={getIntl().formatMessage({ id: 'coding_rules.facet.qprofile' })}
         onClear={this.handleClear}
         onClick={this.handleHeaderClick}
         open={open}

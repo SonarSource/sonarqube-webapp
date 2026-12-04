@@ -21,13 +21,13 @@
 import { ToggleTip } from '@sonarsource/echoes-react';
 import { without } from 'lodash';
 import { useCallback } from 'react';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { FacetBox, FacetItem, QualityGateIndicator } from '~design-system';
 import { isDefined } from '~shared/helpers/types';
 import { QGStatus } from '~shared/types/common';
 import { RawQuery } from '~shared/types/router';
 import { FacetItemsList } from '~sq-server-commons/components/facets/FacetItemsList';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { formatFacetStat } from '~sq-server-commons/utils/issues-utils';
 import { Facet } from '../types';
 
@@ -41,6 +41,8 @@ export interface Props {
 const HEADER_ID = `facet_quality_gate`;
 
 export default function QualityGateFacet(props: Props) {
+  const { formatMessage } = useIntl();
+
   const { facet, maxFacetValue, onQueryChange, value } = props;
   const hasWarnStatus = isDefined(facet?.WARN);
   const options = hasWarnStatus ? ['OK', 'WARN', 'ERROR'] : ['OK', 'ERROR'];
@@ -63,7 +65,7 @@ export default function QualityGateFacet(props: Props) {
   );
 
   return (
-    <FacetBox id={HEADER_ID} name={translate('projects.facets.quality_gate')} open>
+    <FacetBox id={HEADER_ID} name={formatMessage({ id: 'projects.facets.quality_gate' })} open>
       <FacetItemsList labelledby={HEADER_ID}>
         {options.map((option) => {
           const facetValue = facet?.[option];

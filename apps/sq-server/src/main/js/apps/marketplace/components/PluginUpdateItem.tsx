@@ -18,9 +18,10 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import { Badge } from '~design-system';
 import Tooltip from '~sq-server-commons/components/controls/Tooltip';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { Release, Update } from '~sq-server-commons/types/plugins';
 import PluginChangeLogButton from './PluginChangeLogButton';
 
@@ -31,13 +32,17 @@ interface Props {
 }
 
 export default function PluginUpdateItem({ release, update, pluginName }: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   return (
     <li className="sw:flex sw:items-center" key={release.version}>
       <div className="sw:mr-2">
         {update.status === 'COMPATIBLE' ? (
           <Badge variant="new">{release.version}</Badge>
         ) : (
-          <Tooltip content={translate('marketplace.update_status', update.status)}>
+          <Tooltip
+            content={formatMessage({ id: ['marketplace.update_status', update.status].join('.') })}
+          >
             <span>
               <Badge>{release.version}</Badge>
             </span>

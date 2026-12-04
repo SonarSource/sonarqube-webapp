@@ -18,12 +18,12 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { useLocation } from 'react-router';
 import { useCurrentBranchQuery } from '~adapters/queries/branch';
 import { isBranch, isMainBranch, isPullRequest } from '~shared/helpers/branch-like';
 import { Link } from '../../design-system';
-import { hasMessage, translate } from '../../helpers/l10n';
+import { hasMessage } from '../../helpers/l10n';
 import { getComponentBackgroundTaskUrl } from '../../helpers/urls';
 import { BranchLike } from '../../types/branch-like';
 import { Task } from '../../types/tasks';
@@ -51,6 +51,8 @@ function isSameBranch(task: Task, branchLike?: BranchLike) {
 }
 
 export function AnalysisErrorMessage(props: Props) {
+  const { formatMessage } = useIntl();
+
   const { component, currentTask } = props;
   const { data: branchLike } = useCurrentBranchQuery(component);
   const currentTaskOnSameBranch = isSameBranch(currentTask, branchLike);
@@ -77,7 +79,7 @@ export function AnalysisErrorMessage(props: Props) {
   let type;
   if (hasMessage('background_task.type', currentTask.type)) {
     messageKey += '_X';
-    type = translate('background_task.type', currentTask.type);
+    type = formatMessage({ id: ['background_task.type', currentTask.type].join('.') });
   }
 
   let url;
@@ -87,7 +89,7 @@ export function AnalysisErrorMessage(props: Props) {
 
     if (isOnBackgroundTaskPage) {
       messageKey += '.help';
-      stacktrace = translate('background_tasks.show_stacktrace');
+      stacktrace = formatMessage({ id: 'background_tasks.show_stacktrace' });
     } else {
       messageKey += '.link';
       url = (

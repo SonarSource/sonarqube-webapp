@@ -18,10 +18,11 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import { useMutation } from '@tanstack/react-query';
 import { useCurrentUser } from '../context/current-user/CurrentUserContext';
 import { addGlobalErrorMessage, addGlobalSuccessMessage } from '../design-system';
-import { translate } from '../helpers/l10n';
+
 import { generateUserToken, openFixOrIssueInSonarLint } from '../helpers/sonarlint';
 import { BranchLike } from '../types/branch-like';
 import { Fix, Ide } from '../types/sonarqube-ide';
@@ -29,6 +30,8 @@ import { Issue } from '../types/types';
 import { isLoggedIn } from '../types/users';
 
 export function useOpenFixOrIssueInIdeMutation() {
+  const { formatMessage } = useIntl();
+
   const { currentUser } = useCurrentUser();
   const login: string | undefined = isLoggedIn(currentUser) ? currentUser.login : undefined;
 
@@ -62,16 +65,16 @@ export function useOpenFixOrIssueInIdeMutation() {
     },
     onSuccess: (_, arg) => {
       if (arg.fix) {
-        addGlobalSuccessMessage(translate('fix_in_ide.report_success'));
+        addGlobalSuccessMessage(formatMessage({ id: 'fix_in_ide.report_success' }));
       } else {
-        addGlobalSuccessMessage(translate('open_in_ide.report_success'));
+        addGlobalSuccessMessage(formatMessage({ id: 'open_in_ide.report_success' }));
       }
     },
     onError: (_, arg) => {
       if (arg.fix) {
-        addGlobalErrorMessage(translate('fix_in_ide.report_error'));
+        addGlobalErrorMessage(formatMessage({ id: 'fix_in_ide.report_error' }));
       } else {
-        addGlobalErrorMessage(translate('open_in_ide.report_error'));
+        addGlobalErrorMessage(formatMessage({ id: 'open_in_ide.report_error' }));
       }
     },
   });

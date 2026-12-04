@@ -19,11 +19,11 @@
  */
 
 import { Heading, Link } from '@sonarsource/echoes-react';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { CodeSnippet } from '../../../../design-system';
 import { DocLink } from '../../../../helpers/doc-links';
 import { useDocUrl } from '../../../../helpers/docs';
-import { translate } from '../../../../helpers/l10n';
+
 import { Arch, OSs } from '../../types';
 import { getBuildWrapperExecutable } from '../../utils';
 
@@ -33,6 +33,8 @@ export interface ExecBuildWrapperProps {
 }
 
 export default function ExecBuildWrapper(props: Readonly<ExecBuildWrapperProps>) {
+  const { formatMessage } = useIntl();
+
   const { os, arch } = props;
 
   const docUrl = useDocUrl(DocLink.CFamilyBuildWrapper);
@@ -48,9 +50,7 @@ export default function ExecBuildWrapper(props: Readonly<ExecBuildWrapperProps>)
       <CodeSnippet
         className="sw:px-4"
         isOneLine
-        snippet={`${getBuildWrapperExecutable(os, arch)} --out-dir bw-output ${translate(
-          'onboarding.analysis.build_wrapper.execute_build_command',
-        )}`}
+        snippet={`${getBuildWrapperExecutable(os, arch)} --out-dir bw-output ${formatMessage({ id: 'onboarding.analysis.build_wrapper.execute_build_command' })}`}
       />
       <p className="sw:mt-4">
         <FormattedMessage

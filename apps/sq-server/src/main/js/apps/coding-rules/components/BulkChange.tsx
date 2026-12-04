@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import {
   Button,
   ButtonVariety,
@@ -28,7 +29,7 @@ import {
 import * as React from 'react';
 import { FormattedMessage } from 'react-intl';
 import Tooltip from '~sq-server-commons/components/controls/Tooltip';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { CodingRulesQuery } from '~sq-server-commons/types/coding-rules';
 import { BaseProfile } from '~sq-server-commons/types/quality-profiles';
 import BulkChangeModal from './BulkChangeModal';
@@ -87,7 +88,7 @@ export default class BulkChange extends React.PureComponent<Props, State> {
     );
     if (!canBulkChange) {
       return (
-        <Tooltip content={translate('coding_rules.can_not_bulk_change')}>
+        <Tooltip content={getIntl().formatMessage({ id: 'coding_rules.can_not_bulk_change' })}>
           <Button isDisabled variety={ButtonVariety.Primary}>
             <FormattedMessage id="bulk_change" />
           </Button>

@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import {
   ButtonIcon,
   ButtonVariety,
@@ -28,7 +29,7 @@ import * as React from 'react';
 import { FormattedMessage } from 'react-intl';
 import { ActionCell, ItemDangerButton } from '~design-system';
 import ConfirmModal from '~sq-server-commons/components/controls/ConfirmModal';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 import { Task, TaskStatuses } from '~sq-server-commons/types/tasks';
 import AnalysisWarningsModal from './AnalysisWarningsModal';
 import ScannerContext from './ScannerContext';
@@ -171,9 +172,9 @@ export default class TaskActions extends React.PureComponent<Props, State> {
           />
         </DropdownMenu>
         <ConfirmModal
-          cancelButtonText={translate('close')}
-          confirmButtonText={translate('background_tasks.cancel_task')}
-          header={translate('background_tasks.cancel_task')}
+          cancelButtonText={getIntl().formatMessage({ id: 'close' })}
+          confirmButtonText={getIntl().formatMessage({ id: 'background_tasks.cancel_task' })}
+          header={getIntl().formatMessage({ id: 'background_tasks.cancel_task' })}
           isDestructive
           isOpen={this.state.cancelTaskOpen}
           onClose={this.closeCancelTask}

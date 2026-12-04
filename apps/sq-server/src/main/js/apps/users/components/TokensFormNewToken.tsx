@@ -18,22 +18,28 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import { CodeSnippet, FlagMessage } from '~design-system';
 import { ClipboardIconButton } from '~shared/components/clipboard';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 
 interface Props {
   token: { name: string; token: string };
 }
 
 export default function TokensFormNewToken({ token }: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   return (
     <div className="sw:mt-4">
       <FlagMessage variant="success">
         {translateWithParameters('users.tokens.new_token_created', token.name)}
       </FlagMessage>
 
-      <div aria-label={translate('users.new_token')} className="sw:flex sw:items-center sw:mt-3">
+      <div
+        aria-label={formatMessage({ id: 'users.new_token' })}
+        className="sw:flex sw:items-center sw:mt-3"
+      >
         <CodeSnippet className="sw:p-1" isOneLine noCopy snippet={token.token} />
 
         <ClipboardIconButton className="sw:ml-4" copyValue={token.token} />

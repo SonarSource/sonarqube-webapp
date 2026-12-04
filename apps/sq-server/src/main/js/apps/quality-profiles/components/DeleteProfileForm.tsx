@@ -25,8 +25,8 @@ import {
   MessageVariety,
   ModalAlert,
 } from '@sonarsource/echoes-react';
-import { FormattedMessage } from 'react-intl';
-import { translate } from '~sq-server-commons/helpers/l10n';
+import { FormattedMessage, useIntl } from 'react-intl';
+
 import { Profile } from '~sq-server-commons/types/quality-profiles';
 
 export interface DeleteProfileFormProps {
@@ -37,8 +37,10 @@ export interface DeleteProfileFormProps {
 }
 
 export default function DeleteProfileForm(props: Readonly<DeleteProfileFormProps>) {
+  const { formatMessage } = useIntl();
+
   const { children, loading, profile } = props;
-  const header = translate('quality_profiles.delete_confirm_title');
+  const header = formatMessage({ id: 'quality_profiles.delete_confirm_title' });
 
   return (
     <ModalAlert
@@ -62,7 +64,7 @@ export default function DeleteProfileForm(props: Readonly<DeleteProfileFormProps
           )}
         </>
       }
-      description={translate('quality_profiles.delete_confirm_description')}
+      description={formatMessage({ id: 'quality_profiles.delete_confirm_description' })}
       primaryButton={
         <Button
           isDisabled={loading}
@@ -74,7 +76,7 @@ export default function DeleteProfileForm(props: Readonly<DeleteProfileFormProps
           <FormattedMessage id="delete" />
         </Button>
       }
-      secondaryButtonLabel={translate('cancel')}
+      secondaryButtonLabel={formatMessage({ id: 'cancel' })}
       title={header}
     >
       {children}

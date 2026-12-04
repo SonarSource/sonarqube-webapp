@@ -18,7 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import styled from '@emotion/styled';
 import { cssVar } from '@sonarsource/echoes-react';
 import * as React from 'react';
@@ -31,7 +31,7 @@ import { RuleDescriptionSection, RuleDescriptionSections } from '~shared/types/r
 import { FlagMessage, ToggleButton } from '../../design-system';
 import applyCodeDifferences from '../../helpers/code-difference';
 import { highlightHtmlCode } from '../../helpers/highlightHtmlCode';
-import { translate, translateWithParameters } from '../../helpers/l10n';
+import { translateWithParameters } from '../../helpers/l10n';
 import OtherContextOption from './OtherContextOption';
 
 const OTHERS_KEY = 'others';
@@ -60,6 +60,8 @@ export default function RuleDescription({
   minHeadingLevel,
   sections,
 }: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const [contexts, setContexts] = React.useState<RuleDescriptionContextDisplay[]>([]);
   const [defaultContext, setDefaultContext] = React.useState<
     RuleDescriptionContextDisplay | undefined
@@ -85,7 +87,7 @@ export default function RuleDescription({
 
     if (contexts.length > 0) {
       contexts.push({
-        displayName: translate('coding_rules.description_context.other'),
+        displayName: formatMessage({ id: 'coding_rules.description_context.other' }),
         content: '',
         key: OTHERS_KEY,
       });
@@ -100,7 +102,7 @@ export default function RuleDescription({
     setContexts(contexts);
     setDefaultContext(defaultContext);
     setSelectedContext(defaultContext ?? contexts[0]);
-  }, [sections, defaultContextKey]);
+  }, [sections, defaultContextKey, formatMessage]);
 
   const handleToggleContext = (value: string) => {
     const selected = contexts.find((ctxt) => ctxt.displayName === value);
@@ -153,7 +155,7 @@ export default function RuleDescription({
             {/* Changing this ToggleButton to the Echoes ToggleButtonGroup requires changing the one
                 from RuleTabViewer, which is supposed to be Tabs. */}
             <ToggleButton
-              label={translate('coding_rules.description_context.title')}
+              label={formatMessage({ id: 'coding_rules.description_context.title' })}
               onChange={handleToggleContext}
               options={options}
               value={selectedContext.displayName}

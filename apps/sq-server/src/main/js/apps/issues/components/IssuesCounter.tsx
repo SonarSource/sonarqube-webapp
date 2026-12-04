@@ -18,13 +18,21 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import PageCounter from '~sq-server-commons/components/common/PageCounter';
-import { translate } from '~sq-server-commons/helpers/l10n';
 
 interface Props {
   total: number;
 }
 
 export default function IssuesCounter(props: Props) {
-  return <PageCounter className="sw:ml-2" label={translate('issues.issues')} total={props.total} />;
+  const { formatMessage } = useIntl();
+
+  return (
+    <PageCounter
+      className="sw:ml-2"
+      label={formatMessage({ id: 'issues.issues' })}
+      total={props.total}
+    />
+  );
 }

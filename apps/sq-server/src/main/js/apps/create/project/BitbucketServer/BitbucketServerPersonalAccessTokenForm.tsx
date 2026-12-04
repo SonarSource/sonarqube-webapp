@@ -18,8 +18,9 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import { Spinner } from '@sonarsource/echoes-react';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { AlmInstanceBase, AlmKeys } from '~sq-server-commons/types/alm-settings';
 import { PersonalAccessTokenFields } from '../components/PersonalAccessTokenFields';
 import PersonalAccessTokenForm from '../components/PersonalAccessTokenForm';
@@ -36,6 +37,8 @@ export default function BitbucketServerPersonalAccessTokenForm({
   resetPat,
   onPersonalAccessTokenCreated,
 }: Props) {
+  const { formatMessage } = useIntl();
+
   const {
     checkingPat,
     firstConnection,
@@ -58,7 +61,8 @@ export default function BitbucketServerPersonalAccessTokenForm({
   const submitButtonDisabled = isInvalid || submitting || !canSubmit;
 
   const errorMessage =
-    validationErrorMessage ?? translate('onboarding.create_project.pat_incorrect.bitbucket');
+    validationErrorMessage ??
+    formatMessage({ id: 'onboarding.create_project.pat_incorrect.bitbucket' });
 
   return (
     <PersonalAccessTokenForm

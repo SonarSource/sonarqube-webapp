@@ -18,7 +18,6 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { translate } from '~sq-server-commons/helpers/l10n';
 import { LabelValueSelectOption } from '~sq-server-commons/helpers/search';
 import { UserActivity } from './types';
 
@@ -26,14 +25,20 @@ import { UserActivity } from './types';
 export const USER_INACTIVITY_DAYS_THRESHOLD = 30;
 
 export const USERS_ACTIVITY_OPTIONS: LabelValueSelectOption[] = [
-  { value: UserActivity.AnyActivity, label: translate('users.activity_filter.all_users') },
+  {
+    value: UserActivity.AnyActivity,
+    label: 'users.activity_filter.all_users',
+  },
   {
     value: UserActivity.ActiveSonarLintUser,
-    label: translate('users.activity_filter.active_sonarlint_users'),
+    label: 'users.activity_filter.active_sonarlint_users',
   },
   {
     value: UserActivity.ActiveSonarQubeUser,
-    label: translate('users.activity_filter.active_sonarqube_users'),
+    label: 'users.activity_filter.active_sonarqube_users',
   },
-  { value: UserActivity.InactiveUser, label: translate('users.activity_filter.inactive_users') },
+  {
+    value: UserActivity.InactiveUser,
+    label: 'users.activity_filter.inactive_users',
+  },
 ];

@@ -20,13 +20,14 @@
 
 import { Badge } from '~design-system';
 import Tooltip from '~sq-server-commons/components/controls/Tooltip';
-import { translate } from '~sq-server-commons/helpers/l10n';
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 
 export default function InternalBadge() {
+  const { formatMessage } = useIntl();
+
   return (
-    <Tooltip content={translate('api_documentation.internal_tooltip')}>
+    <Tooltip content={formatMessage({ id: 'api_documentation.internal_tooltip' })}>
       <span>
         <Badge variant="deleted">
           <FormattedMessage id="internal" />

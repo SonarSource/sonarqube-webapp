@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { IconBug, IconCodeSmell, IconVulnerability } from '@sonarsource/echoes-react';
 import { orderBy, without } from 'lodash';
 import * as React from 'react';
@@ -26,7 +27,7 @@ import MultipleSelectionHint from '~shared/components/MultipleSelectionHint';
 import { FacetItemsList } from '~sq-server-commons/components/facets/FacetItemsList';
 import QGMetricsMismatchHelp from '~sq-server-commons/components/issues/sidebar/QGMetricsMismatchHelp';
 import { ISSUE_TYPES } from '~sq-server-commons/helpers/constants';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 import { IssuesQuery } from '~sq-server-commons/types/issues';
 import { formatFacetStat } from '~sq-server-commons/utils/issues-utils';
 
@@ -101,7 +102,7 @@ export class TypeFacet extends React.PureComponent<Props> {
           }[type]
         }
         key={type}
-        name={translate('issue.type', type)}
+        name={getIntl().formatMessage({ id: ['issue.type', type].join('.') })}
         onClick={this.handleItemClick}
         stat={(!needIssueSync && formatFacetStat(stat)) ?? 0}
         value={type}
@@ -125,7 +126,7 @@ export class TypeFacet extends React.PureComponent<Props> {
         help={Boolean(secondLine) && <QGMetricsMismatchHelp />}
         id={typeFacetHeaderId}
         loading={fetching}
-        name={translate('issues.facet', this.property)}
+        name={getIntl().formatMessage({ id: ['issues.facet', this.property].join('.') })}
         onClear={this.handleClear}
         onClick={this.handleHeaderClick}
         open={open}

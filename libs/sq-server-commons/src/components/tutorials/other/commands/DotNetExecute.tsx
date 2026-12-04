@@ -19,11 +19,11 @@
  */
 
 import { Heading, LinkStandalone as Link } from '@sonarsource/echoes-react';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { CodeSnippet } from '../../../../design-system';
 import { DocLink } from '../../../../helpers/doc-links';
 import { useDocUrl } from '../../../../helpers/docs';
-import { translate } from '../../../../helpers/l10n';
+
 import InstanceMessage from '../../../common/InstanceMessage';
 import DoneNextSteps from '../DoneNextSteps';
 
@@ -32,6 +32,8 @@ export interface DotNetExecuteProps {
 }
 
 export default function DotNetExecute({ commands }: Readonly<DotNetExecuteProps>) {
+  const { formatMessage } = useIntl();
+
   const docUrl = useDocUrl(DocLink.SonarScannerDotNet);
 
   return (
@@ -40,7 +42,12 @@ export default function DotNetExecute({ commands }: Readonly<DotNetExecuteProps>
         <FormattedMessage id="onboarding.analysis.sq_scanner.execute" />
       </Heading>
 
-      <InstanceMessage message={translate('onboarding.analysis.msbuild.execute.text')}>
+      <InstanceMessage
+        message={formatMessage(
+          { id: 'onboarding.analysis.msbuild.execute.text' },
+          { instance: '{instance}' },
+        )}
+      >
         {(transformedMessage) => <p className="sw:mb-2">{transformedMessage}</p>}
       </InstanceMessage>
       {commands.map((command) => (

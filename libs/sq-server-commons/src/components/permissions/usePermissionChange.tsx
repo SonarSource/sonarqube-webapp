@@ -20,8 +20,8 @@
 
 import { without } from 'lodash';
 import React from 'react';
-import { FormattedMessage } from 'react-intl';
-import { translate } from '../../helpers/l10n';
+import { FormattedMessage, useIntl } from 'react-intl';
+
 import { isPermissionDefinitionGroup } from '../../helpers/permissions';
 import {
   PermissionDefinition,
@@ -41,6 +41,8 @@ interface Props<T extends PermissionGroup | PermissionUser> {
 export default function usePermissionChange<T extends PermissionGroup | PermissionUser>(
   props: Props<T>,
 ) {
+  const { formatMessage } = useIntl();
+
   const { holder, removeOnly, permissions } = props;
   const [loading, setLoading] = React.useState<string[]>([]);
   const [confirmPermission, setConfirmPermission] = React.useState<PermissionDefinition | null>(
@@ -81,8 +83,8 @@ export default function usePermissionChange<T extends PermissionGroup | Permissi
     <>
       {confirmPermission && (
         <ConfirmModal
-          confirmButtonText={translate('confirm')}
-          header={translate('project_permission.remove_only_confirmation_title')}
+          confirmButtonText={formatMessage({ id: 'confirm' })}
+          header={formatMessage({ id: 'project_permission.remove_only_confirmation_title' })}
           isDestructive
           isOpen
           onClose={() => {

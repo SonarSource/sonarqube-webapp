@@ -18,8 +18,10 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '../../../helpers/l10nBundle';
+import { useIntl } from 'react-intl';
 import { ToggleButton, TutorialStep } from '../../../design-system';
-import { hasMessage, translate } from '../../../helpers/l10n';
+import { hasMessage } from '../../../helpers/l10n';
 import { AlmKeys } from '../../../types/alm-settings';
 
 export interface SelectAlmStepProps {
@@ -28,15 +30,21 @@ export interface SelectAlmStepProps {
 }
 
 function getAlmLongName(alm: AlmKeys) {
-  return hasMessage('alm', alm, 'long') ? translate('alm', alm, 'long') : translate('alm', alm);
+  return hasMessage('alm', alm, 'long')
+    ? getIntl().formatMessage({ id: ['alm', alm, 'long'].join('.') })
+    : getIntl().formatMessage({ id: ['alm', alm].join('.') });
 }
 
 export default function SelectAlmStep(props: SelectAlmStepProps) {
+  const { formatMessage } = useIntl();
+
   const { alm } = props;
   return (
-    <TutorialStep title={translate('onboarding.tutorial.with.jenkins.alm_selection.title')}>
+    <TutorialStep
+      title={formatMessage({ id: 'onboarding.tutorial.with.jenkins.alm_selection.title' })}
+    >
       <ToggleButton
-        label={translate('onboarding.tutorial.with.jenkins.alm_selection.title')}
+        label={formatMessage({ id: 'onboarding.tutorial.with.jenkins.alm_selection.title' })}
         onChange={props.onChange}
         options={[
           AlmKeys.BitbucketCloud,

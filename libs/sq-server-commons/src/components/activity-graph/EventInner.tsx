@@ -18,13 +18,13 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { Text, ToggleTip } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { useCurrentBranchQuery } from '~adapters/queries/branch';
 import { StaleTime } from '~shared/queries/common';
 import { ComponentContext } from '../../context/componentContext/ComponentContext';
-import { translate } from '../../helpers/l10n';
+
 import { AnalysisEvent, ProjectAnalysisEventCategory } from '../../types/project-activity';
 import { DefinitionChangeEventInner, isDefinitionChangeEvent } from './DefinitionChangeEventInner';
 import { RichQualityGateEventInner, isRichQualityGateEvent } from './RichQualityGateEventInner';
@@ -40,6 +40,8 @@ export interface EventInnerProps {
 }
 
 export default function EventInner({ event, readonly }: EventInnerProps) {
+  const { formatMessage } = useIntl();
+
   const { component } = React.useContext(ComponentContext);
   const { data: branchLike } = useCurrentBranchQuery(component, StaleTime.LONG);
   if (isRichQualityGateEvent(event)) {
@@ -63,7 +65,7 @@ export default function EventInner({ event, readonly }: EventInnerProps) {
 
   const toggleTipContent =
     event.category && event.category === 'QUALITY_GATE' && event.description
-      ? `${translate('event.failed_conditions')} ${event.description}`
+      ? `${formatMessage({ id: 'event.failed_conditions' })} ${event.description}`
       : event.description;
 
   return (

@@ -18,17 +18,20 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import * as React from 'react';
 import Facet, { BasicProps } from '~sq-server-commons/components/facets/Facet';
 import { FacetHelp } from '~sq-server-commons/components/facets/FacetHelp';
 import { CLEAN_CODE_CATEGORIES } from '~sq-server-commons/helpers/constants';
 import { DocLink } from '~sq-server-commons/helpers/doc-links';
-import { translate } from '~sq-server-commons/helpers/l10n';
 
 export default function AttributeCategoryFacet(props: BasicProps) {
+  const { formatMessage } = useIntl();
+
   const renderName = React.useCallback(
-    (attribute: string) => translate('issue.clean_code_attribute_category', attribute),
-    [],
+    (attribute: string) =>
+      formatMessage({ id: ['issue.clean_code_attribute_category', attribute].join('.') }),
+    [formatMessage],
   );
 
   return (

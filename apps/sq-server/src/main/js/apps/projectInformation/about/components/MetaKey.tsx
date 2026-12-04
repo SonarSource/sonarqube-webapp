@@ -28,7 +28,6 @@ import {
 import { useIntl, FormattedMessage } from 'react-intl';
 import { CodeSnippet } from '~design-system';
 import { ClipboardIconButton } from '~shared/components/clipboard';
-import { translate } from '~sq-server-commons/helpers/l10n';
 
 interface MetaKeyProps {
   componentKey: string;
@@ -37,6 +36,7 @@ interface MetaKeyProps {
 
 export default function MetaKey({ componentKey, qualifier }: MetaKeyProps) {
   const intl = useIntl();
+  const { formatMessage } = intl;
   return (
     <>
       <div className="sw:flex sw:items-baseline">
@@ -44,14 +44,16 @@ export default function MetaKey({ componentKey, qualifier }: MetaKeyProps) {
           <FormattedMessage id={['overview.project_key', qualifier].join('.')} />
         </Heading>
         <Popover
-          description={translate('overview.project_key.tooltip', qualifier)}
-          title={intl.formatMessage(
+          description={formatMessage({
+            id: ['overview.project_key.tooltip', qualifier].join('.'),
+          })}
+          title={formatMessage(
             { id: 'about_x' },
-            { x: translate('overview.project_key', qualifier) },
+            { x: formatMessage({ id: ['overview.project_key', qualifier].join('.') }) },
           )}
         >
           <Button
-            ariaLabel={intl.formatMessage({ id: 'help' })}
+            ariaLabel={formatMessage({ id: 'help' })}
             className="sw:ml-1 sw:p-0 sw:h-fit sw:min-h-fit"
             variety={ButtonVariety.DefaultGhost}
           >

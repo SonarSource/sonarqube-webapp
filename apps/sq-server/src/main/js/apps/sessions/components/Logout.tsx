@@ -25,11 +25,12 @@ import { getBaseUrl } from '~adapters/helpers/system';
 import { addGlobalErrorMessage } from '~design-system';
 import { RecentHistory } from '~shared/helpers/recent-history';
 import { logOut } from '~sq-server-commons/api/auth';
-import { translate } from '~sq-server-commons/helpers/l10n';
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 
 export default function Logout() {
+  const { formatMessage } = useIntl();
+
   React.useEffect(() => {
     logOut()
       .then(() => {
@@ -37,9 +38,9 @@ export default function Logout() {
         window.location.replace(getBaseUrl() + '/');
       })
       .catch(() => {
-        addGlobalErrorMessage(translate('login.logout_failed'));
+        addGlobalErrorMessage(formatMessage({ id: 'login.logout_failed' }));
       });
-  }, []);
+  }, [formatMessage]);
 
   return (
     <Layout.PageGrid>

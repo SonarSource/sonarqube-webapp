@@ -18,8 +18,8 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { FormattedMessage } from 'react-intl';
-import { translate } from '../../../helpers/l10n';
+import { FormattedMessage, useIntl } from 'react-intl';
+
 import { Component } from '../../../types/types';
 import { LoggedInUser } from '../../../types/users';
 import EditTokenModal from './EditTokenModal';
@@ -30,6 +30,8 @@ export interface TokenStepGeneratorProps {
 }
 
 export default function TokenStepGenerator(props: Readonly<TokenStepGeneratorProps>) {
+  const { formatMessage } = useIntl();
+
   const { component, currentUser } = props;
 
   return (
@@ -42,7 +44,7 @@ export default function TokenStepGenerator(props: Readonly<TokenStepGeneratorPro
             <FormattedMessage id="onboarding.tutorial.env_variables.field" />
           </span>
         ),
-        value: translate('onboarding.tutorial.env_variables.token_generator.value'),
+        value: formatMessage({ id: 'onboarding.tutorial.env_variables.token_generator.value' }),
       }}
     />
   );

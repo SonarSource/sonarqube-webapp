@@ -18,10 +18,11 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import { useCallback, useEffect, useState } from 'react';
 import { Modal } from '~design-system';
 import { getDelivery } from '~sq-server-commons/api/webhooks';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 import { WebhookDelivery, WebhookResponse } from '~sq-server-commons/types/webhook';
 import DeliveryItem from './DeliveryItem';
 
@@ -32,6 +33,8 @@ interface Props {
 }
 
 export default function LatestDeliveryForm(props: Props) {
+  const { formatMessage } = useIntl();
+
   const { delivery, webhook, onClose } = props;
   const [loading, setLoading] = useState(true);
   const [payload, setPayload] = useState<string | undefined>(undefined);
@@ -57,7 +60,7 @@ export default function LatestDeliveryForm(props: Props) {
       headerTitle={header}
       isOverflowVisible
       onClose={onClose}
-      secondaryButtonLabel={translate('cancel')}
+      secondaryButtonLabel={formatMessage({ id: 'cancel' })}
     />
   );
 }

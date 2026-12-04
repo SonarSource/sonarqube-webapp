@@ -19,9 +19,9 @@
  */
 
 import { Link, MessageCallout, MessageVariety } from '@sonarsource/echoes-react';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { useAppState } from '~sq-server-commons/context/app-state/withAppStateContext';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { getGlobalSettingsUrl } from '~sq-server-commons/helpers/urls';
 import { AlmKeys } from '~sq-server-commons/types/alm-settings';
 import { ALM_INTEGRATION_CATEGORY } from '../../../settings/constants';
@@ -31,6 +31,8 @@ export interface WrongBindingCountAlertProps {
 }
 
 export default function WrongBindingCountAlert(props: WrongBindingCountAlertProps) {
+  const { formatMessage } = useIntl();
+
   const { alm } = props;
   const { canAdmin } = useAppState();
 
@@ -40,7 +42,7 @@ export default function WrongBindingCountAlert(props: WrongBindingCountAlertProp
         <FormattedMessage
           id="onboarding.create_project.wrong_binding_count.admin"
           values={{
-            alm: translate('onboarding.alm', alm),
+            alm: formatMessage({ id: ['onboarding.alm', alm].join('.') }),
             url: (
               <Link to={getGlobalSettingsUrl(ALM_INTEGRATION_CATEGORY)}>
                 <FormattedMessage id="settings.page" />
@@ -52,7 +54,7 @@ export default function WrongBindingCountAlert(props: WrongBindingCountAlertProp
         <FormattedMessage
           id="onboarding.create_project.wrong_binding_count"
           values={{
-            alm: translate('onboarding.alm', alm),
+            alm: formatMessage({ id: ['onboarding.alm', alm].join('.') }),
           }}
         />
       )}

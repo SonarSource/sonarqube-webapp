@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import {
   Checkbox,
   MessageCallout,
@@ -41,7 +42,7 @@ import {
 import { IssueTransition } from '~shared/types/issues';
 import { Paging } from '~shared/types/paging';
 import { bulkChangeIssues, searchIssueTags } from '~sq-server-commons/api/issues';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 import { withBranchStatusRefresh } from '~sq-server-commons/queries/branch';
 import { IssueStatus } from '~sq-server-commons/types/issues';
 import { Issue } from '~sq-server-commons/types/types';
@@ -238,7 +239,10 @@ export class BulkChangeModal extends React.PureComponent<Props, State> {
     affected: number | undefined,
     input: React.ReactNode,
   ) => (
-    <FormField htmlFor={`issues-bulk-change-${field}`} label={translate(label)}>
+    <FormField
+      htmlFor={`issues-bulk-change-${field}`}
+      label={getIntl().formatMessage({ id: label })}
+    >
       <div className="sw:flex sw:items-center sw:justify-between">
         {input}
 
@@ -264,7 +268,7 @@ export class BulkChangeModal extends React.PureComponent<Props, State> {
           className="sw:max-w-abs-300"
           inputId={`issues-bulk-change-${field}`}
           issues={issues}
-          label={translate('issue.assign.formlink')}
+          label={getIntl().formatMessage({ id: 'issue.assign.formlink' })}
           onAssigneeSelect={this.handleAssigneeSelect}
           selectedAssigneeKey={assignee}
         />
@@ -292,7 +296,7 @@ export class BulkChangeModal extends React.PureComponent<Props, State> {
       <TagsSelect
         allowCreation={allowCreate}
         inputId={`issues-bulk-change-${field}`}
-        label={translate(label)}
+        label={getIntl().formatMessage({ id: label })}
         onChange={this.handleTagsSelect(field)}
         onSearch={this.handleTagsSearch}
         selectedTags={tags}
@@ -336,7 +340,7 @@ export class BulkChangeModal extends React.PureComponent<Props, State> {
             id="bulk-change-transition"
             onChange={this.handleRadioTransitionChange}
             options={transitions.map(({ transition, count }) => ({
-              label: translate(`status_transition.${transition}`),
+              label: getIntl().formatMessage({ id: `status_transition.${transition}` }),
               value: transition,
               helpText: translateWithParameters('issue_bulk_change.x_issues', count),
             }))}
@@ -358,15 +362,14 @@ export class BulkChangeModal extends React.PureComponent<Props, State> {
     }
 
     return (
-      <FormField label={translate('issue_bulk_change.resolution_comment')}>
+      <FormField label={getIntl().formatMessage({ id: 'issue_bulk_change.resolution_comment' })}>
         <InputTextArea
-          aria-label={translate('issue_bulk_change.resolution_comment')}
+          aria-label={getIntl().formatMessage({ id: 'issue_bulk_change.resolution_comment' })}
           className="sw:resize-y sw:w-full"
           onChange={this.handleCommentChange}
-          placeholder={translate(
-            'issue.transition.comment.placeholder',
-            this.state.transition ?? '',
-          )}
+          placeholder={getIntl().formatMessage({
+            id: ['issue.transition.comment.placeholder', this.state.transition ?? ''].join('.'),
+          })}
           rows={5}
           size="auto"
           value={this.state.comment}
@@ -380,7 +383,7 @@ export class BulkChangeModal extends React.PureComponent<Props, State> {
     <Checkbox
       checked={this.state.notifications !== undefined}
       id="send-notifications"
-      label={translate('issue.send_notifications')}
+      label={getIntl().formatMessage({ id: 'issue.send_notifications' })}
       onCheck={this.handleFieldCheck('notifications')}
     />
   );
@@ -436,11 +439,11 @@ export class BulkChangeModal extends React.PureComponent<Props, State> {
         isSubmitting={submitting}
         onClose={this.props.onClose}
         onSubmit={this.handleSubmit}
-        secondaryButtonLabel={translate('cancel')}
+        secondaryButtonLabel={getIntl().formatMessage({ id: 'cancel' })}
         submitButtonLabel={<FormattedMessage id="apply" />}
         title={
           loading
-            ? translate('bulk_change')
+            ? getIntl().formatMessage({ id: 'bulk_change' })
             : translateWithParameters('issue_bulk_change.form.title', issues.length)
         }
       />

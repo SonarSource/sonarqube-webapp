@@ -18,20 +18,23 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import { BasicSeparator } from '~design-system';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { EmailNotificationFormField } from './EmailNotificationFormField';
 import { EmailNotificationGroupProps, FROM_ADDRESS, FROM_NAME, SUBJECT_PREFIX } from './utils';
 
 export function SenderInformation(props: Readonly<EmailNotificationGroupProps>) {
+  const { formatMessage } = useIntl();
+
   const { configuration, onChange } = props;
 
   return (
     <div className="sw:pt-6">
       <EmailNotificationFormField
-        description={translate('email_notification.form.from_address.description')}
+        description={formatMessage({ id: 'email_notification.form.from_address.description' })}
         id={FROM_ADDRESS}
-        name={translate('email_notification.form.from_address')}
+        name={formatMessage({ id: 'email_notification.form.from_address' })}
         onChange={(value) => {
           onChange({ fromAddress: value });
         }}
@@ -41,9 +44,9 @@ export function SenderInformation(props: Readonly<EmailNotificationGroupProps>) 
       />
       <BasicSeparator />
       <EmailNotificationFormField
-        description={translate('email_notification.form.from_name.description')}
+        description={formatMessage({ id: 'email_notification.form.from_name.description' })}
         id={FROM_NAME}
-        name={translate('email_notification.form.from_name')}
+        name={formatMessage({ id: 'email_notification.form.from_name' })}
         onChange={(value) => {
           onChange({ fromName: value });
         }}
@@ -52,9 +55,9 @@ export function SenderInformation(props: Readonly<EmailNotificationGroupProps>) 
       />
       <BasicSeparator />
       <EmailNotificationFormField
-        description={translate('email_notification.form.subject_prefix.description')}
+        description={formatMessage({ id: 'email_notification.form.subject_prefix.description' })}
         id={SUBJECT_PREFIX}
-        name={translate('email_notification.form.subject_prefix')}
+        name={formatMessage({ id: 'email_notification.form.subject_prefix' })}
         onChange={(value) => {
           onChange({ subjectPrefix: value });
         }}

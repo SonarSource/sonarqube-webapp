@@ -29,7 +29,7 @@ import { ComponentQualifier } from '~shared/types/component';
 import { getScannableProjects } from '~sq-server-commons/api/components';
 import withCurrentUserContext from '~sq-server-commons/context/current-user/withCurrentUserContext';
 import { getBranchLikeDisplayName } from '~sq-server-commons/helpers/branch-like';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 import { getProjectTutorialLocation } from '~sq-server-commons/helpers/urls';
 import { hasGlobalPermission } from '~sq-server-commons/helpers/users';
 import { useTaskForComponentQuery } from '~sq-server-commons/queries/component';
@@ -40,7 +40,7 @@ import { TaskTypes } from '~sq-server-commons/types/tasks';
 import { Component } from '~sq-server-commons/types/types';
 import { CurrentUser, isLoggedIn } from '~sq-server-commons/types/users';
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 
 export interface EmptyOverviewProps {
   branchLike?: BranchLike;
@@ -49,6 +49,8 @@ export interface EmptyOverviewProps {
 }
 
 export function EmptyOverview(props: Readonly<EmptyOverviewProps>) {
+  const { formatMessage } = useIntl();
+
   const { branchLike, component, currentUser } = props;
   const {
     query: { id: urlComponentKey },
@@ -112,7 +114,7 @@ export function EmptyOverview(props: Readonly<EmptyOverviewProps>) {
         <Spinner className="sw:mr-2" />
         {translateWithParameters(
           'provisioning.permission_synch_in_progress',
-          translate('alm', permissionInSyncFor),
+          formatMessage({ id: ['alm', permissionInSyncFor].join('.') }),
         )}
       </SynchInProgress>
     );
@@ -131,7 +133,7 @@ export function EmptyOverview(props: Readonly<EmptyOverviewProps>) {
     warning = translateWithParameters(
       'provisioning.no_analysis_on_main_branch.bad_configuration',
       getBranchLikeDisplayName(branchLike),
-      translate('branches.main_branch'),
+      formatMessage({ id: 'branches.main_branch' }),
     );
   } else {
     warning = translateWithParameters(

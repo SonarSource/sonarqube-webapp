@@ -25,9 +25,9 @@ import { KeyboardHint } from '~shared/components/KeyboardHint';
 import { Key } from '~shared/helpers/keyboard';
 import { isInput } from '~sq-server-commons/helpers/keyboardEventHelpers';
 import { KeyboardKeys } from '~sq-server-commons/helpers/keycodes';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { getKeyboardShortcutEnabled } from '~sq-server-commons/helpers/preferences';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 
 type Section = {
   rows: Array<{ command: string; description: string }>;
@@ -169,6 +169,8 @@ function renderSection() {
 }
 
 export default function KeyboardShortcutsModal() {
+  const { formatMessage } = useIntl();
+
   const [display, setDisplay] = React.useState(false);
 
   React.useEffect(() => {
@@ -197,7 +199,7 @@ export default function KeyboardShortcutsModal() {
     return null;
   }
 
-  const title = translate('keyboard_shortcuts_modal.title');
+  const title = formatMessage({ id: 'keyboard_shortcuts_modal.title' });
 
   const body = (
     <>
@@ -222,7 +224,7 @@ export default function KeyboardShortcutsModal() {
       onClose={() => {
         setDisplay(false);
       }}
-      secondaryButtonLabel={translate('close')}
+      secondaryButtonLabel={formatMessage({ id: 'close' })}
     />
   );
 }

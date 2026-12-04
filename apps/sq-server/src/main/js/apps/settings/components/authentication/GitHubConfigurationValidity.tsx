@@ -28,9 +28,9 @@ import {
   Text,
 } from '@sonarsource/echoes-react';
 import { useEffect, useState } from 'react';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { Modal } from '~design-system';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 import { useCheckGitHubConfigQuery } from '~sq-server-commons/queries/identity-provider/github';
 import { GitHubProvisioningStatus } from '~sq-server-commons/types/provisioning';
 import TestConfiguration from './TestConfiguration';
@@ -38,10 +38,12 @@ import TestConfiguration from './TestConfiguration';
 const intlPrefix = 'settings.authentication.github.configuration.validation';
 
 function ValidityIcon({ valid }: { valid: boolean }) {
+  const { formatMessage } = useIntl();
+
   return valid ? (
-    <IconCheckCircle aria-label={translate(`${intlPrefix}.details.valid_label`)} />
+    <IconCheckCircle aria-label={formatMessage({ id: `${intlPrefix}.details.valid_label` })} />
   ) : (
-    <IconError aria-label={translate(`${intlPrefix}.details.invalid_label`)} />
+    <IconError aria-label={formatMessage({ id: `${intlPrefix}.details.invalid_label` })} />
   );
 }
 
@@ -54,11 +56,13 @@ export default function GitHubConfigurationValidity({
   isAutoProvisioning,
   selectedOrganizations,
 }: Props) {
+  const { formatMessage } = useIntl();
+
   const [openDetails, setOpenDetails] = useState(false);
   const [messages, setMessages] = useState<string[]>([]);
   const [alertVariant, setAlertVariant] = useState<`${MessageVariety}`>('info');
   const { data, isFetching, refetch } = useCheckGitHubConfigQuery(true);
-  const modalHeader = translate(`${intlPrefix}.details.title`);
+  const modalHeader = formatMessage({ id: `${intlPrefix}.details.title` });
 
   const applicationField = isAutoProvisioning ? 'autoProvisioning' : 'jit';
 
@@ -89,9 +93,9 @@ export default function GitHubConfigurationValidity({
       setMessages([
         translateWithParameters(
           `${intlPrefix}.valid${data.installations.length === 1 ? '_one' : ''}`,
-          translate(
-            `settings.authentication.github.form.provisioning_with_github_short.${applicationField}`,
-          ),
+          formatMessage({
+            id: `settings.authentication.github.form.provisioning_with_github_short.${applicationField}`,
+          }),
           data.installations.length === 1
             ? data.installations[0].organization
             : data.installations.length,
@@ -99,7 +103,7 @@ export default function GitHubConfigurationValidity({
       ]);
       setAlertVariant('success');
     } else if (isValidApp && !isAutoProvisioning) {
-      setMessages([translate(`${intlPrefix}.valid.short`), ...invalidOrgsMessages]);
+      setMessages([formatMessage({ id: `${intlPrefix}.valid.short` }), ...invalidOrgsMessages]);
       setAlertVariant('warning');
     } else {
       setMessages([
@@ -111,7 +115,7 @@ export default function GitHubConfigurationValidity({
       ]);
       setAlertVariant('danger');
     }
-  }, [isFetching, isValidApp, isAutoProvisioning, applicationField, data]);
+  }, [isFetching, isValidApp, isAutoProvisioning, applicationField, data, formatMessage]);
 
   const message = (
     <div className="sw:flex sw:items-center">
@@ -191,7 +195,7 @@ export default function GitHubConfigurationValidity({
           onClose={() => {
             setOpenDetails(false);
           }}
-          secondaryButtonLabel={translate('close')}
+          secondaryButtonLabel={formatMessage({ id: 'close' })}
         />
       )}
     </>

@@ -22,12 +22,12 @@ import { Button, IconPeople, ModalForm, SelectAsync, Text } from '@sonarsource/e
 import * as React from 'react';
 import Avatar from '~adapters/components/ui/Avatar';
 import { GenericAvatar } from '~design-system';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { QGPermissionOption } from '~sq-server-commons/helpers/quality-gates';
 import { Group as UserGroup, isUser } from '~sq-server-commons/types/quality-gates';
 import { UserBase } from '~sq-server-commons/types/users';
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 
 export interface QualityGatePermissionsAddModalRendererProps {
   handleSearch: (q: string) => void;
@@ -46,6 +46,8 @@ const USER_SELECT_INPUT_ID = 'quality-gate-permissions-add-modal-select-input';
 export default function QualityGatePermissionsAddModalRenderer(
   props: Readonly<QualityGatePermissionsAddModalRendererProps>,
 ) {
+  const { formatMessage } = useIntl();
+
   const { loading, options, selection, submitting, onReset, onSubmit } = props;
 
   const selectValue = selection && isUser(selection) ? selection.login : selection?.name;
@@ -54,13 +56,13 @@ export default function QualityGatePermissionsAddModalRenderer(
     <ModalForm
       content={
         <SelectAsync
-          ariaLabel={translate('quality_gates.permissions.search')}
+          ariaLabel={formatMessage({ id: 'quality_gates.permissions.search' })}
           className="sw:mb-4"
           data={options}
           id={USER_SELECT_INPUT_ID}
           isLoading={loading}
-          label={translate('quality_gates.permissions.search')}
-          labelNotFound={translate('select.search.noMatches')}
+          label={formatMessage({ id: 'quality_gates.permissions.search' })}
+          labelNotFound={formatMessage({ id: 'select.search.noMatches' })}
           onChange={props.onSelection}
           onSearch={props.handleSearch}
           optionComponent={OptionRenderer}
@@ -72,8 +74,8 @@ export default function QualityGatePermissionsAddModalRenderer(
       isSubmitting={submitting}
       onReset={onReset}
       onSubmit={onSubmit}
-      submitButtonLabel={translate('add_verb')}
-      title={translate('quality_gates.permissions.grant')}
+      submitButtonLabel={formatMessage({ id: 'add_verb' })}
+      title={formatMessage({ id: 'quality_gates.permissions.grant' })}
     >
       <Button className="sw:mt-4">
         <FormattedMessage id="quality_gates.permissions.grant" />

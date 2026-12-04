@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '../helpers/l10nBundle';
 import { toast } from '@sonarsource/echoes-react';
 import { queryOptions, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { createQueryHook } from '~shared/queries/common';
@@ -31,11 +32,11 @@ import {
   setSimpleSettingValue,
 } from '../api/settings';
 import { addGlobalSuccessMessage } from '../design-system';
-import { translate } from '../helpers/l10n';
+
 import { invalidateAllMeasures } from './measures';
 
 const getSettingsSaveSuccessMessage = () =>
-  translate('settings.authentication.form.settings.save_success');
+  getIntl().formatMessage({ id: 'settings.authentication.form.settings.save_success' });
 
 type SettingFinalValue = string | boolean | string[];
 

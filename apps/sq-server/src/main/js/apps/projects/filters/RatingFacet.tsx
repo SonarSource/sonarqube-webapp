@@ -28,7 +28,7 @@ import * as React from 'react';
 import { useIntl } from 'react-intl';
 import { MetricType } from '~shared/types/metrics';
 import { RawQuery } from '~shared/types/router';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 import { useStandardExperienceModeQuery } from '~sq-server-commons/queries/mode';
 import { formatMeasure } from '~adapters/helpers/measures';
 import { Facet } from '../types';
@@ -44,6 +44,8 @@ interface Props {
 }
 
 export default function RatingFacet(props: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const { facet, maxFacetValue, name, property, value } = props;
   const { data: isStandardMode } = useStandardExperienceModeQuery();
 
@@ -52,29 +54,29 @@ export default function RatingFacet(props: Readonly<Props>) {
       if (option === 1) {
         return translateWithParameters(
           'projects.facets.rating_label_single_x',
-          translate('metric_domain', name),
+          formatMessage({ id: ['metric_domain', name].join('.') }),
           formatMeasure(option, MetricType.Rating),
         );
       }
 
       return translateWithParameters(
         'projects.facets.rating_label_multi_x',
-        translate('metric_domain', name),
+        formatMessage({ id: ['metric_domain', name].join('.') }),
         formatMeasure(option, MetricType.Rating),
       );
     },
-    [name],
+    [name, formatMessage],
   );
 
   return (
     <RangeFacetBase
       description={
         hasDescription(property, isStandardMode)
-          ? translate(`projects.facets.${property.replace('new_', '')}.description`)
+          ? formatMessage({ id: `projects.facets.${property.replace('new_', '')}.description` })
           : undefined
       }
       facet={facet}
-      header={translate('metric_domain', name)}
+      header={formatMessage({ id: ['metric_domain', name].join('.') })}
       highlightUnder={1}
       maxFacetValue={maxFacetValue}
       onQueryChange={props.onQueryChange}
@@ -106,6 +108,7 @@ function RatingOption({
 }: Readonly<{ option: string | number; property: string }>) {
   const { data: isStandardMode, isLoading } = useStandardExperienceModeQuery();
   const intl = useIntl();
+  const { formatMessage } = intl;
 
   const ratingFormatted = formatMeasure(option, MetricType.Rating);
   const propertyWithoutPrefix = property.replace('new_', '');
@@ -119,7 +122,7 @@ function RatingOption({
       />
 
       <span className="sw:ml-2">
-        {intl.formatMessage({
+        {formatMessage({
           id: `projects.facets.rating_option.${propertyWithoutPrefix}${isStandardMode && isSecurityOrReliability ? '.legacy' : ''}.${option}`,
         })}
       </span>

@@ -18,9 +18,8 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { ToggleButton } from '../../../design-system';
-import { translate } from '../../../helpers/l10n';
 
 export interface RenderOptionsProps {
   checked: string | undefined;
@@ -39,6 +38,8 @@ export default function RenderOptions({
   options,
   titleLabelKey,
 }: RenderOptionsProps) {
+  const { formatMessage } = useIntl();
+
   const onChange = (checked: string) => {
     onCheck(checked);
   };
@@ -55,7 +56,7 @@ export default function RenderOptions({
         label={label}
         onChange={onChange}
         options={options.map((build) => ({
-          label: translate(optionLabelKey, build),
+          label: formatMessage({ id: [optionLabelKey, build].join('.') }),
           value: build,
         }))}
         value={checked}

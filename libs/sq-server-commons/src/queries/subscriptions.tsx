@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '../helpers/l10nBundle';
 import { LinkStandalone, toast } from '@sonarsource/echoes-react';
 import { queryOptions, useMutation, useQueryClient } from '@tanstack/react-query';
 import { IntlShape, useIntl } from 'react-intl';
@@ -28,7 +29,7 @@ import {
   subscribeToEmailReport,
   unsubscribeFromEmailReport,
 } from '../api/component-report';
-import { translate } from '../helpers/l10n';
+
 import { ComponentReportStatus } from '../types/component-report';
 import { Component } from '../types/types';
 
@@ -49,6 +50,7 @@ export const useGetReportStatusQuery = createQueryHook(
 export const useSubscribeToEmailReportMutation = () => {
   const queryClient = useQueryClient();
   const intl = useIntl();
+  const { formatMessage } = intl;
 
   return useMutation({
     mutationFn: (data: { branchKey?: string; component: Component; reportSettingsLink?: To }) =>
@@ -71,7 +73,7 @@ export const useSubscribeToEmailReportMutation = () => {
           toast.success({
             actions: ({ dismiss }) => (
               <LinkStandalone onClick={dismiss} to={reportSettingsLink}>
-                {intl.formatMessage({ id: 'component_report.subscribe_x_success_action' })}
+                {formatMessage({ id: 'component_report.subscribe_x_success_action' })}
               </LinkStandalone>
             ),
             description: message,
@@ -125,12 +127,17 @@ const getTranslationMessage = (
     translationKey += '_no_frequency';
   }
 
-  const frequencyTranslation = translate(
-    'report.frequency',
-    status?.componentFrequency ?? status?.globalFrequency ?? '',
-  ).toLowerCase();
+  const frequencyTranslation = getIntl()
+    .formatMessage({
+      id: ['report.frequency', status?.componentFrequency ?? status?.globalFrequency ?? ''].join(
+        '.',
+      ),
+    })
+    .toLowerCase();
 
-  const qualifierTranslation = translate('qualifier', component.qualifier).toLowerCase();
+  const qualifierTranslation = getIntl()
+    .formatMessage({ id: ['qualifier', component.qualifier].join('.') })
+    .toLowerCase();
 
   return intl.formatMessage(
     { id: translationKey },

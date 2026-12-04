@@ -25,7 +25,7 @@ import { Metric, Measure as TypeMeasure } from '~shared/types/measures';
 import { MetricKey } from '~shared/types/metrics';
 import LanguageDistribution from '~sq-server-commons/components/charts/LanguageDistribution';
 import Tooltip from '~sq-server-commons/components/controls/Tooltip';
-import { getLocalizedMetricName, translate } from '~sq-server-commons/helpers/l10n';
+import { getLocalizedMetricName } from '~sq-server-commons/helpers/l10n';
 import { isDiffMetric } from '~sq-server-commons/helpers/measures';
 import { getMeasureHistoryUrl } from '~sq-server-commons/helpers/urls';
 import Measure from '~adapters/components/measure/Measure';
@@ -34,7 +34,7 @@ import { ComponentMeasure, Period } from '~sq-server-commons/types/types';
 import { getMetricSubnavigationName, hasFullMeasures } from '../utils';
 import LeakPeriodLegend from './LeakPeriodLegend';
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 
 interface Props {
   branchLike?: BranchLike;
@@ -46,6 +46,8 @@ interface Props {
 }
 
 export default function MeasureHeader(props: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const { branchLike, component, leakPeriod, measureValue, metric, secondaryMeasure } = props;
   const isDiff = isDiffMetric(metric.key);
   const hasHistory =
@@ -77,7 +79,7 @@ export default function MeasureHeader(props: Readonly<Props>) {
           </div>
 
           {!isDiff && hasHistory && (
-            <Tooltip content={translate('component_measures.show_metric_history')}>
+            <Tooltip content={formatMessage({ id: 'component_measures.show_metric_history' })}>
               <span className="sw:ml-4">
                 <LinkStandalone
                   className="it__show-history-link sw:font-semibold"

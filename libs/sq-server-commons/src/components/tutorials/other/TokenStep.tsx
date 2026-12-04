@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '../../../helpers/l10nBundle';
 import { keyframes } from '@emotion/react';
 import styled from '@emotion/styled';
 import {
@@ -38,7 +39,7 @@ import { FormattedMessage } from 'react-intl';
 import { generateToken, getTokens, revokeToken } from '../../../api/user-tokens';
 import { ToggleButton, ToggleButtonsOption } from '../../../design-system';
 import { DocLink } from '../../../helpers/doc-links';
-import { translate } from '../../../helpers/l10n';
+
 import {
   EXPIRATION_OPTIONS,
   computeTokenExpirationDate,
@@ -224,7 +225,7 @@ export default class TokenStep extends React.PureComponent<Props, State> {
               }}
               id="generate-token-input"
               isRequired
-              label={translate('onboarding.token.name.label')}
+              label={getIntl().formatMessage({ id: 'onboarding.token.name.label' })}
               onChange={this.handleTokenNameChange}
               type="text"
               value={tokenName ?? ''}
@@ -235,11 +236,14 @@ export default class TokenStep extends React.PureComponent<Props, State> {
             <div className="sw:flex sw:items-end">
               <Select
                 className="sw:w-abs-150 sw:mr-4"
-                data={tokenExpirationOptions}
+                data={tokenExpirationOptions.map((option) => ({
+                  ...option,
+                  label: getIntl().formatMessage({ id: option.label }),
+                }))}
                 id="token-select-expiration"
                 isNotClearable
                 isSearchable={false}
-                label={translate('users.tokens.expires_in')}
+                label={getIntl().formatMessage({ id: 'users.tokens.expires_in' })}
                 onChange={(value) => {
                   this.setState({ tokenExpiration: value ?? '' });
                 }}
@@ -284,8 +288,8 @@ export default class TokenStep extends React.PureComponent<Props, State> {
               }}
               id="existing-token-input"
               isRequired
-              label={translate('onboarding.token.use_existing_token.label')}
-              messageInvalid={translate('onboarding.token.invalid_format')}
+              label={getIntl().formatMessage({ id: 'onboarding.token.use_existing_token.label' })}
+              messageInvalid={getIntl().formatMessage({ id: 'onboarding.token.invalid_format' })}
               onChange={this.handleExisingTokenChange}
               type="text"
               validation={!validInput ? 'invalid' : 'none'}
@@ -304,11 +308,13 @@ export default class TokenStep extends React.PureComponent<Props, State> {
 
     const modeOptions: Array<ToggleButtonsOption<string>> = [
       {
-        label: translate('onboarding.token.generate', TokenType.Project),
+        label: getIntl().formatMessage({
+          id: ['onboarding.token.generate', TokenType.Project].join('.'),
+        }),
         value: TokenUse.GENERATE,
       },
       {
-        label: translate('onboarding.token.use_existing_token'),
+        label: getIntl().formatMessage({ id: 'onboarding.token.use_existing_token' }),
         value: TokenUse.EXISTING,
         disabled: !canUseExisting,
       },
@@ -327,7 +333,7 @@ export default class TokenStep extends React.PureComponent<Props, State> {
             <Spinner className="sw:ml-3 sw:my-2" isLoading={loading}>
               <ButtonIcon
                 Icon={IconDelete}
-                ariaLabel={translate('onboarding.token.delete')}
+                ariaLabel={getIntl().formatMessage({ id: 'onboarding.token.delete' })}
                 className="sw:ml-1"
                 onClick={this.handleTokenRevoke}
                 variety={ButtonVariety.DangerGhost}
@@ -401,7 +407,7 @@ export default class TokenStep extends React.PureComponent<Props, State> {
         renderForm={this.renderForm}
         renderResult={this.renderResult}
         stepNumber={this.props.stepNumber}
-        stepTitle={translate('onboarding.token.header')}
+        stepTitle={getIntl().formatMessage({ id: 'onboarding.token.header' })}
       />
     );
   }

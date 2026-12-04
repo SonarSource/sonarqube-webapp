@@ -18,13 +18,14 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { Text, Tooltip } from '@sonarsource/echoes-react';
-import { translate } from '../../../helpers/l10n';
 
 export default function IssuePrioritized() {
+  const { formatMessage } = useIntl();
+
   return (
-    <Tooltip content={translate('issue.prioritized_rule.description')}>
+    <Tooltip content={formatMessage({ id: 'issue.prioritized_rule.description' })}>
       <Text isSubtle>
         <FormattedMessage id="prioritized" />
       </Text>

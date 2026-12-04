@@ -18,10 +18,10 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import * as React from 'react';
 import { NumberedListItem } from '../../../../design-system';
-import { translate } from '../../../../helpers/l10n';
+
 import { Component } from '../../../../types/types';
 import { CompilationInfo } from '../../components/CompilationInfo';
 import CreateYmlFile from '../../components/CreateYmlFile';
@@ -63,6 +63,8 @@ function yamlSteps(os: OSs, arch: Arch) {
 }
 
 export default function CFamily(props: Readonly<CFamilyProps>) {
+  const { formatMessage } = useIntl();
+
   const { config, component, branchesEnabled, mainBranchName, monorepo } = props;
   const [os, setOs] = React.useState<OSs>(OSs.Linux);
   const [arch, setArch] = React.useState<Arch>(Arch.X86_64);
@@ -85,7 +87,7 @@ export default function CFamily(props: Readonly<CFamilyProps>) {
         </span>
         <RenderOptions
           checked={os}
-          label={translate('onboarding.build.other.os')}
+          label={formatMessage({ id: 'onboarding.build.other.os' })}
           onCheck={(value: OSs) => {
             setOs(value);
           }}
@@ -99,7 +101,7 @@ export default function CFamily(props: Readonly<CFamilyProps>) {
             </div>
             <RenderOptions
               checked={arch}
-              label={translate('onboarding.build.other.architecture')}
+              label={formatMessage({ id: 'onboarding.build.other.architecture' })}
               onCheck={(value: Arch) => {
                 setArch(value);
               }}

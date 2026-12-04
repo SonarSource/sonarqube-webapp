@@ -18,9 +18,9 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from './l10nBundle';
 import { partition, sortBy } from 'lodash';
 import { ProjectLink } from '../types/types';
-import { translate } from './l10n';
 
 const PROVIDED_TYPES = ['homepage', 'ci', 'issue', 'scm', 'scm_dev'];
 type NameAndType = Pick<ProjectLink, 'name' | 'type'>;
@@ -38,5 +38,7 @@ export function orderLinks<T extends NameAndType>(links: T[]) {
 }
 
 export function getLinkName(link: NameAndType) {
-  return isProvided(link) ? translate('project_links', link.type) : link.name;
+  return isProvided(link)
+    ? getIntl().formatMessage({ id: ['project_links', link.type].join('.') })
+    : link.name;
 }

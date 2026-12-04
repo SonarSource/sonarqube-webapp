@@ -26,7 +26,7 @@ import { Language, Languages } from '~shared/types/languages';
 import { RawQuery } from '~shared/types/router';
 import { ListStyleFacet } from '~sq-server-commons/components/controls/ListStyleFacet';
 import withLanguages from '~sq-server-commons/context/languages/withLanguages';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { Facet } from '../types';
 
 interface Props {
@@ -41,6 +41,7 @@ interface Props {
 export function LanguagesFilter(props: Props) {
   const { facet, languages, loadSearchResultCount, query, onQueryChange, value = [] } = props;
   const intl = useIntl();
+  const { formatMessage } = intl;
 
   const searchOptions = React.useMemo(() => {
     // add any language that presents in the facet, but might not be installed
@@ -94,17 +95,17 @@ export function LanguagesFilter(props: Props) {
   const renderLanguageName = React.useCallback(
     (key: string) => {
       if (key === '<null>') {
-        return translate('unknown');
+        return formatMessage({ id: 'unknown' });
       }
 
       return languages[key]?.name || key;
     },
-    [languages],
+    [languages, formatMessage],
   );
 
   return (
     <ListStyleFacet<Language>
-      facetHeader={intl.formatMessage({ id: 'projects.facets.languages' })}
+      facetHeader={formatMessage({ id: 'projects.facets.languages' })}
       fetching={false}
       getFacetItemText={renderLanguageName}
       getSearchResultKey={(language) => language.key}
@@ -118,7 +119,7 @@ export function LanguagesFilter(props: Props) {
       query={query}
       renderFacetItem={renderLanguageName}
       renderSearchResult={renderSearchResults}
-      searchPlaceholder={translate('search.search_for_languages')}
+      searchPlaceholder={formatMessage({ id: 'search.search_for_languages' })}
       showStatBar
       stats={facet}
       values={value}

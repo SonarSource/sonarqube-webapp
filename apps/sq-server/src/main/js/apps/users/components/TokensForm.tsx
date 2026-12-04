@@ -31,7 +31,7 @@ import {
 } from '~design-system';
 import { getScannableProjects } from '~sq-server-commons/api/components';
 import withCurrentUserContext from '~sq-server-commons/context/current-user/withCurrentUserContext';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { LabelValueSelectOption } from '~sq-server-commons/helpers/search';
 import {
   EXPIRATION_OPTIONS,
@@ -46,7 +46,7 @@ import { CurrentUser } from '~sq-server-commons/types/users';
 import TokensFormItem, { TokenDeleteConfirmation } from './TokensFormItem';
 import TokensFormNewToken from './TokensFormNewToken';
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 
 interface Props {
   currentUser: CurrentUser;
@@ -58,6 +58,8 @@ interface Props {
 const COLUMN_WIDTHS = ['auto', 'auto', 'auto', 'auto', 'auto', 'auto', '5%'];
 
 export function TokensForm(props: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const { currentUser, deleteConfirmation, displayTokenTypeInput, login } = props;
   const { data: tokens, isLoading: loading } = useUserTokensQuery(login);
   const [newToken, setNewToken] = React.useState<{ name: string; token: string }>();
@@ -73,27 +75,37 @@ export function TokensForm(props: Readonly<Props>) {
   const [tokenExpirationOptions, setTokenExpirationOptions] =
     React.useState<{ label: string; value: TokenExpiration }[]>(EXPIRATION_OPTIONS);
 
+  const localizedExpirationOptions = tokenExpirationOptions.map((option) => ({
+    ...option,
+    label: formatMessage({ id: option.label }),
+  }));
+
   const { mutateAsync: generate, isPending: generating } = useGenerateTokenMutation();
 
   const tokenTypeOptions = React.useMemo(() => {
-    const value = [{ label: translate('users.tokens', TokenType.User), value: TokenType.User }];
+    const value = [
+      {
+        label: formatMessage({ id: ['users.tokens', TokenType.User].join('.') }),
+        value: TokenType.User,
+      },
+    ];
 
     if (hasGlobalPermission(currentUser, Permissions.Scan)) {
       value.unshift({
-        label: translate('users.tokens', TokenType.Global),
+        label: formatMessage({ id: ['users.tokens', TokenType.Global].join('.') }),
         value: TokenType.Global,
       });
     }
 
     if (!isEmpty(projects)) {
       value.unshift({
-        label: translate('users.tokens', TokenType.Project),
+        label: formatMessage({ id: ['users.tokens', TokenType.Project].join('.') }),
         value: TokenType.Project,
       });
     }
 
     return value;
-  }, [projects, currentUser]);
+  }, [projects, currentUser, formatMessage]);
 
   React.useEffect(() => {
     if (tokenTypeOptions.length === 1) {
@@ -222,7 +234,7 @@ export function TokensForm(props: Readonly<Props>) {
             id="token-name"
             maxLength={100}
             onChange={handleNewTokenChange}
-            placeholder={translate('users.tokens.enter_name')}
+            placeholder={formatMessage({ id: 'users.tokens.enter_name' })}
             required
             type="text"
             value={newTokenName}
@@ -242,7 +254,7 @@ export function TokensForm(props: Readonly<Props>) {
                 isSearchable={false}
                 onChange={handleNewTokenTypeChange}
                 options={tokenTypeOptions}
-                placeholder={translate('users.tokens.select_type')}
+                placeholder={formatMessage({ id: 'users.tokens.select_type' })}
                 value={
                   newTokenType
                     ? tokenTypeOptions.find((option) => option.value === newTokenType)
@@ -262,7 +274,7 @@ export function TokensForm(props: Readonly<Props>) {
                   inputId="token-select-project"
                   onChange={handleProjectChange}
                   options={projects}
-                  placeholder={translate('users.tokens.select_project')}
+                  placeholder={formatMessage({ id: 'users.tokens.select_project' })}
                   value={selectedProject}
                 />
               </div>
@@ -280,8 +292,8 @@ export function TokensForm(props: Readonly<Props>) {
             inputId="token-select-expiration"
             isSearchable={false}
             onChange={handleNewTokenExpirationChange}
-            options={tokenExpirationOptions}
-            value={tokenExpirationOptions.find((option) => option.value === newTokenExpiration)}
+            options={localizedExpirationOptions}
+            value={localizedExpirationOptions.find((option) => option.value === newTokenExpiration)}
           />
         </div>
 

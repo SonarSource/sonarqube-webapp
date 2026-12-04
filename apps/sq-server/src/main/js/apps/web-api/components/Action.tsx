@@ -20,10 +20,10 @@
 
 import { IconLink } from '@sonarsource/echoes-react';
 import * as React from 'react';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { Badge, Card, LinkBox, SubHeading, Tabs } from '~design-system';
 import { SafeHTMLInjection } from '~shared/helpers/sanitize';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 import { queryToSearchString } from '~shared/helpers/query';
 import { WebApi } from '~sq-server-commons/types/types';
 import { getActionKey, serializeQuery } from '../utils';
@@ -47,6 +47,8 @@ enum TabOption {
 }
 
 export default function Action(props: Props) {
+  const { formatMessage } = useIntl();
+
   const { action, domain, showDeprecated, showInternal } = props;
   const verb = action.post ? 'POST' : 'GET';
   const actionKey = getActionKey(domain.path, action.key);
@@ -66,8 +68,11 @@ export default function Action(props: Props) {
       opts.push(TabOption.CHANGELOG);
     }
 
-    return opts.map((option) => ({ label: translate('api_documentation', option), value: option }));
-  }, [action]);
+    return opts.map((option) => ({
+      label: formatMessage({ id: ['api_documentation', option].join('.') }),
+      value: option,
+    }));
+  }, [action, formatMessage]);
 
   return (
     <Card id={actionKey}>

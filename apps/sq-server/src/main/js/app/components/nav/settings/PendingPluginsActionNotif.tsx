@@ -18,13 +18,14 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { Button, ButtonGroup, MessageCallout } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { FormattedMessage } from 'react-intl';
 import { cancelPendingPlugins } from '~sq-server-commons/api/plugins';
 import InstanceMessage from '~sq-server-commons/components/common/InstanceMessage';
 import RestartButton from '~sq-server-commons/components/common/RestartButton';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { PendingPluginResult } from '~sq-server-commons/types/plugins';
 import { SysStatus } from '~sq-server-commons/types/types';
 
@@ -63,7 +64,11 @@ export default class PendingPluginsActionNotif extends React.PureComponent<Props
         variety="info"
       >
         <span className="sw:mr-1">
-          <InstanceMessage message={translate('marketplace.instance_needs_to_be_restarted_to')} />
+          <InstanceMessage
+            message={getIntl().formatMessage({
+              id: 'marketplace.instance_needs_to_be_restarted_to',
+            })}
+          />
         </span>
         {[
           { length: installing.length, msg: 'marketplace.install_x_plugins' },

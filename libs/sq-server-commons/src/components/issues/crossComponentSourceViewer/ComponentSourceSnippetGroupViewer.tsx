@@ -22,14 +22,14 @@ import styled from '@emotion/styled';
 import { Button, ButtonVariety, Spinner, cssVar } from '@sonarsource/echoes-react';
 import classNames from 'classnames';
 import * as React from 'react';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { getSources } from '~shared/api/sources';
 import { IssueMessageHighlighting } from '~shared/components/issues/IssueMessageHighlighting';
 import { getBranchLikeQuery } from '~shared/helpers/branch-like';
 import { isFile } from '~shared/helpers/component';
 import { enhanceSources } from '~shared/helpers/sources';
 import { FlagMessage, LineFinding } from '../../../design-system';
-import { translate } from '../../../helpers/l10n';
+
 import {
   useGetFixSuggestionsIssuesQuery,
   usePrefetchSuggestion,
@@ -403,6 +403,8 @@ const FileLevelIssueStyle = styled.div`
 `;
 
 function GetFixButton({ issue }: Readonly<{ issue: TypeIssue }>) {
+  const { formatMessage } = useIntl();
+
   const handler = React.useContext(TabSelectorContext);
   const { data: suggestion, isLoading } = useUnifiedSuggestionsQuery(issue, false);
   const prefetchSuggestion = usePrefetchSuggestion(issue.key);
@@ -414,7 +416,10 @@ function GetFixButton({ issue }: Readonly<{ issue: TypeIssue }>) {
   }
 
   return (
-    <Spinner ariaLabel={translate('issues.code_fix.fix_is_being_generated')} isLoading={isLoading}>
+    <Spinner
+      ariaLabel={formatMessage({ id: 'issues.code_fix.fix_is_being_generated' })}
+      isLoading={isLoading}
+    >
       {suggestion !== undefined && (
         <Button
           className="sw:shrink-0"

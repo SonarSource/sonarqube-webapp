@@ -19,9 +19,9 @@
  */
 
 import { Text } from '@sonarsource/echoes-react';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { CodeSnippet, NumberedListItem } from '../../../design-system';
-import { translate } from '../../../helpers/l10n';
+
 import LabelActionPair from '../components/LabelActionPair';
 import SentenceWithHighlights from '../components/SentenceWithHighlights';
 
@@ -30,13 +30,17 @@ export interface WebhookStepGitLabProps {
 }
 
 export default function WebhookStepGitLab({ branchesEnabled }: WebhookStepGitLabProps) {
+  const { formatMessage } = useIntl();
+
   return (
     <>
       <NumberedListItem>
         <FormattedMessage
           id="onboarding.tutorial.with.jenkins.webhook.step1.sentence"
           values={{
-            link: translate('onboarding.tutorial.with.jenkins.webhook.gitlab.step1.link'),
+            link: formatMessage({
+              id: 'onboarding.tutorial.with.jenkins.webhook.gitlab.step1.link',
+            }),
           }}
         />
         <Text as="ul" className="sw:max-w-full sw:ml-6">

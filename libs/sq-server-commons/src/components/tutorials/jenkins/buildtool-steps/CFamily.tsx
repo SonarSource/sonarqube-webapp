@@ -18,10 +18,10 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import * as React from 'react';
 import { NumberedListItem } from '../../../../design-system';
-import { translate } from '../../../../helpers/l10n';
+
 import { CompilationInfo } from '../../components/CompilationInfo';
 import DefaultProjectKey from '../../components/DefaultProjectKey';
 import GithubCFamilyExampleRepositories from '../../components/GithubCFamilyExampleRepositories';
@@ -111,6 +111,8 @@ const YAML_MAP: Record<OSs, (baseUrl: string, arch: Arch) => string> = {
 };
 
 export default function CFamily(props: Readonly<LanguageProps>) {
+  const { formatMessage } = useIntl();
+
   const { baseUrl, config, component } = props;
   const [os, setOs] = React.useState<OSs>(OSs.Linux);
   const [arch, setArch] = React.useState<Arch>(Arch.X86_64);
@@ -126,7 +128,7 @@ export default function CFamily(props: Readonly<LanguageProps>) {
         <FormattedMessage id="onboarding.build.other.os" />
         <RenderOptions
           checked={os}
-          label={translate('onboarding.build.other.os')}
+          label={formatMessage({ id: 'onboarding.build.other.os' })}
           onCheck={(value: OSs) => {
             setOs(value);
           }}
@@ -147,7 +149,7 @@ export default function CFamily(props: Readonly<LanguageProps>) {
             </div>
             <RenderOptions
               checked={arch}
-              label={translate('onboarding.tutorial.with.azure_pipelines.architecture')}
+              label={formatMessage({ id: 'onboarding.tutorial.with.azure_pipelines.architecture' })}
               onCheck={(value: Arch) => {
                 setArch(value);
               }}

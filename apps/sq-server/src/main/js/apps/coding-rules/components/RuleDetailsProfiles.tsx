@@ -21,7 +21,7 @@
 import styled from '@emotion/styled';
 import { cssVar, IconInheritance, LinkStandalone, Text, Tooltip } from '@sonarsource/echoes-react';
 import { filter, isEqual, orderBy } from 'lodash';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import {
   ActionCell,
   CellComponent,
@@ -37,7 +37,7 @@ import { SOFTWARE_QUALITY_LABELS } from '~shared/helpers/l10n';
 import { SoftwareQualityImpact } from '~shared/types/clean-code-taxonomy';
 import { RuleActivationAdvanced, RuleDetails } from '~shared/types/rules';
 import { SOFTWARE_QUALITIES } from '~sq-server-commons/helpers/constants';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { getQualityProfileUrl } from '~sq-server-commons/helpers/urls';
 import { useStandardExperienceModeQuery } from '~sq-server-commons/queries/mode';
 import {
@@ -67,6 +67,8 @@ const softwareQualityOrderMap = new Map(
 );
 
 export default function RuleDetailsProfiles(props: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const { activations = [], referencedProfiles, ruleDetails, canDeactivateInherited } = props;
   const { mutate: activateRule } = useActivateRuleMutation(props.onActivate);
   const { mutate: deactivateRule } = useDeactivateRuleMutation(props.onDeactivate);
@@ -137,7 +139,7 @@ export default function RuleDetailsProfiles(props: Readonly<Props>) {
             />
 
             <DiscreetLink
-              aria-label={`${translate('quality_profiles.parent')} ${profile.parentName}`}
+              aria-label={`${formatMessage({ id: 'quality_profiles.parent' })} ${profile.parentName}`}
               className="sw:ml-1 sw:truncate"
               title={profile.parentName}
               to={getQualityProfileUrl(profile.parentName, profile.language)}
@@ -324,8 +326,8 @@ export default function RuleDetailsProfiles(props: Readonly<Props>) {
 
         {canActivate && (
           <ActivationButton
-            buttonText={translate('coding_rules.activate')}
-            modalHeader={translate('coding_rules.activate_in_quality_profile')}
+            buttonText={formatMessage({ id: 'coding_rules.activate' })}
+            modalHeader={formatMessage({ id: 'coding_rules.activate_in_quality_profile' })}
             onDone={props.onActivate}
             profiles={filter(
               referencedProfiles,

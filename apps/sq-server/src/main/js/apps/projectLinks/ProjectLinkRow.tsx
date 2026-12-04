@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import {
   ButtonIcon,
   ButtonSize,
@@ -29,7 +30,7 @@ import {
 import * as React from 'react';
 import { ActionCell, ContentCell, TableRow } from '~design-system';
 import ConfirmButton from '~sq-server-commons/components/controls/ConfirmButton';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 import { getLinkName, isProvided } from '~sq-server-commons/helpers/projectLinks';
 import { ProjectLink } from '~sq-server-commons/types/types';
 import isValidUri from '~sq-server-commons/utils/isValidUri';
@@ -60,14 +61,14 @@ export default class LinkRow extends React.PureComponent<Props> {
 
     return (
       <ConfirmButton
-        confirmButtonText={translate('delete')}
+        confirmButtonText={getIntl().formatMessage({ id: 'delete' })}
         confirmData={link.id}
         isDestructive
         modalBody={translateWithParameters(
           'project_links.are_you_sure_to_delete_x_link',
           link.name ?? '',
         )}
-        modalHeader={translate('project_links.delete_project_link')}
+        modalHeader={getIntl().formatMessage({ id: 'project_links.delete_project_link' })}
         onConfirm={this.props.onDelete}
       >
         {({ onClick }) => (

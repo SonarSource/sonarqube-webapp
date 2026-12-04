@@ -18,10 +18,11 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { Button, ButtonVariety, Modal, ModalSize } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { FlagMessage } from '~design-system';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import {
   AlmBindingDefinition,
   AlmKeys,
@@ -102,7 +103,9 @@ export default class AlmBindingDefinitionFormRenderer extends React.PureComponen
 
   render() {
     const { isUpdate, canSubmit, submitting, validationError, errorListElementRef } = this.props;
-    const header = translate('settings.almintegration.form.header', isUpdate ? 'edit' : 'create');
+    const header = getIntl().formatMessage({
+      id: ['settings.almintegration.form.header', isUpdate ? 'edit' : 'create'].join('.'),
+    });
     const FORM_ID = `settings.almintegration.form.${isUpdate ? 'edit' : 'create'}`;
 
     const handleSubmit = (event: React.SyntheticEvent<HTMLFormElement>) => {

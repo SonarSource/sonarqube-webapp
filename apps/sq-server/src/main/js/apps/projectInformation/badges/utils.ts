@@ -18,8 +18,9 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { getHostUrl, getPathUrlAsString } from '~shared/helpers/urls';
-import { getLocalizedMetricName, translate } from '~sq-server-commons/helpers/l10n';
+import { getLocalizedMetricName } from '~sq-server-commons/helpers/l10n';
 import { omitNil } from '~sq-server-commons/helpers/request';
 import { getProjectUrl } from '~sq-server-commons/helpers/urls';
 
@@ -56,7 +57,7 @@ export function getBadgeSnippet(type: BadgeType, options: BadgeOptions, token: s
       label = getLocalizedMetricName({ key: metric });
       break;
     case BadgeType.aiCodeAssurance:
-      label = translate('overview.badges.ai_code_assurance');
+      label = getIntl().formatMessage({ id: 'overview.badges.ai_code_assurance' });
       break;
     case BadgeType.qualityGate:
     default:

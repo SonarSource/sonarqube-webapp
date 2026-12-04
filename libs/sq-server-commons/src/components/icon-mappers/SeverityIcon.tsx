@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import * as React from 'react';
 import { isDefined } from '~shared/helpers/types';
 import {
@@ -28,7 +29,6 @@ import {
   SeverityMajorIcon,
   SeverityMinorIcon,
 } from '../../design-system';
-import { translate } from '../../helpers/l10n';
 
 interface Props extends IconProps {
   severity: string | null | undefined;
@@ -43,12 +43,17 @@ const severityIcons: Record<string, (props: IconProps) => React.ReactElement<any
 };
 
 export default function SeverityIcon({ severity, ...iconProps }: Omit<Props, 'label'>) {
+  const { formatMessage } = useIntl();
+
   if (!isDefined(severity)) {
     return null;
   }
 
   const DesiredIcon = severityIcons[severity.toLowerCase()];
   return DesiredIcon ? (
-    <DesiredIcon {...iconProps} aria-label={translate('severity', severity)} />
+    <DesiredIcon
+      {...iconProps}
+      aria-label={formatMessage({ id: ['severity', severity].join('.') })}
+    />
   ) : null;
 }

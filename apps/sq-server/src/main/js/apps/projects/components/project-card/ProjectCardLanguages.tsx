@@ -18,11 +18,11 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { sortBy } from 'lodash';
 import { Languages } from '~shared/types/languages';
 import Tooltip from '~sq-server-commons/components/controls/Tooltip';
 import withLanguages from '~sq-server-commons/context/languages/withLanguages';
-import { translate } from '~sq-server-commons/helpers/l10n';
 
 interface Props {
   className?: string;
@@ -67,7 +67,7 @@ export function ProjectCardLanguages({ className, distribution, languages }: Pro
 
 function getLanguageName(languages: Languages, key: string): string {
   if (key === '<null>') {
-    return translate('unknown');
+    return getIntl().formatMessage({ id: 'unknown' });
   }
   const language = languages[key];
   return language != null ? language.name : key;

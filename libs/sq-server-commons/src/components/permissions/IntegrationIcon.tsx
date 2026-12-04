@@ -18,9 +18,10 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import { Image } from '~shared/components/common/Image';
 import { useAlmIconSrc } from '~adapters/helpers/almIcons';
-import { translate, translateWithParameters } from '../../helpers/l10n';
+import { translateWithParameters } from '../../helpers/l10n';
 import { AlmKeys } from '../../types/alm-settings';
 
 interface Props {
@@ -29,6 +30,8 @@ interface Props {
 }
 
 export function IntegrationIcon({ isGitHubUser, isGitLabUser }: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const githubIconSrc = useAlmIconSrc(AlmKeys.GitHub);
   const gitlabIconSrc = useAlmIconSrc(AlmKeys.GitLab);
 
@@ -36,7 +39,10 @@ export function IntegrationIcon({ isGitHubUser, isGitLabUser }: Readonly<Props>)
     return (
       <Image
         alt="github"
-        aria-label={translateWithParameters('project_permission.managed', translate('alm.github'))}
+        aria-label={translateWithParameters(
+          'project_permission.managed',
+          formatMessage({ id: 'alm.github' }),
+        )}
         className="sw:ml-2"
         height={16}
         src={githubIconSrc}
@@ -48,7 +54,10 @@ export function IntegrationIcon({ isGitHubUser, isGitLabUser }: Readonly<Props>)
     return (
       <Image
         alt="gitlab"
-        aria-label={translateWithParameters('project_permission.managed', translate('alm.gitlab'))}
+        aria-label={translateWithParameters(
+          'project_permission.managed',
+          formatMessage({ id: 'alm.gitlab' }),
+        )}
         className="sw:ml-2"
         height={16}
         src={gitlabIconSrc}

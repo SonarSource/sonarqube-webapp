@@ -20,8 +20,8 @@
 
 import { Badge } from '@sonarsource/echoes-react';
 import { sortBy } from 'lodash';
-import { FormattedMessage } from 'react-intl';
-import { translate } from '~sq-server-commons/helpers/l10n';
+import { FormattedMessage, useIntl } from 'react-intl';
+
 import { PermissionTemplate } from '~sq-server-commons/types/types';
 
 interface Props {
@@ -29,10 +29,12 @@ interface Props {
 }
 
 export default function Defaults({ template }: Props) {
+  const { formatMessage } = useIntl();
+
   const qualifiersToDisplay = template.defaultFor;
 
   const qualifiers = sortBy(qualifiersToDisplay)
-    .map((qualifier) => translate('qualifiers', qualifier))
+    .map((qualifier) => formatMessage({ id: ['qualifiers', qualifier].join('.') }))
     .join(', ');
 
   return (

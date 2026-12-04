@@ -26,7 +26,7 @@ import SelectList, {
   SelectListFilter,
   SelectListSearchParams,
 } from '~sq-server-commons/components/controls/SelectList';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import {
   useAddGroupMembershipMutation,
   useGroupMembersQuery,
@@ -38,7 +38,7 @@ import { Group } from '~sq-server-commons/types/types';
 import { RestUserBase } from '~sq-server-commons/types/users';
 import { SAML_ENABLED_FIELD } from '../../settings/components/authentication/hook/useSamlConfiguration';
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 
 interface Props {
   group: Group;
@@ -46,6 +46,8 @@ interface Props {
 }
 
 export default function EditMembersModal(props: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const { group } = props;
 
   const [query, setQuery] = React.useState<string>('');
@@ -66,7 +68,7 @@ export default function EditMembersModal(props: Readonly<Props>) {
   const users: (RestUserBase & { selected?: boolean })[] =
     data?.pages.flatMap((page) => page.users) ?? [];
 
-  const modalHeader = translate('users.update');
+  const modalHeader = formatMessage({ id: 'users.update' });
 
   const handleSelect = (userId: string) =>
     addUserToGroup({
@@ -141,7 +143,7 @@ export default function EditMembersModal(props: Readonly<Props>) {
       }
       headerTitle={modalHeader}
       onClose={props.onClose}
-      secondaryButtonLabel={translate('done')}
+      secondaryButtonLabel={formatMessage({ id: 'done' })}
     />
   );
 }

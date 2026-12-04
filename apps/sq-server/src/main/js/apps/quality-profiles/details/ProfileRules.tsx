@@ -36,7 +36,7 @@ import { isDefined } from '~shared/helpers/types';
 import { StaleTime } from '~shared/queries/common';
 import { CodeAttributeCategory, SoftwareQuality } from '~shared/types/clean-code-taxonomy';
 import { RuleType } from '~shared/types/rules';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { getRulesUrl } from '~sq-server-commons/helpers/urls';
 import { useStandardExperienceModeQuery } from '~sq-server-commons/queries/mode';
 import { useGetQualityProfileQuery } from '~sq-server-commons/queries/quality-profiles';
@@ -158,7 +158,7 @@ export default function ProfileRules({ profile }: Readonly<Props>) {
                 count={countsByTypes[type]?.count}
                 key={type}
                 qprofile={profile.key}
-                title={translate('issue.type', type, 'plural')}
+                title={formatMessage({ id: ['issue.type', type, 'plural'].join('.') })}
                 total={totalByTypes[type]?.count}
                 type={type}
               />
@@ -229,7 +229,9 @@ export default function ProfileRules({ profile }: Readonly<Props>) {
                   propertyName={RulesFacetName.CleanCodeAttributeCategories}
                   propertyValue={category}
                   qprofile={profile.key}
-                  title={translate('rule.clean_code_attribute_category', category)}
+                  title={formatMessage({
+                    id: ['rule.clean_code_attribute_category', category].join('.'),
+                  })}
                   total={totalByCctCategory[category]?.count}
                 />
               ))}

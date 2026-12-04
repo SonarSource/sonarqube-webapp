@@ -29,7 +29,7 @@ import DateFromNow from '~shared/components/intl/DateFromNow';
 import DateTimeFormatter from '~shared/components/intl/DateTimeFormatter';
 import { MetricType } from '~shared/types/metrics';
 import { parseDate } from '~sq-server-commons/helpers/dates';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { formatMeasure } from '~adapters/helpers/measures';
 import { IssuesQuery } from '~sq-server-commons/types/issues';
@@ -176,12 +176,12 @@ export class CreationDateFacet extends React.PureComponent<Props> {
 
     return (
       <DateRangePicker
-        endClearButtonLabel={translate('clear.end')}
-        fromLabel={translate('start_date')}
+        endClearButtonLabel={getIntl().formatMessage({ id: 'clear.end' })}
+        fromLabel={getIntl().formatMessage({ id: 'start_date' })}
         onChange={this.handlePeriodChange}
-        separatorText={translate('to_')}
-        startClearButtonLabel={translate('clear.start')}
-        toLabel={translate('end_date')}
+        separatorText={getIntl().formatMessage({ id: 'to_' })}
+        startClearButtonLabel={getIntl().formatMessage({ id: 'clear.start' })}
+        toLabel={getIntl().formatMessage({ id: 'end_date' })}
         value={{ from: createdAfter, to: createdBefore }}
       />
     );
@@ -196,40 +196,40 @@ export class CreationDateFacet extends React.PureComponent<Props> {
           <FacetItem
             active={!this.hasValue()}
             className="it__search-navigator-facet"
-            name={translate('issues.facet.createdAt.all')}
+            name={getIntl().formatMessage({ id: 'issues.facet.createdAt.all' })}
             onClick={this.handlePeriodClick}
             small
-            tooltip={translate('issues.facet.createdAt.all')}
+            tooltip={getIntl().formatMessage({ id: 'issues.facet.createdAt.all' })}
             value=""
           />
 
           <FacetItem
             active={createdInLast === '1w'}
             className="it__search-navigator-facet"
-            name={translate('issues.facet.createdAt.last_week')}
+            name={getIntl().formatMessage({ id: 'issues.facet.createdAt.last_week' })}
             onClick={this.handlePeriodClick}
             small
-            tooltip={translate('issues.facet.createdAt.last_week')}
+            tooltip={getIntl().formatMessage({ id: 'issues.facet.createdAt.last_week' })}
             value="1w"
           />
 
           <FacetItem
             active={createdInLast === '1m'}
             className="it__search-navigator-facet"
-            name={translate('issues.facet.createdAt.last_month')}
+            name={getIntl().formatMessage({ id: 'issues.facet.createdAt.last_month' })}
             onClick={this.handlePeriodClick}
             small
-            tooltip={translate('issues.facet.createdAt.last_month')}
+            tooltip={getIntl().formatMessage({ id: 'issues.facet.createdAt.last_month' })}
             value="1m"
           />
 
           <FacetItem
             active={createdInLast === '1y'}
             className="it__search-navigator-facet"
-            name={translate('issues.facet.createdAt.last_year')}
+            name={getIntl().formatMessage({ id: 'issues.facet.createdAt.last_year' })}
             onClick={this.handlePeriodClick}
             small
-            tooltip={translate('issues.facet.createdAt.last_year')}
+            tooltip={getIntl().formatMessage({ id: 'issues.facet.createdAt.last_year' })}
             value="1y"
           />
         </div>
@@ -288,7 +288,7 @@ export class CreationDateFacet extends React.PureComponent<Props> {
         data-property={this.property}
         id={headerId}
         loading={fetching}
-        name={translate('issues.facet', this.property)}
+        name={getIntl().formatMessage({ id: ['issues.facet', this.property].join('.') })}
         onClear={() => {
           this.resetTo({});
         }}

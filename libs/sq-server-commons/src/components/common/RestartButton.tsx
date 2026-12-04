@@ -18,11 +18,12 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '../../helpers/l10nBundle';
 import { FormattedMessage } from 'react-intl';
 import { Button, ButtonVariety } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { restart } from '../../api/system';
-import { translate } from '../../helpers/l10n';
+
 import { SysStatus } from '../../types/types';
 import ConfirmButton from '../controls/ConfirmButton';
 
@@ -39,7 +40,7 @@ export default class RestartButton extends React.PureComponent<Props> {
     const { className, systemStatus } = this.props;
     return (
       <ConfirmButton
-        confirmButtonText={translate('restart')}
+        confirmButtonText={getIntl().formatMessage({ id: 'restart' })}
         modalBody={
           <>
             <p className="sw:my-2">
@@ -53,7 +54,7 @@ export default class RestartButton extends React.PureComponent<Props> {
             </p>
           </>
         }
-        modalHeader={translate('system.restart_server')}
+        modalHeader={getIntl().formatMessage({ id: 'system.restart_server' })}
         onConfirm={this.handleConfirm}
       >
         {({ onClick }) => (

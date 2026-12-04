@@ -18,13 +18,13 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { Link, Spinner } from '@sonarsource/echoes-react';
 import classNames from 'classnames';
 import * as React from 'react';
 import { useComponent } from '../../context/componentContext/withComponentContext';
 import { FlagMessage } from '../../design-system';
-import { translate } from '../../helpers/l10n';
+
 import { useBranchWarningQuery } from '../../queries/branch';
 import { useComponentTasksQuery } from '../../queries/ce';
 import { TaskStatuses } from '../../types/tasks';
@@ -38,6 +38,8 @@ export interface HeaderMetaProps {
 }
 
 export function AnalysisStatus(props: Readonly<HeaderMetaProps>) {
+  const { formatMessage } = useIntl();
+
   const { className, component } = props;
   const { isPending, isInProgress } = useComponent();
   const { data: componentTasks } = useComponentTasksQuery(component.key);
@@ -80,7 +82,9 @@ export function AnalysisStatus(props: Readonly<HeaderMetaProps>) {
           {/* TODO: replace the Link below with a lighweight/discreet button component */}
           {/* when it is available in Echoes */}
           <Link
-            aria-label={translate('project_navigation.analysis_status.details_link.label')}
+            aria-label={formatMessage({
+              id: 'project_navigation.analysis_status.details_link.label',
+            })}
             className="sw:ml-1"
             enableBlurAfterClick
             enablePreventDefault
@@ -113,7 +117,9 @@ export function AnalysisStatus(props: Readonly<HeaderMetaProps>) {
           {/* TODO: replace the Link below with a lighweight/discreet button component */}
           {/* when it is available in Echoes */}
           <Link
-            aria-label={translate('project_navigation.analysis_status.details_link.label')}
+            aria-label={formatMessage({
+              id: 'project_navigation.analysis_status.details_link.label',
+            })}
             className="sw:ml-1"
             enableBlurAfterClick
             enablePreventDefault

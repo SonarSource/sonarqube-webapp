@@ -30,7 +30,7 @@ import {
 } from '@sonarsource/echoes-react';
 import { keyBy, omit, without } from 'lodash';
 import * as React from 'react';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import A11ySkipTarget from '~shared/components/a11y/A11ySkipTarget';
 import ListFooter from '~shared/components/controls/ListFooter';
 import { withRouter } from '~shared/components/hoc/withRouter';
@@ -73,7 +73,7 @@ import {
   isShortcut,
 } from '~sq-server-commons/helpers/keyboardEventHelpers';
 import { KeyboardKeys } from '~sq-server-commons/helpers/keycodes';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { serializeDate } from '~sq-server-commons/helpers/query';
 import { withBranchLikes } from '~sq-server-commons/queries/branch';
@@ -801,7 +801,7 @@ export class App extends React.PureComponent<Props, State> {
 
   getButtonLabel = (checked: string[], checkAll = false, paging?: Paging) => {
     if (checked.length === 0) {
-      return translate('bulk_change');
+      return getIntl().formatMessage({ id: 'bulk_change' });
     }
 
     return translateWithParameters(
@@ -1103,13 +1103,13 @@ export class App extends React.PureComponent<Props, State> {
     return (
       <div className="sw:float-left sw:flex sw:items-center">
         <Checkbox
-          ariaLabel={translate('issues.select_all_issues')}
+          ariaLabel={getIntl().formatMessage({ id: 'issues.select_all_issues' })}
           checked={thirdState ? 'indeterminate' : isChecked}
           className="sw:ml-4 sw:mr-3"
           id="issues-selection"
           isDisabled={issues.length === 0}
           onCheck={this.handleCheckAll}
-          title={translate('issues.select_all_issues')}
+          title={getIntl().formatMessage({ id: 'issues.select_all_issues' })}
         />
 
         <div className="sw:flex sw:gap-2">
@@ -1171,7 +1171,7 @@ export class App extends React.PureComponent<Props, State> {
         <nav aria-label={this.intl.formatMessage({ id: 'filters' })} data-testid="issues-nav-bar">
           <A11ySkipTarget
             anchor="issues_sidebar"
-            label={translate('issues.skip_to_filters')}
+            label={getIntl().formatMessage({ id: 'issues.skip_to_filters' })}
             weight={10}
           />
 
@@ -1359,7 +1359,7 @@ export class App extends React.PureComponent<Props, State> {
         />
 
         <Spinner
-          ariaLabel={translate('issues.loading_issues')}
+          ariaLabel={getIntl().formatMessage({ id: 'issues.loading_issues' })}
           className="sw:mt-4"
           isLoading={loading}
         >
@@ -1462,11 +1462,13 @@ export class App extends React.PureComponent<Props, State> {
 }
 
 function WrappedApp(props: Readonly<Omit<Props, 'isStandard'>>) {
+  const { formatMessage } = useIntl();
+
   const { data: isStandard, isLoading } = useStandardExperienceModeQuery();
 
   return (
     <Spinner
-      ariaLabel={translate('issues.loading_issues')}
+      ariaLabel={formatMessage({ id: 'issues.loading_issues' })}
       className="sw:m-4"
       isLoading={isLoading}
     >

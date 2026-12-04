@@ -27,8 +27,8 @@ import {
   TextInput,
 } from '@sonarsource/echoes-react';
 import * as React from 'react';
-import { FormattedMessage } from 'react-intl';
-import { translate } from '~sq-server-commons/helpers/l10n';
+import { FormattedMessage, useIntl } from 'react-intl';
+
 import { useProfileInheritanceQuery } from '~sq-server-commons/queries/quality-profiles';
 import { Profile, ProfileActionModals } from '~sq-server-commons/types/quality-profiles';
 
@@ -47,6 +47,8 @@ const LABELS_FOR_ACTION: Record<string, { button: string; header: string }> = {
 };
 
 export default function ProfileModalForm(props: Readonly<ProfileModalFormProps>) {
+  const { formatMessage } = useIntl();
+
   const { children, action, loading, profile, onSubmit } = props;
   const [name, setName] = React.useState('');
 
@@ -100,7 +102,7 @@ export default function ProfileModalForm(props: Readonly<ProfileModalFormProps>)
           <TextInput
             id="quality-profile-new-name"
             isRequired
-            label={translate('quality_profiles.new_name')}
+            label={formatMessage({ id: 'quality_profiles.new_name' })}
             name="name"
             onChange={(event: React.ChangeEvent<HTMLInputElement>) => {
               setName(event.target.value);
@@ -113,8 +115,8 @@ export default function ProfileModalForm(props: Readonly<ProfileModalFormProps>)
       }
       isSubmitDisabled={loading || submitDisabled}
       onSubmit={handleSubmit}
-      secondaryButtonLabel={translate('cancel')}
-      submitButtonLabel={translate(labels.button)}
+      secondaryButtonLabel={formatMessage({ id: 'cancel' })}
+      submitButtonLabel={formatMessage({ id: labels.button })}
       title={
         <FormattedMessage
           id={labels.header}

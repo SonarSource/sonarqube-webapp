@@ -18,11 +18,11 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { Button, ButtonVariety, TextInput } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { FormField, InputField, Modal } from '~design-system';
 import MandatoryFieldsExplanation from '~sq-server-commons/components/ui/MandatoryFieldsExplanation';
-import { translate } from '~sq-server-commons/helpers/l10n';
 
 import { FormattedMessage } from 'react-intl';
 
@@ -55,7 +55,7 @@ export default class CreationModal extends React.PureComponent<Props, State> {
   };
 
   render() {
-    const header = translate('project_links.create_new_project_link');
+    const header = getIntl().formatMessage({ id: 'project_links.create_new_project_link' });
 
     const formBody = (
       <form className="sw:mb-2" id={FORM_ID} onSubmit={this.handleSubmit}>
@@ -64,7 +64,7 @@ export default class CreationModal extends React.PureComponent<Props, State> {
         <FormField
           className="sw:mt-4"
           htmlFor="create-link-name"
-          label={translate('project_links.name')}
+          label={getIntl().formatMessage({ id: 'project_links.name' })}
           required
         >
           <InputField
@@ -80,7 +80,11 @@ export default class CreationModal extends React.PureComponent<Props, State> {
           />
         </FormField>
 
-        <FormField htmlFor="create-link-url" label={translate('project_links.url')} required>
+        <FormField
+          htmlFor="create-link-url"
+          label={getIntl().formatMessage({ id: 'project_links.url' })}
+          required
+        >
           <TextInput
             id="create-link-url"
             isRequired

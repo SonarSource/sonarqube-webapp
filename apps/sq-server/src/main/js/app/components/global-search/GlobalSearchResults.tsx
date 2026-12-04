@@ -21,7 +21,7 @@
 import * as React from 'react';
 import { useIntl, FormattedMessage } from 'react-intl';
 import { ItemDivider, ItemHeader } from '~design-system';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import GlobalSearchShowMore from './GlobalSearchShowMore';
 import { ComponentResult, More, Results, sortQualifiers } from './utils';
 
@@ -39,6 +39,7 @@ export interface Props {
 
 export default function GlobalSearchResults(props: Props): React.ReactElement<Props> {
   const intl = useIntl();
+  const { formatMessage } = intl;
   const qualifiers = Object.keys(props.results);
   const renderedComponents: React.ReactNode[] = [];
   const allowMore = props.query.length !== 1;
@@ -51,9 +52,12 @@ export default function GlobalSearchResults(props: Props): React.ReactElement<Pr
 
       renderedComponents.push(
         <li key={`group-${qualifier}`}>
-          <ul aria-labelledby={translate('qualifiers', qualifier)} key={`header-${qualifier}`}>
+          <ul
+            aria-labelledby={formatMessage({ id: ['qualifiers', qualifier].join('.') })}
+            key={`header-${qualifier}`}
+          >
             <ItemHeader>
-              <p id={translate('qualifiers', qualifier)}>
+              <p id={formatMessage({ id: ['qualifiers', qualifier].join('.') })}>
                 <FormattedMessage id={['qualifiers', qualifier].join('.')} />
               </p>
             </ItemHeader>
@@ -86,7 +90,7 @@ export default function GlobalSearchResults(props: Props): React.ReactElement<Pr
         {renderedComponents.length === 0 && props.renderNoResults()}
         {renderedComponents.length > 0 && (
           <span className="sw:sr-only">
-            {intl.formatMessage({ id: 'results_shown_x' }, { count: resultCount })}
+            {formatMessage({ id: 'results_shown_x' }, { count: resultCount })}
           </span>
         )}
       </output>

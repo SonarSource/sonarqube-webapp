@@ -20,11 +20,11 @@
 
 import { Form, ModalForm, Text, TextInput } from '@sonarsource/echoes-react';
 import * as React from 'react';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { RequiredIcon } from '~design-system';
 import { useRouter } from '~shared/components/hoc/withRouter';
 import { isStringDefined } from '~shared/helpers/types';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { getQualityGateUrl } from '~sq-server-commons/helpers/urls';
 import { useRenameQualityGateMutation } from '~sq-server-commons/queries/quality-gates';
 import { QualityGate } from '~sq-server-commons/types/types';
@@ -36,6 +36,8 @@ interface Props extends React.PropsWithChildren {
 const FORM_ID = 'rename-quality-gate';
 
 export default function RenameQualityGateForm({ qualityGate, children }: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const [name, setName] = React.useState(qualityGate.name);
   const { mutateAsync: renameQualityGate } = useRenameQualityGateMutation(qualityGate.name);
   const router = useRouter();
@@ -67,7 +69,7 @@ export default function RenameQualityGateForm({ qualityGate, children }: Readonl
             autoFocus
             id="quality-gate-form-name"
             isRequired
-            label={translate('name')}
+            label={formatMessage({ id: 'name' })}
             maxLength={100}
             onChange={handleNameChange}
             type="text"
@@ -78,8 +80,8 @@ export default function RenameQualityGateForm({ qualityGate, children }: Readonl
       id={FORM_ID}
       isSubmitDisabled={confirmDisable}
       onSubmit={handleRename}
-      submitButtonLabel={translate('rename')}
-      title={translate('quality_gates.rename')}
+      submitButtonLabel={formatMessage({ id: 'rename' })}
+      title={formatMessage({ id: 'quality_gates.rename' })}
     >
       {children}
     </ModalForm>

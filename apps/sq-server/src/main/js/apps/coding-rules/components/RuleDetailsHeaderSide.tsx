@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import styled from '@emotion/styled';
 import { cssVar, Text } from '@sonarsource/echoes-react';
 import React from 'react';
@@ -26,7 +27,7 @@ import { isDefined } from '~shared/helpers/types';
 import { IssueSeverity } from '~shared/types/issues';
 import { RuleDetails } from '~shared/types/rules';
 import SoftwareImpactPillList from '~sq-server-commons/components/shared/SoftwareImpactPillList';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { useStandardExperienceModeQuery } from '~sq-server-commons/queries/mode';
 
 interface Props {
@@ -34,6 +35,8 @@ interface Props {
 }
 
 export default function RuleDetailsHeaderSide({ ruleDetails }: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const hasCleanCodeAttribute =
     ruleDetails.cleanCodeAttributeCategory && ruleDetails.cleanCodeAttribute;
   const hasSoftwareImpact = isDefined(ruleDetails.impacts) && ruleDetails.impacts.length > 0;
@@ -48,7 +51,9 @@ export default function RuleDetailsHeaderSide({ ruleDetails }: Readonly<Props>) 
       {hasSoftwareImpact && (
         <RuleHeaderInfo
           title={
-            isStandardMode ? translate('type') : translate('coding_rules.software_qualities.label')
+            isStandardMode
+              ? formatMessage({ id: 'type' })
+              : formatMessage({ id: 'coding_rules.software_qualities.label' })
           }
         >
           <SoftwareImpactPillList
@@ -64,7 +69,7 @@ export default function RuleDetailsHeaderSide({ ruleDetails }: Readonly<Props>) 
       {ruleDetails.cleanCodeAttributeCategory &&
         ruleDetails.cleanCodeAttribute &&
         !isStandardMode && (
-          <RuleHeaderInfo title={translate('coding_rules.cct_attribute.label')}>
+          <RuleHeaderInfo title={formatMessage({ id: 'coding_rules.cct_attribute.label' })}>
             <CleanCodeAttributePill
               cleanCodeAttribute={ruleDetails.cleanCodeAttribute}
               cleanCodeAttributeCategory={ruleDetails.cleanCodeAttributeCategory}

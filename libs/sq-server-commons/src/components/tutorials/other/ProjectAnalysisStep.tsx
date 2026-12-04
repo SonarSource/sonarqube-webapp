@@ -18,9 +18,10 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import { noop } from 'lodash';
 import * as React from 'react';
-import { translate } from '../../../helpers/l10n';
+
 import { Component } from '../../../types/types';
 import { ScannerAutoConfigStep } from '../components/ScannerAutoConfigStep';
 import Step from '../components/Step';
@@ -40,6 +41,8 @@ interface Props {
 }
 
 export default function ProjectAnalysisStep(props: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const { component, open, stepNumber, baseUrl, isLocal, token } = props;
 
   const [config, setConfig] = React.useState<TutorialConfig>({});
@@ -90,7 +93,7 @@ export default function ProjectAnalysisStep(props: Readonly<Props>) {
       open={open}
       renderForm={renderForm}
       stepNumber={stepNumber}
-      stepTitle={translate('onboarding.analysis.header')}
+      stepTitle={formatMessage({ id: 'onboarding.analysis.header' })}
     />
   );
 }

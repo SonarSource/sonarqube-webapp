@@ -18,11 +18,11 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { Button, ButtonVariety, Spinner } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { FormField, InputField, InputTextArea, Modal } from '~design-system';
 import MandatoryFieldsExplanation from '~sq-server-commons/components/ui/MandatoryFieldsExplanation';
-import { translate } from '~sq-server-commons/helpers/l10n';
 
 interface Props {
   confirmButtonText: string;
@@ -87,9 +87,9 @@ export default class Form extends React.PureComponent<Props, State> {
           </div>
 
           <FormField
-            description={translate('should_be_unique')}
+            description={getIntl().formatMessage({ id: 'should_be_unique' })}
             htmlFor="permission-template-name"
-            label={translate('name')}
+            label={getIntl().formatMessage({ id: 'name' })}
             required
           >
             <InputField
@@ -105,7 +105,10 @@ export default class Form extends React.PureComponent<Props, State> {
             />
           </FormField>
 
-          <FormField htmlFor="permission-template-description" label={translate('description')}>
+          <FormField
+            htmlFor="permission-template-description"
+            label={getIntl().formatMessage({ id: 'description' })}
+          >
             <InputTextArea
               id="permission-template-description"
               name="description"
@@ -116,9 +119,11 @@ export default class Form extends React.PureComponent<Props, State> {
           </FormField>
 
           <FormField
-            description={translate('permission_template.key_pattern.description')}
+            description={getIntl().formatMessage({
+              id: 'permission_template.key_pattern.description',
+            })}
             htmlFor="permission-template-project-key-pattern"
-            label={translate('permission_template.key_pattern')}
+            label={getIntl().formatMessage({ id: 'permission_template.key_pattern' })}
           >
             <InputField
               id="permission-template-project-key-pattern"
@@ -153,7 +158,7 @@ export default class Form extends React.PureComponent<Props, State> {
             </Button>
           </>
         }
-        secondaryButtonLabel={translate('cancel')}
+        secondaryButtonLabel={getIntl().formatMessage({ id: 'cancel' })}
       />
     );
   }

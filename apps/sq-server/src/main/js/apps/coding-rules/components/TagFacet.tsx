@@ -18,12 +18,12 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import * as React from 'react';
 import { highlightTerm } from '~shared/helpers/search';
 import { getRuleTags } from '~sq-server-commons/api/rules';
 import { ListStyleFacet } from '~sq-server-commons/components/controls/ListStyleFacet';
 import { BasicProps } from '~sq-server-commons/components/facets/Facet';
-import { translate } from '~sq-server-commons/helpers/l10n';
 
 export default class TagFacet extends React.PureComponent<BasicProps> {
   handleSearch = (query: string) => {
@@ -44,7 +44,7 @@ export default class TagFacet extends React.PureComponent<BasicProps> {
   render() {
     return (
       <ListStyleFacet<string>
-        facetHeader={translate('coding_rules.facet.tags')}
+        facetHeader={getIntl().formatMessage({ id: 'coding_rules.facet.tags' })}
         fetching={false}
         getFacetItemText={this.getTagName}
         getSearchResultKey={(tag) => tag}
@@ -56,8 +56,8 @@ export default class TagFacet extends React.PureComponent<BasicProps> {
         property="tags"
         renderFacetItem={this.renderTag}
         renderSearchResult={this.renderSearchResult}
-        searchInputAriaLabel={translate('search.search_for_tags')}
-        searchPlaceholder={translate('search.search_for_tags')}
+        searchInputAriaLabel={getIntl().formatMessage({ id: 'search.search_for_tags' })}
+        searchPlaceholder={getIntl().formatMessage({ id: 'search.search_for_tags' })}
         stats={this.props.stats}
         values={this.props.values}
       />

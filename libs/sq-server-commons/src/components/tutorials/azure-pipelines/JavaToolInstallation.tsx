@@ -20,9 +20,8 @@
 
 import { Text } from '@sonarsource/echoes-react';
 import * as React from 'react';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { NumberedListItem } from '../../../design-system';
-import { translate } from '../../../helpers/l10n';
 
 function renderSentenceWithFieldAndValue(props: {
   field: React.ReactNode;
@@ -41,15 +40,17 @@ function renderSentenceWithFieldAndValue(props: {
 }
 
 export default function JavaToolInstallation() {
+  const { formatMessage } = useIntl();
+
   return (
     <NumberedListItem>
       <FormattedMessage id="onboarding.tutorial.with.azure_pipelines.BranchAnalysis.java_installer.title" />
       <Text as="ul" className="sw:max-w-full sw:ml-6">
         <li>
           {renderSentenceWithFieldAndValue({
-            field: translate(
-              'onboarding.tutorial.with.azure_pipelines.BranchAnalysis.java_installer.java_version',
-            ),
+            field: formatMessage({
+              id: 'onboarding.tutorial.with.azure_pipelines.BranchAnalysis.java_installer.java_version',
+            }),
             value: '17',
           })}
           {' ' /* explicit space between the two strings */}
@@ -57,20 +58,20 @@ export default function JavaToolInstallation() {
         </li>
         <li>
           {renderSentenceWithFieldAndValue({
-            field: translate(
-              'onboarding.tutorial.with.azure_pipelines.BranchAnalysis.java_installer.java_architecture',
-            ),
+            field: formatMessage({
+              id: 'onboarding.tutorial.with.azure_pipelines.BranchAnalysis.java_installer.java_architecture',
+            }),
             value: 'x64',
           })}
         </li>
         <li>
           {renderSentenceWithFieldAndValue({
-            field: translate(
-              'onboarding.tutorial.with.azure_pipelines.BranchAnalysis.java_installer.java_source',
-            ),
-            value: translate(
-              'onboarding.tutorial.with.azure_pipelines.BranchAnalysis.java_installer.pre-installed',
-            ),
+            field: formatMessage({
+              id: 'onboarding.tutorial.with.azure_pipelines.BranchAnalysis.java_installer.java_source',
+            }),
+            value: formatMessage({
+              id: 'onboarding.tutorial.with.azure_pipelines.BranchAnalysis.java_installer.pre-installed',
+            }),
           })}
         </li>
       </Text>

@@ -23,7 +23,7 @@ import { Helmet } from 'react-helmet-async';
 import { useIntl } from 'react-intl';
 import { Outlet, useOutletContext, useSearchParams } from 'react-router';
 import { useLocation } from '~shared/components/hoc/withRouter';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { QualityProfilesContextProps } from '~sq-server-commons/types/quality-profiles';
 import ProfileNotFound from './ProfileNotFound';
 
@@ -37,6 +37,7 @@ export default function ProfileContainer() {
   const { profiles } = context;
 
   const intl = useIntl();
+  const { formatMessage } = intl;
 
   // try to find a quality profile with the given key
   // if managed to find one, redirect to a new version
@@ -65,9 +66,9 @@ export default function ProfileContainer() {
       <Helmet
         defer={false}
         title={profile.name}
-        titleTemplate={intl.formatMessage(
+        titleTemplate={formatMessage(
           { id: 'page_title.template.with_category' },
-          { page: translate('quality_profiles.page') },
+          { page: formatMessage({ id: 'quality_profiles.page' }) },
         )}
       />
 

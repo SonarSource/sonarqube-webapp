@@ -24,9 +24,9 @@ import { CodeSnippet } from '../../../../design-system';
 import { GRADLE_SCANNER_VERSION } from '../../../../helpers/constants';
 import { DocLink } from '../../../../helpers/doc-links';
 import { useDocUrl } from '../../../../helpers/docs';
-import { translate } from '../../../../helpers/l10n';
+
 import { Component } from '../../../../types/types';
-import InstanceMessage from '../../../common/InstanceMessage';
+import { getInstance } from '../../../../helpers/system';
 import GradleBuildSelection from '../../components/GradleBuildSelection';
 import { InlineSnippet } from '../../components/InlineSnippet';
 import { GradleBuildDSL } from '../../types';
@@ -71,20 +71,17 @@ export default function JavaGradle(props: Readonly<JavaGradleProps>) {
       <Heading as="h2" className="sw:mb-2">
         <FormattedMessage id="onboarding.analysis.java.gradle.header" />
       </Heading>
-      <InstanceMessage message={translate('onboarding.analysis.java.gradle.text.1')}>
-        {(transformedMessage) => (
-          <p className="sw:mb-2">
-            <FormattedMessage
-              id={transformedMessage}
-              values={{
-                plugin_code: <InlineSnippet snippet="org.sonarqube" />,
-                groovy: <InlineSnippet snippet={GradleBuildDSL.Groovy} />,
-                kotlin: <InlineSnippet snippet={GradleBuildDSL.Kotlin} />,
-              }}
-            />
-          </p>
-        )}
-      </InstanceMessage>
+      <p className="sw:mb-2">
+        <FormattedMessage
+          id="onboarding.analysis.java.gradle.text.1"
+          values={{
+            plugin_code: <InlineSnippet snippet="org.sonarqube" />,
+            groovy: <InlineSnippet snippet={GradleBuildDSL.Groovy} />,
+            kotlin: <InlineSnippet snippet={GradleBuildDSL.Kotlin} />,
+            instance: getInstance(),
+          }}
+        />
+      </p>
       <GradleBuildSelection className="sw:mt-4 sw:mb-4">
         {(build) => (
           <CodeSnippet

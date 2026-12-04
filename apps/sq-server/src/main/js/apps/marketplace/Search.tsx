@@ -18,9 +18,10 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import * as React from 'react';
 import { InputSearch, ToggleButton } from '~design-system';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { Query } from './utils';
 
 interface Props {
@@ -41,12 +42,14 @@ export default class Search extends React.PureComponent<Props> {
   render() {
     const { query, updateCenterActive } = this.props;
     const radioOptions = [
-      { label: translate('marketplace.all'), value: 'all' },
-      { label: translate('marketplace.installed'), value: 'installed' },
+      { label: getIntl().formatMessage({ id: 'marketplace.all' }), value: 'all' },
+      { label: getIntl().formatMessage({ id: 'marketplace.installed' }), value: 'installed' },
       {
         disabled: !updateCenterActive,
-        label: translate('marketplace.updates_only'),
-        tooltip: !updateCenterActive ? translate('marketplace.not_activated') : undefined,
+        label: getIntl().formatMessage({ id: 'marketplace.updates_only' }),
+        tooltip: !updateCenterActive
+          ? getIntl().formatMessage({ id: 'marketplace.not_activated' })
+          : undefined,
         value: 'updates',
       },
     ];
@@ -59,7 +62,7 @@ export default class Search extends React.PureComponent<Props> {
         />
         <InputSearch
           onChange={this.handleSearch}
-          placeholder={translate('marketplace.search')}
+          placeholder={getIntl().formatMessage({ id: 'marketplace.search' })}
           size="large"
           value={query.search}
         />

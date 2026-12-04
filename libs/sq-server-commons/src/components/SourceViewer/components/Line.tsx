@@ -18,11 +18,12 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import classNames from 'classnames';
 import { times } from 'lodash';
 import * as React from 'react';
 import { LineCoverage, LineMeta, LineNumber, LineWrapper } from '../../../design-system';
-import { translate, translateWithParameters } from '../../../helpers/l10n';
+import { translateWithParameters } from '../../../helpers/l10n';
 import { getCodeUrl, getPathUrlAsString } from '../../../helpers/urls';
 import { Issue, LinearIssueLocation, SourceLine } from '../../../types/types';
 import { useSourceViewerContext } from '../SourceViewerContext';
@@ -71,6 +72,8 @@ export interface LineProps {
 }
 
 export default function Line(props: LineProps) {
+  const { formatMessage } = useIntl();
+
   const {
     children,
     displayAllIssues,
@@ -135,11 +138,11 @@ export default function Line(props: LineProps) {
       case 'uncovered':
         return line.conditions
           ? translateWithParameters('source_viewer.tooltip.uncovered.conditions', line.conditions)
-          : translate('source_viewer.tooltip.uncovered');
+          : formatMessage({ id: 'source_viewer.tooltip.uncovered' });
       case 'covered':
         return line.conditions
           ? translateWithParameters('source_viewer.tooltip.covered.conditions', line.conditions)
-          : translate('source_viewer.tooltip.covered');
+          : formatMessage({ id: 'source_viewer.tooltip.covered' });
       case 'partially-covered':
         return line.conditions
           ? translateWithParameters(
@@ -147,7 +150,7 @@ export default function Line(props: LineProps) {
               line.coveredConditions ?? 0,
               line.conditions,
             )
-          : translate('source_viewer.tooltip.partially-covered');
+          : formatMessage({ id: 'source_viewer.tooltip.partially-covered' });
       default:
         return undefined;
     }

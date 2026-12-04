@@ -23,7 +23,7 @@ import * as React from 'react';
 import { LabelValueSelectOption } from '~design-system';
 import { isPortfolioLike } from '~shared/helpers/component';
 import { ComponentQualifier } from '~shared/types/component';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import {
   ApplicationAnalysisEventCategory,
   ProjectAnalysisEventCategory,
@@ -32,7 +32,7 @@ import { Component } from '~sq-server-commons/types/types';
 import { Query } from '../utils';
 import ProjectActivityDateInput from './ProjectActivityDateInput';
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 
 interface ProjectActivityPageFiltersProps {
   category?: string;
@@ -43,6 +43,8 @@ interface ProjectActivityPageFiltersProps {
 }
 
 export default function ProjectActivityPageFilters(props: ProjectActivityPageFiltersProps) {
+  const { formatMessage } = useIntl();
+
   const { category, project, from, to, updateQuery } = props;
 
   const isApp = project.qualifier === ComponentQualifier.Application;
@@ -50,7 +52,7 @@ export default function ProjectActivityPageFilters(props: ProjectActivityPageFil
     ? Object.values(ApplicationAnalysisEventCategory)
     : Object.values(ProjectAnalysisEventCategory);
   const options: LabelValueSelectOption[] = eventTypes.map((category) => ({
-    label: translate('event.category', category),
+    label: formatMessage({ id: ['event.category', category].join('.') }),
     value: category,
   }));
 
@@ -75,7 +77,7 @@ export default function ProjectActivityPageFilters(props: ProjectActivityPageFil
             onChange={(value) => {
               handleCategoryChange(value);
             }}
-            placeholder={translate('project_activity.filter_events.placeholder')}
+            placeholder={formatMessage({ id: 'project_activity.filter_events.placeholder' })}
             value={options.find((o) => o.value === category)?.value}
             width={FormFieldWidth.Small}
           />

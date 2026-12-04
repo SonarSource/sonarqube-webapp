@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import { sortBy } from 'lodash';
 import * as React from 'react';
 import { SubnavigationGroup, SubnavigationItem } from '~design-system';
@@ -27,7 +28,7 @@ import { addons } from '~sq-server-addons/index';
 import withAvailableFeatures, {
   WithAvailableFeaturesProps,
 } from '~sq-server-commons/context/available-features/withAvailableFeatures';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { getGlobalSettingsUrl, getProjectSettingsUrl } from '~sq-server-commons/helpers/urls';
 import { Feature } from '~sq-server-commons/types/features';
 import { Component } from '~sq-server-commons/types/types';
@@ -43,6 +44,8 @@ export interface CategoriesListProps extends WithAvailableFeaturesProps {
 }
 
 function AllCategoriesList(props: Readonly<CategoriesListProps>) {
+  const { formatMessage } = useIntl();
+
   const { categories, component, defaultCategory, selectedCategory } = props;
 
   const { push } = useRouter();
@@ -98,7 +101,7 @@ function AllCategoriesList(props: Readonly<CategoriesListProps>) {
 
   return (
     <SubnavigationGroup
-      aria-label={translate('settings.page')}
+      aria-label={formatMessage({ id: 'settings.page' })}
       as="nav"
       className="sw:box-border it__subnavigation_menu"
     >

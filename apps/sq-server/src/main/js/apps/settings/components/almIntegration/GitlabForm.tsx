@@ -19,10 +19,10 @@
  */
 
 import { Link } from '@sonarsource/echoes-react';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { DocLink } from '~sq-server-commons/helpers/doc-links';
 import { useDocUrl } from '~sq-server-commons/helpers/docs';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { GitlabBindingDefinition } from '~sq-server-commons/types/alm-settings';
 import { AlmBindingDefinitionFormField } from './AlmBindingDefinitionFormField';
 
@@ -32,13 +32,15 @@ export interface GitlabFormProps {
 }
 
 export default function GitlabForm(props: GitlabFormProps) {
+  const { formatMessage } = useIntl();
+
   const { formData, onFieldChange } = props;
   const toStatic = useDocUrl(DocLink.AlmGitLabIntegration);
   return (
     <>
       <AlmBindingDefinitionFormField
         autoFocus
-        help={translate('settings.almintegration.form.name.gitlab.help')}
+        help={formatMessage({ id: 'settings.almintegration.form.name.gitlab.help' })}
         id="name.gitlab"
         maxLength={200}
         onFieldChange={onFieldChange}

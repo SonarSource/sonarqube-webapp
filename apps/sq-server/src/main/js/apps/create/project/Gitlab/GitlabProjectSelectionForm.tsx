@@ -19,13 +19,13 @@
  */
 
 import { Link, Text } from '@sonarsource/echoes-react';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { useAlmIconSrc } from '~adapters/helpers/almIcons';
 import { FlagMessage, InputSearch } from '~design-system';
 import ListFooter from '~shared/components/controls/ListFooter';
 import { Paging } from '~shared/types/paging';
 import Tooltip from '~sq-server-commons/components/controls/Tooltip';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { queryToSearchString } from '~shared/helpers/query';
 import { GitlabProject } from '~sq-server-commons/types/alm-integration';
 import { AlmKeys } from '~sq-server-commons/types/alm-settings';
@@ -46,6 +46,8 @@ export interface GitlabProjectSelectionFormProps {
 export default function GitlabProjectSelectionForm(
   props: Readonly<GitlabProjectSelectionFormProps>,
 ) {
+  const { formatMessage } = useIntl();
+
   const { loadingMore, projects = [], projectsPaging, searching, searchQuery } = props;
 
   const iconUrl = useAlmIconSrc(AlmKeys.GitLab);
@@ -81,7 +83,7 @@ export default function GitlabProjectSelectionForm(
         loading={searching}
         minLength={3}
         onChange={props.onSearch}
-        placeholder={translate('onboarding.create_project.search_repositories')}
+        placeholder={formatMessage({ id: 'onboarding.create_project.search_repositories' })}
         size="large"
         value={searchQuery}
       />
@@ -98,7 +100,7 @@ export default function GitlabProjectSelectionForm(
               almIconSrc={iconUrl}
               almKey={project.id}
               almUrl={project.url}
-              almUrlText={translate('onboarding.create_project.gitlab.link')}
+              almUrlText={formatMessage({ id: 'onboarding.create_project.gitlab.link' })}
               key={project.id}
               onImport={props.onImport}
               primaryTextNode={

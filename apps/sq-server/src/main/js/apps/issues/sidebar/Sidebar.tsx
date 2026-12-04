@@ -19,7 +19,7 @@
  */
 
 import { Divider } from '@sonarsource/echoes-react';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { isBranch, isPullRequest } from '~shared/helpers/branch-like';
 import { ALL_STANDARD_KEYS } from '~shared/helpers/compliance-standards-registry';
 import { isApplication, isPortfolioLike, isProject, isView } from '~shared/helpers/component';
@@ -31,7 +31,7 @@ import { useAppState } from '~sq-server-commons/context/app-state/withAppStateCo
 import { useAvailableFeatures } from '~sq-server-commons/context/available-features/withAvailableFeatures';
 import { useCurrentUser } from '~sq-server-commons/context/current-user/CurrentUserContext';
 import { FlagMessage, Link } from '~sq-server-commons/design-system';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { useStandardExperienceModeQuery } from '~sq-server-commons/queries/mode';
 import { BranchLike } from '~sq-server-commons/types/branch-like';
 import { Feature } from '~sq-server-commons/types/features';
@@ -87,6 +87,8 @@ export interface Props {
 }
 
 export function Sidebar(props: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const {
     component,
     facets,
@@ -176,9 +178,9 @@ export function Sidebar(props: Readonly<Props>) {
 
   const needIssueSync = component?.needIssueSync;
 
-  const secondLine = translate(
-    `issues.facet.second_line.mode.${isStandardMode ? 'mqr' : 'standard'}`,
-  );
+  const secondLine = formatMessage({
+    id: `issues.facet.second_line.mode.${isStandardMode ? 'mqr' : 'standard'}`,
+  });
 
   return (
     <>
@@ -230,7 +232,7 @@ export function Sidebar(props: Readonly<Props>) {
             <>
               <StandardSeverityFacet
                 fetching={props.loadingFacets.severities === true}
-                headerName={translate('issues.facet.severities')}
+                headerName={formatMessage({ id: 'issues.facet.severities' })}
                 onChange={props.onFilterChange}
                 onToggle={props.onFacetToggle}
                 open={!!openFacets.severities}
@@ -273,7 +275,7 @@ export function Sidebar(props: Readonly<Props>) {
             <>
               <StandardSeverityFacet
                 fetching={props.loadingFacets.severities === true}
-                headerName={translate('issues.facet.severities')}
+                headerName={formatMessage({ id: 'issues.facet.severities' })}
                 onChange={props.onFilterChange}
                 onToggle={props.onFacetToggle}
                 open={!!openFacets.severities}

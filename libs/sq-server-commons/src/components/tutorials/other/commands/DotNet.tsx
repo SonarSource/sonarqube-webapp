@@ -18,8 +18,9 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import * as React from 'react';
-import { translate } from '../../../../helpers/l10n';
+
 import { Component } from '../../../../types/types';
 import RenderOptions from '../../components/RenderOptions';
 import DotNetCore from './DotNetCore';
@@ -37,6 +38,8 @@ enum Variant {
 }
 
 export default function DotNet(props: DotNetProps) {
+  const { formatMessage } = useIntl();
+
   const [variant, setVariant] = React.useState<Variant>(Variant.DotNetCoreVariant);
   const DotNetTuto = variant === 'dotnet_core' ? DotNetCore : DotNetFramework;
 
@@ -44,7 +47,7 @@ export default function DotNet(props: DotNetProps) {
     <>
       <RenderOptions
         checked={variant}
-        label={translate('onboarding.build.other.os')}
+        label={formatMessage({ id: 'onboarding.build.other.os' })}
         onCheck={(value) => {
           setVariant(value as Variant);
         }}

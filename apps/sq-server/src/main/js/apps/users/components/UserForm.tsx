@@ -33,7 +33,7 @@ import { EmailChangeHandlerParams } from '~sq-server-commons/components/common/E
 import UserPasswordInput, {
   PasswordChangeHandlerParams,
 } from '~sq-server-commons/components/common/UserPasswordInput';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 import {
   usePostUserMutation,
   useUpdateUserMutation,
@@ -43,7 +43,7 @@ import { RestUserDetailed } from '~sq-server-commons/types/users';
 import { DEBOUNCE_DELAY } from '../../background-tasks/constants';
 import UserScmAccountInput from './UserScmAccountInput';
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 
 export interface Props {
   children: React.ReactNode;
@@ -58,6 +58,8 @@ const MINIMUM_NAME_LENGTH = 1;
 const MAXIMUM_NAME_LENGTH = 200;
 
 export default function UserForm(props: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const { children, user, isInstanceManaged, onClose } = props;
   const isCreateUserForm = !user;
   const [email, setEmail] = React.useState<EmailChangeHandlerParams>({
@@ -173,11 +175,11 @@ export default function UserForm(props: Readonly<Props>) {
     if (login !== '') {
       let invalidMessage = '';
       if (!doesLoginHaveValidCharacter) {
-        invalidMessage = translate('users.login_invalid_characters');
+        invalidMessage = formatMessage({ id: 'users.login_invalid_characters' });
       } else if (isLoginAlreadyUsed) {
-        invalidMessage = translate('users.login_already_used');
+        invalidMessage = formatMessage({ id: 'users.login_already_used' });
       } else if (!doesLoginStartWithLetterOrNumber) {
-        invalidMessage = translate('users.login_start_with_letter_or_number');
+        invalidMessage = formatMessage({ id: 'users.login_start_with_letter_or_number' });
       } else if (isLoginTooShort) {
         invalidMessage = translateWithParameters(
           'users.minimum_x_characters',
@@ -194,6 +196,7 @@ export default function UserForm(props: Readonly<Props>) {
     isLoginTooShort,
     login,
     usersList,
+    formatMessage,
   ]);
 
   const validationName = () => {
@@ -221,7 +224,7 @@ export default function UserForm(props: Readonly<Props>) {
                 id="create-user-login"
                 isRequired={!isInstanceManaged}
                 key={`login-${formKey}`}
-                label={translate('login')}
+                label={formatMessage({ id: 'login' })}
                 maxLength={MAXIMUM_LOGIN_LENGTH}
                 messageInvalid={invalidMessage ?? ''}
                 minLength={MINIMUM_LOGIN_LENGTH}
@@ -249,7 +252,7 @@ export default function UserForm(props: Readonly<Props>) {
               id="create-user-name"
               isDisabled={(user && !user.local) || isInstanceManaged}
               isRequired={!isInstanceManaged}
-              label={translate('name')}
+              label={formatMessage({ id: 'name' })}
               maxLength={MAXIMUM_NAME_LENGTH}
               messageInvalid={translateWithParameters(
                 'users.minimum_x_characters',
@@ -267,8 +270,8 @@ export default function UserForm(props: Readonly<Props>) {
             <TextInput
               id="create-user-email"
               isDisabled={(user && !user.local) || isInstanceManaged}
-              label={translate('users.email')}
-              messageInvalid={translate('users.email.invalid')}
+              label={formatMessage({ id: 'users.email' })}
+              messageInvalid={formatMessage({ id: 'users.email.invalid' })}
               onChange={(e) => {
                 setEmail({ value: e.target.value, isValid: e.target.validity.valid });
               }}
@@ -278,8 +281,8 @@ export default function UserForm(props: Readonly<Props>) {
             />
           </Form.Section>
           <Form.Section
-            description={translate('user.login_or_email_used_as_scm_account')}
-            title={translate('my_profile.scm_accounts')}
+            description={formatMessage({ id: 'user.login_or_email_used_as_scm_account' })}
+            title={formatMessage({ id: 'my_profile.scm_accounts' })}
           >
             {scmAccounts.map((scm, idx) => (
               <UserScmAccountInput
@@ -308,9 +311,15 @@ export default function UserForm(props: Readonly<Props>) {
       }
       onReset={handleReset}
       onSubmit={user ? handleUpdateUser : handleCreateUser}
-      secondaryButtonLabel={translate('cancel')}
-      submitButtonLabel={user ? translate('update_verb') : translate('create')}
-      title={user ? translate('users.update_user') : translate('users.create_user')}
+      secondaryButtonLabel={formatMessage({ id: 'cancel' })}
+      submitButtonLabel={
+        user ? formatMessage({ id: 'update_verb' }) : formatMessage({ id: 'create' })
+      }
+      title={
+        user
+          ? formatMessage({ id: 'users.update_user' })
+          : formatMessage({ id: 'users.create_user' })
+      }
     >
       {children}
     </ModalForm>

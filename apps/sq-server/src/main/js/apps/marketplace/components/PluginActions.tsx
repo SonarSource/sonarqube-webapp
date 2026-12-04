@@ -18,12 +18,13 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { Button, ButtonVariety, Spinner, IconCheck } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { Checkbox, Link } from '~design-system';
 import { installPlugin, uninstallPlugin, updatePlugin } from '~sq-server-commons/api/plugins';
 import Tooltip from '~sq-server-commons/components/controls/Tooltip';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { Plugin, isAvailablePlugin, isInstalledPlugin } from '~sq-server-commons/types/plugins';
 import PluginUpdateButton from './PluginUpdateButton';
 import { FormattedMessage } from 'react-intl';
@@ -160,7 +161,7 @@ export default class PluginActions extends React.PureComponent<Props, State> {
                 />
               </div>
             ))}
-            <Tooltip content={translate('marketplace.requires_restart')}>
+            <Tooltip content={getIntl().formatMessage({ id: 'marketplace.requires_restart' })}>
               <Button
                 isDisabled={loading}
                 onClick={this.handleUninstall}
@@ -172,7 +173,7 @@ export default class PluginActions extends React.PureComponent<Props, State> {
           </>
         )}
         {isAvailablePlugin(plugin) && (
-          <Tooltip content={translate('marketplace.requires_restart')}>
+          <Tooltip content={getIntl().formatMessage({ id: 'marketplace.requires_restart' })}>
             <Button
               isDisabled={
                 loading || (plugin.termsAndConditionsUrl != null && !this.state.acceptTerms)

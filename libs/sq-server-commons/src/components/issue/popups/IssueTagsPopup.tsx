@@ -18,11 +18,11 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import { difference, noop, without } from 'lodash';
 import * as React from 'react';
 import { searchIssueTags } from '../../../api/issues';
 import { MultiSelector } from '../../../design-system';
-import { translate } from '../../../helpers/l10n';
 
 interface IssueTagsPopupProps {
   selectedTags: string[];
@@ -30,6 +30,8 @@ interface IssueTagsPopupProps {
 }
 
 function IssueTagsPopup({ selectedTags, setTags }: IssueTagsPopupProps) {
+  const { formatMessage } = useIntl();
+
   const [searchResult, setSearchResult] = React.useState<string[]>([]);
   const LIST_SIZE = 10;
 
@@ -54,14 +56,14 @@ function IssueTagsPopup({ selectedTags, setTags }: IssueTagsPopupProps) {
 
   return (
     <MultiSelector
-      createElementLabel={translate('issue.create_tag')}
+      createElementLabel={formatMessage({ id: 'issue.create_tag' })}
       elements={availableTags}
-      headerLabel={translate('issue.tags')}
-      noResultsLabel={translate('no_results')}
+      headerLabel={formatMessage({ id: 'issue.tags' })}
+      noResultsLabel={formatMessage({ id: 'no_results' })}
       onSearch={onSearch}
       onSelect={onSelect}
       onUnselect={onUnselect}
-      searchInputAriaLabel={translate('search.search_for_tags')}
+      searchInputAriaLabel={formatMessage({ id: 'search.search_for_tags' })}
       selectedElements={selectedTags}
     />
   );

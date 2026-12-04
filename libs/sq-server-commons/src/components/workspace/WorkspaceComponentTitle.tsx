@@ -18,9 +18,10 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import { isDefined } from '~shared/helpers/types';
 import { QualifierIcon } from '../../design-system';
-import { translate } from '../../helpers/l10n';
+
 import { collapsePath } from '../../helpers/path';
 import { ComponentDescriptor } from './context';
 
@@ -30,12 +31,14 @@ interface Props {
 }
 
 export default function WorkspaceComponentTitle({ component, limited }: Props) {
+  const { formatMessage } = useIntl();
+
   const { name = '—' } = component;
   return (
     <>
       {isDefined(component.qualifier) && (
         <QualifierIcon
-          aria-label={translate('qualifier', component.qualifier)}
+          aria-label={formatMessage({ id: ['qualifier', component.qualifier].join('.') })}
           className="sw:mr-1"
           qualifier={component.qualifier}
         />

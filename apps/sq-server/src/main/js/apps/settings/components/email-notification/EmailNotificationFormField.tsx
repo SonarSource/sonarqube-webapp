@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import {
   ButtonIcon,
   ButtonVariety,
@@ -30,7 +31,7 @@ import { isEmpty, isUndefined } from 'lodash';
 import React, { useEffect } from 'react';
 import isEmail from 'validator/lib/isEmail';
 import { FormField, InputField } from '~design-system';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 
 type InputType = 'email' | 'number' | 'password' | 'select' | 'text';
 
@@ -49,6 +50,8 @@ interface Props {
 }
 
 export function EmailNotificationFormField(props: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const {
     description,
     hasValue,
@@ -65,12 +68,14 @@ export function EmailNotificationFormField(props: Readonly<Props>) {
 
   const handleCheck = (changedValue: string | undefined) => {
     if (changedValue !== undefined && isEmpty(changedValue) && required) {
-      setValidationMessage(translate('settings.state.value_cant_be_empty_no_default'));
+      setValidationMessage(formatMessage({ id: 'settings.state.value_cant_be_empty_no_default' }));
       return false;
     }
 
     if (type === 'email' && !isEmail(changedValue ?? '')) {
-      setValidationMessage(translate('email_notification.state.value_should_be_valid_email'));
+      setValidationMessage(
+        formatMessage({ id: 'email_notification.state.value_should_be_valid_email' }),
+      );
       return false;
     }
 
@@ -91,7 +96,7 @@ export function EmailNotificationFormField(props: Readonly<Props>) {
       htmlFor={id}
       label={name}
       required={required}
-      requiredAriaLabel={translate('field_required')}
+      requiredAriaLabel={formatMessage({ id: 'field_required' })}
     >
       <div className="sw:row-span-2 sw:grid">
         <EmailInput
@@ -155,6 +160,8 @@ function BasicInput(
     value: string | undefined;
   }>,
 ) {
+  const { formatMessage } = useIntl();
+
   const { hasValue, id, onChange, name, required, type, value } = props;
 
   return (
@@ -166,7 +173,9 @@ function BasicInput(
         onChange(event.target.value);
       }}
       placeholder={
-        type === 'password' && hasValue ? translate('email_notification.form.private') : undefined
+        type === 'password' && hasValue
+          ? formatMessage({ id: 'email_notification.form.private' })
+          : undefined
       }
       required={required}
       size="large"
@@ -188,6 +197,8 @@ function PasswordInput(
     value: string | undefined;
   }>,
 ) {
+  const { formatMessage } = useIntl();
+
   const { hasValue, id, onChange, name, required, requiresRevaluation, value } = props;
   const [isEditing, setIsEditing] = React.useState<boolean>(requiresRevaluation === true);
 
@@ -211,14 +222,16 @@ function PasswordInput(
         type="password"
         value={
           hasValue && !isEditing && !requiresRevaluation
-            ? translate('email_notification.form.private')
+            ? formatMessage({ id: 'email_notification.form.private' })
             : (value ?? '')
         }
       />
       {!requiresRevaluation && (
         <ButtonIcon
           Icon={isEditing ? IconDelete : IconEdit}
-          ariaLabel={isEditing ? translate('reset_verb') : translate('edit')}
+          ariaLabel={
+            isEditing ? formatMessage({ id: 'reset_verb' }) : formatMessage({ id: 'edit' })
+          }
           className="sw:ml-2"
           data-testid={`${name}-${isEditing ? 'reset' : 'edit'}`}
           onClick={() => {

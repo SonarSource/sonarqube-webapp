@@ -29,10 +29,10 @@ import {
   setApplicationTags,
   setProjectTags,
 } from '~sq-server-commons/api/components';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { Component } from '~sq-server-commons/types/types';
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 
 interface Props {
   component: Component;
@@ -108,6 +108,8 @@ const LIST_SIZE = 10;
 const MAX_LIST_SIZE = 100;
 
 function MetaTagsSelector({ selectedTags, setProjectTags }: MetaTagsSelectorProps) {
+  const { formatMessage } = useIntl();
+
   const [searchResult, setSearchResult] = useState<string[]>([]);
   const availableTags = difference(searchResult, selectedTags);
 
@@ -133,14 +135,14 @@ function MetaTagsSelector({ selectedTags, setProjectTags }: MetaTagsSelectorProp
 
   return (
     <MultiSelector
-      createElementLabel={translate('issue.create_tag')}
+      createElementLabel={formatMessage({ id: 'issue.create_tag' })}
       elements={availableTags}
-      headerLabel={translate('tags')}
-      noResultsLabel={translate('no_results')}
+      headerLabel={formatMessage({ id: 'tags' })}
+      noResultsLabel={formatMessage({ id: 'no_results' })}
       onSearch={onSearch}
       onSelect={onSelect}
       onUnselect={onUnselect}
-      searchInputAriaLabel={translate('search.search_for_tags')}
+      searchInputAriaLabel={formatMessage({ id: 'search.search_for_tags' })}
       selectedElements={selectedTags}
     />
   );

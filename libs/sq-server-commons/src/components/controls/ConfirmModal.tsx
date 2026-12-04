@@ -18,9 +18,9 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import { type ModalAlertProps, Button, ButtonVariety, ModalAlert } from '@sonarsource/echoes-react';
 import React from 'react';
-import { translate } from '../../helpers/l10n';
 
 export interface ConfirmModalProps<T> {
   cancelButtonText?: string;
@@ -43,6 +43,8 @@ interface Props<T> extends ConfirmModalProps<T> {
  * See the {@link https://xtranet-sonarsource.atlassian.net/wiki/spaces/Platform/pages/3465543707/Modals | Migration Guide}
  */
 export default function ConfirmModal<T = string>(props: Readonly<Props<T>>) {
+  const { formatMessage } = useIntl();
+
   const {
     header,
     onClose,
@@ -54,7 +56,7 @@ export default function ConfirmModal<T = string>(props: Readonly<Props<T>>) {
     headerDescription,
     isDestructive,
     isOpen,
-    cancelButtonText = translate('cancel'),
+    cancelButtonText = formatMessage({ id: 'cancel' }),
   } = props;
 
   const [submitting, setSubmitting] = React.useState(false);

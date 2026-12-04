@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import { noop } from 'lodash';
 import * as React from 'react';
 import { Options, SingleValue } from 'react-select';
@@ -30,7 +31,7 @@ import {
 import { assignSecurityHotspot } from '~sq-server-commons/api/security-hotspots';
 import { getUsers } from '~sq-server-commons/api/users';
 import { CurrentUserContext } from '~sq-server-commons/context/current-user/CurrentUserContext';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 import {
   Hotspot,
   HotspotResolution,
@@ -45,13 +46,14 @@ interface Props {
 
 const minSearchLength = 2;
 
-const UNASSIGNED = { value: '', label: translate('unassigned') };
-
 const renderAvatar = (name?: string, avatar?: string) => (
   <Avatar hash={avatar} name={name} size="xs" />
 );
 
 export default function Assignee(props: Props) {
+  const { formatMessage } = useIntl();
+  const UNASSIGNED = { value: '', label: formatMessage({ id: 'unassigned' }) };
+
   const {
     hotspot: { assigneeUser, status, resolution, key },
   } = props;
@@ -116,7 +118,7 @@ export default function Assignee(props: Props) {
           addGlobalSuccessMessage(
             userOption.value
               ? translateWithParameters('hotspots.assign.success', userOption.label)
-              : translate('hotspots.assign.unassign.success'),
+              : formatMessage({ id: 'hotspots.assign.unassign.success' }),
           );
         })
         .catch(noop);
@@ -125,8 +127,8 @@ export default function Assignee(props: Props) {
 
   return (
     <SearchSelectDropdown
-      aria-label={translate('search.search_for_users')}
-      controlAriaLabel={translate('hotspots.assignee.change_user')}
+      aria-label={formatMessage({ id: 'search.search_for_users' })}
+      controlAriaLabel={formatMessage({ id: 'hotspots.assignee.change_user' })}
       controlLabel={controlLabel}
       defaultOptions={defaultOptions}
       isDisabled={!canEdit || !isLoggedIn(currentUser)}
@@ -134,7 +136,7 @@ export default function Assignee(props: Props) {
       loadOptions={handleSearchAssignees}
       minLength={minSearchLength}
       onChange={handleAssign}
-      placeholder={translate('search.search_for_users')}
+      placeholder={formatMessage({ id: 'search.search_for_users' })}
       size="medium"
     />
   );

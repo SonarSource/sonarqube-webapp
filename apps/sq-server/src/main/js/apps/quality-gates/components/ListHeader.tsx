@@ -22,7 +22,7 @@ import { Button, ButtonVariety, Heading, ToggleTip } from '@sonarsource/echoes-r
 import { FormattedMessage, useIntl } from 'react-intl';
 import DocumentationLink from '~sq-server-commons/components/common/DocumentationLink';
 import { DocLink } from '~sq-server-commons/helpers/doc-links';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import CreateQualityGateForm from './CreateQualityGateForm';
 
 interface Props {
@@ -31,27 +31,28 @@ interface Props {
 
 export default function ListHeader({ canCreate }: Readonly<Props>) {
   const intl = useIntl();
+  const { formatMessage } = intl;
   return (
     <div className="sw:flex sw:justify-between sw:pb-4">
       <div className="sw:flex sw:items-center sw:gap-1 sw:justify-between">
         <Heading as="h1" className="sw:flex sw:items-center sw:typo-lg-semibold sw:mb-0">
-          {intl.formatMessage({ id: 'quality_gates.page' })}
+          {formatMessage({ id: 'quality_gates.page' })}
         </Heading>
         <ToggleTip
-          ariaLabel={translate('toggle_tip.aria_label.quality_gate')}
-          description={intl.formatMessage({ id: 'quality_gates.help.desc' })}
+          ariaLabel={formatMessage({ id: 'toggle_tip.aria_label.quality_gate' })}
+          description={formatMessage({ id: 'quality_gates.help.desc' })}
           footer={
             <DocumentationLink enableOpenInNewTab standalone to={DocLink.QualityGates}>
-              {intl.formatMessage({ id: 'quality_gates.help.link' })}
+              {formatMessage({ id: 'quality_gates.help.link' })}
             </DocumentationLink>
           }
-          title={intl.formatMessage({ id: 'quality_gates.help.title' })}
+          title={formatMessage({ id: 'quality_gates.help.title' })}
         />
       </div>
       {canCreate && (
         <CreateQualityGateForm>
           <Button
-            ariaLabel={intl.formatMessage({ id: 'quality_gates.create' })}
+            ariaLabel={formatMessage({ id: 'quality_gates.create' })}
             data-test="quality-gates__add"
             variety={ButtonVariety.Default}
           >

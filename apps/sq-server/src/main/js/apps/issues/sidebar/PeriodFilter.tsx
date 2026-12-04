@@ -18,10 +18,11 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import * as React from 'react';
 import { BasicSeparator, FacetItem } from '~design-system';
 import { FacetItemsList } from '~sq-server-commons/components/facets/FacetItemsList';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { CodeScope } from '~sq-server-commons/helpers/urls';
 import { IssuesQuery } from '~sq-server-commons/types/issues';
 
@@ -37,6 +38,8 @@ enum Period {
 const PROPERTY = 'period';
 
 export function PeriodFilter(props: PeriodFilterProps) {
+  const { formatMessage } = useIntl();
+
   const { newCodeSelected, onChange } = props;
 
   const handleClick = React.useCallback(() => {
@@ -52,11 +55,11 @@ export function PeriodFilter(props: PeriodFilterProps) {
 
   return (
     <>
-      <FacetItemsList label={translate('issues.facet', PROPERTY)}>
+      <FacetItemsList label={formatMessage({ id: ['issues.facet', PROPERTY].join('.') })}>
         <FacetItem
           active={newCodeSelected}
           className="it__search-navigator-facet"
-          name={translate('issues.new_code')}
+          name={formatMessage({ id: 'issues.new_code' })}
           onClick={handleClick}
           value={newCodeSelected ? CodeScope.New : CodeScope.Overall}
         />

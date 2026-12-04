@@ -23,7 +23,7 @@ import { FormattedMessage, useIntl } from 'react-intl';
 import SoftwareImpactSeverityIcon from '~shared/components/icon-mappers/SoftwareImpactSeverityIcon';
 import { IMPACT_SEVERITIES } from '../../helpers/constants';
 import { DocLink } from '../../helpers/doc-links';
-import { translate } from '../../helpers/l10n';
+
 import { FacetKey } from '../../utils/coding-rules-query';
 import QGMetricsMismatchHelp from '../issues/sidebar/QGMetricsMismatchHelp';
 import Facet, { BasicProps } from './Facet';
@@ -31,6 +31,7 @@ import { FacetHelp } from './FacetHelp';
 
 export default function SeverityFacet(props: Readonly<BasicProps & { property?: FacetKey }>) {
   const intl = useIntl();
+  const { formatMessage } = intl;
   const renderName = React.useCallback(
     (severity: string, disabled: boolean) => (
       <div className="sw:flex sw:items-center">
@@ -44,8 +45,8 @@ export default function SeverityFacet(props: Readonly<BasicProps & { property?: 
   );
 
   const renderTextName = React.useCallback(
-    (severity: string) => translate('severity_impact', severity),
-    [],
+    (severity: string) => formatMessage({ id: ['severity_impact', severity].join('.') }),
+    [formatMessage],
   );
 
   return (
@@ -66,8 +67,8 @@ export default function SeverityFacet(props: Readonly<BasicProps & { property?: 
               />
             }
             link={DocLink.MQRSeverity}
-            linkText={intl.formatMessage({ id: 'severity_impact.help.link' })}
-            title={intl.formatMessage({ id: 'severity_impact.levels' })}
+            linkText={formatMessage({ id: 'severity_impact.help.link' })}
+            title={formatMessage({ id: 'severity_impact.levels' })}
           />
         )
       }

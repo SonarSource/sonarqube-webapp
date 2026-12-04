@@ -18,9 +18,10 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import { Spinner } from '@sonarsource/echoes-react';
 import { isStringDefined } from '~shared/helpers/types';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { AlmKeys, AlmSettingsInstance } from '~sq-server-commons/types/alm-settings';
 import { PersonalAccessTokenFields } from '../components/PersonalAccessTokenFields';
 import PersonalAccessTokenForm from '../components/PersonalAccessTokenForm';
@@ -37,6 +38,8 @@ export default function AzurePersonalAccessTokenForm({
   resetPat,
   onPersonalAccessTokenCreate,
 }: AzurePersonalAccessTokenFormProps) {
+  const { formatMessage } = useIntl();
+
   const {
     checkingPat,
     firstConnection,
@@ -57,10 +60,11 @@ export default function AzurePersonalAccessTokenForm({
   const isInvalid = (validationFailed && !touched) || (touched && !isStringDefined(password));
   let errorMessage;
   if (!isStringDefined(password)) {
-    errorMessage = translate('onboarding.create_project.pat_form.pat_required');
+    errorMessage = formatMessage({ id: 'onboarding.create_project.pat_form.pat_required' });
   } else if (isInvalid) {
     errorMessage =
-      validationErrorMessage ?? translate('onboarding.create_project.pat_incorrect.azure');
+      validationErrorMessage ??
+      formatMessage({ id: 'onboarding.create_project.pat_incorrect.azure' });
   }
 
   return (

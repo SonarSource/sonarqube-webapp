@@ -47,7 +47,7 @@ import { RuleDetails, RuleParameter, RuleStatus, RuleType } from '~shared/types/
 import IssueTypeIcon from '~sq-server-commons/components/icon-mappers/IssueTypeIcon';
 import { RULE_STATUSES, RULE_TYPES } from '~sq-server-commons/helpers/constants';
 import { csvEscape } from '~sq-server-commons/helpers/csv';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { latinize } from '~sq-server-commons/helpers/strings';
 import { useStandardExperienceModeQuery } from '~sq-server-commons/queries/mode';
 import { useCreateRuleMutation, useUpdateRuleMutation } from '~sq-server-commons/queries/rules';
@@ -58,7 +58,7 @@ import {
   SoftwareQualitiesFields,
 } from './CustomRuleFormFieldsCCT';
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { SeveritySelect } from '~shared/components/coding-rules/SeveritySelect';
 
 interface Props {
@@ -71,6 +71,8 @@ interface Props {
 const FORM_ID = 'custom-rule-form';
 
 export default function CustomRuleFormModal(props: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const { customRule, templateRule, isOpen } = props;
   const { data: isStandardMode } = useStandardExperienceModeQuery();
   const [description, setDescription] = useState(customRule?.mdDesc ?? '');
@@ -186,7 +188,7 @@ export default function CustomRuleFormModal(props: Readonly<Props>) {
         id="coding-rules-custom-rule-creation-name"
         isDisabled={submitting}
         isRequired
-        label={translate('name')}
+        label={formatMessage({ id: 'name' })}
         onChange={({ currentTarget: { value: name } }: SyntheticEvent<HTMLInputElement>) => {
           setName(name);
           setKey(keyModifiedByUser ? key : latinize(name).replace(/[^A-Za-z0-9]/g, '_'));
@@ -196,7 +198,7 @@ export default function CustomRuleFormModal(props: Readonly<Props>) {
         width={FormFieldWidth.Full}
       />
     ),
-    [key, keyModifiedByUser, name, submitting],
+    [key, keyModifiedByUser, name, submitting, formatMessage],
   );
 
   const KeyField = useMemo(
@@ -213,7 +215,7 @@ export default function CustomRuleFormModal(props: Readonly<Props>) {
           id="coding-rules-custom-rule-creation-key"
           isDisabled={submitting}
           isRequired
-          label={translate('key')}
+          label={formatMessage({ id: 'key' })}
           onChange={(event: SyntheticEvent<HTMLInputElement>) => {
             setKey(event.currentTarget.value);
             setKeyModifiedByUser(true);
@@ -224,7 +226,7 @@ export default function CustomRuleFormModal(props: Readonly<Props>) {
         />
       ),
 
-    [customRule, key, submitting],
+    [customRule, key, submitting, formatMessage],
   );
 
   const DescriptionField = useMemo(
@@ -234,7 +236,7 @@ export default function CustomRuleFormModal(props: Readonly<Props>) {
           id="coding-rules-custom-rule-creation-html-description"
           isDisabled={submitting}
           isRequired
-          label={translate('description')}
+          label={formatMessage({ id: 'description' })}
           onChange={(event: SyntheticEvent<HTMLTextAreaElement>) => {
             setDescription(event.currentTarget.value);
           }}
@@ -245,12 +247,12 @@ export default function CustomRuleFormModal(props: Readonly<Props>) {
         <FormattingTips />
       </div>
     ),
-    [description, submitting],
+    [description, submitting, formatMessage],
   );
 
   const CCTIssueTypeField = useMemo(() => {
     const typeOptions = Object.values(CustomRuleType).map((value) => ({
-      label: translate(`coding_rules.custom.type.option.${value}`),
+      label: formatMessage({ id: `coding_rules.custom.type.option.${value}` }),
       value,
     }));
 
@@ -261,16 +263,16 @@ export default function CustomRuleFormModal(props: Readonly<Props>) {
         isDisabled={isDisabledInUpdate}
         isRequired
         isSearchable={false}
-        label={translate('coding_rules.custom.type.label')}
+        label={formatMessage({ id: 'coding_rules.custom.type.label' })}
         onChange={(value) => (value ? setCCTType(value as CustomRuleType) : '')}
         value={typeOptions.find((s) => s.value === cctType)?.value}
       />
     );
-  }, [cctType, isDisabledInUpdate]);
+  }, [cctType, isDisabledInUpdate, formatMessage]);
 
   const StatusField = useMemo(() => {
     const statusesOptions = RULE_STATUSES.map((status) => ({
-      label: translate('rules.status', status),
+      label: formatMessage({ id: ['rules.status', status].join('.') }),
       value: status,
     }));
 
@@ -282,7 +284,7 @@ export default function CustomRuleFormModal(props: Readonly<Props>) {
         isDisabled={submitting}
         isRequired
         isSearchable={false}
-        label={translate('coding_rules.filters.status')}
+        label={formatMessage({ id: 'coding_rules.filters.status' })}
         onChange={(value) => {
           if (value) {
             setStatus(value as RuleStatus);
@@ -291,11 +293,11 @@ export default function CustomRuleFormModal(props: Readonly<Props>) {
         value={statusesOptions.find((s) => s.value === status)?.value}
       />
     );
-  }, [status, submitting]);
+  }, [status, submitting, formatMessage]);
 
   const StandardTypeField = useMemo(() => {
     const ruleTypeOption: LabelValueSelectOption<RuleType>[] = RULE_TYPES.map((type) => ({
-      label: translate('issue.type', type),
+      label: formatMessage({ id: ['issue.type', type].join('.') }),
       value: type,
       prefix: <IssueTypeIcon type={type} />,
     }));
@@ -306,7 +308,7 @@ export default function CustomRuleFormModal(props: Readonly<Props>) {
         isDisabled={isDisabledInUpdate}
         isNotClearable
         isSearchable={false}
-        label={translate('type')}
+        label={formatMessage({ id: 'type' })}
         onChange={(value) => {
           setStandardType(value as RuleType);
         }}
@@ -314,14 +316,14 @@ export default function CustomRuleFormModal(props: Readonly<Props>) {
         valueIcon={<IssueTypeIcon type={standardType} />}
       />
     );
-  }, [isDisabledInUpdate, standardType]);
+  }, [isDisabledInUpdate, standardType, formatMessage]);
 
   const StandardSeverityField = useMemo(
     () => (
       <SeveritySelect
         id="coding-rules-severity-select"
         isDisabled={submitting}
-        label={translate('severity')}
+        label={formatMessage({ id: 'severity' })}
         onChange={(value) => {
           setStandardSeverity(value);
         }}
@@ -329,7 +331,7 @@ export default function CustomRuleFormModal(props: Readonly<Props>) {
         severity={standardSeverity}
       />
     ),
-    [customRule?.severity, standardSeverity, submitting, templateRule.severity],
+    [customRule?.severity, standardSeverity, submitting, templateRule.severity, formatMessage],
   );
 
   const handleParameterChange = useCallback(
@@ -390,11 +392,11 @@ export default function CustomRuleFormModal(props: Readonly<Props>) {
 
   const { params: templateParams = [] } = templateRule;
   const header = customRule
-    ? translate('coding_rules.update_custom_rule')
-    : translate('coding_rules.create_custom_rule');
-  let buttonText = translate(customRule ? 'save' : 'create');
+    ? formatMessage({ id: 'coding_rules.update_custom_rule' })
+    : formatMessage({ id: 'coding_rules.create_custom_rule' });
+  let buttonText = formatMessage({ id: customRule ? 'save' : 'create' });
   if (reactivating) {
-    buttonText = translate('coding_rules.reactivate');
+    buttonText = formatMessage({ id: 'coding_rules.reactivate' });
   }
 
   return (

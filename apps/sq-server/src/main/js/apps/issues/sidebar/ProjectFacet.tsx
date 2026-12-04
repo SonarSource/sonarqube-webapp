@@ -27,7 +27,7 @@ import { MetricKey } from '~shared/types/metrics';
 import { Paging } from '~shared/types/paging';
 import { getTree, searchProjects } from '~sq-server-commons/api/components';
 import { ListStyleFacet } from '~sq-server-commons/components/controls/ListStyleFacet';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { useProjectQuery } from '~sq-server-commons/queries/projects';
 import { Facet, IssuesQuery, ReferencedComponent } from '~sq-server-commons/types/issues';
 import { Component } from '~sq-server-commons/types/types';
@@ -63,6 +63,7 @@ export function ProjectFacet(props: Readonly<Props>) {
     stats,
   } = props;
   const intl = useIntl();
+  const { formatMessage } = intl;
 
   const handleSearch = (
     query: string,
@@ -134,7 +135,7 @@ export function ProjectFacet(props: Readonly<Props>) {
 
   return (
     <ListStyleFacet<SearchedProject>
-      facetHeader={intl.formatMessage({ id: 'issues.facet.projects' })}
+      facetHeader={formatMessage({ id: 'issues.facet.projects' })}
       fetching={fetching}
       getFacetItemText={getProjectName}
       getSearchResultKey={(project) => project.key}
@@ -148,7 +149,7 @@ export function ProjectFacet(props: Readonly<Props>) {
       query={omit(query, MetricKey.projects)}
       renderFacetItem={renderFacetItem}
       renderSearchResult={renderSearchResult}
-      searchPlaceholder={translate('search.search_for_projects')}
+      searchPlaceholder={formatMessage({ id: 'search.search_for_projects' })}
       stats={stats}
       values={projects}
     />

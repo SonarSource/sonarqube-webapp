@@ -21,12 +21,11 @@
 import { Button, ButtonVariety, Spinner, Text } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { useCallback, useState } from 'react';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { CodeSnippet, SubHeading } from '~design-system';
 import { ClipboardIconButton } from '~shared/components/clipboard';
 import DocumentationLink from '~sq-server-commons/components/common/DocumentationLink';
 import { DocLink } from '~sq-server-commons/helpers/doc-links';
-import { translate } from '~sq-server-commons/helpers/l10n';
 
 interface Props {
   generateSecretKey: () => Promise<void>;
@@ -34,6 +33,8 @@ interface Props {
 }
 
 export default function GenerateSecretKeyForm({ secretKey, generateSecretKey }: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const [submitting, setSubmitting] = useState(false);
 
   const handleSubmit = useCallback(
@@ -63,7 +64,7 @@ export default function GenerateSecretKeyForm({ secretKey, generateSecretKey }: 
             <div className="sw:flex">
               <CodeSnippet className="it__secret-key sw:p-1" isOneLine noCopy snippet={secretKey} />
               <ClipboardIconButton
-                aria-label={translate('copy_to_clipboard')}
+                aria-label={formatMessage({ id: 'copy_to_clipboard' })}
                 className="sw:ml-2"
                 copyValue={secretKey}
               />

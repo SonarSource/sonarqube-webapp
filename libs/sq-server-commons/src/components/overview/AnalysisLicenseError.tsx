@@ -18,11 +18,11 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import * as React from 'react';
 import { ComponentQualifier } from '~shared/types/component';
 import { AppStateContext } from '../../context/app-state/AppStateContext';
-import { translate, translateWithParameters } from '../../helpers/l10n';
+import { translateWithParameters } from '../../helpers/l10n';
 import { Task } from '../../types/tasks';
 import Link from '../common/Link';
 import { useLicenseIsValid } from './useLicenseIsValid';
@@ -32,6 +32,8 @@ interface Props {
 }
 
 export function AnalysisLicenseError(props: Props) {
+  const { formatMessage } = useIntl();
+
   const { currentTask } = props;
   const appState = React.useContext(AppStateContext);
   const [licenseIsValid, loading] = useLicenseIsValid();
@@ -45,7 +47,11 @@ export function AnalysisLicenseError(props: Props) {
       <>
         {translateWithParameters(
           'component_navigation.status.last_blocked_due_to_bad_license_X',
-          translate('qualifier', currentTask.componentQualifier ?? ComponentQualifier.Project),
+          formatMessage({
+            id: ['qualifier', currentTask.componentQualifier ?? ComponentQualifier.Project].join(
+              '.',
+            ),
+          }),
         )}
       </>
     );

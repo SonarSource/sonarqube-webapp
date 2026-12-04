@@ -21,12 +21,12 @@
 import { Button, Modal, ModalSize, Spinner, Text } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { Badge, InputSearch } from '~design-system';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { useUserGroupsQuery } from '~sq-server-commons/queries/group-memberships';
 import { Group } from '~sq-server-commons/types/types';
 import { RestUserDetailed } from '~sq-server-commons/types/users';
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 
 interface Props {
   onClose: () => void;
@@ -34,6 +34,8 @@ interface Props {
 }
 
 export default function ViewGroupsModal(props: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const { onClose, user } = props;
   const [query, setQuery] = React.useState<string>('');
   const { data, isLoading } = useUserGroupsQuery({
@@ -49,7 +51,7 @@ export default function ViewGroupsModal(props: Readonly<Props>) {
         className="sw:w-full"
         loading={isLoading}
         onChange={setQuery}
-        placeholder={translate('search_verb')}
+        placeholder={formatMessage({ id: 'search_verb' })}
         value={query}
       />
       <div className="sw:mt-6">
@@ -87,7 +89,7 @@ export default function ViewGroupsModal(props: Readonly<Props>) {
         </Button>
       }
       size={ModalSize.Default}
-      title={translate('users.view_groups')}
+      title={formatMessage({ id: 'users.view_groups' })}
     />
   );
 }

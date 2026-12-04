@@ -20,11 +20,11 @@
 
 import { Form, ModalForm, Text, TextInput } from '@sonarsource/echoes-react';
 import * as React from 'react';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { RequiredIcon } from '~design-system';
 import { useRouter } from '~shared/components/hoc/withRouter';
 import { isStringDefined } from '~shared/helpers/types';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { getQualityGateUrl } from '~sq-server-commons/helpers/urls';
 import { useCopyQualityGateMutation } from '~sq-server-commons/queries/quality-gates';
 import { QualityGate } from '~sq-server-commons/types/types';
@@ -36,6 +36,8 @@ interface Props extends React.PropsWithChildren {
 const FORM_ID = 'rename-quality-gate';
 
 export default function CopyQualityGateForm({ qualityGate, children }: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const [name, setName] = React.useState(qualityGate.name);
   const { mutateAsync: copyQualityGate, isPending: isSubmitting } = useCopyQualityGateMutation(
     qualityGate.name,
@@ -73,11 +75,11 @@ export default function CopyQualityGateForm({ qualityGate, children }: Readonly<
           }
         >
           <TextInput
-            aria-label={translate('name')}
+            aria-label={formatMessage({ id: 'name' })}
             autoFocus
             id="quality-gate-form-name"
             isRequired
-            label={translate('name')}
+            label={formatMessage({ id: 'name' })}
             maxLength={100}
             onChange={handleNameChange}
             value={name}
@@ -89,8 +91,8 @@ export default function CopyQualityGateForm({ qualityGate, children }: Readonly<
       isSubmitting={isSubmitting}
       onReset={handleReset}
       onSubmit={handleCopy}
-      submitButtonLabel={translate('copy')}
-      title={translate('quality_gates.copy')}
+      submitButtonLabel={formatMessage({ id: 'copy' })}
+      title={formatMessage({ id: 'quality_gates.copy' })}
     >
       {children}
     </ModalForm>

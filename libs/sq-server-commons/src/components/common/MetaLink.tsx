@@ -18,10 +18,11 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import { ButtonIcon, ButtonVariety, IconX, LinkStandalone } from '@sonarsource/echoes-react';
 import React, { useState } from 'react';
 import { InputField } from '../../design-system';
-import { translate } from '../../helpers/l10n';
+
 import { getLinkName } from '../../helpers/projectLinks';
 import { ProjectLink } from '../../types/types';
 import isValidUri from '../../utils/isValidUri';
@@ -31,6 +32,8 @@ interface Props {
 }
 
 export default function MetaLink({ link }: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const [expanded, setExpanded] = useState(false);
 
   const handleClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
@@ -63,7 +66,7 @@ export default function MetaLink({ link }: Readonly<Props>) {
           <InputField onClick={handleSelect} readOnly size="large" type="text" value={link.url} />
           <ButtonIcon
             Icon={IconX}
-            ariaLabel={translate('hide')}
+            ariaLabel={formatMessage({ id: 'hide' })}
             className="sw:ml-1"
             onClick={handleCollapse}
             variety={ButtonVariety.DefaultGhost}

@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { omit } from 'lodash';
 import * as React from 'react';
 import { QualifierIcon } from '~design-system';
@@ -27,7 +28,7 @@ import { TreeComponentWithPath } from '~shared/types/component';
 import { MetricKey } from '~shared/types/metrics';
 import { getDirectories } from '~sq-server-commons/api/components';
 import { ListStyleFacet } from '~sq-server-commons/components/controls/ListStyleFacet';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { collapsePath } from '~sq-server-commons/helpers/path';
 import { BranchLike } from '~sq-server-commons/types/branch-like';
 import { Facet, IssuesQuery } from '~sq-server-commons/types/issues';
@@ -98,7 +99,7 @@ export class DirectoryFacet extends React.PureComponent<Props> {
   render() {
     return (
       <ListStyleFacet<TreeComponentWithPath>
-        facetHeader={translate('issues.facet.directories')}
+        facetHeader={getIntl().formatMessage({ id: 'issues.facet.directories' })}
         fetching={this.props.fetching}
         getFacetItemText={this.getFacetItemText}
         getSearchResultKey={this.getSearchResultKey}
@@ -113,7 +114,7 @@ export class DirectoryFacet extends React.PureComponent<Props> {
         query={omit(this.props.query, MetricKey.directories)}
         renderFacetItem={this.renderFacetItem}
         renderSearchResult={this.renderSearchResult}
-        searchPlaceholder={translate('search.search_for_directories')}
+        searchPlaceholder={getIntl().formatMessage({ id: 'search.search_for_directories' })}
         stats={this.props.stats}
         values={this.props.directories}
       />

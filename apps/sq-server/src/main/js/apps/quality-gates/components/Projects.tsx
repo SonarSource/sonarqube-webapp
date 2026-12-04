@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { Text } from '@sonarsource/echoes-react';
 import { find, without } from 'lodash';
 import * as React from 'react';
@@ -30,7 +31,7 @@ import SelectList, {
   SelectListFilter,
   SelectListSearchParams,
 } from '~sq-server-commons/components/controls/SelectList';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { QualityGateProject } from '~sq-server-commons/types/quality-gates';
 import { QualityGate } from '~sq-server-commons/types/types';
 
@@ -169,9 +170,9 @@ export default class Projects extends React.PureComponent<Props, State> {
         autoFocusSearch={false}
         elements={this.state.projects.map((project) => project.key)}
         elementsTotalCount={this.state.projectsTotalCount}
-        labelAll={translate('quality_gates.projects.all')}
-        labelSelected={translate('quality_gates.projects.with')}
-        labelUnselected={translate('quality_gates.projects.without')}
+        labelAll={getIntl().formatMessage({ id: 'quality_gates.projects.all' })}
+        labelSelected={getIntl().formatMessage({ id: 'quality_gates.projects.with' })}
+        labelUnselected={getIntl().formatMessage({ id: 'quality_gates.projects.without' })}
         needToReload={
           this.state.needToReload &&
           this.state.lastSearchParams &&

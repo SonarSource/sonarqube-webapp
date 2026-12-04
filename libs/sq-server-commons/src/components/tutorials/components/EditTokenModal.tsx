@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '../../../helpers/l10nBundle';
 import {
   Button,
   ButtonIcon,
@@ -35,7 +36,7 @@ import * as React from 'react';
 import { FormattedMessage } from 'react-intl';
 import { ClipboardIconButton } from '~shared/components/clipboard';
 import { generateToken, getTokens, revokeToken } from '../../../api/user-tokens';
-import { translate, translateWithParameters } from '../../../helpers/l10n';
+import { translateWithParameters } from '../../../helpers/l10n';
 import {
   EXPIRATION_OPTIONS,
   computeTokenExpirationDate,
@@ -172,7 +173,7 @@ export default class EditTokenModal extends React.PureComponent<Props, State> {
               <ClipboardIconButton className="sw:ml-2" copyValue={token} />
               <ButtonIcon
                 Icon={IconDelete}
-                ariaLabel={translate('onboarding.token.delete')}
+                ariaLabel={getIntl().formatMessage({ id: 'onboarding.token.delete' })}
                 className="sw:ml-1"
                 onClick={this.handleTokenRevoke}
                 variety={ButtonVariety.DangerGhost}
@@ -191,9 +192,11 @@ export default class EditTokenModal extends React.PureComponent<Props, State> {
                     autoFocus
                     id="generate-token-input"
                     isRequired
-                    label={translate('onboarding.token.name.label')}
+                    label={getIntl().formatMessage({ id: 'onboarding.token.name.label' })}
                     onChange={this.handleTokenNameChange}
-                    placeholder={translate('onboarding.token.name.placeholder')}
+                    placeholder={getIntl().formatMessage({
+                      id: 'onboarding.token.name.placeholder',
+                    })}
                     type="text"
                     value={tokenName ?? ''}
                     width="medium"
@@ -203,11 +206,14 @@ export default class EditTokenModal extends React.PureComponent<Props, State> {
                   <div className="sw:flex sw:items-end">
                     <Select
                       className="sw:w-abs-150 sw:mr-2"
-                      data={tokenExpirationOptions}
+                      data={tokenExpirationOptions.map((option) => ({
+                        ...option,
+                        label: getIntl().formatMessage({ id: option.label }),
+                      }))}
                       id="token-select-expiration"
                       isNotClearable
                       isSearchable={false}
-                      label={translate('users.tokens.expires_in')}
+                      label={getIntl().formatMessage({ id: 'users.tokens.expires_in' })}
                       onChange={(value) => {
                         this.setState({ tokenExpiration: value ?? '' });
                       }}
@@ -232,7 +238,7 @@ export default class EditTokenModal extends React.PureComponent<Props, State> {
   render() {
     const { loading } = this.state;
     const type = this.getTokenType();
-    const header = translate('onboarding.token.generate', type);
+    const header = getIntl().formatMessage({ id: ['onboarding.token.generate', type].join('.') });
 
     return (
       <Modal

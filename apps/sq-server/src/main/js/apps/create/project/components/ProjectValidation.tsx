@@ -26,13 +26,13 @@ import { Card } from '~design-system';
 import { isDefined } from '~shared/helpers/types';
 import { doesComponentExists } from '~sq-server-commons/api/components';
 import { PROJECT_KEY_MAX_LEN } from '~sq-server-commons/helpers/constants';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { validateProjectKey } from '~sq-server-commons/helpers/projects';
 import { ProjectKeyValidationResult } from '~sq-server-commons/types/component';
 import { PROJECT_NAME_MAX_LEN } from '../constants';
 import { getSanitizedProjectKey } from '../utils';
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 
 interface Props<I extends string | number> {
   initialKey?: string;
@@ -69,6 +69,8 @@ enum ProjectKeyErrors {
 const DEBOUNCE_DELAY = 250;
 
 export default function ProjectValidation<I extends string | number>(props: Readonly<Props<I>>) {
+  const { formatMessage } = useIntl();
+
   const {
     initialKey = '',
     initialName = '',
@@ -218,14 +220,14 @@ export default function ProjectValidation<I extends string | number>(props: Read
       keyError === ProjectKeyErrors.DuplicateKey ||
       keyError === ProjectKeyErrors.MonorepoDuplicateKey
     ) {
-      return translate('onboarding.create_project.project_key.duplicate_key');
+      return formatMessage({ id: 'onboarding.create_project.project_key.duplicate_key' });
     }
 
     if (!isEmpty(key) && keyError === ProjectKeyErrors.WrongFormat) {
-      return translate('onboarding.create_project.project_key.wrong_format');
+      return formatMessage({ id: 'onboarding.create_project.project_key.wrong_format' });
     }
 
-    return translate('onboarding.create_project.project_key.error.empty');
+    return formatMessage({ id: 'onboarding.create_project.project_key.error.empty' });
   };
 
   const touched = Boolean(keyTouched || nameTouched);
@@ -242,13 +244,13 @@ export default function ProjectValidation<I extends string | number>(props: Read
           'js__is-invalid': projectNameIsInvalid,
         })}
         helpToggletipProps={{
-          description: translate('onboarding.create_project.display_name.description'),
+          description: formatMessage({ id: 'onboarding.create_project.display_name.description' }),
         }}
         id={projectNameInputId}
         isRequired
-        label={translate('onboarding.create_project.display_name')}
+        label={formatMessage({ id: 'onboarding.create_project.display_name' })}
         maxLength={PROJECT_NAME_MAX_LEN}
-        messageInvalid={translate('onboarding.create_project.project_key.error.empty')}
+        messageInvalid={formatMessage({ id: 'onboarding.create_project.project_key.error.empty' })}
         minLength={1}
         onChange={(e) => {
           handleProjectNameChange(e.currentTarget.value, true);
@@ -264,14 +266,14 @@ export default function ProjectValidation<I extends string | number>(props: Read
           'js__is-invalid': projectKeyIsInvalid,
         })}
         helpToggletipProps={{
-          description: translate('onboarding.create_project.project_key.description'),
+          description: formatMessage({ id: 'onboarding.create_project.project_key.description' }),
         }}
         id={projectKeyInputId}
         isRequired
-        label={translate('onboarding.create_project.project_key')}
+        label={formatMessage({ id: 'onboarding.create_project.project_key' })}
         maxLength={PROJECT_KEY_MAX_LEN}
         messageInvalid={getMessageInvalid()}
-        messageValid={translate('onboarding.create_project.project_key.valid')}
+        messageValid={formatMessage({ id: 'onboarding.create_project.project_key.valid' })}
         minLength={1}
         onChange={(e) => {
           handleProjectKeyChange(e.currentTarget.value, true);

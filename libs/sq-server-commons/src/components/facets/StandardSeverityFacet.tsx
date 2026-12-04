@@ -18,11 +18,11 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import * as React from 'react';
 import SoftwareImpactSeverityIcon from '~shared/components/icon-mappers/SoftwareImpactSeverityIcon';
 import { SEVERITIES } from '../../helpers/constants';
-import { translate } from '../../helpers/l10n';
+
 import { FacetKey } from '../../utils/coding-rules-query';
 import QGMetricsMismatchHelp from '../issues/sidebar/QGMetricsMismatchHelp';
 import Facet, { BasicProps } from './Facet';
@@ -30,6 +30,8 @@ import Facet, { BasicProps } from './Facet';
 export default function StandardSeverityFacet(
   props: Readonly<BasicProps & { headerName?: string; property?: FacetKey }>,
 ) {
+  const { formatMessage } = useIntl();
+
   const renderName = React.useCallback(
     (severity: string, disabled: boolean) => (
       <div className="sw:flex sw:items-center">
@@ -43,8 +45,8 @@ export default function StandardSeverityFacet(
   );
 
   const renderTextName = React.useCallback(
-    (severity: string) => translate('severity', severity),
-    [],
+    (severity: string) => formatMessage({ id: ['severity', severity].join('.') }),
+    [formatMessage],
   );
 
   return (

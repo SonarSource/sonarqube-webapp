@@ -18,9 +18,10 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import * as React from 'react';
 import { DatePicker, FacetBox } from '~design-system';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 import { CodingRulesQuery } from '~sq-server-commons/types/coding-rules';
 
 interface Props {
@@ -57,7 +58,7 @@ export default class AvailableSinceFacet extends React.PureComponent<Props> {
         countLabel={count ? translateWithParameters('x_selected', count) : undefined}
         data-property={this.property}
         id={headerId}
-        name={translate('coding_rules.facet.available_since')}
+        name={getIntl().formatMessage({ id: 'coding_rules.facet.available_since' })}
         onClear={this.handleClear}
         onClick={this.handleHeaderClick}
         open={open}
@@ -65,10 +66,10 @@ export default class AvailableSinceFacet extends React.PureComponent<Props> {
         {open && (
           <DatePicker
             alignRight
-            clearButtonLabel={translate('clear')}
+            clearButtonLabel={getIntl().formatMessage({ id: 'clear' })}
             name="available-since"
             onChange={this.handlePeriodChange}
-            placeholder={translate('date')}
+            placeholder={getIntl().formatMessage({ id: 'date' })}
             showClearButton
             size="auto"
             value={value}

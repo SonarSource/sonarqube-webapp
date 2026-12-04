@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { Spinner } from '@sonarsource/echoes-react';
 import { keyBy } from 'lodash';
 import * as React from 'react';
@@ -32,7 +33,7 @@ import { DEFAULT_ISSUES_QUERY } from '~sq-server-commons/components/shared/utils
 import withAvailableFeatures, {
   WithAvailableFeaturesProps,
 } from '~sq-server-commons/context/available-features/withAvailableFeatures';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { getIssuesUrl } from '~sq-server-commons/helpers/urls';
 import { formatMeasure } from '~adapters/helpers/measures';
 import { Feature } from '~sq-server-commons/types/features';
@@ -157,7 +158,9 @@ export class RuleDetailsIssues extends React.PureComponent<Props, State> {
     }
 
     return (
-      <Tooltip content={translate('coding_rules.issues.only_main_branches')}>{totalItem}</Tooltip>
+      <Tooltip content={getIntl().formatMessage({ id: 'coding_rules.issues.only_main_branches' })}>
+        {totalItem}
+      </Tooltip>
     );
   };
 

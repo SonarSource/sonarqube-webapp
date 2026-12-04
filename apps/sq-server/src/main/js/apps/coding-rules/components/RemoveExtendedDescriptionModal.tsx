@@ -21,9 +21,8 @@
 import { Button, ButtonVariety } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { Modal } from '~design-system';
-import { translate } from '~sq-server-commons/helpers/l10n';
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 
 interface Props {
   onCancel: () => void;
@@ -31,8 +30,10 @@ interface Props {
 }
 
 export default function RemoveExtendedDescriptionModal({ onCancel, onSubmit }: Props) {
+  const { formatMessage } = useIntl();
+
   const [submitting, setSubmitting] = React.useState(false);
-  const header = translate('coding_rules.remove_extended_description');
+  const header = formatMessage({ id: 'coding_rules.remove_extended_description' });
 
   const handleClick = React.useCallback(() => {
     setSubmitting(true);
@@ -41,7 +42,7 @@ export default function RemoveExtendedDescriptionModal({ onCancel, onSubmit }: P
 
   return (
     <Modal
-      body={translate('coding_rules.remove_extended_description.confirm')}
+      body={formatMessage({ id: 'coding_rules.remove_extended_description.confirm' })}
       headerTitle={header}
       loading={submitting}
       onClose={onCancel}
@@ -50,7 +51,7 @@ export default function RemoveExtendedDescriptionModal({ onCancel, onSubmit }: P
           <FormattedMessage id="remove" />
         </Button>
       }
-      secondaryButtonLabel={translate('cancel')}
+      secondaryButtonLabel={formatMessage({ id: 'cancel' })}
     />
   );
 }

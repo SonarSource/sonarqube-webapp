@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import { queryOptions, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { isEqual, keyBy, partition, pick, unionBy } from 'lodash';
 import { StaleTime, createQueryHook, mapReactQueryResult } from '~shared/queries/common';
@@ -35,7 +36,7 @@ import {
   updateGitlabRolesMapping,
 } from '../../api/gitlab-provisioning';
 import { addGlobalSuccessMessage } from '../../design-system';
-import { translate } from '../../helpers/l10n';
+
 import {
   DevopsRolesMapping,
   GitlabConfiguration,
@@ -84,6 +85,8 @@ export function useCreateGitLabConfigurationMutation() {
 }
 
 export function useUpdateGitLabConfigurationMutation() {
+  const { formatMessage } = useIntl();
+
   const client = useQueryClient();
   const { canSyncNow, synchronizeNow } = useSyncWithGitLabNow();
 
@@ -121,7 +124,9 @@ export function useUpdateGitLabConfigurationMutation() {
       if (canSyncNow && data.provisioningType === ProvisioningType.auto) {
         synchronizeNow();
       }
-      addGlobalSuccessMessage(translate('settings.authentication.form.settings.save_success'));
+      addGlobalSuccessMessage(
+        formatMessage({ id: 'settings.authentication.form.settings.save_success' }),
+      );
     },
   });
 }
@@ -219,6 +224,8 @@ export const useGitlabRolesMappingQuery = createQueryHook(() => {
 });
 
 export function useGitlabRolesMappingMutation() {
+  const { formatMessage } = useIntl();
+
   const client = useQueryClient();
   const queryKey = ['identity_provider', 'gitlab_mapping'];
   return useMutation({
@@ -254,7 +261,9 @@ export function useGitlabRolesMappingMutation() {
         client.setQueryData(queryKey, newData);
       }
       addGlobalSuccessMessage(
-        translate('settings.authentication.gitlab.configuration.roles_mapping.save_success'),
+        formatMessage({
+          id: 'settings.authentication.gitlab.configuration.roles_mapping.save_success',
+        }),
       );
     },
   });

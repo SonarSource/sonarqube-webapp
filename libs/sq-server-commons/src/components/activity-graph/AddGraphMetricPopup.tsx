@@ -23,7 +23,7 @@ import { FormattedMessage, useIntl } from 'react-intl';
 import { MetricKey } from '~shared/types/metrics';
 import { Badge, FlagMessage, MultiSelectMenu } from '../../design-system';
 import { DEPRECATED_ACTIVITY_METRICS } from '../../helpers/constants';
-import { getLocalizedMetricName, translate, translateWithParameters } from '../../helpers/l10n';
+import { getLocalizedMetricName, translateWithParameters } from '../../helpers/l10n';
 import { getDeprecatedTranslationKeyForTooltip } from './utils';
 
 export interface AddGraphMetricPopupProps {
@@ -43,6 +43,7 @@ export default function AddGraphMetricPopup({
   ...props
 }: Readonly<AddGraphMetricPopupProps>) {
   const intl = useIntl();
+  const { formatMessage } = intl;
   let footerNode: ReactNode = '';
 
   if (props.selectedElements.length >= 6) {
@@ -57,7 +58,7 @@ export default function AddGraphMetricPopup({
         {translateWithParameters(
           'project_activity.graphs.custom.type_x_message',
           metricsTypeFilter
-            .map((type: string) => translate('metric.type', type))
+            .map((type: string) => formatMessage({ id: ['metric.type', type].join('.') }))
             .sort((a, b) => a.localeCompare(b))
             .join(', '),
         )}
@@ -69,9 +70,7 @@ export default function AddGraphMetricPopup({
     const metricName = getLocalizedMetricName({ key });
     const isDeprecated = DEPRECATED_ACTIVITY_METRICS.includes(key);
 
-    return isDeprecated
-      ? `${metricName} (${intl.formatMessage({ id: 'deprecated' })})`
-      : metricName;
+    return isDeprecated ? `${metricName} (${formatMessage({ id: 'deprecated' })})` : metricName;
   };
 
   const renderLabel = (key: MetricKey) => {
@@ -81,9 +80,7 @@ export default function AddGraphMetricPopup({
     return (
       <>
         {metricName}
-        {isDeprecated && (
-          <Badge className="sw:ml-1">{intl.formatMessage({ id: 'deprecated' })}</Badge>
-        )}
+        {isDeprecated && <Badge className="sw:ml-1">{formatMessage({ id: 'deprecated' })}</Badge>}
       </>
     );
   };
@@ -113,11 +110,13 @@ export default function AddGraphMetricPopup({
         }
       }}
       onUnselect={props.onUnselect}
-      placeholder={translate('search.search_for_metrics')}
+      placeholder={formatMessage({ id: 'search.search_for_metrics' })}
       renderAriaLabel={renderAriaLabel}
       renderLabel={renderLabel}
       renderTooltip={renderTooltip}
-      searchInputAriaLabel={translate('project_activity.graphs.custom.select_metric')}
+      searchInputAriaLabel={formatMessage({
+        id: 'project_activity.graphs.custom.select_metric',
+      })}
       selectedElements={props.selectedElements}
     />
   );

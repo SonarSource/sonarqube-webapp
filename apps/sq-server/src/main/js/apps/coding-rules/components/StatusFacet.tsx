@@ -18,13 +18,14 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import * as React from 'react';
 import Facet, { BasicProps } from '~sq-server-commons/components/facets/Facet';
 import { RULE_STATUSES } from '~sq-server-commons/helpers/constants';
-import { translate } from '~sq-server-commons/helpers/l10n';
 
 export default class StatusFacet extends React.PureComponent<BasicProps> {
-  renderName = (status: string) => translate('rules.status', status.toLowerCase());
+  renderName = (status: string) =>
+    getIntl().formatMessage({ id: ['rules.status', status.toLowerCase()].join('.') });
 
   render() {
     return (

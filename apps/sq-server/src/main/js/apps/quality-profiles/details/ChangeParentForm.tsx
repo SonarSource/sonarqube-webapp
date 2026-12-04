@@ -24,7 +24,7 @@ import * as React from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
 import { FlagMessage, FormField, InputSelect, LabelValueSelectOption, Modal } from '~design-system';
 import MandatoryFieldsExplanation from '~sq-server-commons/components/ui/MandatoryFieldsExplanation';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { useChangeProfileParentMutation } from '~sq-server-commons/queries/quality-profiles';
 import { Profile } from '~sq-server-commons/types/quality-profiles';
 
@@ -45,9 +45,11 @@ export function ChangeParentForm({ onClose, profile, profiles }: Readonly<Props>
   };
 
   const options = [
-    { label: translate('none'), value: '' },
+    { label: formatMessage({ id: 'none' }), value: '' },
     ...sortBy(profiles, 'name').map((p) => ({
-      label: p.isBuiltIn ? `${p.name} (${translate('quality_profiles.built_in')})` : p.name,
+      label: p.isBuiltIn
+        ? `${p.name} (${formatMessage({ id: 'quality_profiles.built_in' })})`
+        : p.name,
       value: p.key,
     })),
   ].filter((o) => o.value !== profile.key);

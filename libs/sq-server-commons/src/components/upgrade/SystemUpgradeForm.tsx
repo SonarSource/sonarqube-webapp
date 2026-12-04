@@ -25,9 +25,9 @@ import {
   MessageCallout,
   Modal,
 } from '@sonarsource/echoes-react';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { useAppState } from '../../context/app-state/withAppStateContext';
-import { translate } from '../../helpers/l10n';
+
 import { EditionKey } from '../../types/editions';
 import { SystemUpgrade } from '../../types/system';
 import {
@@ -45,6 +45,8 @@ interface Props {
 }
 
 export function SystemUpgradeForm(props: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const appState = useAppState();
 
   const { latestLTA, onClose, updateUseCase, systemUpgrades } = props;
@@ -77,9 +79,9 @@ export function SystemUpgradeForm(props: Readonly<Props>) {
         </div>
       }
       {...(isCommunityBuildRunning && {
-        description: translate(
-          'admin_notification.update.new_sqs_version_when_running_sqcb.upgrade',
-        ),
+        description: formatMessage({
+          id: 'admin_notification.update.new_sqs_version_when_running_sqcb.upgrade',
+        }),
       })}
       isOpen
       onOpenChange={(isOpen) => {
@@ -102,11 +104,11 @@ export function SystemUpgradeForm(props: Readonly<Props>) {
           <FormattedMessage id="cancel" />
         </Button>
       }
-      title={translate(
-        isCommunityBuildRunning
+      title={formatMessage({
+        id: isCommunityBuildRunning
           ? 'admin_notification.update.new_sqs_version_when_running_sqcb.modal'
           : 'system.system_upgrade',
-      )}
+      })}
     />
   );
 }

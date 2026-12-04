@@ -19,11 +19,11 @@
  */
 
 import { Link, MessageCallout, MessageVariety, Text } from '@sonarsource/echoes-react';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { TutorialStep } from '../../../design-system';
 import { DocLink } from '../../../helpers/doc-links';
 import { useDocUrl } from '../../../helpers/docs';
-import { translate } from '../../../helpers/l10n';
+
 import { AlmKeys } from '../../../types/alm-settings';
 import SentenceWithHighlights from '../components/SentenceWithHighlights';
 
@@ -33,12 +33,14 @@ export interface PreRequisitesStepProps {
 }
 
 export default function PreRequisitesStep(props: Readonly<PreRequisitesStepProps>) {
+  const { formatMessage } = useIntl();
+
   const { alm, branchesEnabled } = props;
 
   const docUrl = useDocUrl(DocLink.CIJenkins);
 
   return (
-    <TutorialStep title={translate('onboarding.tutorial.with.jenkins.prereqs.title')}>
+    <TutorialStep title={formatMessage({ id: 'onboarding.tutorial.with.jenkins.prereqs.title' })}>
       <MessageCallout className="sw:mb-4" variety={MessageVariety.Warning}>
         <span>
           <SentenceWithHighlights

@@ -35,7 +35,7 @@ import { isValidPercentageMetric } from '~shared/helpers/metrics';
 import { isStringDefined } from '~shared/helpers/types';
 import { Metric } from '~shared/types/measures';
 import { MetricType } from '~shared/types/metrics';
-import { getLocalizedMetricName, translate } from '~sq-server-commons/helpers/l10n';
+import { getLocalizedMetricName } from '~sq-server-commons/helpers/l10n';
 import { getPossibleOperators } from '~sq-server-commons/helpers/quality-gates';
 import { useUpdateConditionMutation } from '~sq-server-commons/queries/quality-gates';
 import { Condition, QualityGate } from '~sq-server-commons/types/types';
@@ -69,6 +69,7 @@ export default function EditConditionModal({ condition, metric, qualityGate }: R
   };
 
   const intl = useIntl();
+  const { formatMessage } = intl;
 
   const handleFormSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -121,7 +122,7 @@ export default function EditConditionModal({ condition, metric, qualityGate }: R
     return (
       <Form.Section
         description={<Text isSubtle>{getLocalizedMetricName(metric)}</Text>}
-        title={translate('quality_gates.conditions.fails_when')}
+        title={formatMessage({ id: 'quality_gates.conditions.fails_when' })}
       >
         <div className="sw:flex sw:justify-between sw:w-3/4">
           <ConditionOperator
@@ -159,16 +160,13 @@ export default function EditConditionModal({ condition, metric, qualityGate }: R
       isSubmitting={submitting}
       onReset={handleReset}
       onSubmit={handleFormSubmit}
-      secondaryButtonLabel={translate('close')}
-      submitButtonLabel={translate('quality_gates.update_condition')}
-      title={translate('quality_gates.update_condition')}
+      secondaryButtonLabel={formatMessage({ id: 'close' })}
+      submitButtonLabel={formatMessage({ id: 'quality_gates.update_condition' })}
+      title={formatMessage({ id: 'quality_gates.update_condition' })}
     >
       <ButtonIcon
         Icon={IconEdit}
-        ariaLabel={intl.formatMessage(
-          { id: 'quality_gates.condition.edit' },
-          { metric: metric.name },
-        )}
+        ariaLabel={formatMessage({ id: 'quality_gates.condition.edit' }, { metric: metric.name })}
         className="sw:mr-4"
         data-test="quality-gates__condition-update"
         size={ButtonSize.Medium}

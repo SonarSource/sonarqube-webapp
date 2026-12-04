@@ -22,10 +22,10 @@ import { Button, ButtonVariety, RadioButtonGroup } from '@sonarsource/echoes-rea
 import React, { useState } from 'react';
 import { FlagMessage, Modal } from '~design-system';
 import { Visibility } from '~shared/types/component';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { useGithubProvisioningEnabledQuery } from '~sq-server-commons/queries/identity-provider/github';
 import { useGitLabProvisioningEnabledQuery } from '~sq-server-commons/queries/identity-provider/gitlab';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 
 export interface Props {
   defaultVisibility: Visibility;
@@ -36,6 +36,8 @@ export interface Props {
 const FORM_ID = 'change-default-visibility-form';
 
 export default function ChangeDefaultVisibilityForm(props: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const [visibility, setVisibility] = useState(props.defaultVisibility);
   const { data: githubProvisioningEnabled } = useGithubProvisioningEnabledQuery();
   const { data: gitlabProvisioningEnabled } = useGitLabProvisioningEnabledQuery();
@@ -57,7 +59,7 @@ export default function ChangeDefaultVisibilityForm(props: Readonly<Props>) {
     setVisibility(visibility);
   };
 
-  const header = translate('settings.projects.change_visibility_form.header');
+  const header = formatMessage({ id: 'settings.projects.change_visibility_form.header' });
 
   const body = (
     <form id={FORM_ID} onSubmit={handleConfirmClick}>
@@ -66,8 +68,10 @@ export default function ChangeDefaultVisibilityForm(props: Readonly<Props>) {
         id="settings-projects-visibility-radio"
         onChange={handleVisibilityChange}
         options={Object.values(Visibility).map((visibilityValue) => ({
-          label: translate('visibility', visibilityValue),
-          helpText: translate('visibility', visibilityValue, 'description.short'),
+          label: formatMessage({ id: ['visibility', visibilityValue].join('.') }),
+          helpText: formatMessage({
+            id: ['visibility', visibilityValue, 'description.short'].join('.'),
+          }),
           value: visibilityValue,
         }))}
         value={visibility}
@@ -91,7 +95,7 @@ export default function ChangeDefaultVisibilityForm(props: Readonly<Props>) {
           <FormattedMessage id="settings.projects.change_visibility_form.submit" />
         </Button>
       }
-      secondaryButtonLabel={translate('cancel')}
+      secondaryButtonLabel={formatMessage({ id: 'cancel' })}
     />
   );
 }

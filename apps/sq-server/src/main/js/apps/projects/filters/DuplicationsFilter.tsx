@@ -18,9 +18,10 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { DuplicationsIndicator } from '~design-system';
 import { RawQuery } from '~shared/types/router';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 import {
   duplicationValueToRating,
   getDuplicationsRatingLabel,
@@ -28,7 +29,7 @@ import {
 import { Facet } from '../types';
 import RangeFacetBase from './RangeFacetBase';
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 
 export interface Props {
   facet?: Facet;
@@ -41,12 +42,14 @@ export interface Props {
 const NO_DATA_OPTION = 6;
 
 export default function DuplicationsFilter(props: Props) {
+  const { formatMessage } = useIntl();
+
   const { facet, maxFacetValue, property = 'duplications', value } = props;
   return (
     <RangeFacetBase
       facet={facet}
       getFacetValueForOption={getFacetValueForOption}
-      header={translate('metric_domain.Duplications')}
+      header={formatMessage({ id: 'metric_domain.Duplications' })}
       highlightUnder={1}
       highlightUnderMax={5}
       maxFacetValue={maxFacetValue}
@@ -67,10 +70,12 @@ function getFacetValueForOption(facet: Facet, option: number) {
 
 function renderAccessibleLabel(option: number) {
   return option < NO_DATA_OPTION
-    ? translate('projects.facets.duplication.label', option.toString())
+    ? getIntl().formatMessage({
+        id: ['projects.facets.duplication.label', option.toString()].join('.'),
+      })
     : translateWithParameters(
         'projects.facets.label_no_data_x',
-        translate('metric_domain.Duplications'),
+        getIntl().formatMessage({ id: 'metric_domain.Duplications' }),
       );
 }
 

@@ -24,11 +24,11 @@ import * as React from 'react';
 import { FacetBox, FacetItem } from '~design-system';
 import MultipleSelectionHint from '~shared/components/MultipleSelectionHint';
 import { FacetItemsList } from '~sq-server-commons/components/facets/FacetItemsList';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 import { IssuesQuery } from '~sq-server-commons/types/issues';
 import { formatFacetStat } from '~sq-server-commons/utils/issues-utils';
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 
 interface VariantFacetProps {
   fetching: boolean;
@@ -42,6 +42,8 @@ interface VariantFacetProps {
 const FACET_NAME = 'codeVariants';
 
 export function VariantFacet(props: VariantFacetProps) {
+  const { formatMessage } = useIntl();
+
   const { open, fetching, stats = {}, values, onToggle, onChange } = props;
 
   const handleClear = React.useCallback(() => {
@@ -85,7 +87,7 @@ export function VariantFacet(props: VariantFacetProps) {
       data-property={FACET_NAME}
       id={id}
       loading={fetching}
-      name={translate('issues.facet', FACET_NAME)}
+      name={formatMessage({ id: ['issues.facet', FACET_NAME].join('.') })}
       onClear={handleClear}
       onClick={handleHeaderClick}
       open={open}

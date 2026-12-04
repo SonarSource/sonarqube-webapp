@@ -18,13 +18,14 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { omit, sortBy, without } from 'lodash';
 import * as React from 'react';
 import { searchAssignees } from '~adapters/api/users';
 import Avatar from '~adapters/components/ui/Avatar';
 import { highlightTerm } from '~shared/helpers/search';
 import { ListStyleFacet } from '~sq-server-commons/components/controls/ListStyleFacet';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 import { Facet, IssuesQuery } from '~sq-server-commons/types/issues';
 import { UserBase, isUserActive } from '~sq-server-commons/types/users';
 
@@ -72,7 +73,7 @@ export class AssigneeFacet extends React.PureComponent<Props> {
 
   getAssigneeName = (assignee: string) => {
     if (assignee === '') {
-      return translate('unassigned');
+      return getIntl().formatMessage({ id: 'unassigned' });
     }
 
     const user = this.props.referencedUsers[assignee];
@@ -105,7 +106,7 @@ export class AssigneeFacet extends React.PureComponent<Props> {
 
   renderFacetItem = (assignee: string) => {
     if (assignee === '') {
-      return translate('unassigned');
+      return getIntl().formatMessage({ id: 'unassigned' });
     }
 
     const user = this.props.referencedUsers[assignee];
@@ -152,7 +153,7 @@ export class AssigneeFacet extends React.PureComponent<Props> {
 
     return (
       <ListStyleFacet<UserBase>
-        facetHeader={translate('issues.facet.assignees')}
+        facetHeader={getIntl().formatMessage({ id: 'issues.facet.assignees' })}
         fetching={this.props.fetching}
         getFacetItemText={this.getAssigneeName}
         getSearchResultKey={(user) => user.login}
@@ -170,7 +171,7 @@ export class AssigneeFacet extends React.PureComponent<Props> {
         query={omit(this.props.query, 'assigned', 'assignees')}
         renderFacetItem={this.renderFacetItem}
         renderSearchResult={this.renderSearchResult}
-        searchPlaceholder={translate('search.search_for_users')}
+        searchPlaceholder={getIntl().formatMessage({ id: 'search.search_for_users' })}
         stats={this.props.stats}
         values={values}
       />

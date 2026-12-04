@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '../../../helpers/l10nBundle';
 import { FormattedMessage } from 'react-intl';
 import { cssVar, Spinner } from '@sonarsource/echoes-react';
 import { findLastIndex, keyBy } from 'lodash';
@@ -36,7 +37,7 @@ import { HttpStatus } from '~shared/types/request';
 import { getComponentForSourceViewer, getDuplications } from '../../../api/components';
 import { getIssueFlowSnippets } from '../../../api/issues';
 import { FlagMessage } from '../../../design-system';
-import { translate } from '../../../helpers/l10n';
+
 import { BranchLike } from '../../../types/branch-like';
 import { IssueDeprecatedStatus } from '../../../types/issues';
 import {
@@ -213,7 +214,7 @@ class CrossComponentSourceViewerClass extends React.PureComponent<ClassProps, St
     if (loading) {
       return (
         <div>
-          <Spinner ariaLabel={translate('code_viewer.loading')} />
+          <Spinner ariaLabel={getIntl().formatMessage({ id: 'code_viewer.loading' })} />
         </div>
       );
     }

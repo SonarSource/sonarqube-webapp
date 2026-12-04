@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '../helpers/l10nBundle';
 import { memoize } from 'lodash';
 import { IntlShape } from 'react-intl';
 import { ISSUE_SEVERITY_CONDITION_MAPPING } from '~shared/helpers/quality-gates';
@@ -26,7 +27,7 @@ import { IssueSeverity } from '~shared/types/issues';
 import { MetricKey, MetricType } from '~shared/types/metrics';
 import { RawQuery } from '~shared/types/router';
 import { ISSUETYPE_METRIC_KEYS_MAP } from '../helpers/issues';
-import { translate } from '../helpers/l10n';
+
 import { parseAsString } from '../helpers/query';
 import { formatMeasure } from '~adapters/helpers/measures';
 import { IssueType } from '../types/issues';
@@ -231,7 +232,9 @@ export function softwareQualityToMeasure(softwareQuality: SoftwareQuality): Metr
 }
 
 export function getIssueRatingName(type: IssueType) {
-  return translate('metric_domain', ISSUETYPE_METRIC_KEYS_MAP[type].ratingName);
+  return getIntl().formatMessage({
+    id: ['metric_domain', ISSUETYPE_METRIC_KEYS_MAP[type].ratingName].join('.'),
+  });
 }
 
 export function getIssueMetricKey(type: IssueType, useDiffMetric: boolean) {

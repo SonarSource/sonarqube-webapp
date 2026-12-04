@@ -18,10 +18,11 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { Button, Label } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { InputSearch } from '~design-system';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { DEFAULT_FILTERS } from '../constants';
 import { Query } from '../utils';
 import CurrentsFilter from './CurrentsFilter';
@@ -147,7 +148,9 @@ export default class Search extends React.PureComponent<Props> {
             <li>
               <InputSearch
                 onChange={this.handleQueryChange}
-                placeholder={translate('background_tasks.search_by_task_or_component')}
+                placeholder={getIntl().formatMessage({
+                  id: 'background_tasks.search_by_task_or_component',
+                })}
                 value={query}
               />
             </li>

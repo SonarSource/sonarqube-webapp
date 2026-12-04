@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { sortBy } from 'lodash';
 import { Path } from 'react-router';
 import { InputSizeKeys } from '~design-system';
@@ -28,7 +29,7 @@ import {
   SettingType,
   SettingValue,
 } from '~shared/types/settings';
-import { hasMessage, translate } from '~sq-server-commons/helpers/l10n';
+import { hasMessage } from '~sq-server-commons/helpers/l10n';
 import { getGlobalSettingsUrl, getProjectSettingsUrl } from '~sq-server-commons/helpers/urls';
 import { AlmKeys } from '~sq-server-commons/types/alm-settings';
 import { DefinitionV2, Setting, SettingWithCategory } from '~sq-server-commons/types/settings';
@@ -67,7 +68,7 @@ export function getPropertyName(definition: SettingDefinition | DefinitionV2) {
   const key = `property.${definition.key}.name`;
 
   if (hasMessage(key)) {
-    return translate(key);
+    return getIntl().formatMessage({ id: key });
   }
 
   return definition.name ?? definition.key;
@@ -75,22 +76,22 @@ export function getPropertyName(definition: SettingDefinition | DefinitionV2) {
 
 export function getPropertyDescription(definition: SettingDefinition | DefinitionV2) {
   const key = `property.${definition.key}.description`;
-  return hasMessage(key) ? translate(key) : definition.description;
+  return hasMessage(key) ? getIntl().formatMessage({ id: key }) : definition.description;
 }
 
 export function getCategoryName(category: string) {
   const key = `property.category.${category}`;
-  return hasMessage(key) ? translate(key) : category;
+  return hasMessage(key) ? getIntl().formatMessage({ id: key }) : category;
 }
 
 export function getSubCategoryName(category: string, subCategory: string) {
   const key = `property.category.${category}.${subCategory}`;
-  return hasMessage(key) ? translate(key) : getCategoryName(subCategory);
+  return hasMessage(key) ? getIntl().formatMessage({ id: key }) : getCategoryName(subCategory);
 }
 
 export function getSubCategoryDescription(category: string, subCategory: string) {
   const key = `property.category.${category}.${subCategory}.description`;
-  return hasMessage(key) ? translate(key) : null;
+  return hasMessage(key) ? getIntl().formatMessage({ id: key }) : null;
 }
 
 export function getUniqueName(definition: SettingDefinition, index?: string) {
@@ -225,12 +226,14 @@ export function getDefaultValue(setting: Setting) {
   const { definition, parentFieldValues, parentValue, parentValues } = setting;
 
   if (definition.type === 'PASSWORD') {
-    return translate('settings.default.password');
+    return getIntl().formatMessage({ id: 'settings.default.password' });
   }
 
   if (definition.type === 'BOOLEAN' && Boolean(parentValue)) {
     const isTrue = parentValue === 'true';
-    return isTrue ? translate('settings.boolean.true') : translate('settings.boolean.false');
+    return isTrue
+      ? getIntl().formatMessage({ id: 'settings.boolean.true' })
+      : getIntl().formatMessage({ id: 'settings.boolean.false' });
   }
 
   if (
@@ -247,13 +250,13 @@ export function getDefaultValue(setting: Setting) {
     parentFieldValues &&
     parentFieldValues.length > 0
   ) {
-    return translate('settings.default.complex_value');
+    return getIntl().formatMessage({ id: 'settings.default.complex_value' });
   }
 
   if (parentValue == null) {
     return isCategoryDefinition(definition) && definition.defaultValue
       ? definition.defaultValue
-      : translate('settings.default.no_value');
+      : getIntl().formatMessage({ id: 'settings.default.no_value' });
   }
 
   return parentValue;

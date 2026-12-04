@@ -18,7 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import styled from '@emotion/styled';
 import { cssVar } from '@sonarsource/echoes-react';
 import { sortBy, times } from 'lodash';
@@ -30,7 +30,7 @@ import { ComponentQualifier } from '~shared/types/component';
 import { Metric } from '~shared/types/measures';
 import withKeyboardNavigation from '~sq-server-commons/components/hoc/withKeyboardNavigation';
 import { getComponentMeasureUniqueKey } from '~sq-server-commons/helpers/component';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { isAicaDisabledMetric, isAicaEnabledMetric } from '~sq-server-commons/helpers/measures';
 import { BranchLike } from '~sq-server-commons/types/branch-like';
 import { ComponentMeasure } from '~sq-server-commons/types/types';
@@ -54,6 +54,8 @@ interface ComponentsProps {
 }
 
 function Components(props: ComponentsProps) {
+  const { formatMessage } = useIntl();
+
   const {
     aicaDisabledMetrics,
     aicaEnabledMetrics,
@@ -110,7 +112,7 @@ function Components(props: ComponentsProps) {
                 metrics={metrics.map((metric) => metric.key)}
                 rootComponent={rootComponent}
                 showAnalysisDate={showAnalysisDate}
-                title={isPortfolio ? translate('portfolio.details') : undefined}
+                title={isPortfolio ? formatMessage({ id: 'portfolio.details' }) : undefined}
               />
             </TableRow>
           )

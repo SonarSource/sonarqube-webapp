@@ -20,14 +20,14 @@
 
 import { MessageCallout, MessageVariety } from '@sonarsource/echoes-react';
 import * as React from 'react';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { ClipboardIconButton } from '~shared/components/clipboard';
 import withAvailableFeatures, {
   WithAvailableFeaturesProps,
 } from '../../../context/available-features/withAvailableFeatures';
 import { CodeSnippet, NumberedList, NumberedListItem, TutorialStep } from '../../../design-system';
 import { GRADLE_SCANNER_VERSION } from '../../../helpers/constants';
-import { translate } from '../../../helpers/l10n';
+
 import { Component } from '../../../types/types';
 import { withCLanguageFeature } from '../../hoc/withCLanguageFeature';
 import BuildConfigSelection from '../components/BuildConfigSelection';
@@ -122,6 +122,8 @@ const snippetLanguageForBuildTool = {
 };
 
 function YmlFileStep(props: Readonly<YmlFileStepProps>) {
+  const { formatMessage } = useIntl();
+
   const { component, hasCLanguageFeature, setDone } = props;
   const [arch, setArch] = React.useState<Arch>(Arch.X86_64);
 
@@ -157,7 +159,7 @@ function YmlFileStep(props: Readonly<YmlFileStepProps>) {
         {shouldShowArchSelector(OSs.Linux, config) && (
           <RenderOptions
             checked={arch}
-            label={translate('onboarding.build.other.architecture')}
+            label={formatMessage({ id: 'onboarding.build.other.architecture' })}
             onCheck={(value: Arch) => {
               setArch(value);
             }}
@@ -238,12 +240,16 @@ function YmlFileStep(props: Readonly<YmlFileStepProps>) {
               filename: (
                 <>
                   <InlineSnippet
-                    snippet={translate('onboarding.tutorial.with.gitlab_ci.yaml.filename')}
+                    snippet={formatMessage({
+                      id: 'onboarding.tutorial.with.gitlab_ci.yaml.filename',
+                    })}
                   />
 
                   <ClipboardIconButton
                     className="sw:ml-2 sw:align-sub"
-                    copyValue={translate('onboarding.tutorial.with.gitlab_ci.yaml.filename')}
+                    copyValue={formatMessage({
+                      id: 'onboarding.tutorial.with.gitlab_ci.yaml.filename',
+                    })}
                   />
                 </>
               ),
@@ -274,7 +280,7 @@ function YmlFileStep(props: Readonly<YmlFileStepProps>) {
   );
 
   return (
-    <TutorialStep title={translate('onboarding.tutorial.with.gitlab_ci.yaml.title')}>
+    <TutorialStep title={formatMessage({ id: 'onboarding.tutorial.with.gitlab_ci.yaml.title' })}>
       {renderForm()}
     </TutorialStep>
   );

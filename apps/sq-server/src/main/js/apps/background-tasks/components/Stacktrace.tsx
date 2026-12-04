@@ -18,12 +18,13 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { Spinner } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { FormattedMessage } from 'react-intl';
 import { Modal } from '~design-system';
 import { getTask } from '~sq-server-commons/api/ce';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { Task } from '~sq-server-commons/types/tasks';
 
 interface Props {
@@ -94,14 +95,14 @@ export default class Stacktrace extends React.PureComponent<Props, State> {
             id="background_tasks.error_stacktrace.title"
             values={{
               project: task.componentName,
-              type: translate('background_task.type', task.type),
+              type: getIntl().formatMessage({ id: ['background_task.type', task.type].join('.') }),
             }}
           />
         }
         isLarge
         isScrollable
         onClose={this.props.onClose}
-        secondaryButtonLabel={translate('close')}
+        secondaryButtonLabel={getIntl().formatMessage({ id: 'close' })}
       />
     );
   }

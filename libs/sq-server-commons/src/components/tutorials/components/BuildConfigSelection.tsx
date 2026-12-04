@@ -18,9 +18,9 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { MessageCallout, MessageVariety } from '@sonarsource/echoes-react';
-import { translate } from '../../../helpers/l10n';
+
 import { AutoConfig, BuildTools, TutorialConfig, TutorialModes } from '../types';
 import { getBuildToolOptions, isCFamily, supportsAutoConfig } from '../utils';
 import RenderOptions from './RenderOptions';
@@ -34,6 +34,8 @@ export interface BuildConfigSelectionProps {
 }
 
 export default function BuildConfigSelection(props: Readonly<BuildConfigSelectionProps>) {
+  const { formatMessage } = useIntl();
+
   const { ci, config, hideAutoConfig, supportCFamily, onSetConfig } = props;
 
   function onSelectBuildTool(buildTool: BuildTools) {
@@ -50,7 +52,7 @@ export default function BuildConfigSelection(props: Readonly<BuildConfigSelectio
       <FormattedMessage id="onboarding.build" />
       <RenderOptions
         checked={config.buildTool}
-        label={translate('onboarding.build')}
+        label={formatMessage({ id: 'onboarding.build' })}
         onCheck={onSelectBuildTool}
         optionLabelKey="onboarding.build"
         options={getBuildToolOptions(supportCFamily)}

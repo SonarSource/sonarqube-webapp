@@ -18,13 +18,14 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import { Layout, Spinner } from '@sonarsource/echoes-react';
 import { Helmet } from 'react-helmet-async';
 import { Outlet } from 'react-router';
 import Suggestions from '~sq-server-commons/components/embed-docs-modal/Suggestions';
 import { useLanguagesWithRules } from '~sq-server-commons/context/languages/withLanguages';
 import { DocLink } from '~sq-server-commons/helpers/doc-links';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import {
   useExportersQuery,
   useQualityProfilesSearchQuery,
@@ -33,6 +34,8 @@ import { QualityProfilesContextProps } from '~sq-server-commons/types/quality-pr
 import { sortProfiles } from '~sq-server-commons/utils/quality-profiles-utils';
 
 function QualityProfilesApp() {
+  const { formatMessage } = useIntl();
+
   const languagesWithRules = useLanguagesWithRules();
 
   const { data: profilesData, isLoading: isProfilesLoading } =
@@ -51,7 +54,7 @@ function QualityProfilesApp() {
   return (
     <>
       <Suggestions suggestion={DocLink.InstanceAdminQualityProfiles} />
-      <Helmet defer={false} title={translate('quality_profiles.page')} />
+      <Helmet defer={false} title={formatMessage({ id: 'quality_profiles.page' })} />
 
       <Layout.ContentGrid>
         <Spinner isLoading={isLoading}>

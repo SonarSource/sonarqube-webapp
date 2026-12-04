@@ -18,14 +18,14 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { Button, ButtonVariety, Spinner } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { HtmlFormatter } from '~shared/components/typography/HtmlFormatter';
 import { SanitizeLevel } from '~shared/helpers/sanitize';
 import withCurrentUserContext from '../../context/current-user/withCurrentUserContext';
 import { FlagMessage, Modal } from '../../design-system';
-import { translate } from '../../helpers/l10n';
+
 import { useDismissBranchWarningMutation } from '../../queries/branch';
 import { TaskWarning } from '../../types/tasks';
 import { Component } from '../../types/types';
@@ -39,6 +39,8 @@ interface Props {
 }
 
 export function AnalysisWarningsModal(props: Props) {
+  const { formatMessage } = useIntl();
+
   const { component, currentUser, warnings } = props;
 
   const { mutate, isPending, variables } = useDismissBranchWarningMutation(component.key);
@@ -84,10 +86,10 @@ export function AnalysisWarningsModal(props: Props) {
   return (
     <Modal
       body={body}
-      headerTitle={translate('warnings')}
+      headerTitle={formatMessage({ id: 'warnings' })}
       onClose={props.onClose}
       primaryButton={null}
-      secondaryButtonLabel={translate('close')}
+      secondaryButtonLabel={formatMessage({ id: 'close' })}
     />
   );
 }

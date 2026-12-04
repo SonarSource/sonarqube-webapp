@@ -18,20 +18,23 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import { BasicSeparator } from '~design-system';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { EmailNotificationFormField } from './EmailNotificationFormField';
 import { EmailNotificationGroupProps, HOST, PORT, SECURITY_PROTOCOL } from './utils';
 
 export function CommonSMTP(props: Readonly<EmailNotificationGroupProps>) {
+  const { formatMessage } = useIntl();
+
   const { configuration, onChange } = props;
 
   return (
     <div className="sw:pt-6">
       <EmailNotificationFormField
-        description={translate('email_notification.form.host.description')}
+        description={formatMessage({ id: 'email_notification.form.host.description' })}
         id={HOST}
-        name={translate('email_notification.form.host')}
+        name={formatMessage({ id: 'email_notification.form.host' })}
         onChange={(value) => {
           onChange({ host: value });
         }}
@@ -40,9 +43,9 @@ export function CommonSMTP(props: Readonly<EmailNotificationGroupProps>) {
       />
       <BasicSeparator />
       <EmailNotificationFormField
-        description={translate('email_notification.form.port.description')}
+        description={formatMessage({ id: 'email_notification.form.port.description' })}
         id={PORT}
-        name={translate('email_notification.form.port')}
+        name={formatMessage({ id: 'email_notification.form.port' })}
         onChange={(value) => {
           onChange({ port: value });
         }}
@@ -52,9 +55,9 @@ export function CommonSMTP(props: Readonly<EmailNotificationGroupProps>) {
       />
       <BasicSeparator />
       <EmailNotificationFormField
-        description={translate('email_notification.form.security_protocol.description')}
+        description={formatMessage({ id: 'email_notification.form.security_protocol.description' })}
         id={SECURITY_PROTOCOL}
-        name={translate('email_notification.form.security_protocol')}
+        name={formatMessage({ id: 'email_notification.form.security_protocol' })}
         onChange={(value) => {
           onChange({ securityProtocol: value });
         }}

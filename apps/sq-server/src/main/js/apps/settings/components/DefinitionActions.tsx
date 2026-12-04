@@ -18,11 +18,12 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { Button, ButtonGroup, ButtonVariety, Text } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { Modal } from '~design-system';
 import { ExtendedSettingDefinition } from '~shared/types/settings';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 import { Setting } from '~sq-server-commons/types/settings';
 import { getDefaultValue, getPropertyName, isEmptyValue } from '../utils';
 
@@ -65,7 +66,7 @@ export default class DefinitionActions extends React.PureComponent<Props, State>
   };
 
   renderModal() {
-    const header = translate('settings.reset_confirm.title');
+    const header = getIntl().formatMessage({ id: 'settings.reset_confirm.title' });
     return (
       <Modal
         body={
@@ -82,7 +83,7 @@ export default class DefinitionActions extends React.PureComponent<Props, State>
             <FormattedMessage id="reset_verb" />
           </Button>
         }
-        secondaryButtonLabel={translate('cancel')}
+        secondaryButtonLabel={getIntl().formatMessage({ id: 'cancel' })}
       />
     );
   }
@@ -95,8 +96,8 @@ export default class DefinitionActions extends React.PureComponent<Props, State>
     const showReset = hasBeenChangedToEmptyValue || (!isDefault && setting.hasValue);
     const showCancel = hasValueChanged || isEditing;
     const propertyName = getPropertyName(definition);
-    const saveButtonLabel = `${translate('save')} ${propertyName}`;
-    const cancelButtonLabel = `${translate('cancel')} ${propertyName}`;
+    const saveButtonLabel = `${getIntl().formatMessage({ id: 'save' })} ${propertyName}`;
+    const cancelButtonLabel = `${getIntl().formatMessage({ id: 'cancel' })} ${propertyName}`;
 
     return (
       <div>

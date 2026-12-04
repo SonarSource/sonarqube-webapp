@@ -18,12 +18,13 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { ToggleButtonGroup } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { withRouter, WithRouterProps } from '~shared/components/hoc/withRouter';
 import { save } from '~shared/helpers/storage';
 import withCurrentUserContext from '~sq-server-commons/context/current-user/withCurrentUserContext';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { CurrentUser, isLoggedIn } from '~sq-server-commons/types/users';
 import { PROJECTS_ALL, PROJECTS_DEFAULT_FILTER, PROJECTS_FAVORITE } from '../utils';
 
@@ -72,8 +73,8 @@ export class FavoriteFilter extends React.PureComponent<Props> {
         className="sw:mb-8"
         onChange={this.onFavoriteChange}
         options={[
-          { value: OPTION.Favorite, label: translate('my_favorites') },
-          { value: OPTION.All, label: translate('all') },
+          { value: OPTION.Favorite, label: getIntl().formatMessage({ id: 'my_favorites' }) },
+          { value: OPTION.All, label: getIntl().formatMessage({ id: 'all' }) },
         ]}
         selected={pathname === FAVORITE_PATHNAME ? OPTION.Favorite : OPTION.All}
       />

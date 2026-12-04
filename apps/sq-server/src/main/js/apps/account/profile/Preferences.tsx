@@ -19,16 +19,18 @@
  */
 
 import * as React from 'react';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { Switch } from '~adapters/components/common/Switch';
 import { SubHeading } from '~design-system';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import {
   getKeyboardShortcutEnabled,
   setKeyboardShortcutEnabled,
 } from '~sq-server-commons/helpers/preferences';
 
 export function Preferences() {
+  const { formatMessage } = useIntl();
+
   const [shortcutsPreferenceValue, setShortcutsPreferenceValue] = React.useState(
     getKeyboardShortcutEnabled(),
   );
@@ -65,7 +67,7 @@ export function Preferences() {
               />
             </div>
             <Switch
-              name={translate('my_account.preferences.keyboard_shortcuts')}
+              name={formatMessage({ id: 'my_account.preferences.keyboard_shortcuts' })}
               onChange={handleToggleKeyboardShortcut}
               value={shortcutsPreferenceValue}
             />

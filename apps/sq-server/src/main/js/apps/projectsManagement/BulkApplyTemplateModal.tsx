@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { Button, ButtonVariety, Spinner } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { FlagMessage, FormField, InputSelect, LabelValueSelectOption, Modal } from '~design-system';
@@ -27,7 +28,7 @@ import { Project } from '~sq-server-commons/api/project-management';
 import MandatoryFieldsExplanation from '~sq-server-commons/components/ui/MandatoryFieldsExplanation';
 import { toISO8601WithOffsetString } from '~sq-server-commons/helpers/dates';
 import { addGlobalErrorMessageFromAPI } from '~sq-server-commons/helpers/globalMessages';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 import { useGithubProvisioningEnabledQuery } from '~sq-server-commons/queries/identity-provider/github';
 import { PermissionTemplate } from '~sq-server-commons/types/types';
 
@@ -146,7 +147,9 @@ export default class BulkApplyTemplateModal extends React.PureComponent<Props, S
             <FlagMessage className="sw:my-2" variant="error">
               {translateWithParameters(
                 'permission_templates.bulk_apply_permission_template.apply_to_only_managed_projects',
-                githubProvisioningStatus ? translate('alm.github') : translate('alm.gitlab'),
+                githubProvisioningStatus
+                  ? getIntl().formatMessage({ id: 'alm.github' })
+                  : getIntl().formatMessage({ id: 'alm.gitlab' }),
               )}
             </FlagMessage>
           )}
@@ -180,7 +183,9 @@ export default class BulkApplyTemplateModal extends React.PureComponent<Props, S
             {translateWithParameters(
               'permission_templates.bulk_apply_permission_template.apply_to_managed_projects',
               managedProjects.length,
-              githubProvisioningStatus ? translate('alm.github') : translate('alm.gitlab'),
+              githubProvisioningStatus
+                ? getIntl().formatMessage({ id: 'alm.github' })
+                : getIntl().formatMessage({ id: 'alm.gitlab' }),
             )}
           </FlagMessage>
         )}
@@ -195,7 +200,11 @@ export default class BulkApplyTemplateModal extends React.PureComponent<Props, S
         : [];
 
     return (
-      <FormField htmlFor="bulk-apply-template-input" label={translate('template')} required>
+      <FormField
+        htmlFor="bulk-apply-template-input"
+        label={getIntl().formatMessage({ id: 'template' })}
+        required
+      >
         <InputSelect
           id="bulk-apply-template"
           inputId="bulk-apply-template-input"
@@ -211,7 +220,9 @@ export default class BulkApplyTemplateModal extends React.PureComponent<Props, S
 
   render() {
     const { done, loading, permissionTemplates, submitting } = this.state;
-    const header = translate('permission_templates.bulk_apply_permission_template');
+    const header = getIntl().formatMessage({
+      id: 'permission_templates.bulk_apply_permission_template',
+    });
 
     const isSelectionOnlyManaged = this.props.selection.every((s) => s.managed === true);
     const body = (
@@ -256,7 +267,11 @@ export default class BulkApplyTemplateModal extends React.PureComponent<Props, S
             </Button>
           )
         }
-        secondaryButtonLabel={done ? translate('close') : translate('cancel')}
+        secondaryButtonLabel={
+          done
+            ? getIntl().formatMessage({ id: 'close' })
+            : getIntl().formatMessage({ id: 'cancel' })
+        }
       />
     );
   }

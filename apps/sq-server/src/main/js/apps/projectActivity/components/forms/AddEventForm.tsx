@@ -21,11 +21,11 @@
 import { Button, ButtonVariety } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { InputField, Modal } from '~design-system';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { useCreateEventMutation } from '~sq-server-commons/queries/project-analyses';
 import { ParsedAnalysis } from '~sq-server-commons/types/project-activity';
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 
 interface Props {
   addEventButtonText: string;
@@ -35,6 +35,8 @@ interface Props {
 }
 
 export default function AddEventForm(props: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const { addEventButtonText, onClose, analysis, category } = props;
   const [name, setName] = React.useState('');
   const { mutate: createEvent } = useCreateEventMutation(onClose);
@@ -71,7 +73,7 @@ export default function AddEventForm(props: Readonly<Props>) {
           />
         </form>
       }
-      headerTitle={translate(addEventButtonText)}
+      headerTitle={formatMessage({ id: addEventButtonText })}
       onClose={onClose}
       primaryButton={
         <Button
@@ -85,7 +87,7 @@ export default function AddEventForm(props: Readonly<Props>) {
           <FormattedMessage id="save" />
         </Button>
       }
-      secondaryButtonLabel={translate('cancel')}
+      secondaryButtonLabel={formatMessage({ id: 'cancel' })}
     />
   );
 }

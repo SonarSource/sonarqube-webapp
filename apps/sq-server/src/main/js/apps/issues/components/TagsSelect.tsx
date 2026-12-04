@@ -18,11 +18,11 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { BadgeCounter, Button, DropdownMenu, IconChevronDown } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { MultiSelector } from '~design-system';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 
 interface Props {
   allowCreation: boolean;
@@ -34,6 +34,8 @@ interface Props {
 }
 
 export default function TagsSelect(props: Props) {
+  const { formatMessage } = useIntl();
+
   const { allowCreation, inputId, label, onSearch, onChange, selectedTags } = props;
   const [searchResults, setSearchResults] = React.useState<string[]>([]);
 
@@ -67,12 +69,12 @@ export default function TagsSelect(props: Props) {
           allowNewElements={allowCreation}
           createElementLabel={translateWithParameters('issue.create_tag')}
           elements={searchResults}
-          headerLabel={translate('issue_bulk_change.select_tags')}
-          noResultsLabel={translate('no_results')}
+          headerLabel={formatMessage({ id: 'issue_bulk_change.select_tags' })}
+          noResultsLabel={formatMessage({ id: 'no_results' })}
           onSearch={doSearch}
           onSelect={onSelect}
           onUnselect={onUnselect}
-          searchInputAriaLabel={translate('search.search_for_tags')}
+          searchInputAriaLabel={formatMessage({ id: 'search.search_for_tags' })}
           selectedElements={selectedTags}
         />
       }

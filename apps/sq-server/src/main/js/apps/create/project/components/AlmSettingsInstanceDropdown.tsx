@@ -18,9 +18,10 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import { Label } from '@sonarsource/echoes-react';
 import AlmSettingsInstanceSelector from '~sq-server-commons/components/devops-platform/AlmSettingsInstanceSelector';
-import { hasMessage, translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { hasMessage, translateWithParameters } from '~sq-server-commons/helpers/l10n';
 import { AlmKeys, AlmSettingsInstance } from '~sq-server-commons/types/alm-settings';
 
 interface Props {
@@ -33,6 +34,8 @@ interface Props {
 const MIN_SIZE_INSTANCES = 2;
 
 export default function AlmSettingsInstanceDropdown(props: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const { almKey, almInstances, selectedAlmInstance } = props;
   if (!almInstances || almInstances.length < MIN_SIZE_INSTANCES) {
     return null;
@@ -45,7 +48,10 @@ export default function AlmSettingsInstanceDropdown(props: Readonly<Props>) {
   return (
     <div className="sw:flex sw:flex-col sw:mb-6">
       <Label className="sw:mb-2" htmlFor="alm-config-selector">
-        {translateWithParameters('alm.configuration.selector.label', translate(almKeyTranslation))}
+        {translateWithParameters(
+          'alm.configuration.selector.label',
+          formatMessage({ id: almKeyTranslation }),
+        )}
       </Label>
       <AlmSettingsInstanceSelector
         className="sw:w-abs-400"

@@ -18,7 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import {
   Button,
   ButtonVariety,
@@ -30,7 +30,7 @@ import {
 } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { changePassword } from '../../api/users';
-import { translate } from '../../helpers/l10n';
+
 import { ChangePasswordResults, LoggedInUser } from '../../types/users';
 import UserPasswordInput, { PasswordChangeHandlerParams } from './UserPasswordInput';
 
@@ -45,6 +45,8 @@ export default function ResetPasswordForm({
   onPasswordChange,
   user: { login },
 }: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const [error, setError] = React.useState<string | undefined>(undefined);
   const [oldPassword, setOldPassword] = React.useState('');
   const [password, setPassword] = React.useState<PasswordChangeHandlerParams>({
@@ -78,9 +80,9 @@ export default function ResetPasswordForm({
       .then(handleSuccessfulChange)
       .catch((result: ChangePasswordResults) => {
         if (result === ChangePasswordResults.OldPasswordIncorrect) {
-          setError(translate('user.old_password_incorrect'));
+          setError(formatMessage({ id: 'user.old_password_incorrect' }));
         } else if (result === ChangePasswordResults.NewPasswordSameAsOld) {
-          setError(translate('user.new_password_same_as_old'));
+          setError(formatMessage({ id: 'user.new_password_same_as_old' }));
         }
       });
   };
@@ -106,7 +108,7 @@ export default function ResetPasswordForm({
           autoComplete="off"
           id="old_password"
           isRequired
-          label={translate('my_profile.password.old')}
+          label={formatMessage({ id: 'my_profile.password.old' })}
           name="old_password"
           onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
             setOldPassword(e.target.value);

@@ -20,8 +20,8 @@
 
 import { Label, Select } from '@sonarsource/echoes-react';
 import * as React from 'react';
-import { FormattedMessage } from 'react-intl';
-import { translate } from '~sq-server-commons/helpers/l10n';
+import { FormattedMessage, useIntl } from 'react-intl';
+
 import { VIEWS } from '../utils';
 
 interface Props {
@@ -30,6 +30,8 @@ interface Props {
 }
 
 export default function PerspectiveSelect(props: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const { onChange, view } = props;
 
   const handleChange = React.useCallback(
@@ -40,8 +42,12 @@ export default function PerspectiveSelect(props: Readonly<Props>) {
   );
 
   const options = React.useMemo(
-    () => VIEWS.map((opt) => ({ value: opt.value, label: translate('projects.view', opt.label) })),
-    [],
+    () =>
+      VIEWS.map((opt) => ({
+        value: opt.value,
+        label: formatMessage({ id: ['projects.view', opt.label].join('.') }),
+      })),
+    [formatMessage],
   );
 
   return (
@@ -55,7 +61,7 @@ export default function PerspectiveSelect(props: Readonly<Props>) {
         hasDropdownAutoWidth
         isNotClearable
         onChange={handleChange}
-        placeholder={translate('project_activity.filter_events')}
+        placeholder={formatMessage({ id: 'project_activity.filter_events' })}
         value={view}
         width="small"
       />

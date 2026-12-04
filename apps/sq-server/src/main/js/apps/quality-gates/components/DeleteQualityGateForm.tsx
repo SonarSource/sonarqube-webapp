@@ -20,9 +20,9 @@
 
 import { Button, ButtonVariety, ModalAlert } from '@sonarsource/echoes-react';
 import { PropsWithChildren } from 'react';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { useRouter } from '~shared/components/hoc/withRouter';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { getQualityGatesUrl } from '~sq-server-commons/helpers/urls';
 import { useDeleteQualityGateMutation } from '~sq-server-commons/queries/quality-gates';
 import { QualityGate } from '~sq-server-commons/types/types';
@@ -32,6 +32,8 @@ interface Props extends PropsWithChildren {
 }
 
 export default function DeleteQualityGateForm({ qualityGate, children }: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const { mutateAsync: deleteQualityGate } = useDeleteQualityGateMutation(qualityGate.name);
   const router = useRouter();
 
@@ -53,7 +55,7 @@ export default function DeleteQualityGateForm({ qualityGate, children }: Readonl
           <FormattedMessage id="delete" />
         </Button>
       }
-      title={translate('quality_gates.delete')}
+      title={formatMessage({ id: 'quality_gates.delete' })}
     >
       {children}
     </ModalAlert>

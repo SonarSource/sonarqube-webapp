@@ -18,8 +18,9 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import { FormField, ToggleButton } from '~design-system';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import {
   AlmKeys,
   BitbucketCloudBindingDefinition,
@@ -45,22 +46,29 @@ export interface BitbucketFormProps {
 }
 
 export default function BitbucketForm(props: Readonly<BitbucketFormProps>) {
+  const { formatMessage } = useIntl();
+
   const { canChooseVariant, formData, variant } = props;
 
   return (
     <>
       {canChooseVariant && (
-        <FormField label={translate('settings.almintegration.form.choose_bitbucket_variant')}>
+        <FormField
+          label={formatMessage({ id: 'settings.almintegration.form.choose_bitbucket_variant' })}
+        >
           <div>
             <ToggleButton
-              label={translate('settings.almintegration.form.choose_bitbucket_variant')}
+              label={formatMessage({ id: 'settings.almintegration.form.choose_bitbucket_variant' })}
               onChange={props.onVariantChange}
               options={[
                 {
-                  label: translate('alm.bitbucket.long'),
+                  label: formatMessage({ id: 'alm.bitbucket.long' }),
                   value: AlmKeys.BitbucketServer,
                 },
-                { label: translate('alm.bitbucketcloud.long'), value: AlmKeys.BitbucketCloud },
+                {
+                  label: formatMessage({ id: 'alm.bitbucketcloud.long' }),
+                  value: AlmKeys.BitbucketCloud,
+                },
               ]}
               value={variant}
             />

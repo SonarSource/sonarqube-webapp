@@ -18,13 +18,14 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import styled from '@emotion/styled';
 import { LinkHighlight, LinkStandalone, Text } from '@sonarsource/echoes-react';
 import { QualifierIcon } from '~design-system';
 import { ClipboardIconButton } from '~shared/components/clipboard';
 import { ComponentQualifier } from '~shared/types/component';
 import withCurrentUserContext from '~sq-server-commons/context/current-user/withCurrentUserContext';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { collapsedDirFromPath, fileFromPath } from '~sq-server-commons/helpers/path';
 import { getBranchLikeUrl } from '~sq-server-commons/helpers/urls';
 import { BranchLike } from '~sq-server-commons/types/branch-like';
@@ -41,6 +42,8 @@ export interface HotspotSnippetHeaderProps {
 }
 
 function HotspotSnippetHeader(props: HotspotSnippetHeaderProps) {
+  const { formatMessage } = useIntl();
+
   const { hotspot, currentUser, component, branchLike } = props;
   const {
     project,
@@ -73,7 +76,7 @@ function HotspotSnippetHeader(props: HotspotSnippetHeaderProps) {
         </span>
 
         <ClipboardIconButton
-          copyLabel={translate('component_viewer.copy_path_to_clipboard')}
+          copyLabel={formatMessage({ id: 'component_viewer.copy_path_to_clipboard' })}
           copyValue={path}
         />
       </Text>

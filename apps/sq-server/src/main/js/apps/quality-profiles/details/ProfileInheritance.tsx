@@ -22,13 +22,13 @@ import { Button, Spinner } from '@sonarsource/echoes-react';
 import classNames from 'classnames';
 import * as React from 'react';
 import { FlagMessage, SubTitle, Table } from '~design-system';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { useProfileInheritanceQuery } from '~sq-server-commons/queries/quality-profiles';
 import { Profile } from '~sq-server-commons/types/quality-profiles';
 import { ChangeParentForm } from './ChangeParentForm';
 import ProfileInheritanceRow from './ProfileInheritanceRow';
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 
 interface Props {
   profile: Profile;
@@ -36,6 +36,8 @@ interface Props {
 }
 
 export default function ProfileInheritance(props: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const { profile, profiles } = props;
   const [formOpen, setFormOpen] = React.useState(false);
 
@@ -61,7 +63,7 @@ export default function ProfileInheritance(props: Readonly<Props>) {
 
   return (
     <section
-      aria-label={translate('quality_profiles.profile_inheritance')}
+      aria-label={formatMessage({ id: 'quality_profiles.profile_inheritance' })}
       className="it__quality-profiles__inheritance"
     >
       <div className="sw:flex sw:items-center sw:gap-3 sw:mb-6">

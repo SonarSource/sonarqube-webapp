@@ -26,7 +26,7 @@ import {
   Tooltip,
 } from '@sonarsource/echoes-react';
 import { FormattedMessage, useIntl } from 'react-intl';
-import { translate } from '../../../helpers/l10n';
+
 import { SonarLintLogo } from '../../logos/SonarLintLogo';
 
 const SONARLINT_URL =
@@ -51,8 +51,10 @@ export default function SonarLintBadge({ variant = 'link' }: Readonly<Props>) {
 }
 
 function SonarLintBadgeFull() {
+  const { formatMessage } = useIntl();
+
   return (
-    <Tooltip content={translate('issue.quick_fix_available_with_sonarlint_no_link')}>
+    <Tooltip content={formatMessage({ id: 'issue.quick_fix_available_with_sonarlint_no_link' })}>
       <LinkStandalone
         className="sw:flex sw:items-center"
         highlight={LinkHighlight.Default}
@@ -66,13 +68,15 @@ function SonarLintBadgeFull() {
 }
 
 function SonarLintBadgeCompact() {
+  const { formatMessage } = useIntl();
+
   return (
     <Tooltip content={<FormattedMessage id="issue.quick_fix_available_with_sonarlint_no_link" />}>
       <div className="sw:flex sw:items-center">
         <LinkStandalone to={SONARLINT_URL}>
           <SonarLintLogo
             className="it__issues-sonarlint-quick-fix"
-            description={translate('issue.quick_fix_available_with_sonarlint_no_link')}
+            description={formatMessage({ id: 'issue.quick_fix_available_with_sonarlint_no_link' })}
           />
         </LinkStandalone>
       </div>

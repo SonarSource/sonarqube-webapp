@@ -18,13 +18,14 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { FormattedMessage } from 'react-intl';
 import styled from '@emotion/styled';
 import { cssVar } from '@sonarsource/echoes-react';
 import { Fragment, useCallback, useRef } from 'react';
 import { ExecutionFlowAccordion, SubnavigationFlowSeparator } from '~design-system';
 import { BareButton } from '~shared/components/controls/BareButton';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 import { Flow, FlowType, Issue } from '~sq-server-commons/types/types';
 import { getLocations, getTypedFlows } from '~sq-server-commons/utils/issues-utils';
 import IssueLocations from './IssueLocations';
@@ -161,7 +162,7 @@ function getExecutionFlowLabel(flow: Flow, hasFlowsWithType: boolean) {
     return flow.description;
   }
 
-  return translate('issues.execution_flow');
+  return getIntl().formatMessage({ id: 'issues.execution_flow' });
 }
 
 const StyledBareButton = styled(BareButton)`

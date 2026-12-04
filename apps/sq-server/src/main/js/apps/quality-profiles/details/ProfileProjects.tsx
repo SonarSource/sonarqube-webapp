@@ -19,11 +19,11 @@
  */
 
 import { Link, Spinner } from '@sonarsource/echoes-react';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { Badge, ContentCell, SubTitle, Table, TableRow } from '~design-system';
 import ListFooter from '~shared/components/controls/ListFooter';
 import { getProjectOverviewUrl } from '~shared/helpers/urls';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { useProfileProjectsInfiniteQuery } from '~sq-server-commons/queries/quality-profiles';
 import { Profile } from '~sq-server-commons/types/quality-profiles';
 import ChangeProjectsForm from './ChangeProjectsForm';
@@ -33,6 +33,8 @@ interface Props {
 }
 
 export function ProfileProjects({ profile }: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const { data, fetchNextPage, isFetchingNextPage, isLoading } = useProfileProjectsInfiniteQuery(
     profile.key,
     { enabled: !profile.isDefault },
@@ -56,11 +58,11 @@ export function ProfileProjects({ profile }: Readonly<Props>) {
     }
 
     if (profile.activeRuleCount === 0 && projects.length === 0) {
-      return translate('quality_profiles.cannot_associate_projects_no_rules');
+      return formatMessage({ id: 'quality_profiles.cannot_associate_projects_no_rules' });
     }
 
     if (projects.length === 0) {
-      return translate('quality_profiles.no_projects_associated_to_profile');
+      return formatMessage({ id: 'quality_profiles.no_projects_associated_to_profile' });
     }
 
     return (
@@ -93,9 +95,11 @@ export function ProfileProjects({ profile }: Readonly<Props>) {
     );
   };
 
+  // eslint-disable-next-line local-rules/use-metrickey-enum
+  const projectsLabel = formatMessage({ id: 'projects' });
+
   return (
-    // eslint-disable-next-line local-rules/use-metrickey-enum
-    <section aria-label={translate('projects')} className="it__quality-profiles__projects">
+    <section aria-label={projectsLabel} className="it__quality-profiles__projects">
       <div className="sw:flex sw:items-center sw:gap-3 sw:mb-6">
         {
           // eslint-disable-next-line local-rules/use-metrickey-enum

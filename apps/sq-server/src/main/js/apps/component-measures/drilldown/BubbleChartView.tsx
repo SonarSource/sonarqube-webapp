@@ -18,10 +18,11 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import styled from '@emotion/styled';
 import { Heading, LinkStandalone, ToggleTip, cssVar } from '@sonarsource/echoes-react';
 import * as React from 'react';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import {
   BUBBLE_BORDER_COLORS,
   BUBBLE_COLORS,
@@ -36,7 +37,6 @@ import { Paging } from '~shared/types/paging';
 import {
   getLocalizedMetricDomain,
   getLocalizedMetricName,
-  translate,
   translateWithParameters,
 } from '~sq-server-commons/helpers/l10n';
 import { isDiffMetric } from '~sq-server-commons/helpers/measures';
@@ -72,6 +72,8 @@ interface Props {
 }
 
 export default function BubbleChartView(props: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const {
     metrics,
     domain,
@@ -157,7 +159,7 @@ export default function BubbleChartView(props: Readonly<Props>) {
 
   const renderChartHeader = () => {
     const title = isProjectOverview(domain)
-      ? translate('component_measures.overview', domain, 'title')
+      ? formatMessage({ id: ['component_measures.overview', domain, 'title'].join('.') })
       : translateWithParameters(
           'component_measures.domain_x_overview',
           getLocalizedMetricDomain(domain),
@@ -246,7 +248,7 @@ export default function BubbleChartView(props: Readonly<Props>) {
 
 const getDescription = (domain: string) => {
   const description = `component_measures.overview.${domain}.description`;
-  const translatedDescription = translate(description);
+  const translatedDescription = getIntl().formatMessage({ id: description });
   if (description === translatedDescription) {
     return null;
   }

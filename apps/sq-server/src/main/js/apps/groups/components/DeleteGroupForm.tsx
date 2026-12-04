@@ -20,11 +20,11 @@
 
 import { Button, ButtonVariety } from '@sonarsource/echoes-react';
 import { Modal } from '~design-system';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 import { useDeleteGroupMutation } from '~sq-server-commons/queries/groups';
 import { Group } from '~sq-server-commons/types/types';
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 
 interface Props {
   group: Group;
@@ -32,6 +32,8 @@ interface Props {
 }
 
 export default function DeleteGroupForm(props: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const { group } = props;
 
   const { mutate: deleteGroup, isPending } = useDeleteGroupMutation();
@@ -45,7 +47,7 @@ export default function DeleteGroupForm(props: Readonly<Props>) {
   return (
     <Modal
       body={translateWithParameters('groups.delete_group.confirmation', group.name)}
-      headerTitle={translate('groups.delete_group')}
+      headerTitle={formatMessage({ id: 'groups.delete_group' })}
       onClose={props.onClose}
       primaryButton={
         <Button
@@ -58,7 +60,7 @@ export default function DeleteGroupForm(props: Readonly<Props>) {
           <FormattedMessage id="delete" />
         </Button>
       }
-      secondaryButtonLabel={translate('cancel')}
+      secondaryButtonLabel={formatMessage({ id: 'cancel' })}
     />
   );
 }

@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '../../helpers/l10nBundle';
 import { chunk, flatMap, groupBy, sortBy } from 'lodash';
 import { get, save } from '~shared/helpers/storage';
 import { Metric } from '~shared/types/measures';
@@ -26,7 +27,7 @@ import {
   CCT_SOFTWARE_QUALITY_METRICS,
   OLD_TO_NEW_TAXONOMY_METRICS_MAP,
 } from '../../helpers/constants';
-import { getLocalizedMetricName, translate } from '../../helpers/l10n';
+import { getLocalizedMetricName } from '../../helpers/l10n';
 import { localizeMetric } from '../../helpers/measures';
 import { GraphType, MeasureHistory, ParsedAnalysis, Serie } from '../../types/project-activity';
 
@@ -139,7 +140,7 @@ export function generateCoveredLinesMetric(
         }))
       : [],
     name: 'covered_lines',
-    translatedName: translate('project_activity.custom_metric.covered_lines'),
+    translatedName: getIntl().formatMessage({ id: 'project_activity.custom_metric.covered_lines' }),
     type: MetricType.Integer,
   };
 }

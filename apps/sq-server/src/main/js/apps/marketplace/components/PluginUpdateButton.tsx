@@ -18,10 +18,11 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import { Button } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import Tooltip from '~sq-server-commons/components/controls/Tooltip';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 import { Update } from '~sq-server-commons/types/plugins';
 
 interface Props {
@@ -31,6 +32,8 @@ interface Props {
 }
 
 export default function PluginUpdateButton(props: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const { disabled, onClick, update } = props;
 
   const handleClick = React.useCallback(() => {
@@ -41,7 +44,7 @@ export default function PluginUpdateButton(props: Readonly<Props>) {
     return null;
   }
   return (
-    <Tooltip content={translate('marketplace.requires_restart')}>
+    <Tooltip content={formatMessage({ id: 'marketplace.requires_restart' })}>
       <Button isDisabled={disabled} onClick={handleClick}>
         {translateWithParameters('marketplace.update_to_x', update.release.version)}
       </Button>

@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '../../helpers/l10nBundle';
 import { FormattedMessage } from 'react-intl';
 import { Text } from '@sonarsource/echoes-react';
 import { max, sortBy, values, without } from 'lodash';
@@ -30,7 +31,7 @@ import { MetricType } from '~shared/types/metrics';
 import { Paging } from '~shared/types/paging';
 import { RawQuery } from '~shared/types/router';
 import { FacetBox, FacetItem, FlagMessage, InputSearch } from '../../design-system';
-import { translate, translateWithParameters } from '../../helpers/l10n';
+import { translateWithParameters } from '../../helpers/l10n';
 import { queriesEqual } from '../../helpers/query';
 import { formatMeasure } from '~adapters/helpers/measures';
 import { FacetItemsList } from '../facets/FacetItemsList';
@@ -395,7 +396,9 @@ export class ListStyleFacet<S> extends React.Component<Props<S>, State<S>> {
         minLength={minSearchLength}
         onChange={this.search}
         placeholder={this.props.searchPlaceholder}
-        searchInputAriaLabel={searchInputAriaLabel ?? translate('search_verb')}
+        searchInputAriaLabel={
+          searchInputAriaLabel ?? getIntl().formatMessage({ id: 'search_verb' })
+        }
         size="auto"
         value={this.state.query}
       />

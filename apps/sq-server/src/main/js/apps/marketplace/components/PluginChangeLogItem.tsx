@@ -22,10 +22,10 @@ import { Text } from '@sonarsource/echoes-react';
 import { Badge, Link } from '~design-system';
 import DateFormatter from '~shared/components/intl/DateFormatter';
 import Tooltip from '~sq-server-commons/components/controls/Tooltip';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { Release, Update } from '~sq-server-commons/types/plugins';
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 
 interface Props {
   release: Release;
@@ -33,6 +33,8 @@ interface Props {
 }
 
 export default function PluginChangeLogItem({ release, update }: Props) {
+  const { formatMessage } = useIntl();
+
   return (
     <li>
       <div className="sw:mb-2">
@@ -41,7 +43,9 @@ export default function PluginChangeLogItem({ release, update }: Props) {
             {release.version}
           </Badge>
         ) : (
-          <Tooltip content={translate('marketplace.update_status', update.status)}>
+          <Tooltip
+            content={formatMessage({ id: ['marketplace.update_status', update.status].join('.') })}
+          >
             <span>
               <Badge className="sw:mr-4">{release.version}</Badge>
             </span>

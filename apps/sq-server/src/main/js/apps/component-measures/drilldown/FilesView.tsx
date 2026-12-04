@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { Button } from '@sonarsource/echoes-react';
 import { throttle } from 'lodash';
 import * as React from 'react';
@@ -28,7 +29,7 @@ import { MetricType } from '~shared/types/metrics';
 import { Paging } from '~shared/types/paging';
 import { isInput, isShortcut } from '~sq-server-commons/helpers/keyboardEventHelpers';
 import { KeyboardKeys } from '~sq-server-commons/helpers/keycodes';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 import { isDiffMetric, isPeriodBestValue } from '~sq-server-commons/helpers/measures';
 import { formatMeasure } from '~adapters/helpers/measures';
 import { BranchLike } from '~sq-server-commons/types/branch-like';
@@ -196,7 +197,9 @@ export default class FilesView extends React.PureComponent<Props, State> {
               formatMeasure(this.props.metric.bestValue, this.props.metric.type),
             )}
             <Button
-              ariaLabel={translate('component_measures.hidden_best_score_metrics_show_label')}
+              ariaLabel={getIntl().formatMessage({
+                id: 'component_measures.hidden_best_score_metrics_show_label',
+              })}
               className="sw:ml-4"
               onClick={this.handleShowBestMeasures}
             >

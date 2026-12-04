@@ -18,9 +18,10 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import * as React from 'react';
 import { BasicSeparator, TutorialStep, TutorialStepList } from '../../../design-system';
-import { translate } from '../../../helpers/l10n';
+
 import { AlmKeys, AlmSettingsInstance } from '../../../types/alm-settings';
 import { Component } from '../../../types/types';
 import { LoggedInUser } from '../../../types/users';
@@ -51,6 +52,8 @@ export interface BitbucketPipelinesTutorialProps {
 export default function BitbucketPipelinesTutorial(
   props: Readonly<BitbucketPipelinesTutorialProps>,
 ) {
+  const { formatMessage } = useIntl();
+
   const { almBinding, baseUrl, currentUser, component, willRefreshAutomatically, mainBranchName } =
     props;
 
@@ -65,7 +68,9 @@ export default function BitbucketPipelinesTutorial(
   return (
     <TutorialStepList className="sw:mb-8">
       <TutorialStep
-        title={translate('onboarding.tutorial.with.bitbucket_pipelines.variables.title')}
+        title={formatMessage({
+          id: 'onboarding.tutorial.with.bitbucket_pipelines.variables.title',
+        })}
       >
         <RepositoryVariables
           almBinding={almBinding}
@@ -74,7 +79,9 @@ export default function BitbucketPipelinesTutorial(
           currentUser={currentUser}
         />
       </TutorialStep>
-      <TutorialStep title={translate('onboarding.tutorial.with.bitbucket_pipelines.yaml.title')}>
+      <TutorialStep
+        title={formatMessage({ id: 'onboarding.tutorial.with.bitbucket_pipelines.yaml.title' })}
+      >
         <YamlFileStep
           ci={TutorialModes.BitbucketPipelines}
           component={component}
@@ -93,7 +100,7 @@ export default function BitbucketPipelinesTutorial(
                 <div className="sw:my-4">
                   <RenderOptions
                     checked={arch}
-                    label={translate('onboarding.build.other.architecture')}
+                    label={formatMessage({ id: 'onboarding.build.other.architecture' })}
                     onCheck={(value: Arch) => {
                       setArch(value);
                     }}

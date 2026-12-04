@@ -18,13 +18,14 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { omit } from 'lodash';
 import * as React from 'react';
 import { highlightTerm } from '~shared/helpers/search';
 import { ComponentQualifier } from '~shared/types/component';
 import { searchIssueAuthors } from '~sq-server-commons/api/issues';
 import { ListStyleFacet } from '~sq-server-commons/components/controls/ListStyleFacet';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { Facet, IssuesQuery } from '~sq-server-commons/types/issues';
 import { Component } from '~sq-server-commons/types/types';
 
@@ -74,7 +75,7 @@ export class AuthorFacet extends React.PureComponent<Props> {
   render() {
     return (
       <ListStyleFacet<string>
-        facetHeader={translate('issues.facet.authors')}
+        facetHeader={getIntl().formatMessage({ id: 'issues.facet.authors' })}
         fetching={this.props.fetching}
         loadSearchResultCount={this.loadSearchResultCount}
         onChange={this.props.onChange}
@@ -84,7 +85,7 @@ export class AuthorFacet extends React.PureComponent<Props> {
         property="author"
         query={omit(this.props.query, 'author')}
         renderSearchResult={this.renderSearchResult}
-        searchPlaceholder={translate('search.search_for_authors')}
+        searchPlaceholder={getIntl().formatMessage({ id: 'search.search_for_authors' })}
         stats={this.props.stats}
         values={this.props.author}
       />

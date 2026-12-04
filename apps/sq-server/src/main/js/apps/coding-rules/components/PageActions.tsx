@@ -18,21 +18,23 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import { Paging } from '~shared/types/paging';
 import PageCounter from '~sq-server-commons/components/common/PageCounter';
-import { translate } from '~sq-server-commons/helpers/l10n';
 
 export interface PageActionsProps {
   paging?: Paging;
 }
 
 export default function PageActions(props: Readonly<PageActionsProps>) {
+  const { formatMessage } = useIntl();
+
   return (
     <div className="sw:typo-default sw:flex sw:items-center sw:gap-6 sw:justify-end sw:flex-1">
       {props.paging && (
         <PageCounter
           className="sw:ml-2"
-          label={translate('coding_rules._rules')}
+          label={formatMessage({ id: 'coding_rules._rules' })}
           total={props.paging.total}
         />
       )}

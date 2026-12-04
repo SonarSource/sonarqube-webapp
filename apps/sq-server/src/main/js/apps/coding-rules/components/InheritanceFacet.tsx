@@ -18,10 +18,10 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import * as React from 'react';
 import { RuleInheritance } from '~shared/types/rules';
 import Facet, { BasicProps } from '~sq-server-commons/components/facets/Facet';
-import { translate } from '~sq-server-commons/helpers/l10n';
 
 interface Props extends Omit<BasicProps, 'values'> {
   disabled: boolean;
@@ -30,7 +30,9 @@ interface Props extends Omit<BasicProps, 'values'> {
 
 export default class InheritanceFacet extends React.PureComponent<Props> {
   renderName = (value: RuleInheritance) =>
-    translate('coding_rules.filters.inheritance', value.toLowerCase());
+    getIntl().formatMessage({
+      id: ['coding_rules.filters.inheritance', value.toLowerCase()].join('.'),
+    });
 
   render() {
     const { value, ...props } = this.props;
@@ -39,7 +41,9 @@ export default class InheritanceFacet extends React.PureComponent<Props> {
       <Facet
         {...props}
         disabled={this.props.disabled}
-        disabledHelper={translate('coding_rules.filters.inheritance.inactive')}
+        disabledHelper={getIntl().formatMessage({
+          id: 'coding_rules.filters.inheritance.inactive',
+        })}
         options={['NONE', 'INHERITED', 'OVERRIDES']}
         property="inheritance"
         renderName={this.renderName}

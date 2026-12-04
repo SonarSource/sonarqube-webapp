@@ -18,10 +18,10 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import { RadioButtonGroup } from '@sonarsource/echoes-react';
 import classNames from 'classnames';
 import { Visibility } from '~shared/types/component';
-import { translate } from '../../helpers/l10n';
 
 export interface VisibilitySelectorProps {
   canTurnToPrivate?: boolean;
@@ -33,17 +33,21 @@ export interface VisibilitySelectorProps {
 }
 
 export default function VisibilitySelector(props: Readonly<VisibilitySelectorProps>) {
+  const { formatMessage } = useIntl();
+
   const { className, canTurnToPrivate, visibility, disabled, loading = false, onChange } = props;
   return (
     <div className={classNames(className)}>
       <RadioButtonGroup
-        ariaLabel={translate('roles.page.change_visibility')}
+        ariaLabel={formatMessage({ id: 'roles.page.change_visibility' })}
         className="sw:inline-flex"
         id="project-visiblity-radio"
         isDisabled={disabled}
         onChange={onChange}
         options={Object.values(Visibility).map((v) => ({
-          label: translate('visibility', v),
+          label: formatMessage({
+            id: v === Visibility.Private ? 'visibility.private' : 'visibility.public',
+          }),
           value: v,
           isDisabled: (v === Visibility.Private && !canTurnToPrivate) || loading,
         }))}

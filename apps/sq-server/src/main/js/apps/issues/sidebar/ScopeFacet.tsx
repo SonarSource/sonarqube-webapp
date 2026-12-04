@@ -25,7 +25,7 @@ import { FacetBox, FacetItem } from '~design-system';
 import MultipleSelectionHint from '~shared/components/MultipleSelectionHint';
 import { FacetItemsList } from '~sq-server-commons/components/facets/FacetItemsList';
 import { SOURCE_SCOPES } from '~sq-server-commons/helpers/constants';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 import { IssuesQuery } from '~sq-server-commons/types/issues';
 import { formatFacetStat } from '~sq-server-commons/utils/issues-utils';
 
@@ -41,6 +41,7 @@ export interface ScopeFacetProps {
 export function ScopeFacet(props: ScopeFacetProps) {
   const { fetching, open, scopes = [], stats = {} } = props;
   const intl = useIntl();
+  const { formatMessage } = intl;
 
   const nbSelectableItems = SOURCE_SCOPES.filter(({ scope }) => stats[scope]).length;
   const nbSelectedItems = scopes.length;
@@ -55,7 +56,7 @@ export function ScopeFacet(props: ScopeFacetProps) {
       data-property={property}
       id={headerId}
       loading={fetching}
-      name={intl.formatMessage({ id: 'issues.facet.scopes' })}
+      name={formatMessage({ id: 'issues.facet.scopes' })}
       onClear={() => {
         props.onChange({ scopes: [] });
       }}
@@ -81,7 +82,7 @@ export function ScopeFacet(props: ScopeFacetProps) {
                   }[scope]
                 }
                 key={scope}
-                name={translate('issue.scope', scope)}
+                name={formatMessage({ id: ['issue.scope', scope].join('.') })}
                 onClick={(itemValue: string, multiple: boolean) => {
                   if (multiple) {
                     props.onChange({

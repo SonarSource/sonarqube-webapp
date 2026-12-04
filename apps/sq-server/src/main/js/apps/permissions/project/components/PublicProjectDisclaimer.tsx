@@ -18,10 +18,10 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { FlagMessage } from '~design-system';
 import ConfirmModal from '~sq-server-commons/components/controls/ConfirmModal';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 
 interface Props {
   component: {
@@ -34,10 +34,14 @@ interface Props {
 }
 
 export default function PublicProjectDisclaimer({ component, isOpen, onClose, onConfirm }: Props) {
+  const { formatMessage } = useIntl();
+
   const { qualifier } = component;
   return (
     <ConfirmModal
-      confirmButtonText={translate('projects_role.turn_project_to_public', qualifier)}
+      confirmButtonText={formatMessage({
+        id: ['projects_role.turn_project_to_public', qualifier].join('.'),
+      })}
       header={translateWithParameters('projects_role.turn_x_to_public', component.name)}
       isOpen={isOpen}
       onClose={onClose}

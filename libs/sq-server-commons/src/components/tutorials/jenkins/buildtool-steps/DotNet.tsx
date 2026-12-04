@@ -18,10 +18,10 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import * as React from 'react';
 import { NumberedListItem } from '../../../../design-system';
-import { translate } from '../../../../helpers/l10n';
+
 import { Component } from '../../../../types/types';
 import RenderOptions from '../../components/RenderOptions';
 import { OSs } from '../../types';
@@ -48,6 +48,8 @@ const DotOS: { [key in keyof typeof DotNetFlavor]: OSDotNet } = {
 };
 
 export default function DotNet(props: LanguageProps) {
+  const { formatMessage } = useIntl();
+
   const { component } = props;
   const [flavorComponent, setFlavorComponent] =
     React.useState<keyof typeof DotNetFlavor>('win_core');
@@ -59,7 +61,9 @@ export default function DotNet(props: LanguageProps) {
         <FormattedMessage id="onboarding.tutorial.with.jenkins.jenkinsfile.dotnet.build_agent" />
         <RenderOptions
           checked={flavorComponent}
-          label={translate('onboarding.tutorial.with.jenkins.jenkinsfile.dotnet.build_agent')}
+          label={formatMessage({
+            id: 'onboarding.tutorial.with.jenkins.jenkinsfile.dotnet.build_agent',
+          })}
           onCheck={(value) => {
             setFlavorComponent(value as keyof typeof DotNetFlavor);
           }}

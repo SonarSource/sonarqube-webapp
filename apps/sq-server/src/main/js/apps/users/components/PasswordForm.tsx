@@ -18,7 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import {
   Form,
   FormFieldWidth,
@@ -34,7 +34,7 @@ import UserPasswordInput, {
   PasswordChangeHandlerParams,
 } from '~sq-server-commons/components/common/UserPasswordInput';
 import { CurrentUserContext } from '~sq-server-commons/context/current-user/CurrentUserContext';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import {
   ChangePasswordResults,
   RestUserDetailed,
@@ -49,6 +49,8 @@ interface Props {
 const PASSWORD_FORM_ID = 'user-password-form';
 
 export default function PasswordForm(props: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const { children, user } = props;
 
   const [errorTranslationKey, setErrorTranslationKey] = React.useState<string | undefined>(
@@ -86,13 +88,13 @@ export default function PasswordForm(props: Readonly<Props>) {
       password: newPassword.value,
       previousPassword: oldPassword,
     }).then(() => {
-      addGlobalSuccessMessage(translate('my_profile.password.changed'));
+      addGlobalSuccessMessage(formatMessage({ id: 'my_profile.password.changed' }));
       setSubmitting(false);
       setNewPassword({ value: '', isValid: false });
     }, handleError);
   };
 
-  const header = translate('my_profile.password.title');
+  const header = formatMessage({ id: 'my_profile.password.title' });
 
   return (
     <ModalForm
@@ -108,7 +110,7 @@ export default function PasswordForm(props: Readonly<Props>) {
               autoFocus
               id="old-user-password"
               isRequired
-              label={translate('my_profile.password.old')}
+              label={formatMessage({ id: 'my_profile.password.old' })}
               name="old-password"
               onChange={(event) => {
                 setOldPassword(event.currentTarget.value);
@@ -129,8 +131,8 @@ export default function PasswordForm(props: Readonly<Props>) {
       isSubmitDisabled={submitting || !newPassword.isValid}
       isSubmitting={submitting}
       onSubmit={handleChangePassword}
-      secondaryButtonLabel={translate('cancel')}
-      submitButtonLabel={translate('change_verb')}
+      secondaryButtonLabel={formatMessage({ id: 'cancel' })}
+      submitButtonLabel={formatMessage({ id: 'change_verb' })}
       title={header}
     >
       {children}

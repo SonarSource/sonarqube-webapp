@@ -20,12 +20,12 @@
 
 import { Spinner } from '@sonarsource/echoes-react';
 import { CodeSnippet } from '~design-system';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 import { formatMeasure } from '~adapters/helpers/measures';
 import { WebhookDelivery } from '~sq-server-commons/types/webhook';
 import { formatPayload } from '../utils';
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 
 interface Props {
   className?: string;
@@ -35,12 +35,14 @@ interface Props {
 }
 
 export default function DeliveryItem({ className, delivery, loading, payload }: Props) {
+  const { formatMessage } = useIntl();
+
   return (
     <div className={className}>
       <p className="sw:mb-2">
         {translateWithParameters(
           'webhooks.delivery.response_x',
-          delivery.httpStatus ?? translate('webhooks.delivery.server_unreachable'),
+          delivery.httpStatus ?? formatMessage({ id: 'webhooks.delivery.server_unreachable' }),
         )}
       </p>
       <p className="sw:mb-2">

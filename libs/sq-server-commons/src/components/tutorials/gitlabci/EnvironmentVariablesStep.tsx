@@ -19,7 +19,7 @@
  */
 
 import { Text } from '@sonarsource/echoes-react';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { ClipboardIconButton } from '~shared/components/clipboard';
 import {
   BasicSeparator,
@@ -27,7 +27,7 @@ import {
   NumberedListItem,
   TutorialStep,
 } from '../../../design-system';
-import { translate } from '../../../helpers/l10n';
+
 import { Component } from '../../../types/types';
 import { LoggedInUser } from '../../../types/users';
 import { InlineSnippet } from '../components/InlineSnippet';
@@ -39,11 +39,12 @@ export interface EnvironmentVariablesStepProps {
   currentUser: LoggedInUser;
 }
 
-const pipelineDescriptionLinkLabel = translate(
-  'onboarding.tutorial.with.gitlab_ci.variables.description.link',
-);
-
 export default function EnvironmentVariablesStep(props: EnvironmentVariablesStepProps) {
+  const { formatMessage } = useIntl();
+  const pipelineDescriptionLinkLabel = formatMessage({
+    id: 'onboarding.tutorial.with.gitlab_ci.variables.description.link',
+  });
+
   const { baseUrl, component, currentUser } = props;
 
   const renderForm = () => (
@@ -172,7 +173,9 @@ export default function EnvironmentVariablesStep(props: EnvironmentVariablesStep
   );
 
   return (
-    <TutorialStep title={translate('onboarding.tutorial.with.gitlab_ci.variables.title')}>
+    <TutorialStep
+      title={formatMessage({ id: 'onboarding.tutorial.with.gitlab_ci.variables.title' })}
+    >
       {renderForm()}
     </TutorialStep>
   );

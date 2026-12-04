@@ -18,12 +18,13 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import { useEffect, useState } from 'react';
 import {
   checkPersonalAccessTokenIsValid,
   setAlmPersonalAccessToken,
 } from '~sq-server-commons/api/alm-integrations';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { AlmInstanceBase } from '~sq-server-commons/types/alm-settings';
 import { tokenExistedBefore } from './utils';
 
@@ -47,12 +48,14 @@ export const usePersonalAccessToken = (
   resetPat: boolean,
   onPersonalAccessTokenCreated: () => void,
 ): PATType => {
+  const { formatMessage } = useIntl();
+
   const [checkingPat, setCheckingPat] = useState(false);
   const [touched, setTouched] = useState(false);
   const [password, setPassword] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [validationFailed, setValidationFailed] = useState(false);
-  const [validationErrorMessage, setValidationErrorMessage] = useState<string | undefined>();
+  const [validationError, setValidationError] = useState<{ id: string } | { text?: string }>();
   const [firstConnection, setFirstConnection] = useState(false);
   const [isCurrentPatInvalid, setIsCurrentPatInvalid] = useState(false);
   const [username, setUsername] = useState('');
@@ -64,18 +67,17 @@ export const usePersonalAccessToken = (
       // We don't need to check PAT if we want to reset
       if (!resetPat) {
         setCheckingPat(true);
-        const { patIsValid, error } = await checkPersonalAccessTokenIsValid(key)
-          .then(({ status, error }) => ({ patIsValid: status, error }))
-          .catch(() => ({ patIsValid: false, error: translate('default_error_message') }));
-        if (patIsValid) {
+        const { status, error } = await checkPersonalAccessTokenIsValid(key).catch(() => ({
+          status: false,
+          error: undefined,
+        }));
+        if (status) {
           onPersonalAccessTokenCreated();
           return;
         }
 
         if (tokenExistedBefore(error)) {
-          setValidationErrorMessage(
-            translate('onboarding.create_project.pat.expired.info_message'),
-          );
+          setValidationError({ id: 'onboarding.create_project.pat.expired.info_message' });
           setIsCurrentPatInvalid(true);
         } else {
           setFirstConnection(true);
@@ -108,8 +110,8 @@ export const usePersonalAccessToken = (
       });
 
       const { status, error } = await checkPersonalAccessTokenIsValid(key)
-        .then(({ status, error }) => ({ status, error }))
-        .catch(() => ({ status: false, error: translate('default_error_message') }));
+        .then(({ status, error }) => ({ status, error: { text: error } }))
+        .catch(() => ({ status: false, error: { id: 'default_error_message' } }));
 
       if (status) {
         // Let's reset status,
@@ -126,7 +128,7 @@ export const usePersonalAccessToken = (
         setSubmitting(false);
         setTouched(false);
         setValidationFailed(true);
-        setValidationErrorMessage(error);
+        setValidationError(error);
       }
     }
   };
@@ -139,7 +141,10 @@ export const usePersonalAccessToken = (
     touched,
     submitting,
     checkingPat,
-    validationErrorMessage,
+    validationErrorMessage:
+      validationError && 'id' in validationError
+        ? formatMessage({ id: validationError.id })
+        : validationError?.text,
     isCurrentPatInvalid,
     handleUsernameChange,
     handlePasswordChange,

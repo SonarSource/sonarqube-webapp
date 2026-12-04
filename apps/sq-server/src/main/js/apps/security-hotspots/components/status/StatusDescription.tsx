@@ -18,10 +18,10 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import styled from '@emotion/styled';
 import { Text } from '@sonarsource/echoes-react';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { HotspotStatusOption } from '~sq-server-commons/types/security-hotspots';
 
 export interface StatusDescriptionProps {
@@ -29,13 +29,15 @@ export interface StatusDescriptionProps {
 }
 
 export default function StatusDescription(props: StatusDescriptionProps) {
+  const { formatMessage } = useIntl();
+
   const { statusOption } = props;
 
   return (
     <div>
       <h2>
         <Text isHighlighted>
-          {`${translate('status')}: `}
+          {`${formatMessage({ id: 'status' })}: `}
           <FormattedMessage id={['hotspots.status_option', statusOption].join('.')} />
         </Text>
       </h2>

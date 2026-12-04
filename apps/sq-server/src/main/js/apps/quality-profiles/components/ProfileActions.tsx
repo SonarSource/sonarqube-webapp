@@ -26,10 +26,10 @@ import {
   TooltipSide,
 } from '@sonarsource/echoes-react';
 import { some } from 'lodash';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { useLocation, useRouter } from '~shared/components/hoc/withRouter';
 import { PROFILE_PATH } from '~sq-server-commons/constants/paths';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 import { getProfilePath, getRulesUrl } from '~sq-server-commons/helpers/urls';
 import {
   useCopyProfileMutation,
@@ -50,6 +50,8 @@ interface Props {
 }
 
 function ProfileActions({ fromList, isComparable, profile }: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const router = useRouter();
   const {
     query: { language },
@@ -215,7 +217,7 @@ function ProfileActions({ fromList, isComparable, profile }: Readonly<Props>) {
           {actions.setAsDefault &&
             (hasNoActiveRules ? (
               <Tooltip
-                content={translate('quality_profiles.cannot_set_default_no_rules')}
+                content={formatMessage({ id: 'quality_profiles.cannot_set_default_no_rules' })}
                 side={TooltipSide.Left}
               >
                 <DropdownMenu.ItemButton

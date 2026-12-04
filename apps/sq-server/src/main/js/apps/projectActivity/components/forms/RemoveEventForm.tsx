@@ -20,11 +20,11 @@
 
 import { Button, ButtonVariety } from '@sonarsource/echoes-react';
 import { Modal } from '~design-system';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { useDeleteEventMutation } from '~sq-server-commons/queries/project-analyses';
 import { AnalysisEvent } from '~sq-server-commons/types/project-activity';
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 
 export interface RemoveEventFormProps {
   analysisKey: string;
@@ -35,6 +35,8 @@ export interface RemoveEventFormProps {
 }
 
 export default function RemoveEventForm(props: RemoveEventFormProps) {
+  const { formatMessage } = useIntl();
+
   const { analysisKey, event, header, removeEventQuestion } = props;
 
   const { mutate: deleteEvent } = useDeleteEventMutation();
@@ -53,7 +55,7 @@ export default function RemoveEventForm(props: RemoveEventFormProps) {
           <FormattedMessage id="delete" />
         </Button>
       }
-      secondaryButtonLabel={translate('cancel')}
+      secondaryButtonLabel={formatMessage({ id: 'cancel' })}
     />
   );
 }

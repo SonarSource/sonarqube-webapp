@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import styled from '@emotion/styled';
 import { cssVar } from '@sonarsource/echoes-react';
 import { max } from 'lodash';
@@ -29,7 +30,7 @@ import {
   LineCodeEllipsisStyled,
   SonarCodeColorizer,
 } from '../../design-system';
-import { translate } from '../../helpers/l10n';
+
 import { useComponentForSourceViewer } from '../../queries/component';
 import {
   DisplayedLine,
@@ -52,6 +53,8 @@ const EXPAND_SIZE = 10;
 const BUFFER_CODE = 3;
 
 export function IssueSuggestionFileSnippet({ branchLike, issue, language }: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const [displayedLine, setDisplayedLine] = useState<DisplayedLine[]>([]);
 
   const { data: suggestion } = useUnifiedSuggestionsQuery(issue);
@@ -168,7 +171,7 @@ export function IssueSuggestionFileSnippet({ branchLike, issue, language }: Read
               <div className="sw:relative">
                 {line.copy !== undefined && (
                   <StyledClipboardIconButton
-                    aria-label={translate('component_viewer.copy_path_to_clipboard')}
+                    aria-label={formatMessage({ id: 'component_viewer.copy_path_to_clipboard' })}
                     copyValue={line.copy}
                   />
                 )}

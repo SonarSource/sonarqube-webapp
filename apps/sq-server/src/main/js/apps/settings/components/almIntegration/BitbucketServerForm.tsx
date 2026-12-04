@@ -19,10 +19,10 @@
  */
 
 import { Link } from '@sonarsource/echoes-react';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { DocLink } from '~sq-server-commons/helpers/doc-links';
 import { useDocUrl } from '~sq-server-commons/helpers/docs';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { BitbucketServerBindingDefinition } from '~sq-server-commons/types/alm-settings';
 import { AlmBindingDefinitionFormField } from './AlmBindingDefinitionFormField';
 
@@ -32,13 +32,15 @@ export interface BitbucketServerFormProps {
 }
 
 export default function BitbucketServerForm(props: BitbucketServerFormProps) {
+  const { formatMessage } = useIntl();
+
   const { formData } = props;
   const toStatic = useDocUrl(DocLink.AlmBitBucketDataCenterIntegration);
   return (
     <>
       <AlmBindingDefinitionFormField
         autoFocus
-        help={translate('settings.almintegration.form.name.bitbucket.help')}
+        help={formatMessage({ id: 'settings.almintegration.form.name.bitbucket.help' })}
         id="name.bitbucket"
         maxLength={200}
         onFieldChange={props.onFieldChange}

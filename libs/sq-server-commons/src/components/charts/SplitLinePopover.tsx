@@ -18,13 +18,13 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { ButtonIcon, IconInfo, Popover } from '@sonarsource/echoes-react';
 import { ScaleTime } from 'd3-scale';
 import * as React from 'react';
 import { shouldShowSplitLine } from '../../helpers/activity-graph';
 import { DocLink } from '../../helpers/doc-links';
-import { translate } from '../../helpers/l10n';
+
 import DocumentationLink from '../common/DocumentationLink';
 
 interface Props {
@@ -34,6 +34,8 @@ interface Props {
 }
 
 export default function SplitLinePopover({ paddingLeft, splitPointDate, xScale }: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const [popoverOpen, setPopoverOpen] = React.useState(false);
   const showSplitLine = shouldShowSplitLine(splitPointDate, xScale);
 
@@ -43,18 +45,18 @@ export default function SplitLinePopover({ paddingLeft, splitPointDate, xScale }
 
   return (
     <Popover
-      description={translate('project_activity.graphs.rating_split.description')}
+      description={formatMessage({ id: 'project_activity.graphs.rating_split.description' })}
       footer={
         <DocumentationLink standalone to={DocLink.MetricDefinitions}>
           <FormattedMessage id="learn_more" />
         </DocumentationLink>
       }
       isOpen={popoverOpen}
-      title={translate('project_activity.graphs.rating_split.title')}
+      title={formatMessage({ id: 'project_activity.graphs.rating_split.title' })}
     >
       <ButtonIcon
         Icon={IconInfo}
-        ariaLabel={translate('project_activity.graphs.rating_split.info_icon')}
+        ariaLabel={formatMessage({ id: 'project_activity.graphs.rating_split.info_icon' })}
         className="sw:border-none sw:absolute sw:-top-3 sw:-translate-x-2/4"
         isIconFilled
         onClick={() => {

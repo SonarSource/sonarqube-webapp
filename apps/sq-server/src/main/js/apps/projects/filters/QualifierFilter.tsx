@@ -18,14 +18,14 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import * as React from 'react';
 import { FacetBox, FacetItem } from '~design-system';
 import { isDefined } from '~shared/helpers/types';
 import { ComponentQualifier } from '~shared/types/component';
 import { RawQuery } from '~shared/types/router';
 import { FacetItemsList } from '~sq-server-commons/components/facets/FacetItemsList';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { formatFacetStat } from '~sq-server-commons/utils/issues-utils';
 import { Facet } from '../types';
 
@@ -41,6 +41,8 @@ const HEADER_ID = `facet_qualifier`;
 const options = [ComponentQualifier.Project, ComponentQualifier.Application];
 
 export default function QualifierFacet(props: QualifierFacetProps) {
+  const { formatMessage } = useIntl();
+
   const { facet, maxFacetValue, onQueryChange, value } = props;
 
   const onItemClick = React.useCallback(
@@ -55,7 +57,7 @@ export default function QualifierFacet(props: QualifierFacetProps) {
   );
 
   return (
-    <FacetBox id={HEADER_ID} name={translate('projects.facets.qualifier')} open>
+    <FacetBox id={HEADER_ID} name={formatMessage({ id: 'projects.facets.qualifier' })} open>
       <FacetItemsList labelledby={HEADER_ID}>
         {options.map((option) => {
           const facetValue = facet?.[option];

@@ -18,12 +18,13 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import { IconInfo, Tooltip } from '@sonarsource/echoes-react';
 import { useMemo } from 'react';
 import { ContentCell, NumericalCell, TableRowInteractive } from '~design-system';
 import { Metric } from '~shared/types/measures';
 import { MetricKey } from '~shared/types/metrics';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { type ComponentMeasure as ComponentMeasureType } from '~sq-server-commons/types/types';
 import ComponentMeasure from './ComponentMeasure';
 
@@ -99,6 +100,8 @@ export function AggregateRatingRow({
   showAnalysisDate,
   type,
 }: Readonly<AggregateRatingRowProps>) {
+  const { formatMessage } = useIntl();
+
   const nclocIndex = metrics.findIndex(({ key }) =>
     [
       MetricKey.ncloc,
@@ -113,13 +116,13 @@ export function AggregateRatingRow({
   const content = useMemo(() => {
     switch (type) {
       case 'AicaEnabled':
-        return translate('code.aica_enabled_projects');
+        return formatMessage({ id: 'code.aica_enabled_projects' });
       case 'AicaDisabled':
-        return translate('code.aica_disabled_projects');
+        return formatMessage({ id: 'code.aica_disabled_projects' });
       default:
         return type satisfies never;
     }
-  }, [type]);
+  }, [type, formatMessage]);
 
   return (
     <TableRowInteractive className={expanded ? '' : 'sw:collapse'} id={RowIds[type]}>
@@ -152,16 +155,18 @@ type InfoIconWithTooltipProps = {
 };
 
 function InfoIconWithTooltip({ type }: Readonly<InfoIconWithTooltipProps>) {
+  const { formatMessage } = useIntl();
+
   const content = useMemo(() => {
     switch (type) {
       case 'AicaEnabled':
-        return translate('code.aica_enabled_projects.tooltip');
+        return formatMessage({ id: 'code.aica_enabled_projects.tooltip' });
       case 'AicaDisabled':
-        return translate('code.aica_disabled_projects.tooltip');
+        return formatMessage({ id: 'code.aica_disabled_projects.tooltip' });
       default:
         return type satisfies never;
     }
-  }, [type]);
+  }, [type, formatMessage]);
 
   return (
     <span>

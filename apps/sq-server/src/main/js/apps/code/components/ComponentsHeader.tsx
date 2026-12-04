@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import { ContentCell, NumericalCell, RatingCell } from '~design-system';
 import { isPortfolioLike } from '~shared/helpers/component';
 import { MetricKey } from '~shared/types/metrics';
@@ -25,7 +26,7 @@ import {
   CCT_SOFTWARE_QUALITY_METRICS,
   OLD_TO_NEW_TAXONOMY_METRICS_MAP,
 } from '~sq-server-commons/helpers/constants';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { useStandardExperienceModeQuery } from '~sq-server-commons/queries/mode';
 import { ComponentMeasure } from '~sq-server-commons/types/types';
 
@@ -48,6 +49,8 @@ const SHORT_NAME_METRICS = [
 ];
 
 export default function ComponentsHeader(props: ComponentsHeaderProps) {
+  const { formatMessage } = useIntl();
+
   const {
     baseComponent,
     canBePinned = true,
@@ -63,17 +66,17 @@ export default function ComponentsHeader(props: ComponentsHeaderProps) {
   let Cell: typeof NumericalCell;
   if (isPortfolio) {
     columns = [
-      translate('metric_domain.Releasability'),
-      translate('portfolio.metric_domain.security'),
-      translate('metric_domain.Reliability'),
-      translate('metric_domain.Maintainability'),
-      translate('portfolio.metric_domain.security_review'),
-      ...(isScaEnabled ? [translate('metric_domain.DependencyRisks')] : []),
-      translate('metric.ncloc.name'),
+      formatMessage({ id: 'metric_domain.Releasability' }),
+      formatMessage({ id: 'portfolio.metric_domain.security' }),
+      formatMessage({ id: 'metric_domain.Reliability' }),
+      formatMessage({ id: 'metric_domain.Maintainability' }),
+      formatMessage({ id: 'portfolio.metric_domain.security_review' }),
+      ...(isScaEnabled ? [formatMessage({ id: 'metric_domain.DependencyRisks' })] : []),
+      formatMessage({ id: 'metric.ncloc.name' }),
     ];
 
     if (showAnalysisDate) {
-      columns.push(translate('code.last_analysis_date'));
+      columns.push(formatMessage({ id: 'code.last_analysis_date' }));
     }
 
     Cell = RatingCell;
@@ -81,11 +84,13 @@ export default function ComponentsHeader(props: ComponentsHeaderProps) {
     columns = metrics.map((m: MetricKey) => {
       const metric = isStandardMode ? m : (OLD_TO_NEW_TAXONOMY_METRICS_MAP[m] ?? m);
 
-      return translate(
-        'metric',
-        metric,
-        SHORT_NAME_METRICS.includes(metric as MetricKey) ? 'short_name' : 'name',
-      );
+      return formatMessage({
+        id: [
+          'metric',
+          metric,
+          SHORT_NAME_METRICS.includes(metric as MetricKey) ? 'short_name' : 'name',
+        ].join('.'),
+      });
     });
 
     Cell = NumericalCell;
@@ -93,8 +98,8 @@ export default function ComponentsHeader(props: ComponentsHeaderProps) {
 
   return (
     <>
-      {canBePinned && <ContentCell aria-label={translate('code.pin')} />}
-      <ContentCell aria-label={translate('code.name')}>{title}</ContentCell>
+      {canBePinned && <ContentCell aria-label={formatMessage({ id: 'code.pin' })} />}
+      <ContentCell aria-label={formatMessage({ id: 'code.name' })}>{title}</ContentCell>
       {baseComponent &&
         columns.map((column) => (
           <Cell className="sw:whitespace-nowrap" key={column}>

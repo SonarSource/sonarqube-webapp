@@ -22,12 +22,12 @@ import { Button, ButtonVariety } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import Tooltip from '~sq-server-commons/components/controls/Tooltip';
 import withCurrentUserContext from '~sq-server-commons/context/current-user/withCurrentUserContext';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { Hotspot, HotspotStatusOption } from '~sq-server-commons/types/security-hotspots';
 import { CurrentUser, isLoggedIn } from '~sq-server-commons/types/users';
 import StatusSelection from './StatusSelection';
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 
 export interface StatusProps {
   currentUser: CurrentUser;
@@ -36,6 +36,8 @@ export interface StatusProps {
 }
 
 export function StatusReviewButton(props: StatusProps) {
+  const { formatMessage } = useIntl();
+
   const { currentUser, hotspot } = props;
 
   const [isOpen, setIsOpen] = React.useState(false);
@@ -44,7 +46,7 @@ export function StatusReviewButton(props: StatusProps) {
   return (
     <>
       <Tooltip
-        content={readonly ? translate('hotspots.status.cannot_change_status') : null}
+        content={readonly ? formatMessage({ id: 'hotspots.status.cannot_change_status' }) : null}
         side="bottom"
       >
         <Button

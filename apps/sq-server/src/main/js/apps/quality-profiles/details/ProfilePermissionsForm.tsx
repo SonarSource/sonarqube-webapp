@@ -20,9 +20,9 @@
 
 import { Button, ButtonVariety } from '@sonarsource/echoes-react';
 import * as React from 'react';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { FormField, Modal } from '~design-system';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import {
   useAddGroupMutation,
   useAddUserMutation,
@@ -37,6 +37,8 @@ interface Props {
 }
 
 export function ProfilePermissionsForm({ onClose, profile }: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const [selected, setSelected] = React.useState<UserSelected | Group>();
 
   const { mutate: addUser, isPending: addingUser } = useAddUserMutation();
@@ -44,7 +46,7 @@ export function ProfilePermissionsForm({ onClose, profile }: Readonly<Props>) {
 
   const loading = addingUser || addingGroup;
 
-  const header = translate('quality_profiles.grant_permissions_to_user_or_group');
+  const header = formatMessage({ id: 'quality_profiles.grant_permissions_to_user_or_group' });
   const submitDisabled = !selected || loading;
 
   const handleFormSubmit = (event: React.SyntheticEvent<HTMLFormElement>) => {
@@ -68,7 +70,7 @@ export function ProfilePermissionsForm({ onClose, profile }: Readonly<Props>) {
     <Modal
       body={
         <form id="grant_permissions_form" onSubmit={handleFormSubmit}>
-          <FormField label={translate('quality_profiles.search_description')}>
+          <FormField label={formatMessage({ id: 'quality_profiles.search_description' })}>
             <ProfilePermissionsFormSelect
               onChange={(option) => {
                 setSelected(option);
@@ -93,7 +95,7 @@ export function ProfilePermissionsForm({ onClose, profile }: Readonly<Props>) {
           <FormattedMessage id="add_verb" />
         </Button>
       }
-      secondaryButtonLabel={translate('cancel')}
+      secondaryButtonLabel={formatMessage({ id: 'cancel' })}
     />
   );
 }

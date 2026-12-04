@@ -18,9 +18,11 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
+import { useIntl } from 'react-intl';
 import { SizeIndicator } from '~design-system';
 import { RawQuery } from '~shared/types/router';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { getSizeRatingAverageValue, getSizeRatingLabel } from '~sq-server-commons/helpers/ratings';
 import { Facet } from '../types';
 import RangeFacetBase from './RangeFacetBase';
@@ -34,13 +36,15 @@ export interface Props {
 }
 
 export default function SizeFilter(props: Props) {
+  const { formatMessage } = useIntl();
+
   const { facet, maxFacetValue, property = 'size', value } = props;
 
   return (
     <RangeFacetBase
       facet={facet}
       getFacetValueForOption={getFacetValueForOption}
-      header={translate('metric_domain.Size')}
+      header={formatMessage({ id: 'metric_domain.Size' })}
       highlightUnder={1}
       maxFacetValue={maxFacetValue}
       onQueryChange={props.onQueryChange}
@@ -68,5 +72,7 @@ function renderOption(option: number) {
 }
 
 function renderAccessibleLabel(option: number) {
-  return translate('projects.facets.size.label', option.toString());
+  return getIntl().formatMessage({
+    id: ['projects.facets.size.label', option.toString()].join('.'),
+  });
 }

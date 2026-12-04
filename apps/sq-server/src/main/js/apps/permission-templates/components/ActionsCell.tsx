@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { ButtonIcon, DropdownMenu, IconMoreVertical } from '@sonarsource/echoes-react';
 import { difference } from 'lodash';
 import * as React from 'react';
@@ -28,7 +29,7 @@ import {
   setDefaultPermissionTemplate,
   updatePermissionTemplate,
 } from '~sq-server-commons/api/permissions';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 import { queryToSearchString } from '~shared/helpers/query';
 import { PermissionTemplate } from '~sq-server-commons/types/types';
 import { PERMISSION_TEMPLATES_PATH } from '../utils';
@@ -228,8 +229,8 @@ class ActionsCell extends React.PureComponent<Props, State> {
         )}
         {this.state.updateModal && (
           <Form
-            confirmButtonText={translate('update_verb')}
-            header={translate('permission_template.edit_template')}
+            confirmButtonText={getIntl().formatMessage({ id: 'update_verb' })}
+            header={getIntl().formatMessage({ id: 'permission_template.edit_template' })}
             onClose={this.handleCloseUpdateModal}
             onSubmit={this.handleSubmitUpdateModal}
             permissionTemplate={t}

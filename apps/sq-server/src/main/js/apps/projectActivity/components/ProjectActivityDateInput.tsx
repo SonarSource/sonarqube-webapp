@@ -18,10 +18,11 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { Button, ButtonGroup, Label } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { DateRangePicker } from '~design-system';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { Query } from '../utils';
 
 import { FormattedMessage } from 'react-intl';
@@ -49,12 +50,12 @@ export default class ProjectActivityDateInput extends React.PureComponent<Props>
         </Label>
         <DateRangePicker
           className="sw:w-abs-350"
-          endClearButtonLabel={translate('clear.end')}
-          fromLabel={translate('start_date')}
+          endClearButtonLabel={getIntl().formatMessage({ id: 'clear.end' })}
+          fromLabel={getIntl().formatMessage({ id: 'start_date' })}
           onChange={this.handleChange}
-          separatorText={translate('to_')}
-          startClearButtonLabel={translate('clear.start')}
-          toLabel={translate('end_date')}
+          separatorText={getIntl().formatMessage({ id: 'to_' })}
+          startClearButtonLabel={getIntl().formatMessage({ id: 'clear.start' })}
+          toLabel={getIntl().formatMessage({ id: 'end_date' })}
           value={{ from: this.props.from, to: this.props.to }}
         />
         <Button

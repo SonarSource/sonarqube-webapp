@@ -22,7 +22,6 @@ import { getAllValues } from '../api/settings';
 import { SettingsKey } from '../types/settings';
 import { TokenExpiration, UserToken } from '../types/token';
 import { now, toShortISO8601String } from './dates';
-import { translate } from './l10n';
 
 export const EXPIRATION_OPTIONS = [
   TokenExpiration.OneMonth,
@@ -32,7 +31,7 @@ export const EXPIRATION_OPTIONS = [
 ].map((value) => {
   return {
     value,
-    label: translate('users.tokens.expiration', value.toString()),
+    label: `users.tokens.expiration.${value}`,
   };
 });
 

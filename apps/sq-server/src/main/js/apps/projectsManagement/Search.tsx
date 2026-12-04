@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { Button, ButtonVariety, Spinner, ToggleTip, Tooltip } from '@sonarsource/echoes-react';
 import { sortBy } from 'lodash';
 import { PureComponent } from 'react';
@@ -27,7 +28,7 @@ import { Checkbox, DatePicker, InputSearch, InputSelect } from '~design-system';
 import { Visibility } from '~shared/types/component';
 import { Project } from '~sq-server-commons/api/project-management';
 import withAppStateContext from '~sq-server-commons/context/app-state/withAppStateContext';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { LabelValueSelectOption } from '~sq-server-commons/helpers/search';
 import { AppState } from '~sq-server-commons/types/appstate';
 import BulkApplyTemplateModal from './BulkApplyTemplateModal';
@@ -66,7 +67,7 @@ class Search extends PureComponent<Props, State> {
 
   getQualifierOptions = () => {
     const options = this.props.appState.qualifiers.map((q) => ({
-      label: translate('qualifiers', q),
+      label: getIntl().formatMessage({ id: ['qualifiers', q].join('.') }),
       value: q,
     }));
     return sortBy(options, (option) => QUALIFIERS_ORDER.indexOf(option.value));
@@ -140,7 +141,11 @@ class Search extends PureComponent<Props, State> {
         id="projects-selection"
         onCheck={this.onCheck}
         thirdState={thirdState}
-        title={checked ? translate('uncheck_all') : translate('check_all')}
+        title={
+          checked
+            ? getIntl().formatMessage({ id: 'uncheck_all' })
+            : getIntl().formatMessage({ id: 'check_all' })
+        }
       />
     );
   };
@@ -154,7 +159,7 @@ class Search extends PureComponent<Props, State> {
     }
     return (
       <InputSelect
-        aria-label={translate('projects_management.filter_by_component')}
+        aria-label={getIntl().formatMessage({ id: 'projects_management.filter_by_component' })}
         className="it__project-qualifier-select"
         components={{
           Option: this.optionRenderer,
@@ -172,13 +177,13 @@ class Search extends PureComponent<Props, State> {
 
   renderVisibilityFilter = () => {
     const options = [
-      { value: 'all', label: translate('visibility.both') },
-      { value: Visibility.Public, label: translate('visibility.public') },
-      { value: Visibility.Private, label: translate('visibility.private') },
+      { value: 'all', label: getIntl().formatMessage({ id: 'visibility.both' }) },
+      { value: Visibility.Public, label: getIntl().formatMessage({ id: 'visibility.public' }) },
+      { value: Visibility.Private, label: getIntl().formatMessage({ id: 'visibility.private' }) },
     ];
     return (
       <InputSelect
-        aria-label={translate('projects_management.filter_by_visibility')}
+        aria-label={getIntl().formatMessage({ id: 'projects_management.filter_by_visibility' })}
         isDisabled={!this.props.ready}
         isSearchable={false}
         name="projects-visibility"
@@ -218,10 +223,10 @@ class Search extends PureComponent<Props, State> {
     return (
       <DatePicker
         alignRight
-        clearButtonLabel={translate('clear')}
+        clearButtonLabel={getIntl().formatMessage({ id: 'clear' })}
         name="analyzed-before"
         onChange={this.props.onDateChanged}
-        placeholder={translate('last_analysis_before')}
+        placeholder={getIntl().formatMessage({ id: 'last_analysis_before' })}
         showClearButton
         size="auto"
         value={this.props.analyzedBefore}
@@ -244,7 +249,7 @@ class Search extends PureComponent<Props, State> {
             <InputSearch
               minLength={3}
               onChange={this.props.onSearch}
-              placeholder={translate('search.search_by_name_or_key')}
+              placeholder={getIntl().formatMessage({ id: 'search.search_by_name_or_key' })}
               size="auto"
               value={this.props.query}
             />
@@ -261,8 +266,8 @@ class Search extends PureComponent<Props, State> {
               <Tooltip
                 content={
                   this.props.selection.length === 0
-                    ? translate('permission_templates.select_to_delete')
-                    : translate('permission_templates.delete_selected')
+                    ? getIntl().formatMessage({ id: 'permission_templates.select_to_delete' })
+                    : getIntl().formatMessage({ id: 'permission_templates.delete_selected' })
                 }
               >
                 <Button

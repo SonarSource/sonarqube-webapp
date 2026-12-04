@@ -31,7 +31,7 @@ import { sortBy } from 'lodash';
 import * as React from 'react';
 import { FormattedMessage } from 'react-intl';
 import { InteractiveIcon } from '~design-system';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { SORTING_LEAK_METRICS, SORTING_METRICS, parseSorting } from '../utils';
 
@@ -59,7 +59,7 @@ export default class ProjectsSortingSelect extends React.PureComponent<Props> {
     return sortBy(sortMetrics, (option) => (option.value === this.props.defaultOption ? 0 : 1)).map(
       (option) => ({
         value: option.value,
-        label: translate('projects.sorting', option.value),
+        label: getIntl().formatMessage({ id: ['projects.sorting', option.value].join('.') }),
         optionClass: option.class,
       }),
     );

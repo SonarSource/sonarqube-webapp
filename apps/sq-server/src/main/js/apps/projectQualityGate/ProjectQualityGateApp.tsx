@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { toast } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import {
@@ -28,7 +29,7 @@ import {
 } from '~sq-server-commons/api/quality-gates';
 import withComponentContext from '~sq-server-commons/context/componentContext/withComponentContext';
 import { addGlobalErrorMessageFromAPI } from '~sq-server-commons/helpers/globalMessages';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { Component, QualityGate } from '~sq-server-commons/types/types';
 import handleRequiredAuthorization from '../../app/utils/handleRequiredAuthorization';
 import ProjectQualityGateAppRenderer from './ProjectQualityGateAppRenderer';
@@ -141,7 +142,7 @@ class ProjectQualityGateApp extends React.PureComponent<Props, State> {
 
     if (this.mounted) {
       toast.success({
-        description: translate('project_quality_gate.successfully_updated'),
+        description: getIntl().formatMessage({ id: 'project_quality_gate.successfully_updated' }),
         duration: 'short',
       });
 

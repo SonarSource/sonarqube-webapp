@@ -18,9 +18,10 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import { Button, ButtonVariety, Heading } from '@sonarsource/echoes-react';
 import { BasicSeparator } from '../../design-system';
-import { translate } from '../../helpers/l10n';
+
 import ModeBanner from './ModeBanner';
 
 interface Props {
@@ -36,23 +37,25 @@ interface Props {
  * @deprecated Use FiltersHeader from shared, but be warned it does not have ModeBanner support.
  */
 export default function FiltersHeader({
-  clearAllButtonLabel = translate('clear_all_filters'),
+  clearAllButtonLabel,
   clearAllButtonVariety = ButtonVariety.DangerOutline,
   displayModeBanner = true,
   displayReset,
   onReset,
-  title = translate('filters'),
+  title,
 }: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   return (
     <div className="sw:mb-5">
       <div className="sw:flex sw:h-900 sw:items-center sw:justify-between">
         <Heading as="h2" size="medium">
-          {title}
+          {title ?? formatMessage({ id: 'filters' })}
         </Heading>
 
         {displayReset && (
           <Button onClick={onReset} variety={clearAllButtonVariety}>
-            {clearAllButtonLabel}
+            {clearAllButtonLabel ?? formatMessage({ id: 'clear_all_filters' })}
           </Button>
         )}
       </div>

@@ -18,11 +18,12 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '../../helpers/l10nBundle';
 import { LinkStandalone } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { FormattedMessage } from 'react-intl';
 import { CodeSnippet } from '../../design-system';
-import { translate } from '../../helpers/l10n';
+
 import { getFormattingHelpUrl } from '../../helpers/urls';
 
 interface Props {
@@ -58,7 +59,7 @@ export default class FormattingTipsWithLink extends React.PureComponent<Props> {
                   <CodeSnippet
                     isOneLine
                     noCopy
-                    snippet={translate('formatting.example.link.example')}
+                    snippet={getIntl().formatMessage({ id: 'formatting.example.link.example' })}
                   />
                 </>
               ),

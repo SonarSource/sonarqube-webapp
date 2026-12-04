@@ -34,7 +34,7 @@ import { useLocation } from '~shared/components/hoc/withRouter';
 import { Paging } from '~shared/types/paging';
 import { useAppState } from '~sq-server-commons/context/app-state/withAppStateContext';
 import { AvailableFeaturesContext } from '~sq-server-commons/context/available-features/AvailableFeaturesContext';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { queryToSearchString } from '~shared/helpers/query';
 import { GithubOrganization, GithubRepository } from '~sq-server-commons/types/alm-integration';
 import { AlmKeys, AlmSettingsInstance } from '~sq-server-commons/types/alm-settings';
@@ -189,7 +189,9 @@ export default function GitHubProjectCreateRenderer(
                 data={organizations.map(orgToOption)}
                 id="github-choose-organization"
                 isSearchable
-                label={translate('onboarding.create_project.github.choose_organization')}
+                label={formatMessage({
+                  id: 'onboarding.create_project.github.choose_organization',
+                })}
                 onChange={(value: string) => {
                   props.onSelectOrganization(value);
                 }}

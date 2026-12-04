@@ -18,8 +18,8 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import Facet, { BasicProps } from '~sq-server-commons/components/facets/Facet';
-import { translate } from '~sq-server-commons/helpers/l10n';
 
 interface Props extends Omit<BasicProps, 'onChange' | 'values'> {
   disabled: boolean;
@@ -28,6 +28,8 @@ interface Props extends Omit<BasicProps, 'onChange' | 'values'> {
 }
 
 export default function PrioritizedRulesFacet(props: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const { value, disabled, ...rest } = props;
 
   const handleChange = (changes: { prioritizedRule: string | any[] }) => {
@@ -40,13 +42,14 @@ export default function PrioritizedRulesFacet(props: Readonly<Props>) {
     props.onChange({ ...changes, prioritizedRule });
   };
 
-  const renderName = (value: string) => translate('coding_rules.filters.prioritizedRule', value);
+  const renderName = (value: string) =>
+    formatMessage({ id: ['coding_rules.filters.prioritizedRule', value].join('.') });
 
   return (
     <Facet
       {...rest}
       disabled={disabled}
-      disabledHelper={translate('coding_rules.filters.prioritizedRule.disabled')}
+      disabledHelper={formatMessage({ id: 'coding_rules.filters.prioritizedRule.disabled' })}
       onChange={handleChange}
       options={['true', 'false']}
       property="prioritizedRule"

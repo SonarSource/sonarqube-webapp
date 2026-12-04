@@ -18,12 +18,12 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import { IconLinkExternal } from '@sonarsource/echoes-react';
 import * as Echoes from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { Link as ReactRouterDomLink, LinkProps as ReactRouterDomLinkProps } from 'react-router';
 import { isWebUri } from 'valid-url';
-import { translate } from '../../helpers/l10n';
 
 type OriginalLinkProps = ReactRouterDomLinkProps & React.RefAttributes<HTMLAnchorElement>;
 
@@ -43,6 +43,8 @@ export interface LinkProps extends OriginalLinkProps {
 }
 
 function Link({ children, size, ...props }: LinkProps, ref: React.ForwardedRef<HTMLAnchorElement>) {
+  const { formatMessage } = useIntl();
+
   if (typeof props.to === 'string' && isWebUri(props.to)) {
     // The new React Router DOM's <Link> component no longer supports external links.
     // We have to use the <a> element instead.
@@ -55,7 +57,11 @@ function Link({ children, size, ...props }: LinkProps, ref: React.ForwardedRef<H
         {...anchorProps}
       >
         {anchorProps.target === '_blank' && (
-          <span aria-label={translate('opens_in_new_window')} className="sw:mr-1" role="img">
+          <span
+            aria-label={formatMessage({ id: 'opens_in_new_window' })}
+            className="sw:mr-1"
+            role="img"
+          >
             <IconLinkExternal />
           </span>
         )}

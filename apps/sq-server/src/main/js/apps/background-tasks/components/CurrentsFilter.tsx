@@ -18,9 +18,10 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import * as React from 'react';
 import { Switch } from '~adapters/components/common/Switch';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { CURRENTS } from '../constants';
 
 interface CurrentsFilterProps {
@@ -29,6 +30,8 @@ interface CurrentsFilterProps {
 }
 
 export default function CurrentsFilter(props: Readonly<CurrentsFilterProps>) {
+  const { formatMessage } = useIntl();
+
   const { value, onChange } = props;
   const checked = value === CURRENTS.ONLY_CURRENTS;
 
@@ -42,7 +45,7 @@ export default function CurrentsFilter(props: Readonly<CurrentsFilterProps>) {
 
   return (
     <Switch
-      name={translate('background_tasks.currents_filter.ONLY_CURRENTS')}
+      name={formatMessage({ id: 'background_tasks.currents_filter.ONLY_CURRENTS' })}
       onChange={handleChange}
       value={checked}
     />

@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { Card, Layout } from '@sonarsource/echoes-react';
 import { without } from 'lodash';
 import * as React from 'react';
@@ -30,7 +31,7 @@ import { AdminPageTemplate } from '~sq-server-commons/components/ui/AdminPageTem
 import withAvailableFeatures, {
   WithAvailableFeaturesProps,
 } from '~sq-server-commons/context/available-features/withAvailableFeatures';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import {
   PERMISSIONS_ORDER_FOR_PROJECT_TEMPLATE,
   convertToPermissionDefinitions,
@@ -315,7 +316,7 @@ class Template extends React.PureComponent<Props, State> {
 
   shouldDisplayCreator = (creatorPermissions: string[]) => {
     const { filter, query, selectedPermission } = this.state;
-    const CREATOR_NAME = translate('permission_templates.project_creators');
+    const CREATOR_NAME = getIntl().formatMessage({ id: 'permission_templates.project_creators' });
 
     const isFiltered = filter !== 'all';
 
@@ -346,7 +347,7 @@ class Template extends React.PureComponent<Props, State> {
     if (this.shouldDisplayCreator(creatorPermissions)) {
       const creator = {
         login: '<creator>',
-        name: translate('permission_templates.project_creators'),
+        name: getIntl().formatMessage({ id: 'permission_templates.project_creators' }),
         permissions: creatorPermissions,
       };
 

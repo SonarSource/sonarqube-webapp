@@ -18,13 +18,14 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { size } from 'lodash';
 import * as React from 'react';
 import { highlightTerm } from '~shared/helpers/search';
 import { RawQuery } from '~shared/types/router';
 import { searchProjectTags } from '~sq-server-commons/api/components';
 import { ListStyleFacet } from '~sq-server-commons/components/controls/ListStyleFacet';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { Facet } from '../types';
 
 interface Props {
@@ -89,7 +90,7 @@ export default class TagsFacet extends React.PureComponent<Props, State> {
 
     return (
       <ListStyleFacet<string>
-        facetHeader={translate('projects.facets.tags')}
+        facetHeader={getIntl().formatMessage({ id: 'projects.facets.tags' })}
         fetching={isLoading}
         loadSearchResultCount={this.loadSearchResultCount}
         onChange={this.handleChange}
@@ -98,7 +99,7 @@ export default class TagsFacet extends React.PureComponent<Props, State> {
         property="tags"
         query={query}
         renderSearchResult={highlightTerm}
-        searchPlaceholder={translate('search.search_for_tags')}
+        searchPlaceholder={getIntl().formatMessage({ id: 'search.search_for_tags' })}
         showStatBar
         stats={facet}
         values={value}

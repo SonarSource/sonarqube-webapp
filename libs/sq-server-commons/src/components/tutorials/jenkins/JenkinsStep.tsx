@@ -18,9 +18,10 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import * as React from 'react';
 import { NumberedList, NumberedListItem, TutorialStep } from '../../../design-system';
-import { translate } from '../../../helpers/l10n';
+
 import { Component } from '../../../types/types';
 import { withCLanguageFeature } from '../../hoc/withCLanguageFeature';
 import BuildConfigSelection from '../components/BuildConfigSelection';
@@ -62,6 +63,8 @@ interface JenkinsfileStepProps {
 }
 
 function JenkinsStep(props: Readonly<JenkinsfileStepProps>) {
+  const { formatMessage } = useIntl();
+
   const { component, hasCLanguageFeature, baseUrl, setDone } = props;
 
   const [config, setConfig] = React.useState<TutorialConfig>({});
@@ -83,7 +86,9 @@ function JenkinsStep(props: Readonly<JenkinsfileStepProps>) {
   }
 
   return (
-    <TutorialStep title={translate('onboarding.tutorial.with.jenkins.jenkinsfile.title')}>
+    <TutorialStep
+      title={formatMessage({ id: 'onboarding.tutorial.with.jenkins.jenkinsfile.title' })}
+    >
       <NumberedList>
         <NumberedListItem>
           <BuildConfigSelection

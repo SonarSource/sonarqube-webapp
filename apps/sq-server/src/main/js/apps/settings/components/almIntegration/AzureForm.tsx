@@ -19,10 +19,10 @@
  */
 
 import { Link } from '@sonarsource/echoes-react';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { DocLink } from '~sq-server-commons/helpers/doc-links';
 import { useDocUrl } from '~sq-server-commons/helpers/docs';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { AzureBindingDefinition } from '~sq-server-commons/types/alm-settings';
 import { AlmBindingDefinitionFormField } from './AlmBindingDefinitionFormField';
 
@@ -32,13 +32,15 @@ export interface AzureFormProps {
 }
 
 export default function AzureForm(props: AzureFormProps) {
+  const { formatMessage } = useIntl();
+
   const { formData, onFieldChange } = props;
   const toStatic = useDocUrl(DocLink.AlmAzureIntegration);
   return (
     <>
       <AlmBindingDefinitionFormField
         autoFocus
-        help={translate('settings.almintegration.form.name.azure.help')}
+        help={formatMessage({ id: 'settings.almintegration.form.name.azure.help' })}
         id="name.azure"
         maxLength={200}
         onFieldChange={onFieldChange}

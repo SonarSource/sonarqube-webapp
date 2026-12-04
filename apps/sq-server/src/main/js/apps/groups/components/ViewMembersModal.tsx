@@ -22,11 +22,11 @@ import { Spinner, Text } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { Badge, InputSearch, Modal } from '~design-system';
 import ListFooter from '~shared/components/controls/ListFooter';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { useGroupMembersQuery } from '~sq-server-commons/queries/group-memberships';
 import { Group } from '~sq-server-commons/types/types';
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 
 interface Props {
   group: Group;
@@ -35,6 +35,8 @@ interface Props {
 }
 
 export default function ViewMembersModal(props: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const { isManaged, group } = props;
 
   const [query, setQuery] = React.useState<string>();
@@ -45,7 +47,7 @@ export default function ViewMembersModal(props: Readonly<Props>) {
 
   const users = data?.pages.flatMap((page) => page.users) ?? [];
 
-  const modalHeader = translate('users.list');
+  const modalHeader = formatMessage({ id: 'users.list' });
   return (
     <Modal
       body={
@@ -54,7 +56,7 @@ export default function ViewMembersModal(props: Readonly<Props>) {
             className="sw:w-full sw:top-0 sw:sticky"
             loading={isLoading}
             onChange={setQuery}
-            placeholder={translate('search_verb')}
+            placeholder={formatMessage({ id: 'search_verb' })}
             value={query}
           />
           <div className="sw:mt-6">

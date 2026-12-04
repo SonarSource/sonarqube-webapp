@@ -73,7 +73,7 @@ export function getLocalizedMetricName(
   const bundleKey = `metric.${metric.key}.${short ? 'short_name' : 'name'}`;
 
   if (hasMessage(bundleKey)) {
-    return translate(bundleKey);
+    return getIntl().formatMessage({ id: bundleKey });
   } else if (short) {
     return getLocalizedMetricName(metric);
   }
@@ -84,13 +84,15 @@ export function getLocalizedMetricName(
 export function getLocalizedCategoryMetricName(metric: { key: string; name?: string }) {
   const bundleKey = `metric.${metric.key}.extra_short_name`;
 
-  return hasMessage(bundleKey) ? translate(bundleKey) : getLocalizedMetricName(metric, true);
+  return hasMessage(bundleKey)
+    ? getIntl().formatMessage({ id: bundleKey })
+    : getLocalizedMetricName(metric, true);
 }
 
 export function getLocalizedMetricDomain(domainName: string) {
   const bundleKey = `metric_domain.${domainName}`;
 
-  return hasMessage(bundleKey) ? translate(bundleKey) : domainName;
+  return hasMessage(bundleKey) ? getIntl().formatMessage({ id: bundleKey }) : domainName;
 }
 
 export function getMonthName(index: number) {
@@ -109,7 +111,7 @@ export function getMonthName(index: number) {
     'December',
   ];
 
-  return translate(months[index]);
+  return getIntl().formatMessage({ id: months[index] });
 }
 
 export function getShortMonthName(index: number) {
@@ -128,17 +130,17 @@ export function getShortMonthName(index: number) {
     'Dec',
   ];
 
-  return translate(months[index]);
+  return getIntl().formatMessage({ id: months[index] });
 }
 
 export function getWeekDayName(index: number) {
   const weekdays = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
-  return weekdays[index] ? translate(weekdays[index]) : '';
+  return weekdays[index] ? getIntl().formatMessage({ id: weekdays[index] }) : '';
 }
 
 export function getShortWeekDayName(index: number) {
   const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
-  return weekdays[index] ? translate(weekdays[index]) : '';
+  return weekdays[index] ? getIntl().formatMessage({ id: weekdays[index] }) : '';
 }

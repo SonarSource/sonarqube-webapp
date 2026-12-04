@@ -20,7 +20,7 @@
 
 import { Badge } from '@sonarsource/echoes-react';
 import * as React from 'react';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { QualityGateIndicator } from '~design-system';
 import { isDefinitionChangeEvent } from '~sq-server-commons/components/activity-graph/DefinitionChangeEventInner';
 import { isRichQualityGateEvent } from '~sq-server-commons/components/activity-graph/RichQualityGateEventInner';
@@ -29,7 +29,7 @@ import {
   isRichQualityProfileEvent,
 } from '~sq-server-commons/components/activity-graph/RichQualityProfileEventInner';
 import { SqUpgradeActivityEventMessage } from '~sq-server-commons/components/activity-graph/SqUpgradeActivityEventMessage';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import {
   AnalysisEvent,
   ProjectAnalysisEventCategory,
@@ -40,6 +40,8 @@ interface Props {
 }
 
 export function Event({ event }: Props) {
+  const { formatMessage } = useIntl();
+
   if (event.category === ProjectAnalysisEventCategory.Version) {
     return (
       <div>
@@ -54,7 +56,7 @@ export function Event({ event }: Props) {
     return <SqUpgradeActivityEventMessage event={event} />;
   }
 
-  const eventCategory = translate('event.category', event.category);
+  const eventCategory = formatMessage({ id: ['event.category', event.category].join('.') });
 
   if (isRichQualityProfileEvent(event)) {
     return (

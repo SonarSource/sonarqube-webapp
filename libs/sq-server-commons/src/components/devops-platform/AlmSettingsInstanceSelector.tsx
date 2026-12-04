@@ -18,10 +18,11 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import { Select, SelectOption, Text } from '@sonarsource/echoes-react';
 import { sortBy } from 'lodash';
 import { useMemo } from 'react';
-import { translate } from '../../helpers/l10n';
+
 import { AlmInstanceBase } from '../../types/alm-settings';
 
 interface Props {
@@ -36,6 +37,8 @@ interface Props {
 }
 
 export default function AlmSettingsInstanceSelector(props: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const { instances, initialValue, className, inputId } = props;
 
   const instancesOption = useMemo(
@@ -64,7 +67,7 @@ export default function AlmSettingsInstanceSelector(props: Readonly<Props>) {
         }
       }}
       optionComponent={InstanceSelectItem}
-      placeholder={translate('alm.configuration.selector.placeholder')}
+      placeholder={formatMessage({ id: 'alm.configuration.selector.placeholder' })}
       value={
         // /!\ To clear a possible previous selection, the value must explicitly be set to null
         initialValue ? instancesOption.find(({ value }) => value === initialValue)?.value : null

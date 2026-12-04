@@ -21,10 +21,10 @@
 import { LinkStandalone } from '@sonarsource/echoes-react';
 import { FlagMessage, SubTitle } from '~design-system';
 import { getQualityProfileExporterUrl } from '~sq-server-commons/api/quality-profiles';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { Exporter, Profile } from '~sq-server-commons/types/quality-profiles';
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 
 interface Props {
   exporters: Exporter[];
@@ -32,6 +32,8 @@ interface Props {
 }
 
 export default function ProfileExporters({ exporters, profile }: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const exportersForLanguage = exporters.filter((e) => e.languages.includes(profile.language));
 
   if (exportersForLanguage.length === 0) {
@@ -39,7 +41,7 @@ export default function ProfileExporters({ exporters, profile }: Readonly<Props>
   }
 
   return (
-    <section aria-label={translate('quality_profiles.exporters')}>
+    <section aria-label={formatMessage({ id: 'quality_profiles.exporters' })}>
       <div>
         <SubTitle>
           <FormattedMessage id="quality_profiles.exporters" />

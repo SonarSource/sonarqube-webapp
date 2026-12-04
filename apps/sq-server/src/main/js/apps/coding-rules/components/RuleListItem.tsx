@@ -39,7 +39,7 @@ import { Rule, RuleActivationAdvanced, RuleStatus } from '~shared/types/rules';
 import Tooltip from '~sq-server-commons/components/controls/Tooltip';
 import SoftwareImpactPillList from '~sq-server-commons/components/shared/SoftwareImpactPillList';
 import TagsList from '~sq-server-commons/components/tags/TagsList';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 import { getRuleUrl } from '~sq-server-commons/helpers/urls';
 import { useStandardExperienceModeQuery } from '~sq-server-commons/queries/mode';
 import {
@@ -194,7 +194,7 @@ function RuleListItem(props: Readonly<Props>) {
     if (selectedProfile.isBuiltIn && canCopy) {
       return (
         <div className="sw:ml-4">
-          <Tooltip content={translate('coding_rules.need_extend_or_copy')}>
+          <Tooltip content={formatMessage({ id: 'coding_rules.need_extend_or_copy' })}>
             <Button isDisabled variety={ButtonVariety.DangerOutline}>
               <FormattedMessage
                 id={['coding_rules', activation ? 'deactivate' : 'activate'].join('.')}
@@ -229,8 +229,8 @@ function RuleListItem(props: Readonly<Props>) {
       <div className="sw:ml-4">
         {!rule.isTemplate && (
           <ActivationButton
-            buttonText={translate('coding_rules.activate')}
-            modalHeader={translate('coding_rules.activate_in_quality_profile')}
+            buttonText={formatMessage({ id: 'coding_rules.activate' })}
+            modalHeader={formatMessage({ id: 'coding_rules.activate_in_quality_profile' })}
             onDone={handleActivate}
             profiles={[selectedProfile]}
             rule={rule}
@@ -359,7 +359,7 @@ function RuleListItem(props: Readonly<Props>) {
               <>
                 <SeparatorCircleIcon aria-hidden as="li" />
                 <li>
-                  <Tooltip content={translate('coding_rules.rule_template.title')}>
+                  <Tooltip content={formatMessage({ id: 'coding_rules.rule_template.title' })}>
                     <span>
                       <Badge>
                         <FormattedMessage id="coding_rules.rule_template" />

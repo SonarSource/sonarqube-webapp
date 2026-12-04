@@ -18,10 +18,10 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { Text } from '@sonarsource/echoes-react';
 import { NumberedList, NumberedListItem, TutorialStep } from '../../../design-system';
-import { translate } from '../../../helpers/l10n';
+
 import { AlmKeys } from '../../../types/alm-settings';
 import LabelActionPair from '../components/LabelActionPair';
 import SentenceWithHighlights from '../components/SentenceWithHighlights';
@@ -31,9 +31,11 @@ export interface PipelineStepProps {
 }
 
 export default function PipelineStep(props: PipelineStepProps) {
+  const { formatMessage } = useIntl();
+
   const { alm } = props;
   return (
-    <TutorialStep title={translate('onboarding.tutorial.with.jenkins.pipeline.title')}>
+    <TutorialStep title={formatMessage({ id: 'onboarding.tutorial.with.jenkins.pipeline.title' })}>
       <p className="sw:mb-4">
         <FormattedMessage id="onboarding.tutorial.with.jenkins.pipeline.intro" />
       </p>

@@ -18,11 +18,12 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { Button, ButtonVariety, RadioButtonGroup } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { FlagMessage, Modal } from '~design-system';
 import { setLogLevel } from '~sq-server-commons/api/system';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { LOGS_LEVELS } from '../utils';
 
 import { FormattedMessage } from 'react-intl';
@@ -68,7 +69,7 @@ export default class ChangeLogLevelForm extends React.PureComponent<Props, State
 
   render() {
     const { updating, newLevel } = this.state;
-    const header = translate('system.set_log_level');
+    const header = getIntl().formatMessage({ id: 'system.set_log_level' });
     return (
       <Modal
         body={
@@ -107,7 +108,7 @@ export default class ChangeLogLevelForm extends React.PureComponent<Props, State
             <FormattedMessage id="save" />
           </Button>
         }
-        secondaryButtonLabel={translate('cancel')}
+        secondaryButtonLabel={getIntl().formatMessage({ id: 'cancel' })}
       />
     );
   }

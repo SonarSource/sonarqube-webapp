@@ -19,11 +19,11 @@
  */
 
 import { Heading, Link } from '@sonarsource/echoes-react';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { CodeSnippet } from '../../../../design-system';
 import { DocLink } from '../../../../helpers/doc-links';
 import { useDocUrl } from '../../../../helpers/docs';
-import { translate } from '../../../../helpers/l10n';
+
 import { Component } from '../../../../types/types';
 import InstanceMessage from '../../../common/InstanceMessage';
 import { OSs } from '../../types';
@@ -41,6 +41,8 @@ export interface ExecScannerProps {
 }
 
 export default function ExecScanner(props: ExecScannerProps) {
+  const { formatMessage } = useIntl();
+
   const { baseUrl, os, isLocal, isScannerAutoConfigEnabled, component, token, cfamily } = props;
 
   const docUrl = useDocUrl(DocLink.SonarScanner);
@@ -63,7 +65,12 @@ export default function ExecScanner(props: ExecScannerProps) {
       <Heading as="h3" className="sw:mt-4 sw:mb-2">
         <FormattedMessage id="onboarding.analysis.sq_scanner.execute" />
       </Heading>
-      <InstanceMessage message={translate('onboarding.analysis.sq_scanner.execute.text')}>
+      <InstanceMessage
+        message={formatMessage(
+          { id: 'onboarding.analysis.sq_scanner.execute.text' },
+          { instance: '{instance}' },
+        )}
+      >
         {(transformedMessage) => <p className="sw:mb-2">{transformedMessage}</p>}
       </InstanceMessage>
       <CodeSnippet className="sw:p-4" isOneLine={os === OSs.Windows} snippet={command} />

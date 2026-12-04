@@ -21,19 +21,20 @@
 import { Button, ButtonVariety, Spinner } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { useCallback, useState } from 'react';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { CodeSnippet, InputTextArea } from '~design-system';
 import { ClipboardIconButton } from '~shared/components/clipboard';
 import { encryptValue } from '~sq-server-commons/api/settings';
 import DocumentationLink from '~sq-server-commons/components/common/DocumentationLink';
 import { DocLink } from '~sq-server-commons/helpers/doc-links';
-import { translate } from '~sq-server-commons/helpers/l10n';
 
 interface Props {
   generateSecretKey: () => Promise<void>;
 }
 
 export default function EncryptionForm({ generateSecretKey }: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const [encrypting, setEncrypting] = useState(false);
   const [generating, setGenerating] = useState(false);
   const [encryptedValue, setEncryptedValue] = useState('');
@@ -111,7 +112,7 @@ export default function EncryptionForm({ generateSecretKey }: Readonly<Props>) {
               snippet={encryptedValue}
             />
             <ClipboardIconButton
-              aria-label={translate('copy_to_clipboard')}
+              aria-label={formatMessage({ id: 'copy_to_clipboard' })}
               className="sw:ml-4"
               copyValue={encryptedValue}
             />

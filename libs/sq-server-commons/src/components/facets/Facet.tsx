@@ -18,13 +18,14 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '../../helpers/l10nBundle';
 import classNames from 'classnames';
 import { orderBy, sortBy, without } from 'lodash';
 import * as React from 'react';
 import MultipleSelectionHint from '~shared/components/MultipleSelectionHint';
 import { MetricType } from '~shared/types/metrics';
 import { FacetBox, FacetItem } from '../../design-system';
-import { translate } from '../../helpers/l10n';
+
 import { formatMeasure } from '~adapters/helpers/measures';
 import { FacetKey } from '../../utils/coding-rules-query';
 import Tooltip from '../controls/Tooltip';
@@ -139,7 +140,9 @@ export default class Facet extends React.PureComponent<Props> {
         help={help}
         id={headerId}
         loading={fetching}
-        name={headerName ?? translate('coding_rules.facet', property)}
+        name={
+          headerName ?? getIntl().formatMessage({ id: ['coding_rules.facet', property].join('.') })
+        }
         onClear={this.handleClear}
         onClick={disabled ? undefined : this.handleHeaderClick}
         open={open && !disabled}

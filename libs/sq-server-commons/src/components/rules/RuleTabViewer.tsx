@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '../../helpers/l10nBundle';
 import classNames from 'classnames';
 import { cloneDeep, debounce, groupBy, isEqual } from 'lodash';
 import * as React from 'react';
@@ -27,7 +28,7 @@ import { useCurrentUser } from '~adapters/helpers/users';
 import { getTabId, getTabPanelId } from '~shared/helpers/tabs';
 import { RuleDescriptionSections, RuleDetails } from '~shared/types/rules';
 import { ToggleButton } from '../../design-system';
-import { translate } from '../../helpers/l10n';
+
 import { NoticeType } from '../../types/users';
 import withLocation from '../hoc/withLocation';
 import MoreInfoRuleDescription from './MoreInfoRuleDescription';
@@ -175,8 +176,10 @@ class RuleTabViewer extends React.PureComponent<RuleTabViewerProps, State> {
         value: TabKeys.WhyIsThisAnIssue,
         label:
           ruleType === 'SECURITY_HOTSPOT'
-            ? translate('coding_rules.description_section.title.root_cause.SECURITY_HOTSPOT')
-            : translate('coding_rules.description_section.title.root_cause'),
+            ? getIntl().formatMessage({
+                id: 'coding_rules.description_section.title.root_cause.SECURITY_HOTSPOT',
+              })
+            : getIntl().formatMessage({ id: 'coding_rules.description_section.title.root_cause' }),
       },
       {
         content: descriptionSectionsByKey[RuleDescriptionSections.AssessTheProblem] && (
@@ -186,7 +189,9 @@ class RuleTabViewer extends React.PureComponent<RuleTabViewerProps, State> {
           />
         ),
         value: TabKeys.AssessTheIssue,
-        label: translate('coding_rules.description_section.title', TabKeys.AssessTheIssue),
+        label: getIntl().formatMessage({
+          id: ['coding_rules.description_section.title', TabKeys.AssessTheIssue].join('.'),
+        }),
       },
       {
         content: descriptionSectionsByKey[RuleDescriptionSections.HowToFix] && (
@@ -196,7 +201,9 @@ class RuleTabViewer extends React.PureComponent<RuleTabViewerProps, State> {
           />
         ),
         value: TabKeys.HowToFixIt,
-        label: translate('coding_rules.description_section.title', TabKeys.HowToFixIt),
+        label: getIntl().formatMessage({
+          id: ['coding_rules.description_section.title', TabKeys.HowToFixIt].join('.'),
+        }),
       },
       {
         content: ((educationPrinciples && educationPrinciples.length > 0) ||
@@ -210,7 +217,9 @@ class RuleTabViewer extends React.PureComponent<RuleTabViewerProps, State> {
           />
         ),
         value: TabKeys.MoreInfo,
-        label: translate('coding_rules.description_section.title', TabKeys.MoreInfo),
+        label: getIntl().formatMessage({
+          id: ['coding_rules.description_section.title', TabKeys.MoreInfo].join('.'),
+        }),
         counter: displayEducationalPrinciplesNotification ? 1 : undefined,
       },
     ];

@@ -18,13 +18,14 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { omit } from 'lodash';
 import * as React from 'react';
 import { Rule } from '~shared/types/rules';
 import { searchRules } from '~sq-server-commons/api/rules';
 import { ListStyleFacet } from '~sq-server-commons/components/controls/ListStyleFacet';
 import { ISSUE_TYPES } from '~sq-server-commons/helpers/constants';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { Facet, IssuesQuery, IssueType, ReferencedRule } from '~sq-server-commons/types/issues';
 
 interface Props {
@@ -84,7 +85,7 @@ export class RuleFacet extends React.PureComponent<Props> {
 
     return (
       <ListStyleFacet<Rule>
-        facetHeader={translate('issues.facet.rules')}
+        facetHeader={getIntl().formatMessage({ id: 'issues.facet.rules' })}
         fetching={fetching}
         getFacetItemText={this.getRuleName}
         getSearchResultKey={(rule) => rule.key}
@@ -98,7 +99,7 @@ export class RuleFacet extends React.PureComponent<Props> {
         query={omit(query, 'rules')}
         renderFacetItem={this.getRuleName}
         renderSearchResult={this.renderSearchResult}
-        searchPlaceholder={translate('search.search_for_rules')}
+        searchPlaceholder={getIntl().formatMessage({ id: 'search.search_for_rules' })}
         stats={stats}
         values={query.rules}
       />

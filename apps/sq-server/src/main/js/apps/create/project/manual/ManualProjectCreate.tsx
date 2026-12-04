@@ -34,7 +34,7 @@ import { useLocation } from '~shared/components/hoc/withRouter';
 import { getValue } from '~sq-server-commons/api/settings';
 import DocumentationLink from '~sq-server-commons/components/common/DocumentationLink';
 import { DocLink } from '~sq-server-commons/helpers/doc-links';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { CreateProjectModes, ImportProjectParam } from '~sq-server-commons/types/create-project';
 import { GlobalSettingKeys } from '~sq-server-commons/types/settings';
 import { CreateProjectPageLayout } from '../components/CreateProjectPageLayout';
@@ -69,6 +69,7 @@ export default function ManualProjectCreate(props: Readonly<Props>) {
   });
 
   const intl = useIntl();
+  const { formatMessage } = intl;
   const location = useLocation();
 
   React.useEffect(() => {
@@ -144,7 +145,7 @@ export default function ManualProjectCreate(props: Readonly<Props>) {
       }
       pageClassName={classNames({ 'sw:hidden': isProjectSetupDone(location) })}
       step={CreateProjectStep.Import}
-      title={intl.formatMessage({ id: 'onboarding.create_project.manual.title' })}
+      title={formatMessage({ id: 'onboarding.create_project.manual.title' })}
     >
       <Form className="sw:typo-default" id="create-project-manual" onSubmit={handleFormSubmit}>
         <Form.Section>
@@ -168,8 +169,10 @@ export default function ManualProjectCreate(props: Readonly<Props>) {
             }
             id="main-branch-name"
             isRequired
-            label={translate('onboarding.create_project.main_branch_name')}
-            messageInvalid={translate('onboarding.create_project.main_branch_name.error.empty')}
+            label={formatMessage({ id: 'onboarding.create_project.main_branch_name' })}
+            messageInvalid={formatMessage({
+              id: 'onboarding.create_project.main_branch_name.error.empty',
+            })}
             minLength={1}
             onChange={(e) => {
               handleBranchNameChange(e.target.value, true);
@@ -181,7 +184,7 @@ export default function ManualProjectCreate(props: Readonly<Props>) {
         </Form.Section>
         <Form.Footer>
           <Button onClick={props.onClose} type="button">
-            {intl.formatMessage({ id: 'cancel' })}
+            {formatMessage({ id: 'cancel' })}
           </Button>
           <Button isDisabled={!canSubmit(mainBranch, project)} type="submit" variety="primary">
             <FormattedMessage id="next" />

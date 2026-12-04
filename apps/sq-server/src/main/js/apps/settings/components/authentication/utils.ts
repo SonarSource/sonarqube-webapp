@@ -18,7 +18,8 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { translate } from '~sq-server-commons/helpers/l10n';
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
+
 import { GitHubConfigurationResponse } from '~sq-server-commons/types/dop-translation';
 
 import { SettingType } from '~shared/types/settings';
@@ -48,31 +49,45 @@ const DEFAULT_API_URL = 'https://api.github.com/';
 const DEFAULT_WEB_URL = 'https://github.com/';
 export const FORM_ID = 'github-configuration-form';
 
-export const GITHUB_PROVISIONING_FIELDS_DEFINITIONS = {
-  allowUsersToSignUp: {
-    description: translate('settings.authentication.github.form.allowUsersToSignUp.description'),
-    key: 'allowUsersToSignUp',
-    name: translate('settings.authentication.github.form.allowUsersToSignUp.name'),
-    required: false,
-    secured: false,
-    type: SettingType.BOOLEAN,
-  },
-  projectVisibility: {
-    description: translate('settings.authentication.github.form.projectVisibility.description'),
-    key: 'projectVisibility',
-    name: translate('settings.authentication.github.form.projectVisibility.name'),
-    required: false,
-    secured: false,
-    type: SettingType.BOOLEAN,
-  },
-};
+export function getGitHubProvisioningFieldsDefinitions() {
+  return {
+    allowUsersToSignUp: {
+      description: getIntl().formatMessage({
+        id: 'settings.authentication.github.form.allowUsersToSignUp.description',
+      }),
+      key: 'allowUsersToSignUp',
+      name: getIntl().formatMessage({
+        id: 'settings.authentication.github.form.allowUsersToSignUp.name',
+      }),
+      required: false,
+      secured: false,
+      type: SettingType.BOOLEAN,
+    },
+    projectVisibility: {
+      description: getIntl().formatMessage({
+        id: 'settings.authentication.github.form.projectVisibility.description',
+      }),
+      key: 'projectVisibility',
+      name: getIntl().formatMessage({
+        id: 'settings.authentication.github.form.projectVisibility.name',
+      }),
+      required: false,
+      secured: false,
+      type: SettingType.BOOLEAN,
+    },
+  };
+}
 
 export function getGitHubAllowedOrganizationsDefinition() {
   return {
-    description: translate('settings.authentication.github.form.allowedOrganizations.description'),
+    description: getIntl().formatMessage({
+      id: 'settings.authentication.github.form.allowedOrganizations.description',
+    }),
     key: GitHubAuthFormFields.AllowedOrganizations,
     multiValues: true,
-    name: translate('settings.authentication.github.form.allowedOrganizations.name'),
+    name: getIntl().formatMessage({
+      id: 'settings.authentication.github.form.allowedOrganizations.name',
+    }),
     secured: false,
   };
 }
@@ -86,9 +101,11 @@ export function getInitialGitHubFormData(gitHubConfiguration?: GitHubConfigurati
     },
     [GitHubAuthFormFields.ApiUrl]: {
       definition: {
-        description: translate('settings.authentication.github.form.apiUrl.description'),
+        description: getIntl().formatMessage({
+          id: 'settings.authentication.github.form.apiUrl.description',
+        }),
         key: GitHubAuthFormFields.ApiUrl,
-        name: translate('settings.authentication.github.form.apiUrl.name'),
+        name: getIntl().formatMessage({ id: 'settings.authentication.github.form.apiUrl.name' }),
         secured: false,
       },
       required: true,
@@ -96,9 +113,13 @@ export function getInitialGitHubFormData(gitHubConfiguration?: GitHubConfigurati
     },
     [GitHubAuthFormFields.ApplicationId]: {
       definition: {
-        description: translate('settings.authentication.github.form.applicationId.description'),
+        description: getIntl().formatMessage({
+          id: 'settings.authentication.github.form.applicationId.description',
+        }),
         key: GitHubAuthFormFields.ApplicationId,
-        name: translate('settings.authentication.github.form.applicationId.name'),
+        name: getIntl().formatMessage({
+          id: 'settings.authentication.github.form.applicationId.name',
+        }),
         secured: false,
       },
       required: true,
@@ -106,9 +127,11 @@ export function getInitialGitHubFormData(gitHubConfiguration?: GitHubConfigurati
     },
     [GitHubAuthFormFields.ClientId]: {
       definition: {
-        description: translate('settings.authentication.github.form.clientId.description'),
+        description: getIntl().formatMessage({
+          id: 'settings.authentication.github.form.clientId.description',
+        }),
         key: GitHubAuthFormFields.ClientId,
-        name: translate('settings.authentication.github.form.clientId.name'),
+        name: getIntl().formatMessage({ id: 'settings.authentication.github.form.clientId.name' }),
         secured: true,
       },
       required: true,
@@ -116,9 +139,13 @@ export function getInitialGitHubFormData(gitHubConfiguration?: GitHubConfigurati
     },
     [GitHubAuthFormFields.ClientSecret]: {
       definition: {
-        description: translate('settings.authentication.github.form.clientSecret.description'),
+        description: getIntl().formatMessage({
+          id: 'settings.authentication.github.form.clientSecret.description',
+        }),
         key: GitHubAuthFormFields.ClientSecret,
-        name: translate('settings.authentication.github.form.clientSecret.name'),
+        name: getIntl().formatMessage({
+          id: 'settings.authentication.github.form.clientSecret.name',
+        }),
         secured: true,
       },
       required: true,
@@ -126,9 +153,13 @@ export function getInitialGitHubFormData(gitHubConfiguration?: GitHubConfigurati
     },
     [GitHubAuthFormFields.PrivateKey]: {
       definition: {
-        description: translate('settings.authentication.github.form.privateKey.description'),
+        description: getIntl().formatMessage({
+          id: 'settings.authentication.github.form.privateKey.description',
+        }),
         key: GitHubAuthFormFields.PrivateKey,
-        name: translate('settings.authentication.github.form.privateKey.name'),
+        name: getIntl().formatMessage({
+          id: 'settings.authentication.github.form.privateKey.name',
+        }),
         secured: true,
         type: SettingType.TEXT,
       },
@@ -137,9 +168,13 @@ export function getInitialGitHubFormData(gitHubConfiguration?: GitHubConfigurati
     },
     [GitHubAuthFormFields.SynchronizeGroups]: {
       definition: {
-        description: translate('settings.authentication.github.form.synchronizeGroups.description'),
+        description: getIntl().formatMessage({
+          id: 'settings.authentication.github.form.synchronizeGroups.description',
+        }),
         key: GitHubAuthFormFields.SynchronizeGroups,
-        name: translate('settings.authentication.github.form.synchronizeGroups.name'),
+        name: getIntl().formatMessage({
+          id: 'settings.authentication.github.form.synchronizeGroups.name',
+        }),
         secured: false,
         type: SettingType.BOOLEAN,
       },
@@ -148,9 +183,11 @@ export function getInitialGitHubFormData(gitHubConfiguration?: GitHubConfigurati
     },
     [GitHubAuthFormFields.WebUrl]: {
       definition: {
-        description: translate('settings.authentication.github.form.webUrl.description'),
+        description: getIntl().formatMessage({
+          id: 'settings.authentication.github.form.webUrl.description',
+        }),
         key: GitHubAuthFormFields.WebUrl,
-        name: translate('settings.authentication.github.form.webUrl.name'),
+        name: getIntl().formatMessage({ id: 'settings.authentication.github.form.webUrl.name' }),
         secured: false,
       },
       required: true,

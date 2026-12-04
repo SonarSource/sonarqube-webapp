@@ -18,10 +18,10 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { Text } from '@sonarsource/echoes-react';
 import { CodeSnippet, NumberedList, NumberedListItem, TutorialStep } from '../../../design-system';
-import { translate } from '../../../helpers/l10n';
+
 import {
   AlmKeys,
   AlmSettingsInstance,
@@ -51,6 +51,8 @@ function extractBitbucketCloudWorkspaceId(almBinding?: AlmSettingsInstance): str
 }
 
 export default function MultiBranchPipelineStep(props: MultiBranchPipelineStepProps) {
+  const { formatMessage } = useIntl();
+
   const { alm, almBinding, projectBinding } = props;
 
   const workspaceId = extractBitbucketCloudWorkspaceId(almBinding);
@@ -60,7 +62,9 @@ export default function MultiBranchPipelineStep(props: MultiBranchPipelineStepPr
   const isGitHub = alm === AlmKeys.GitHub;
 
   return (
-    <TutorialStep title={translate('onboarding.tutorial.with.jenkins.multi_branch_pipeline.title')}>
+    <TutorialStep
+      title={formatMessage({ id: 'onboarding.tutorial.with.jenkins.multi_branch_pipeline.title' })}
+    >
       <p className="sw:mb-4">
         <FormattedMessage id="onboarding.tutorial.with.jenkins.multi_branch_pipeline.intro" />
       </p>

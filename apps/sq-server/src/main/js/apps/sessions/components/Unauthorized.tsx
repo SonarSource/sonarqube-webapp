@@ -22,16 +22,17 @@ import { Card, Layout, LinkStandalone } from '@sonarsource/echoes-react';
 import { Helmet } from 'react-helmet-async';
 import { GlobalFooter } from '~adapters/components/layout/GlobalFooter';
 import { getCookie } from '~sq-server-commons/helpers/cookies';
-import { translate } from '~sq-server-commons/helpers/l10n';
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 
 export default function Unauthorized() {
+  const { formatMessage } = useIntl();
+
   const message = decodeURIComponent(getCookie('AUTHENTICATION-ERROR') || '');
   return (
     <Layout.PageGrid>
       <Layout.PageContent id="bd">
-        <Helmet defer={false} title={translate('unauthorized.page')} />
+        <Helmet defer={false} title={formatMessage({ id: 'unauthorized.page' })} />
         <div className="sw:typo-lg sw:flex sw:justify-center" id="nonav">
           <Card className="sw:w-abs-500 sw:my-40 sw:text-center">
             <Card.Body>

@@ -18,7 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import styled from '@emotion/styled';
 import {
   ButtonIcon,
@@ -38,7 +38,7 @@ import { ComponentQualifier } from '~shared/types/component';
 import { ComponentContext } from '../../../context/componentContext/ComponentContext';
 import { useCurrentUser } from '../../../context/current-user/CurrentUserContext';
 import { HoverLink, Link } from '../../../design-system';
-import { translate } from '../../../helpers/l10n';
+
 import { collapsedDirFromPath, fileFromPath } from '../../../helpers/path';
 import { getBranchLikeUrl } from '../../../helpers/urls';
 import { getComponentIssuesUrl } from '~shared/helpers/urls';
@@ -64,6 +64,8 @@ export interface Props {
 }
 
 export function IssueSourceViewerHeader(props: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const {
     className,
     displayProjectName = true,
@@ -126,7 +128,7 @@ export function IssueSourceViewerHeader(props: Readonly<Props>) {
             </Text>
             <ClipboardIconButton
               className="sw:h-600 sw:mx-2"
-              copyLabel={translate('source_viewer.click_to_copy_filepath')}
+              copyLabel={formatMessage({ id: 'source_viewer.click_to_copy_filepath' })}
               copyValue={path}
             />
           </span>
@@ -168,7 +170,7 @@ export function IssueSourceViewerHeader(props: Readonly<Props>) {
         <div className="sw:ml-4">
           <ButtonIcon
             Icon={IconUnfold}
-            ariaLabel={translate('source_viewer.expand_all_lines')}
+            ariaLabel={formatMessage({ id: 'source_viewer.expand_all_lines' })}
             onClick={onExpand}
             variety={ButtonVariety.PrimaryGhost}
           />

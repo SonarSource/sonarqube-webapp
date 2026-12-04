@@ -38,7 +38,7 @@ import ClickEventBoundary from '~sq-server-commons/components/controls/ClickEven
 import Tooltip from '~sq-server-commons/components/controls/Tooltip';
 import { selectableItemState } from '~sq-server-commons/design-system/components';
 import { parseDate } from '~sq-server-commons/helpers/dates';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 import {
   ParsedAnalysis,
   ProjectAnalysisEventCategory,
@@ -225,7 +225,10 @@ export default function ProjectActivityAnalysis(props: Readonly<ProjectActivityA
           <span className="sw:py-25 sw:px-1">
             <FormattedMessage id="project_activity.new_code_period_start" />
           </span>
-          <Tooltip content={translate('project_activity.new_code_period_start.help')} side="top">
+          <Tooltip
+            content={formatMessage({ id: 'project_activity.new_code_period_start.help' })}
+            side="top"
+          >
             <Button
               ariaLabel={formatMessage({ id: 'help' })}
               className="sw:ml-1 sw:h-fit sw:min-h-fit sw:p-0"

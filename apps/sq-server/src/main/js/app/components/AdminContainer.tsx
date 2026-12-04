@@ -35,7 +35,7 @@ import AdminContext, {
   defaultSystemStatus,
 } from '~sq-server-commons/context/AdminContext';
 import withAppStateContext from '~sq-server-commons/context/app-state/withAppStateContext';
-import { translate } from '~sq-server-commons/helpers/l10n';
+
 import { AdminPagesContext } from '~sq-server-commons/types/admin';
 import { AppState } from '~sq-server-commons/types/appstate';
 import { PendingPluginResult } from '~sq-server-commons/types/plugins';
@@ -51,6 +51,7 @@ export interface AdminContainerProps {
 
 export function AdminContainer({ appState }: Readonly<AdminContainerProps>) {
   const intl = useIntl();
+  const { formatMessage } = intl;
 
   const [pendingPlugins, setPendingPlugins] =
     React.useState<PendingPluginResult>(defaultPendingPlugins);
@@ -127,9 +128,9 @@ export function AdminContainer({ appState }: Readonly<AdminContainerProps>) {
       <Layout.ContentGrid>
         <Helmet
           defer={false}
-          titleTemplate={intl.formatMessage(
+          titleTemplate={formatMessage(
             { id: 'page_title.template.with_category' },
-            { page: translate('layout.settings') },
+            { page: formatMessage({ id: 'layout.settings' }) },
           )}
         />
 

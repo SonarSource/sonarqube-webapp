@@ -53,6 +53,11 @@ import UsersList from './UsersList';
 
 export default function UsersApp() {
   const { formatMessage } = useIntl();
+  const usersActivityOptions = USERS_ACTIVITY_OPTIONS.map((option) => ({
+    ...option,
+    label: formatMessage({ id: option.label }),
+  }));
+
   const [identityProviders, setIdentityProviders] = useState<IdentityProvider[]>([]);
   const [usersActivity, setUsersActivity] = useState<UserActivity>(UserActivity.AnyActivity);
   const [managed, setManaged] = useState<boolean | undefined>(undefined);
@@ -155,11 +160,11 @@ export default function UsersApp() {
                   onChange={(userActivity: LabelValueSelectOption<UserActivity>) => {
                     setUsersActivity(userActivity.value);
                   }}
-                  options={USERS_ACTIVITY_OPTIONS}
+                  options={usersActivityOptions}
                   placeholder={formatMessage({ id: 'users.activity_filter.placeholder' })}
                   size="medium"
                   value={
-                    USERS_ACTIVITY_OPTIONS.find((option) => option.value === usersActivity) ?? null
+                    usersActivityOptions.find((option) => option.value === usersActivity) ?? null
                   }
                 />
                 <ToggleTip

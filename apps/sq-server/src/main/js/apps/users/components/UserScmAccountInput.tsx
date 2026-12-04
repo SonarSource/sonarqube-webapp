@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import {
   ButtonIcon,
   ButtonVariety,
@@ -25,7 +26,7 @@ import {
   IconDelete,
   TextInput,
 } from '@sonarsource/echoes-react';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 
 export interface Props {
   idx: number;
@@ -35,11 +36,13 @@ export interface Props {
 }
 
 export default function UserScmAccountInput(props: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const { idx, scmAccount } = props;
 
   const inputAriaLabel = scmAccount.trim()
     ? translateWithParameters('users.create_user.scm_account_x', scmAccount)
-    : translate('users.create_user.scm_account_new');
+    : formatMessage({ id: 'users.create_user.scm_account_new' });
 
   return (
     <div className="it__scm-account sw:flex sw:mb-2 sw:items-end">
