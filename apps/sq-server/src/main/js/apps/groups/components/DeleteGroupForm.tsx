@@ -20,7 +20,7 @@
 
 import { Button, ButtonVariety } from '@sonarsource/echoes-react';
 import { Modal } from '~design-system';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { useDeleteGroupMutation } from '~sq-server-commons/queries/groups';
 import { Group } from '~sq-server-commons/types/types';
 
@@ -46,7 +46,11 @@ export default function DeleteGroupForm(props: Readonly<Props>) {
 
   return (
     <Modal
-      body={translateWithParameters('groups.delete_group.confirmation', group.name)}
+      body={formatMessage(
+        { id: 'groups.delete_group.confirmation' },
+        { 0: String(group.name) },
+        { ignoreTag: true },
+      )}
       headerTitle={formatMessage({ id: 'groups.delete_group' })}
       onClose={props.onClose}
       primaryButton={

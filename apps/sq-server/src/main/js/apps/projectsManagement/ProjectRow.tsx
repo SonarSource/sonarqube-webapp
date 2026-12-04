@@ -25,14 +25,14 @@ import { ComponentQualifier } from '~shared/types/component';
 import { Project } from '~sq-server-commons/api/project-management';
 import PrivacyBadgeContainer from '~sq-server-commons/components/common/PrivacyBadgeContainer';
 import Tooltip from '~sq-server-commons/components/controls/Tooltip';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { getComponentOverviewUrl } from '~sq-server-commons/helpers/urls';
 import { useGithubProvisioningEnabledQuery } from '~sq-server-commons/queries/identity-provider/github';
 import { useGitLabProvisioningEnabledQuery } from '~sq-server-commons/queries/identity-provider/gitlab';
 import { LoggedInUser } from '~sq-server-commons/types/users';
 import ProjectRowActions from './ProjectRowActions';
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 
 interface Props {
   currentUser: Pick<LoggedInUser, 'login'>;
@@ -42,6 +42,8 @@ interface Props {
 }
 
 export default function ProjectRow(props: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const { currentUser, project, selected } = props;
   const { data: githubProvisioningEnabled } = useGithubProvisioningEnabledQuery();
   const { data: gitlabProvisioningEnabled } = useGitLabProvisioningEnabledQuery();
@@ -54,7 +56,11 @@ export default function ProjectRow(props: Readonly<Props>) {
     <TableRow data-project-key={project.key}>
       <ContentCell>
         <Checkbox
-          ariaLabel={translateWithParameters('projects_management.select_project', project.name)}
+          ariaLabel={formatMessage(
+            { id: 'projects_management.select_project' },
+            { 0: String(project.name) },
+            { ignoreTag: true },
+          )}
           checked={selected}
           onCheck={handleProjectCheck}
         />

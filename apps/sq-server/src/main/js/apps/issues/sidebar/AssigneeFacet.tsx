@@ -25,7 +25,7 @@ import { searchAssignees } from '~adapters/api/users';
 import Avatar from '~adapters/components/ui/Avatar';
 import { highlightTerm } from '~shared/helpers/search';
 import { ListStyleFacet } from '~sq-server-commons/components/controls/ListStyleFacet';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { Facet, IssuesQuery } from '~sq-server-commons/types/issues';
 import { UserBase, isUserActive } from '~sq-server-commons/types/users';
 
@@ -82,7 +82,13 @@ export class AssigneeFacet extends React.PureComponent<Props> {
       return assignee;
     }
 
-    return isUserActive(user) ? user.name : translateWithParameters('user.x_deleted', user.login);
+    return isUserActive(user)
+      ? user.name
+      : getIntl().formatMessage(
+          { id: 'user.x_deleted' },
+          { 0: String(user.login) },
+          { ignoreTag: true },
+        );
   };
 
   loadSearchResultCount = (assignees: UserBase[]) => {
@@ -120,7 +126,13 @@ export class AssigneeFacet extends React.PureComponent<Props> {
     return (
       <>
         <Avatar className="sw:mr-1" hash={user.avatar} name={userName} size="xs" />
-        {isUserActive(user) ? userName : translateWithParameters('user.x_deleted', userName)}
+        {isUserActive(user)
+          ? userName
+          : getIntl().formatMessage(
+              { id: 'user.x_deleted' },
+              { 0: String(userName) },
+              { ignoreTag: true },
+            )}
       </>
     );
   };
@@ -128,7 +140,11 @@ export class AssigneeFacet extends React.PureComponent<Props> {
   renderSearchResult = (result: UserBase, query: string) => {
     const displayName = isUserActive(result)
       ? result.name
-      : translateWithParameters('user.x_deleted', result.login);
+      : getIntl().formatMessage(
+          { id: 'user.x_deleted' },
+          { 0: String(result.login) },
+          { ignoreTag: true },
+        );
 
     return (
       <>

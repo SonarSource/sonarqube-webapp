@@ -33,7 +33,7 @@ import { SanitizeLevel } from '~shared/helpers/sanitize';
 import { RuleDetails } from '~shared/types/rules';
 import RuleTabViewer from '~sq-server-commons/components/rules/RuleTabViewer';
 import { highlightHtmlCode } from '~sq-server-commons/helpers/highlightHtmlCode';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { useUpdateRuleMutation } from '~sq-server-commons/queries/rules';
 import RemoveExtendedDescriptionModal from './RemoveExtendedDescriptionModal';
 
@@ -174,7 +174,11 @@ export default function RuleDetailsDescription(props: Readonly<Props>) {
 
       {ruleDetails.isExternal && (
         <div className="coding-rules-detail-description rule-desc markdown">
-          {translateWithParameters('issue.external_issue_description', ruleDetails.name)}
+          <FormattedMessage
+            id="issue.external_issue_description"
+            ignoreTag
+            values={{ 0: String(ruleDetails.name) }}
+          />
         </div>
       )}
 

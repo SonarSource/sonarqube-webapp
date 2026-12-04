@@ -21,7 +21,7 @@
 import { Button, ButtonVariety } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { Modal } from '~design-system';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { WebhookResponse } from '~sq-server-commons/types/webhook';
 
 import { FormattedMessage, useIntl } from 'react-intl';
@@ -46,7 +46,11 @@ export default function DeleteWebhookForm({ onClose, onSubmit, webhook }: Props)
 
   const renderForm = (
     <form id={FORM_ID} onSubmit={onFormSubmit}>
-      {translateWithParameters('webhooks.delete.confirm', webhook.name)}
+      <FormattedMessage
+        id="webhooks.delete.confirm"
+        ignoreTag
+        values={{ 0: String(webhook.name) }}
+      />
     </form>
   );
 

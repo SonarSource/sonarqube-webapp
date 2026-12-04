@@ -23,7 +23,7 @@ import * as React from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
 import { Badge, Card, LinkBox, SubHeading, Tabs } from '~design-system';
 import { SafeHTMLInjection } from '~shared/helpers/sanitize';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { queryToSearchString } from '~shared/helpers/query';
 import { WebApi } from '~sq-server-commons/types/types';
 import { getActionKey, serializeQuery } from '../utils';
@@ -98,7 +98,9 @@ export default function Action(props: Props) {
         {action.internal && <InternalBadge />}
 
         {action.since && (
-          <Badge variant="new">{translateWithParameters('since_x', action.since)}</Badge>
+          <Badge variant="new">
+            <FormattedMessage id="since_x" ignoreTag values={{ 0: String(action.since) }} />
+          </Badge>
         )}
 
         {action.deprecatedSince && <DeprecatedBadge since={action.deprecatedSince} />}

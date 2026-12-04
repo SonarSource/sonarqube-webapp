@@ -119,11 +119,23 @@ export async function loadL10nBundle(
   persistL10nBundleInCache(bundle);
 
   const cache = createIntlCache();
+  const githubValidationId = 'settings.authentication.github.configuration.validation.valid_one';
+  // Legacy locale packs enclose positional placeholders with one single-quote character on each side.
+  // ICU requires two single-quote characters on each side to display the quotes and substitute the value.
+  const originalGithubValidationMessage = messages[githubValidationId];
+  const githubValidationMessage = originalGithubValidationMessage?.replaceAll(
+    /(?<!')'(\{[01]\})'(?!')/g,
+    "''$1''",
+  );
 
   intl = createIntl(
     {
       locale: effectiveLocale,
-      messages,
+      messages:
+        githubValidationMessage !== undefined &&
+        githubValidationMessage !== originalGithubValidationMessage
+          ? { ...messages, [githubValidationId]: githubValidationMessage }
+          : messages,
 
       /*
        * This sets a default value for translations, so devs do not need to pass the {productName}

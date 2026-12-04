@@ -19,13 +19,13 @@
  */
 
 import { Text, ToggleTip } from '@sonarsource/echoes-react';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { Badge, Link, SeparatorCircleIcon } from '~design-system';
 import { RuleStatusBadge } from '~shared/components/coding-rules/RuleStatusBadge';
 import { isDefined } from '~shared/helpers/types';
 import { RuleDetails, RuleStatus } from '~shared/types/rules';
 import Tooltip from '~sq-server-commons/components/controls/Tooltip';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { getRuleUrl } from '~sq-server-commons/helpers/urls';
 
 const EXTERNAL_RULE_REPO_PREFIX = 'external_';
@@ -37,6 +37,8 @@ interface Props {
 }
 
 export default function RuleDetailsHeaderMeta(props: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const { referencedRepositories, ruleDetails, children } = props;
   const repository = referencedRepositories[ruleDetails.repo];
   const externalEngine = ruleDetails.repo.replace(new RegExp(`^${EXTERNAL_RULE_REPO_PREFIX}`), '');
@@ -126,9 +128,10 @@ export default function RuleDetailsHeaderMeta(props: Readonly<Props>) {
           <SeparatorCircleIcon aria-hidden as="li" />
           <li>
             <Tooltip
-              content={translateWithParameters(
-                'coding_rules.external_rule.engine_tooltip',
-                externalEngine,
+              content={formatMessage(
+                { id: 'coding_rules.external_rule.engine_tooltip' },
+                { 0: String(externalEngine) },
+                { ignoreTag: true },
               )}
             >
               <div className="sw:flex sw:gap-1">

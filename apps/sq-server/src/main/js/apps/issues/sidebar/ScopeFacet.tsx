@@ -25,7 +25,7 @@ import { FacetBox, FacetItem } from '~design-system';
 import MultipleSelectionHint from '~shared/components/MultipleSelectionHint';
 import { FacetItemsList } from '~sq-server-commons/components/facets/FacetItemsList';
 import { SOURCE_SCOPES } from '~sq-server-commons/helpers/constants';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { IssuesQuery } from '~sq-server-commons/types/issues';
 import { formatFacetStat } from '~sq-server-commons/utils/issues-utils';
 
@@ -52,7 +52,11 @@ export function ScopeFacet(props: ScopeFacetProps) {
     <FacetBox
       className="it__search-navigator-facet-box it__search-navigator-facet-header"
       count={nbSelectedItems}
-      countLabel={translateWithParameters('x_selected', nbSelectedItems)}
+      countLabel={formatMessage(
+        { id: 'x_selected' },
+        { 0: String(nbSelectedItems) },
+        { ignoreTag: true },
+      )}
       data-property={property}
       id={headerId}
       loading={fetching}

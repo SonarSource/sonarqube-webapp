@@ -18,10 +18,10 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { MetricKey, MetricType } from '~shared/types/metrics';
 import withAppStateContext from '../../context/app-state/withAppStateContext';
-import { translateWithParameters } from '../../helpers/l10n';
+
 import { isDiffMetric } from '../../helpers/measures';
 import {
   DIFF_METRIC_PREFIX_LENGTH,
@@ -41,6 +41,8 @@ interface RatingTooltipContentProps {
 }
 
 function RatingTooltipContent(props: Readonly<RatingTooltipContentProps>) {
+  const { formatMessage } = useIntl();
+
   const {
     appState: { settings },
     metricKey,
@@ -78,14 +80,27 @@ function RatingTooltipContent(props: Readonly<RatingTooltipContentProps>) {
     // eslint-disable-next-line react/jsx-no-useless-fragment
     <>
       {rating === 1
-        ? translateWithParameters(
-            `metric.${metricForTooltipText}.tooltip.A`,
-            formatMeasure(maintainabilityGrid[0] * PERCENT_MULTIPLIER, MetricType.Percent),
+        ? formatMessage(
+            { id: `metric.${metricForTooltipText}.tooltip.A` },
+            {
+              0: String(
+                formatMeasure(maintainabilityGrid[0] * PERCENT_MULTIPLIER, MetricType.Percent),
+              ),
+            },
+            { ignoreTag: true },
           )
-        : translateWithParameters(
-            `metric.${metricForTooltipText}.tooltip`,
-            ratingLetter,
-            formatMeasure(maintainabilityRatingThreshold * PERCENT_MULTIPLIER, MetricType.Percent),
+        : formatMessage(
+            { id: `metric.${metricForTooltipText}.tooltip` },
+            {
+              0: String(ratingLetter),
+              1: String(
+                formatMeasure(
+                  maintainabilityRatingThreshold * PERCENT_MULTIPLIER,
+                  MetricType.Percent,
+                ),
+              ),
+            },
+            { ignoreTag: true },
           )}
     </>
   );

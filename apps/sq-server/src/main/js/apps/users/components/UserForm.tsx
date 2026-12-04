@@ -33,7 +33,7 @@ import { EmailChangeHandlerParams } from '~sq-server-commons/components/common/E
 import UserPasswordInput, {
   PasswordChangeHandlerParams,
 } from '~sq-server-commons/components/common/UserPasswordInput';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import {
   usePostUserMutation,
   useUpdateUserMutation,
@@ -181,9 +181,10 @@ export default function UserForm(props: Readonly<Props>) {
       } else if (!doesLoginStartWithLetterOrNumber) {
         invalidMessage = formatMessage({ id: 'users.login_start_with_letter_or_number' });
       } else if (isLoginTooShort) {
-        invalidMessage = translateWithParameters(
-          'users.minimum_x_characters',
-          MINIMUM_LOGIN_LENGTH,
+        invalidMessage = formatMessage(
+          { id: 'users.minimum_x_characters' },
+          { 0: String(MINIMUM_LOGIN_LENGTH) },
+          { ignoreTag: true },
         );
       }
 
@@ -254,9 +255,10 @@ export default function UserForm(props: Readonly<Props>) {
               isRequired={!isInstanceManaged}
               label={formatMessage({ id: 'name' })}
               maxLength={MAXIMUM_NAME_LENGTH}
-              messageInvalid={translateWithParameters(
-                'users.minimum_x_characters',
-                MINIMUM_NAME_LENGTH,
+              messageInvalid={formatMessage(
+                { id: 'users.minimum_x_characters' },
+                { 0: String(MINIMUM_NAME_LENGTH) },
+                { ignoreTag: true },
               )}
               name="name"
               onChange={(e) => {

@@ -27,7 +27,7 @@ import { isDefined } from '~shared/helpers/types';
 import { MetricType } from '~shared/types/metrics';
 import { Rule, RuleActivationAdvanced } from '~shared/types/rules';
 import { toShortISO8601String } from '~sq-server-commons/helpers/dates';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { getRulesUrl } from '~sq-server-commons/helpers/urls';
 import { useListRulesQuery } from '~sq-server-commons/queries/rules';
 import { formatMeasure } from '~adapters/helpers/measures';
@@ -39,7 +39,7 @@ interface ExtendedRule extends Rule {
 }
 
 export function EvolutionRules() {
-  const intl = useIntl();
+  const { formatMessage } = useIntl();
 
   const periodStartDate = React.useMemo(() => {
     const startDate = new Date();
@@ -63,38 +63,43 @@ export function EvolutionRules() {
   }
 
   return (
-    <section aria-label={intl.formatMessage({ id: 'quality_profiles.latest_new_rules' })}>
+    <section aria-label={formatMessage({ id: 'quality_profiles.latest_new_rules' })}>
       <Heading as="h2" hasMarginBottom>
-        {intl.formatMessage({ id: 'quality_profiles.latest_new_rules' })}
+        {formatMessage({ id: 'quality_profiles.latest_new_rules' })}
       </Heading>
 
       <ul className="sw:flex sw:flex-col sw:gap-4 sw:typo-default">
-        {latestRules.map((rule) => (
-          <li className="sw:flex sw:flex-col sw:gap-1" key={rule.key}>
-            <div className="sw:truncate">
-              <DiscreetLink to={getRulesUrl({ rule_key: rule.key })}>{rule.name}</DiscreetLink>
-            </div>
+        {latestRules.map((rule) => {
+          const languageName = rule.langName ?? rule.lang ?? '';
 
-            <Text className="sw:truncate" isSubtle>
-              {rule.activations
-                ? translateWithParameters(
-                    'quality_profiles.latest_new_rules.activated',
-                    rule.langName!,
-                    rule.activations,
-                  )
-                : translateWithParameters(
-                    'quality_profiles.latest_new_rules.not_activated',
-                    rule.langName!,
-                  )}
-            </Text>
-          </li>
-        ))}
+          return (
+            <li className="sw:flex sw:flex-col sw:gap-1" key={rule.key}>
+              <div className="sw:truncate">
+                <DiscreetLink to={getRulesUrl({ rule_key: rule.key })}>{rule.name}</DiscreetLink>
+              </div>
+
+              <Text className="sw:truncate" isSubtle>
+                {rule.activations
+                  ? formatMessage(
+                      { id: 'quality_profiles.latest_new_rules.activated' },
+                      { 0: languageName, 1: String(rule.activations) },
+                      { ignoreTag: true },
+                    )
+                  : formatMessage(
+                      { id: 'quality_profiles.latest_new_rules.not_activated' },
+                      { 0: languageName },
+                      { ignoreTag: true },
+                    )}
+              </Text>
+            </li>
+          );
+        })}
       </ul>
 
       {latestRulesTotal > RULES_LIMIT && (
         <div className="sw:mt-6 sw:typo-semibold">
           <Link to={getRulesUrl({ available_since: periodStartDate })}>
-            {intl.formatMessage(
+            {formatMessage(
               { id: 'quality_profiles.latest_new_rules.see_all_x' },
               { count: formatMeasure(latestRulesTotal, MetricType.ShortInteger) },
             )}

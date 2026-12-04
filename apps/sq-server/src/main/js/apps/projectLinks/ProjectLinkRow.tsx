@@ -30,7 +30,7 @@ import {
 import * as React from 'react';
 import { ActionCell, ContentCell, TableRow } from '~design-system';
 import ConfirmButton from '~sq-server-commons/components/controls/ConfirmButton';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { getLinkName, isProvided } from '~sq-server-commons/helpers/projectLinks';
 import { ProjectLink } from '~sq-server-commons/types/types';
 import isValidUri from '~sq-server-commons/utils/isValidUri';
@@ -64,9 +64,10 @@ export default class LinkRow extends React.PureComponent<Props> {
         confirmButtonText={getIntl().formatMessage({ id: 'delete' })}
         confirmData={link.id}
         isDestructive
-        modalBody={translateWithParameters(
-          'project_links.are_you_sure_to_delete_x_link',
-          link.name ?? '',
+        modalBody={getIntl().formatMessage(
+          { id: 'project_links.are_you_sure_to_delete_x_link' },
+          { 0: String(link.name ?? '') },
+          { ignoreTag: true },
         )}
         modalHeader={getIntl().formatMessage({ id: 'project_links.delete_project_link' })}
         onConfirm={this.props.onDelete}
@@ -74,7 +75,11 @@ export default class LinkRow extends React.PureComponent<Props> {
         {({ onClick }) => (
           <ButtonIcon
             Icon={IconDelete}
-            ariaLabel={translateWithParameters('project_links.delete_x_link', link.name ?? '')}
+            ariaLabel={getIntl().formatMessage(
+              { id: 'project_links.delete_x_link' },
+              { 0: String(link.name ?? '') },
+              { ignoreTag: true },
+            )}
             onClick={onClick}
             size={ButtonSize.Medium}
             variety={ButtonVariety.DangerGhost}

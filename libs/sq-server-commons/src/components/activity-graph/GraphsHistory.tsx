@@ -18,11 +18,11 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { Spinner, Text } from '@sonarsource/echoes-react';
 import { uniqBy } from 'lodash';
 import { useEffect, useMemo, useState } from 'react';
-import { translateWithParameters } from '../../helpers/l10n';
+
 import { GraphType, MeasureHistory, ParsedAnalysis, Serie } from '../../types/project-activity';
 import GraphHistory from './GraphHistory';
 import { getSeriesMetricType, hasHistoryData, isCustomGraph } from './utils';
@@ -46,6 +46,8 @@ interface Props {
 }
 
 export default function GraphsHistory(props: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(props.selectedDate);
   const { analyses, graph, loading, series, ariaLabel, canShowDataAsTable } = props;
   const isCustom = isCustomGraph(graph);
@@ -103,11 +105,16 @@ export default function GraphsHistory(props: Readonly<Props>) {
                 graph={graph}
                 graphDescription={
                   ariaLabel ??
-                  translateWithParameters(
-                    'project_activity.graphs.explanation_x',
-                    uniqBy(graphSeries.graph, 'name')
-                      .map(({ translatedName }) => translatedName)
-                      .join(', '),
+                  formatMessage(
+                    { id: 'project_activity.graphs.explanation_x' },
+                    {
+                      0: String(
+                        uniqBy(graphSeries.graph, 'name')
+                          .map(({ translatedName }) => translatedName)
+                          .join(', '),
+                      ),
+                    },
+                    { ignoreTag: true },
                   )
                 }
                 graphEndDate={props.graphEndDate}

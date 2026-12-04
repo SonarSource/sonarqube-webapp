@@ -18,7 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import styled from '@emotion/styled';
 import { cssVar, Spinner, Text } from '@sonarsource/echoes-react';
 import Avatar from '~adapters/components/ui/Avatar';
@@ -28,7 +28,7 @@ import { HtmlFormatter } from '~shared/components/typography/HtmlFormatter';
 import { SafeHTMLInjection, SanitizeLevel } from '~shared/helpers/sanitize';
 import CommentActions from '~sq-server-commons/components/findings/CommentActions';
 import { useGetIssueReviewHistory } from '~sq-server-commons/components/issues/crossComponentSourceViewer/utils';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { useIssueChangelogQuery } from '~sq-server-commons/queries/issues';
 import { useStandardExperienceModeQuery } from '~sq-server-commons/queries/mode';
 import { ReviewHistoryType } from '~sq-server-commons/types/security-hotspots';
@@ -67,6 +67,8 @@ const getUpdatedChangelog = (
     .filter((changelogItem) => changelogItem.diffs.length > 0);
 
 export default function IssueReviewHistory(props: Readonly<HotspotReviewHistoryProps>) {
+  const { formatMessage } = useIntl();
+
   const { issue } = props;
   const { data: isStandardMode } = useStandardExperienceModeQuery();
 
@@ -92,7 +94,11 @@ export default function IssueReviewHistory(props: Readonly<HotspotReviewHistoryP
                     <span className="sw:typo-semibold">
                       {user.active
                         ? user.name
-                        : translateWithParameters('user.x_deleted', user.name)}
+                        : formatMessage(
+                            { id: 'user.x_deleted' },
+                            { 0: String(user.name) },
+                            { ignoreTag: true },
+                          )}
                     </span>
                   </div>
                 )}

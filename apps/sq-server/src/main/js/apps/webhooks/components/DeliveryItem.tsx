@@ -20,7 +20,7 @@
 
 import { Spinner } from '@sonarsource/echoes-react';
 import { CodeSnippet } from '~design-system';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { formatMeasure } from '~adapters/helpers/measures';
 import { WebhookDelivery } from '~sq-server-commons/types/webhook';
 import { formatPayload } from '../utils';
@@ -40,16 +40,22 @@ export default function DeliveryItem({ className, delivery, loading, payload }: 
   return (
     <div className={className}>
       <p className="sw:mb-2">
-        {translateWithParameters(
-          'webhooks.delivery.response_x',
-          delivery.httpStatus ?? formatMessage({ id: 'webhooks.delivery.server_unreachable' }),
-        )}
+        <FormattedMessage
+          id="webhooks.delivery.response_x"
+          ignoreTag
+          values={{
+            0: String(
+              delivery.httpStatus ?? formatMessage({ id: 'webhooks.delivery.server_unreachable' }),
+            ),
+          }}
+        />
       </p>
       <p className="sw:mb-2">
-        {translateWithParameters(
-          'webhooks.delivery.duration_x',
-          formatMeasure(delivery.durationMs, 'MILLISEC'),
-        )}
+        <FormattedMessage
+          id="webhooks.delivery.duration_x"
+          ignoreTag
+          values={{ 0: String(formatMeasure(delivery.durationMs, 'MILLISEC')) }}
+        />
       </p>
       <p className="sw:mb-2">
         <FormattedMessage id="webhooks.delivery.payload" />

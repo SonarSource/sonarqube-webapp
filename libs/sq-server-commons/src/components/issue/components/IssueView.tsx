@@ -32,7 +32,7 @@ import { IssueSeverity } from '~shared/types/issues';
 import { setIssueSeverity } from '../../../api/issues';
 import { useComponent } from '../../../context/componentContext/withComponentContext';
 import { addGlobalSuccessMessage, BasicSeparator } from '../../../design-system';
-import { translateWithParameters } from '../../../helpers/l10n';
+
 import { getIssuesUrl } from '../../../helpers/urls';
 import { getComponentIssuesUrl } from '~shared/helpers/urls';
 import { BranchLike } from '../../../types/branch-like';
@@ -187,7 +187,11 @@ export default function IssueView(props: Readonly<Props>) {
         {hasCheckbox && (
           <span className="sw:mt-25 sw:ml-1 sw:self-start">
             <Checkbox
-              ariaLabel={translateWithParameters('issues.action_select.label', issue.message)}
+              ariaLabel={formatMessage(
+                { id: 'issues.action_select.label' },
+                { 0: String(issue.message) },
+                { ignoreTag: true },
+              )}
               checked={checked ?? false}
               onCheck={handleCheck}
               title={formatMessage({ id: 'issues.action_select' })}

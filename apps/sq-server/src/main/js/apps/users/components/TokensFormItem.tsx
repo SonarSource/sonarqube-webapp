@@ -27,7 +27,7 @@ import { ContentCell, TableRow } from '~design-system';
 import DateFormatter from '~shared/components/intl/DateFormatter';
 import DateFromNow from '~shared/components/intl/DateFromNow';
 import ConfirmButton from '~sq-server-commons/components/controls/ConfirmButton';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { useRevokeTokenMutation } from '~sq-server-commons/queries/users';
 import { UserToken } from '~sq-server-commons/types/token';
 
@@ -113,7 +113,11 @@ export default function TokensFormItem(props: Readonly<Props>) {
       <ContentCell>
         {token.isExpired && (
           <Button
-            ariaLabel={translateWithParameters('users.tokens.remove_label', token.name)}
+            ariaLabel={formatMessage(
+              { id: 'users.tokens.remove_label' },
+              { 0: String(token.name) },
+              { ignoreTag: true },
+            )}
             isDisabled={isPending}
             isLoading={isPending}
             onClick={handleRevoke}
@@ -133,12 +137,20 @@ export default function TokensFormItem(props: Readonly<Props>) {
                 values={{ token: <strong>{token.name}</strong> }}
               />
             }
-            modalHeader={translateWithParameters('users.tokens.revoke_label', token.name)}
+            modalHeader={formatMessage(
+              { id: 'users.tokens.revoke_label' },
+              { 0: String(token.name) },
+              { ignoreTag: true },
+            )}
             onConfirm={handleRevoke}
           >
             {({ onClick }) => (
               <Button
-                ariaLabel={translateWithParameters('users.tokens.revoke_label', token.name)}
+                ariaLabel={formatMessage(
+                  { id: 'users.tokens.revoke_label' },
+                  { 0: String(token.name) },
+                  { ignoreTag: true },
+                )}
                 isDisabled={isPending}
                 onClick={onClick}
                 variety={ButtonVariety.DangerOutline}
@@ -154,7 +166,11 @@ export default function TokensFormItem(props: Readonly<Props>) {
             ariaLabel={
               showConfirmation
                 ? formatMessage({ id: 'users.tokens.sure' })
-                : translateWithParameters('users.tokens.revoke_label', token.name)
+                : formatMessage(
+                    { id: 'users.tokens.revoke_label' },
+                    { 0: String(token.name) },
+                    { ignoreTag: true },
+                  )
             }
             isDisabled={isPending}
             isLoading={isPending}

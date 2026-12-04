@@ -18,12 +18,13 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import { Text } from '@sonarsource/echoes-react';
 import { ContentCell, Link, NumericalCell, TableRow } from '~design-system';
 import { isDefined } from '~shared/helpers/types';
 import { MetricType } from '~shared/types/metrics';
 import { RuleType } from '~shared/types/rules';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { getRulesUrl } from '~sq-server-commons/helpers/urls';
 import { formatMeasure } from '~adapters/helpers/measures';
 import { RulesFacetName } from '~sq-server-commons/types/rules';
@@ -42,6 +43,8 @@ interface Props {
 }
 
 export default function ProfileRulesRow(props: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const { qprofile, count, className, propertyName, propertyValue, title, total, type } = props;
 
   const typeOrCCTQuery = {
@@ -69,10 +72,10 @@ export default function ProfileRulesRow(props: Readonly<Props>) {
       <NumericalCell>
         {isDefined(count) && count > 0 ? (
           <Link
-            aria-label={translateWithParameters(
-              'quality_profile.rules.see_x_active_x_rules',
-              count,
-              props.title,
+            aria-label={formatMessage(
+              { id: 'quality_profile.rules.see_x_active_x_rules' },
+              { 0: String(count), 1: String(props.title) },
+              { ignoreTag: true },
             )}
             to={activeRulesUrl}
           >
@@ -85,10 +88,10 @@ export default function ProfileRulesRow(props: Readonly<Props>) {
       <NumericalCell className="sw:pr-4">
         {isDefined(inactiveCount) && inactiveCount > 0 ? (
           <Link
-            aria-label={translateWithParameters(
-              'quality_profile.rules.see_x_inactive_x_rules',
-              inactiveCount,
-              title,
+            aria-label={formatMessage(
+              { id: 'quality_profile.rules.see_x_inactive_x_rules' },
+              { 0: String(inactiveCount), 1: String(title) },
+              { ignoreTag: true },
             )}
             to={inactiveRulesUrl}
           >

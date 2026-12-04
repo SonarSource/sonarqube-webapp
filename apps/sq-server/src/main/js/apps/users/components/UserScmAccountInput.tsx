@@ -26,7 +26,6 @@ import {
   IconDelete,
   TextInput,
 } from '@sonarsource/echoes-react';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 
 export interface Props {
   idx: number;
@@ -41,7 +40,11 @@ export default function UserScmAccountInput(props: Readonly<Props>) {
   const { idx, scmAccount } = props;
 
   const inputAriaLabel = scmAccount.trim()
-    ? translateWithParameters('users.create_user.scm_account_x', scmAccount)
+    ? formatMessage(
+        { id: 'users.create_user.scm_account_x' },
+        { 0: String(scmAccount) },
+        { ignoreTag: true },
+      )
     : formatMessage({ id: 'users.create_user.scm_account_new' });
 
   return (
@@ -59,7 +62,11 @@ export default function UserScmAccountInput(props: Readonly<Props>) {
       />
       <ButtonIcon
         Icon={IconDelete}
-        ariaLabel={translateWithParameters('remove_x', inputAriaLabel)}
+        ariaLabel={formatMessage(
+          { id: 'remove_x' },
+          { 0: String(inputAriaLabel) },
+          { ignoreTag: true },
+        )}
         className="sw:ml-1"
         onClick={() => {
           props.onRemove(idx);

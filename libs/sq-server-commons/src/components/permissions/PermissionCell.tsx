@@ -18,8 +18,9 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import { Checkbox, Table } from '@sonarsource/echoes-react';
-import { translateWithParameters } from '../../helpers/l10n';
+
 import { isPermissionDefinitionGroup } from '../../helpers/permissions';
 import {
   PermissionDefinition,
@@ -39,6 +40,8 @@ export interface PermissionCellProps {
 }
 
 export default function PermissionCell(props: Readonly<PermissionCellProps>) {
+  const { formatMessage } = useIntl();
+
   const { disabled, loading, onCheck, permission, permissionItem, removeOnly, prefixID } = props;
 
   if (isPermissionDefinitionGroup(permission)) {
@@ -52,10 +55,10 @@ export default function PermissionCell(props: Readonly<PermissionCellProps>) {
             return (
               <div key={permissionDefinition.key}>
                 <Checkbox
-                  ariaLabel={translateWithParameters(
-                    'permission.assign_x_to_y',
-                    permissionDefinition.name,
-                    permissionItem.name,
+                  ariaLabel={formatMessage(
+                    { id: 'permission.assign_x_to_y' },
+                    { 0: String(permissionDefinition.name), 1: String(permissionItem.name) },
+                    { ignoreTag: true },
                   )}
                   checked={isChecked}
                   id={`${prefixID}-${permissionDefinition.key}`}
@@ -79,10 +82,10 @@ export default function PermissionCell(props: Readonly<PermissionCellProps>) {
   return (
     <Table.CellCheckbox
       aria-disabled={isDisabled || (!isChecked && removeOnly)}
-      ariaLabel={translateWithParameters(
-        'permission.assign_x_to_y',
-        permission.name,
-        permissionItem.name,
+      ariaLabel={formatMessage(
+        { id: 'permission.assign_x_to_y' },
+        { 0: String(permission.name), 1: String(permissionItem.name) },
+        { ignoreTag: true },
       )}
       checked={isChecked}
       id={`${prefixID}-${permission.key}`}

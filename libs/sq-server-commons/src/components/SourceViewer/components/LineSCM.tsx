@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import { memo, useCallback, useState } from 'react';
 import {
   LineMeta,
@@ -26,7 +27,7 @@ import {
   OutsideClickHandler,
   PopupPlacement,
 } from '../../../design-system';
-import { translateWithParameters } from '../../../helpers/l10n';
+
 import { SourceLine } from '../../../types/types';
 import Tooltip from '../../controls/Tooltip';
 import SCMPopup from './SCMPopup';
@@ -37,6 +38,8 @@ interface Props {
 }
 
 function LineSCM({ line, previousLine }: Props) {
+  const { formatMessage } = useIntl();
+
   const [isOpen, setIsOpen] = useState(false);
 
   const handleToggle = useCallback(() => {
@@ -55,12 +58,13 @@ function LineSCM({ line, previousLine }: Props) {
     );
   }
 
-  let ariaLabel = translateWithParameters('source_viewer.click_for_scm_info', line.line);
+  let ariaLabel = formatMessage(
+    { id: 'source_viewer.click_for_scm_info' },
+    { 0: String(line.line) },
+    { ignoreTag: true },
+  );
   if (line.scmAuthor) {
-    ariaLabel = `${translateWithParameters(
-      'source_viewer.author_X',
-      line.scmAuthor,
-    )}, ${ariaLabel}`;
+    ariaLabel = `${formatMessage({ id: 'source_viewer.author_X' }, { 0: String(line.scmAuthor) }, { ignoreTag: true })}, ${ariaLabel}`;
   }
 
   return (

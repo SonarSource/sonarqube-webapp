@@ -25,10 +25,10 @@ import { useLanguagesQuery } from '~shared/queries/languages';
 import { ComponentQualityProfile } from '~shared/types/component';
 import { Languages } from '~shared/types/languages';
 import { searchRules } from '~sq-server-commons/api/rules';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { getQualityProfileUrl } from '~sq-server-commons/helpers/urls';
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 
 interface Props {
   profiles: ComponentQualityProfile[];
@@ -90,6 +90,8 @@ function ProfileItem({
   languages: Languages;
   profile: ComponentQualityProfile;
 }>) {
+  const { formatMessage } = useIntl();
+
   const languageFromStore = languages[profile.language];
   const languageName = languageFromStore ? languageFromStore.name : profile.language;
   const count = deprecatedByKey[profile.key] || 0;
@@ -100,7 +102,11 @@ function ProfileItem({
       <div>
         {profile.deleted ? (
           <Tooltip
-            content={translateWithParameters('overview.deleted_profile', profile.name)}
+            content={formatMessage(
+              { id: 'overview.deleted_profile' },
+              { 0: String(profile.name) },
+              { ignoreTag: true },
+            )}
             key={profile.key}
           >
             <div className="project-info-deleted-profile">{profile.name}</div>
@@ -108,10 +114,10 @@ function ProfileItem({
         ) : (
           <>
             <LinkStandalone
-              aria-label={translateWithParameters(
-                'overview.link_to_x_profile_y',
-                languageName,
-                profile.name,
+              aria-label={formatMessage(
+                { id: 'overview.link_to_x_profile_y' },
+                { 0: String(languageName), 1: String(profile.name) },
+                { ignoreTag: true },
               )}
               to={getQualityProfileUrl(profile.name, profile.language)}
             >
@@ -119,7 +125,11 @@ function ProfileItem({
             </LinkStandalone>
             {count > 0 && (
               <Tooltip
-                content={translateWithParameters('overview.deprecated_profile', count)}
+                content={formatMessage(
+                  { id: 'overview.deprecated_profile' },
+                  { 0: String(count) },
+                  { ignoreTag: true },
+                )}
                 key={profile.key}
               >
                 <span>

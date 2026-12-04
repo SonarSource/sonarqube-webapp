@@ -19,13 +19,13 @@
  */
 
 import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import styled from '@emotion/styled';
 import { cssVar } from '@sonarsource/echoes-react';
 import { Fragment, useCallback, useRef } from 'react';
 import { ExecutionFlowAccordion, SubnavigationFlowSeparator } from '~design-system';
 import { BareButton } from '~shared/components/controls/BareButton';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { Flow, FlowType, Issue } from '~sq-server-commons/types/types';
 import { getLocations, getTypedFlows } from '~sq-server-commons/utils/issues-utils';
 import IssueLocations from './IssueLocations';
@@ -42,6 +42,8 @@ interface Props {
 }
 
 export default function IssueLocationsNavigator(props: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const { issue, onFlowSelect, onLocationSelect, selectedFlowIndex, selectedLocationIndex } = props;
   const accordionElement = useRef<HTMLDivElement | null>(null);
   const hasFlows =
@@ -108,7 +110,11 @@ export default function IssueLocationsNavigator(props: Readonly<Props>) {
                 <span>
                   <strong>
                     {flow.locations.length > 1 ? (
-                      translateWithParameters('issue.flow.x_steps', flow.locations.length)
+                      formatMessage(
+                        { id: 'issue.flow.x_steps' },
+                        { 0: String(flow.locations.length) },
+                        { ignoreTag: true },
+                      )
                     ) : (
                       <FormattedMessage id="issue.flow.1_step" />
                     )}
@@ -141,10 +147,11 @@ export default function IssueLocationsNavigator(props: Readonly<Props>) {
                       handleAccordionClick(index);
                     }}
                   >
-                    {translateWithParameters(
-                      'issue.show_full_execution_flow',
-                      flow.locations.length,
-                    )}
+                    <FormattedMessage
+                      id="issue.show_full_execution_flow"
+                      ignoreTag
+                      values={{ 0: String(flow.locations.length) }}
+                    />
                   </StyledBareButton>
                 </div>
               )}

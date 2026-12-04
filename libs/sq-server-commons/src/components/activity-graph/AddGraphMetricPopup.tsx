@@ -23,7 +23,7 @@ import { FormattedMessage, useIntl } from 'react-intl';
 import { MetricKey } from '~shared/types/metrics';
 import { Badge, FlagMessage, MultiSelectMenu } from '../../design-system';
 import { DEPRECATED_ACTIVITY_METRICS } from '../../helpers/constants';
-import { getLocalizedMetricName, translateWithParameters } from '../../helpers/l10n';
+import { getLocalizedMetricName } from '../../helpers/l10n';
 import { getDeprecatedTranslationKeyForTooltip } from './utils';
 
 export interface AddGraphMetricPopupProps {
@@ -55,13 +55,18 @@ export default function AddGraphMetricPopup({
   } else if (metricsTypeFilter && metricsTypeFilter.length > 0) {
     footerNode = (
       <FlagMessage className="sw:m-2" variant="info">
-        {translateWithParameters(
-          'project_activity.graphs.custom.type_x_message',
-          metricsTypeFilter
-            .map((type: string) => formatMessage({ id: ['metric.type', type].join('.') }))
-            .sort((a, b) => a.localeCompare(b))
-            .join(', '),
-        )}
+        <FormattedMessage
+          id="project_activity.graphs.custom.type_x_message"
+          ignoreTag
+          values={{
+            0: String(
+              metricsTypeFilter
+                .map((type: string) => formatMessage({ id: ['metric.type', type].join('.') }))
+                .sort((a, b) => a.localeCompare(b))
+                .join(', '),
+            ),
+          }}
+        />
       </FlagMessage>
     );
   }
@@ -102,7 +107,7 @@ export default function AddGraphMetricPopup({
       filterSelected={props.filterSelected}
       footerNode={footerNode}
       listSize={0}
-      noResultsLabel={translateWithParameters('no_results')}
+      noResultsLabel={formatMessage({ id: 'no_results' }, {}, { ignoreTag: true })}
       onSearch={props.onSearch}
       onSelect={(item: string) => {
         if (elements.includes(item)) {

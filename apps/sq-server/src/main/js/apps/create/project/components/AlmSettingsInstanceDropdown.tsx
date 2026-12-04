@@ -18,10 +18,10 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { useIntl } from 'react-intl';
+import { useIntl, FormattedMessage } from 'react-intl';
 import { Label } from '@sonarsource/echoes-react';
 import AlmSettingsInstanceSelector from '~sq-server-commons/components/devops-platform/AlmSettingsInstanceSelector';
-import { hasMessage, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { hasMessage } from '~sq-server-commons/helpers/l10n';
 import { AlmKeys, AlmSettingsInstance } from '~sq-server-commons/types/alm-settings';
 
 interface Props {
@@ -48,10 +48,11 @@ export default function AlmSettingsInstanceDropdown(props: Readonly<Props>) {
   return (
     <div className="sw:flex sw:flex-col sw:mb-6">
       <Label className="sw:mb-2" htmlFor="alm-config-selector">
-        {translateWithParameters(
-          'alm.configuration.selector.label',
-          formatMessage({ id: almKeyTranslation }),
-        )}
+        <FormattedMessage
+          id="alm.configuration.selector.label"
+          ignoreTag
+          values={{ 0: String(formatMessage({ id: almKeyTranslation })) }}
+        />
       </Label>
       <AlmSettingsInstanceSelector
         className="sw:w-abs-400"

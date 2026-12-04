@@ -23,7 +23,7 @@ import { Button, ButtonVariety } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { FlagMessage, FormField, InputSelect, LabelValueSelectOption, Modal } from '~design-system';
 import { applyTemplateToProject, getPermissionTemplates } from '~sq-server-commons/api/permissions';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { PermissionTemplate } from '~sq-server-commons/types/types';
 
 import { FormattedMessage } from 'react-intl';
@@ -92,9 +92,10 @@ export default class ApplyTemplate extends React.PureComponent<Props, State> {
   };
 
   render() {
-    const header = translateWithParameters(
-      'projects_role.apply_template_to_x',
-      this.props.project.name,
+    const header = getIntl().formatMessage(
+      { id: 'projects_role.apply_template_to_x' },
+      { 0: String(this.props.project.name) },
+      { ignoreTag: true },
     );
 
     const options = this.state.permissionTemplates

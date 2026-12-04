@@ -22,7 +22,7 @@ import { useIntl } from 'react-intl';
 import classNames from 'classnames';
 import * as React from 'react';
 import { MetricType } from '~shared/types/metrics';
-import { translateWithParameters } from '../../helpers/l10n';
+
 import { formatMeasure } from '~adapters/helpers/measures';
 import './Rating.css';
 
@@ -52,7 +52,11 @@ export default function Rating({ className, muted = false, value, ...ariaAttrs }
 
   return (
     <span
-      aria-label={translateWithParameters('metric.has_rating_X', formatted)}
+      aria-label={formatMessage(
+        { id: 'metric.has_rating_X' },
+        { 0: String(formatted) },
+        { ignoreTag: true },
+      )}
       className={classNames('rating', `rating-${formatted}`, { 'rating-muted': muted }, className)}
       {...ariaAttrs}
     >

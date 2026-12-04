@@ -23,7 +23,7 @@ import { useIntl } from 'react-intl';
 import { longFormatterOption } from '~shared/components/intl/DateFormatter';
 import DateFromNow from '~shared/components/intl/DateFromNow';
 import { defaultFormatterOptions } from '~shared/components/intl/DateTimeFormatter';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import {
   getNewCodePeriodDate,
   getNewCodePeriodLabel,
@@ -36,6 +36,8 @@ export interface ProjectLeakPeriodInfoProps {
 }
 
 export function ProjectLeakPeriodInfo(props: Readonly<ProjectLeakPeriodInfoProps>) {
+  const { formatMessage } = useIntl();
+
   const { formatDate, formatTime } = useIntl();
   const { leakPeriod } = props;
 
@@ -72,11 +74,15 @@ export function ProjectLeakPeriodInfo(props: Readonly<ProjectLeakPeriodInfoProps
 
       <DateFromNow date={leakPeriodDate}>
         {(fromNow) =>
-          translateWithParameters(
-            leakPeriod.mode === 'previous_analysis'
-              ? 'overview.previous_analysis_x'
-              : 'overview.started_x',
-            fromNow,
+          formatMessage(
+            {
+              id:
+                leakPeriod.mode === 'previous_analysis'
+                  ? 'overview.previous_analysis_x'
+                  : 'overview.started_x',
+            },
+            { 0: String(fromNow) },
+            { ignoreTag: true },
           )
         }
       </DateFromNow>

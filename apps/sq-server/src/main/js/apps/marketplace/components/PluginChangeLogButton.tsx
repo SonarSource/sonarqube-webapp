@@ -21,11 +21,11 @@
 import { Button } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { DropdownToggler } from '~design-system';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { Release, Update } from '~sq-server-commons/types/plugins';
 import PluginChangeLog from './PluginChangeLog';
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 
 interface Props {
   pluginName: string;
@@ -34,6 +34,8 @@ interface Props {
 }
 
 export default function PluginChangeLogButton({ pluginName, release, update }: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const [open, setOpen] = React.useState(false);
 
   return (
@@ -47,10 +49,10 @@ export default function PluginChangeLogButton({ pluginName, release, update }: R
       overlay={<PluginChangeLog release={release} update={update} />}
     >
       <Button
-        ariaLabel={translateWithParameters(
-          'marketplace.show_plugin_changelog',
-          pluginName,
-          release.version,
+        ariaLabel={formatMessage(
+          { id: 'marketplace.show_plugin_changelog' },
+          { 0: String(pluginName), 1: String(release.version) },
+          { ignoreTag: true },
         )}
         onClick={() => {
           setOpen((open) => !open);

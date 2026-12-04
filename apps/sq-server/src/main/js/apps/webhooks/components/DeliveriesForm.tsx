@@ -25,7 +25,7 @@ import { Modal } from '~design-system';
 import ListFooter from '~shared/components/controls/ListFooter';
 import { Paging } from '~shared/types/paging';
 import { searchDeliveries } from '~sq-server-commons/api/webhooks';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { WebhookDelivery, WebhookResponse } from '~sq-server-commons/types/webhook';
 import DeliveryAccordion from './DeliveryAccordion';
 
@@ -43,7 +43,11 @@ export default function DeliveriesForm({ onClose, webhook }: Props) {
   const [loading, setLoading] = useState(true);
   const [paging, setPaging] = useState<Paging | undefined>(undefined);
 
-  const header = translateWithParameters('webhooks.deliveries_for_x', webhook.name);
+  const header = formatMessage(
+    { id: 'webhooks.deliveries_for_x' },
+    { 0: String(webhook.name) },
+    { ignoreTag: true },
+  );
 
   const fetchDeliveries = useCallback(async () => {
     try {

@@ -18,10 +18,9 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { useIntl } from 'react-intl';
+import { useIntl, FormattedMessage } from 'react-intl';
 import { CodeSnippet, FlagMessage } from '~design-system';
 import { ClipboardIconButton } from '~shared/components/clipboard';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 
 interface Props {
   token: { name: string; token: string };
@@ -33,7 +32,11 @@ export default function TokensFormNewToken({ token }: Readonly<Props>) {
   return (
     <div className="sw:mt-4">
       <FlagMessage variant="success">
-        {translateWithParameters('users.tokens.new_token_created', token.name)}
+        <FormattedMessage
+          id="users.tokens.new_token_created"
+          ignoreTag
+          values={{ 0: String(token.name) }}
+        />
       </FlagMessage>
 
       <div

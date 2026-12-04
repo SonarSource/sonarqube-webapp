@@ -29,7 +29,7 @@ import { some } from 'lodash';
 import { FormattedMessage, useIntl } from 'react-intl';
 import { useLocation, useRouter } from '~shared/components/hoc/withRouter';
 import { PROFILE_PATH } from '~sq-server-commons/constants/paths';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { getProfilePath, getRulesUrl } from '~sq-server-commons/helpers/urls';
 import {
   useCopyProfileMutation,
@@ -252,10 +252,10 @@ function ProfileActions({ fromList, isComparable, profile }: Readonly<Props>) {
     >
       <ButtonIcon
         Icon={IconMoreVertical}
-        ariaLabel={translateWithParameters(
-          'quality_profiles.actions',
-          profile.name,
-          profile.languageName,
+        ariaLabel={formatMessage(
+          { id: 'quality_profiles.actions' },
+          { 0: String(profile.name), 1: String(profile.languageName) },
+          { ignoreTag: true },
         )}
         className="it__quality-profiles__actions-dropdown-toggle"
       />

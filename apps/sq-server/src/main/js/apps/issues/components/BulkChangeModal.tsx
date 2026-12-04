@@ -42,7 +42,7 @@ import {
 import { IssueTransition } from '~shared/types/issues';
 import { Paging } from '~shared/types/paging';
 import { bulkChangeIssues, searchIssueTags } from '~sq-server-commons/api/issues';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { withBranchStatusRefresh } from '~sq-server-commons/queries/branch';
 import { IssueStatus } from '~sq-server-commons/types/issues';
 import { Issue } from '~sq-server-commons/types/types';
@@ -247,7 +247,15 @@ export class BulkChangeModal extends React.PureComponent<Props, State> {
         {input}
 
         {affected !== undefined && (
-          <Text isSubtle>({translateWithParameters('issue_bulk_change.x_issues', affected)})</Text>
+          <Text isSubtle>
+            (
+            <FormattedMessage
+              id="issue_bulk_change.x_issues"
+              ignoreTag
+              values={{ 0: String(affected) }}
+            />
+            )
+          </Text>
         )}
       </div>
     </FormField>
@@ -273,7 +281,15 @@ export class BulkChangeModal extends React.PureComponent<Props, State> {
           selectedAssigneeKey={assignee}
         />
         {affected !== undefined && (
-          <Text isSubtle>({translateWithParameters('issue_bulk_change.x_issues', affected)})</Text>
+          <Text isSubtle>
+            (
+            <FormattedMessage
+              id="issue_bulk_change.x_issues"
+              ignoreTag
+              values={{ 0: String(affected) }}
+            />
+            )
+          </Text>
         )}
       </div>
     );
@@ -342,7 +358,11 @@ export class BulkChangeModal extends React.PureComponent<Props, State> {
             options={transitions.map(({ transition, count }) => ({
               label: getIntl().formatMessage({ id: `status_transition.${transition}` }),
               value: transition,
-              helpText: translateWithParameters('issue_bulk_change.x_issues', count),
+              helpText: getIntl().formatMessage(
+                { id: 'issue_bulk_change.x_issues' },
+                { 0: String(count) },
+                { ignoreTag: true },
+              ),
             }))}
           />
         </fieldset>
@@ -444,7 +464,11 @@ export class BulkChangeModal extends React.PureComponent<Props, State> {
         title={
           loading
             ? getIntl().formatMessage({ id: 'bulk_change' })
-            : translateWithParameters('issue_bulk_change.form.title', issues.length)
+            : getIntl().formatMessage(
+                { id: 'issue_bulk_change.form.title' },
+                { 0: String(issues.length) },
+                { ignoreTag: true },
+              )
         }
       />
     );

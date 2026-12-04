@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { hasMessage } from '../l10n';
 import { NewCodeDefinitionType } from '../../types/new-code-definition';
 import { getNewCodePeriodLabel } from '../new-code-period';
 import { mockPeriod } from '../testMocks';
@@ -28,14 +29,26 @@ beforeEach(() => {
   formatter.mockClear();
 });
 
+jest.mock('../l10n', () => ({
+  ...jest.requireActual<typeof import('../l10n')>('../l10n'),
+  hasMessage: jest.fn().mockReturnValue(true),
+}));
+
 describe('getPeriodLabel', () => {
+  it('keeps the positional fallback when the period message is unavailable', () => {
+    jest.mocked(hasMessage).mockReturnValueOnce(false);
+    expect(getNewCodePeriodLabel(mockPeriod({ mode: 'days', parameter: 'value' }), formatter)).toBe(
+      'overview.period.days.value',
+    );
+  });
+
   it('should handle missing value', () => {
     expect(getNewCodePeriodLabel(undefined, formatter)).toBeUndefined();
   });
 
   it('should handle date', () => {
     expect(getNewCodePeriodLabel(mockPeriod({ mode: 'date' }), formatter)).toBe(
-      'overview.period.date.',
+      'overview.period.date',
     );
     expect(
       getNewCodePeriodLabel(

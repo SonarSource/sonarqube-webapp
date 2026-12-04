@@ -29,7 +29,7 @@ import * as React from 'react';
 import { FormattedMessage } from 'react-intl';
 import { ActionCell, ItemDangerButton } from '~design-system';
 import ConfirmModal from '~sq-server-commons/components/controls/ConfirmModal';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { Task, TaskStatuses } from '~sq-server-commons/types/tasks';
 import AnalysisWarningsModal from './AnalysisWarningsModal';
 import ScannerContext from './ScannerContext';
@@ -164,9 +164,10 @@ export default class TaskActions extends React.PureComponent<Props, State> {
         >
           <ButtonIcon
             Icon={IconMoreVertical}
-            ariaLabel={translateWithParameters(
-              'background_tasks.show_actions_for_task_x_in_list',
-              taskIndex,
+            ariaLabel={getIntl().formatMessage(
+              { id: 'background_tasks.show_actions_for_task_x_in_list' },
+              { 0: String(taskIndex) },
+              { ignoreTag: true },
             )}
             variety={ButtonVariety.Default}
           />

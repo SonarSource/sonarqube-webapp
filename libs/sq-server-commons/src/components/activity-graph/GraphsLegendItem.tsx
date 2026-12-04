@@ -18,10 +18,11 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import styled from '@emotion/styled';
 import { ButtonIcon, ButtonSize, IconWarning, IconX, cssVar } from '@sonarsource/echoes-react';
 import classNames from 'classnames';
-import { translateWithParameters } from '../../helpers/l10n';
+
 import { ChartLegend } from './ChartLegend';
 
 interface Props {
@@ -41,6 +42,8 @@ export function GraphsLegendItem({
   removeMetric,
   showWarning,
 }: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const isActionable = removeMetric !== undefined;
 
   return (
@@ -59,7 +62,11 @@ export function GraphsLegendItem({
       {isActionable && (
         <ButtonIcon
           Icon={IconX}
-          ariaLabel={translateWithParameters('project_activity.graphs.custom.remove_metric', name)}
+          ariaLabel={formatMessage(
+            { id: 'project_activity.graphs.custom.remove_metric' },
+            { 0: String(name) },
+            { ignoreTag: true },
+          )}
           className="sw:ml-2 sw:border-0"
           onClick={() => {
             removeMetric(metric);

@@ -22,7 +22,7 @@ import { Button, ButtonIcon, ButtonVariety, IconDelete, Text } from '@sonarsourc
 import * as React from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
 import { Avatar, Modal } from '~design-system';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { useRemoveUserMutation } from '~sq-server-commons/queries/quality-profiles';
 import { UserSelected } from '~sq-server-commons/types/types';
 
@@ -66,7 +66,11 @@ export function ProfilePermissionsUser({ user, profile }: Readonly<Props>) {
       </div>
       <ButtonIcon
         Icon={IconDelete}
-        ariaLabel={translateWithParameters('quality_profiles.permissions.remove.user_x', user.name)}
+        ariaLabel={formatMessage(
+          { id: 'quality_profiles.permissions.remove.user_x' },
+          { 0: String(user.name) },
+          { ignoreTag: true },
+        )}
         onClick={() => {
           setDeleteDialogOpened(true);
         }}

@@ -18,10 +18,11 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import { ButtonIcon, ButtonVariety, IconPin } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { WorkspaceContextShape } from '~sq-server-commons/components/workspace/context';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { BranchLike } from '~sq-server-commons/types/branch-like';
 import { ComponentMeasure } from '~sq-server-commons/types/types';
 
@@ -32,6 +33,8 @@ interface Props {
 }
 
 export default function ComponentPin(props: Props) {
+  const { formatMessage } = useIntl();
+
   const { branchLike, component, openComponent } = props;
 
   const handleClick = React.useCallback(() => {
@@ -46,7 +49,11 @@ export default function ComponentPin(props: Props) {
   return (
     <ButtonIcon
       Icon={IconPin}
-      ariaLabel={translateWithParameters('component_viewer.open_in_workspace_X', component.name)}
+      ariaLabel={formatMessage(
+        { id: 'component_viewer.open_in_workspace_X' },
+        { 0: String(component.name) },
+        { ignoreTag: true },
+      )}
       onClick={handleClick}
       variety={ButtonVariety.PrimaryGhost}
     />

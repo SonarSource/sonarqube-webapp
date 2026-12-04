@@ -29,7 +29,7 @@ import DateFromNow from '~shared/components/intl/DateFromNow';
 import DateTimeFormatter from '~shared/components/intl/DateTimeFormatter';
 import { MetricType } from '~shared/types/metrics';
 import { parseDate } from '~sq-server-commons/helpers/dates';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { formatMeasure } from '~adapters/helpers/measures';
 import { IssuesQuery } from '~sq-server-commons/types/issues';
@@ -126,11 +126,14 @@ export class CreationDateFacet extends React.PureComponent<Props> {
       }
 
       const tooltipEndDate = endDate ?? new Date();
-      const description = translateWithParameters(
-        'issues.facet.createdAt.bar_description',
-        formatMeasure(stats[start], MetricType.ShortInteger),
-        formatDate(startDate, longFormatterOption),
-        formatDate(tooltipEndDate, longFormatterOption),
+      const description = getIntl().formatMessage(
+        { id: 'issues.facet.createdAt.bar_description' },
+        {
+          0: String(formatMeasure(stats[start], MetricType.ShortInteger)),
+          1: String(formatDate(startDate, longFormatterOption)),
+          2: String(formatDate(tooltipEndDate, longFormatterOption)),
+        },
+        { ignoreTag: true },
       );
       let tooltip = `${formatMeasure(stats[start], MetricType.ShortInteger)} ${formatDate(
         startDate,
@@ -284,7 +287,11 @@ export class CreationDateFacet extends React.PureComponent<Props> {
       <FacetBox
         className="it__search-navigator-facet-box it__search-navigator-facet-header"
         count={count}
-        countLabel={translateWithParameters('x_selected', count)}
+        countLabel={getIntl().formatMessage(
+          { id: 'x_selected' },
+          { 0: String(count) },
+          { ignoreTag: true },
+        )}
         data-property={this.property}
         id={headerId}
         loading={fetching}

@@ -21,10 +21,10 @@
 import { Button, ButtonVariety } from '@sonarsource/echoes-react';
 import { useState } from 'react';
 import Tooltip from '~sq-server-commons/components/controls/Tooltip';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import CreateWebhookForm from './CreateWebhookForm';
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 
 interface Props {
   loading: boolean;
@@ -35,6 +35,8 @@ interface Props {
 export const WEBHOOKS_LIMIT = 10;
 
 export default function PageActions(props: Props) {
+  const { formatMessage } = useIntl();
+
   const { loading, onCreate, webhooksCount } = props;
 
   const [openCreate, setOpenCreate] = useState(false);
@@ -53,7 +55,13 @@ export default function PageActions(props: Props) {
 
   if (webhooksCount >= WEBHOOKS_LIMIT) {
     return (
-      <Tooltip content={translateWithParameters('webhooks.maximum_reached', WEBHOOKS_LIMIT)}>
+      <Tooltip
+        content={formatMessage(
+          { id: 'webhooks.maximum_reached' },
+          { 0: String(WEBHOOKS_LIMIT) },
+          { ignoreTag: true },
+        )}
+      >
         <Button className="it__webhook-create" isDisabled variety={ButtonVariety.Primary}>
           <FormattedMessage id="create" />
         </Button>

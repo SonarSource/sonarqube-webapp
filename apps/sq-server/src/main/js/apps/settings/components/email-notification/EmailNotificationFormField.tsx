@@ -18,7 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { useIntl } from 'react-intl';
+import { useIntl, FormattedMessage } from 'react-intl';
 import {
   ButtonIcon,
   ButtonVariety,
@@ -31,7 +31,6 @@ import { isEmpty, isUndefined } from 'lodash';
 import React, { useEffect } from 'react';
 import isEmail from 'validator/lib/isEmail';
 import { FormField, InputField } from '~design-system';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 
 type InputType = 'email' | 'number' | 'password' | 'select' | 'text';
 
@@ -113,7 +112,11 @@ export function EmailNotificationFormField(props: Readonly<Props>) {
 
         {hasValidationMessage && (
           <Text className="sw:mt-2" colorOverride="echoes-color-text-danger">
-            {translateWithParameters('settings.state.validation_failed', validationMessage)}
+            <FormattedMessage
+              id="settings.state.validation_failed"
+              ignoreTag
+              values={{ 0: String(validationMessage) }}
+            />
           </Text>
         )}
       </div>

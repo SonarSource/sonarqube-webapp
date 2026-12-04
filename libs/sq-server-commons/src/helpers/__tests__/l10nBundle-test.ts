@@ -168,6 +168,30 @@ describe('#loadL10nBundle', () => {
     expect(messages.yes).toBe('Yes');
   });
 
+  it.each([
+    ["'{1}'", "'O'Neil {0} <team>'"],
+    ["''{1}''", "'O'Neil {0} <team>'"],
+    ['{1}', "O'Neil {0} <team>"],
+  ])(
+    'formats a GitHub validation message with the locale-pack placeholder %s',
+    async (organizationPlaceholder, expectedOrganization) => {
+      const messageId = 'settings.authentication.github.configuration.validation.valid_one';
+      const organization = "O'Neil {0} <team>";
+      jest.mocked(fetchL10nBundle).mockResolvedValueOnce({
+        effectiveLocale: 'zh-TW',
+        messages: { [messageId]: `{0} 的設定合法。即將同步 ${organizationPlaceholder}。` },
+      });
+
+      const { locale, messages } = await loadL10nBundle(APP_STATE);
+      const { createIntl } = jest.requireActual<typeof import('react-intl')>('react-intl');
+      const { formatMessage } = createIntl({ locale, messages });
+
+      expect(
+        formatMessage({ id: messageId }, { 0: '群組同步', 1: organization }, { ignoreTag: true }),
+      ).toBe(`群組同步 的設定合法。即將同步 ${expectedOrganization}。`);
+    },
+  );
+
   it('should prefer bundled ICU messages for default locale variants', async () => {
     const messageId = 'dashboard.line_chart.limited_history_warning';
     jest.mocked(fetchL10nBundle).mockResolvedValueOnce({

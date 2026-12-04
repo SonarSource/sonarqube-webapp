@@ -18,10 +18,11 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import classNames from 'classnames';
 import StatusIndicator from '~sq-server-commons/components/common/StatusIndicator';
 import Tooltip from '~sq-server-commons/components/controls/Tooltip';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { HealthTypes } from '~sq-server-commons/types/types';
 import HealthCauseItem from './HealthCauseItem';
 
@@ -33,6 +34,8 @@ interface Props {
 }
 
 export default function HealthItem({ className, name, health, healthCauses }: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const hasHealthCauses = healthCauses && healthCauses.length > 0 && health !== HealthTypes.GREEN;
 
   const statusIndicator = <StatusIndicator color={health} />;
@@ -44,7 +47,15 @@ export default function HealthItem({ className, name, health, healthCauses }: Re
         ))}
 
       <Tooltip
-        content={name ? translateWithParameters('system.current_health_of_x', name) : undefined}
+        content={
+          name
+            ? formatMessage(
+                { id: 'system.current_health_of_x' },
+                { 0: String(name) },
+                { ignoreTag: true },
+              )
+            : undefined
+        }
       >
         <span>{statusIndicator}</span>
       </Tooltip>

@@ -36,7 +36,7 @@ import * as React from 'react';
 import { FormattedMessage } from 'react-intl';
 import { ClipboardIconButton } from '~shared/components/clipboard';
 import { generateToken, getTokens, revokeToken } from '../../../api/user-tokens';
-import { translateWithParameters } from '../../../helpers/l10n';
+
 import {
   EXPIRATION_OPTIONS,
   computeTokenExpirationDate,
@@ -180,7 +180,11 @@ export default class EditTokenModal extends React.PureComponent<Props, State> {
               />
             </div>
             <MessageCallout className="sw:mt-2" variety={MessageVariety.Warning}>
-              {translateWithParameters('users.tokens.new_token_created', token)}
+              <FormattedMessage
+                id="users.tokens.new_token_created"
+                ignoreTag
+                values={{ 0: String(token) }}
+              />
             </MessageCallout>
           </>
         ) : (

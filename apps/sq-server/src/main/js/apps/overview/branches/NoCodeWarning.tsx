@@ -26,7 +26,7 @@ import { ComponentQualifier } from '~shared/types/component';
 import { MeasureEnhanced } from '~shared/types/measures';
 import { MetricKey } from '~shared/types/metrics';
 import { getBranchLikeDisplayName } from '~sq-server-commons/helpers/branch-like';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { BranchLike } from '~sq-server-commons/types/branch-like';
 import { Component } from '~sq-server-commons/types/types';
 
@@ -66,9 +66,10 @@ export function NoCodeWarning({ branchLike, component, measures }: Props) {
       if (isMainBranch(branchLike)) {
         title = formatMessage({ id: 'overview.project.main_branch_empty' });
       } else if (branchLike !== undefined) {
-        title = translateWithParameters(
-          'overview.project.branch_X_empty',
-          getBranchLikeDisplayName(branchLike),
+        title = formatMessage(
+          { id: 'overview.project.branch_X_empty' },
+          { 0: String(getBranchLikeDisplayName(branchLike)) },
+          { ignoreTag: true },
         );
       } else {
         title = formatMessage({ id: 'overview.project.empty' });
@@ -77,9 +78,10 @@ export function NoCodeWarning({ branchLike, component, measures }: Props) {
       if (isMainBranch(branchLike)) {
         title = formatMessage({ id: 'overview.project.main_branch_no_lines_of_code' });
       } else if (branchLike !== undefined) {
-        title = translateWithParameters(
-          'overview.project.branch_X_no_lines_of_code',
-          getBranchLikeDisplayName(branchLike),
+        title = formatMessage(
+          { id: 'overview.project.branch_X_no_lines_of_code' },
+          { 0: String(getBranchLikeDisplayName(branchLike)) },
+          { ignoreTag: true },
         );
       }
     }

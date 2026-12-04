@@ -24,7 +24,7 @@ import * as React from 'react';
 import { FacetBox, FacetItem } from '~design-system';
 import MultipleSelectionHint from '~shared/components/MultipleSelectionHint';
 import { FacetItemsList } from '~sq-server-commons/components/facets/FacetItemsList';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { IssuesQuery } from '~sq-server-commons/types/issues';
 import { formatFacetStat } from '~sq-server-commons/utils/issues-utils';
 
@@ -83,7 +83,11 @@ export function VariantFacet(props: VariantFacetProps) {
     <FacetBox
       className="it__search-navigator-facet-box it__search-navigator-facet-header"
       count={nbSelectedItems}
-      countLabel={translateWithParameters('x_selected', nbSelectedItems)}
+      countLabel={formatMessage(
+        { id: 'x_selected' },
+        { 0: String(nbSelectedItems) },
+        { ignoreTag: true },
+      )}
       data-property={FACET_NAME}
       id={id}
       loading={fetching}

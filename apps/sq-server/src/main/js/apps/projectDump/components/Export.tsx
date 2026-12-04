@@ -23,7 +23,7 @@ import { noop } from 'lodash';
 import { FlagMessage, Link } from '~design-system';
 import DateFromNow from '~shared/components/intl/DateFromNow';
 import DateTimeFormatter from '~shared/components/intl/DateTimeFormatter';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { useLastActivityQuery } from '~sq-server-commons/queries/ce';
 import {
   useProjectDumpStatusQuery,
@@ -85,7 +85,13 @@ export default function Export({ componentKey }: Readonly<Props>) {
         <Spinner />
         <DateTimeFormatter date={task.submittedAt}>
           {(formatted) => (
-            <output>{translateWithParameters('project_dump.pending_export', formatted)}</output>
+            <output>
+              <FormattedMessage
+                id="project_dump.pending_export"
+                ignoreTag
+                values={{ 0: String(formatted) }}
+              />
+            </output>
           )}
         </DateTimeFormatter>
       </div>
@@ -99,7 +105,13 @@ export default function Export({ componentKey }: Readonly<Props>) {
         {task.startedAt && (
           <DateFromNow date={task.startedAt}>
             {(fromNow) => (
-              <output>{translateWithParameters('project_dump.in_progress_export', fromNow)}</output>
+              <output>
+                <FormattedMessage
+                  id="project_dump.in_progress_export"
+                  ignoreTag
+                  values={{ 0: String(fromNow) }}
+                />
+              </output>
             )}
           </DateFromNow>
         )}
@@ -133,7 +145,11 @@ export default function Export({ componentKey }: Readonly<Props>) {
             <DateTimeFormatter date={task.executedAt}>
               {(formatted) => (
                 <div>
-                  {translateWithParameters('project_dump.latest_export_available', formatted)}
+                  <FormattedMessage
+                    id="project_dump.latest_export_available"
+                    ignoreTag
+                    values={{ 0: String(formatted) }}
+                  />
                 </div>
               )}
             </DateTimeFormatter>

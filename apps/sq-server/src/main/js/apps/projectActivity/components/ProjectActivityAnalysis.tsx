@@ -38,7 +38,7 @@ import ClickEventBoundary from '~sq-server-commons/components/controls/ClickEven
 import Tooltip from '~sq-server-commons/components/controls/Tooltip';
 import { selectableItemState } from '~sq-server-commons/design-system/components';
 import { parseDate } from '~sq-server-commons/helpers/dates';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import {
   ParsedAnalysis,
   ProjectAnalysisEventCategory,
@@ -93,7 +93,11 @@ export default function ProjectActivityAnalysis(props: Readonly<ProjectActivityA
     tooltipContent = (
       <>
         {tooltipContent}{' '}
-        {translateWithParameters('project_activity.analysis_build_string_X', analysis.buildString)}
+        <FormattedMessage
+          id="project_activity.analysis_build_string_X"
+          ignoreTag
+          values={{ 0: String(analysis.buildString) }}
+        />
       </>
     );
   }
@@ -102,9 +106,10 @@ export default function ProjectActivityAnalysis(props: Readonly<ProjectActivityA
     <>
       <Tooltip content={tooltipContent} mouseEnterDelay={0.5} side="left">
         <ActivityAnalysisListItem
-          aria-label={translateWithParameters(
-            'project_activity.show_analysis_X_on_graph',
-            analysis.buildString ?? formatDate(parsedDate, defaultFormatterOptions),
+          aria-label={formatMessage(
+            { id: 'project_activity.show_analysis_X_on_graph' },
+            { 0: String(analysis.buildString ?? formatDate(parsedDate, defaultFormatterOptions)) },
+            { ignoreTag: true },
           )}
           className={classNames(
             'it__project-activity-analysis sw:flex sw:cursor-pointer sw:p-1 sw:relative',
@@ -176,9 +181,14 @@ export default function ProjectActivityAnalysis(props: Readonly<ProjectActivityA
                 >
                   <ButtonIcon
                     Icon={IconMoreVertical}
-                    ariaLabel={translateWithParameters(
-                      'project_activity.analysis_X_actions',
-                      analysis.buildString ?? formatDate(parsedDate, defaultFormatterOptions),
+                    ariaLabel={formatMessage(
+                      { id: 'project_activity.analysis_X_actions' },
+                      {
+                        0: String(
+                          analysis.buildString ?? formatDate(parsedDate, defaultFormatterOptions),
+                        ),
+                      },
+                      { ignoreTag: true },
                     )}
                     className="sw:-mt-1"
                     size={ButtonSize.Medium}

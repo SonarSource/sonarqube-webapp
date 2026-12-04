@@ -21,7 +21,6 @@
 import { FormattedMessage, useIntl } from 'react-intl';
 import { FlagMessage } from '~design-system';
 import ConfirmModal from '~sq-server-commons/components/controls/ConfirmModal';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 
 interface Props {
   component: {
@@ -42,7 +41,11 @@ export default function PublicProjectDisclaimer({ component, isOpen, onClose, on
       confirmButtonText={formatMessage({
         id: ['projects_role.turn_project_to_public', qualifier].join('.'),
       })}
-      header={translateWithParameters('projects_role.turn_x_to_public', component.name)}
+      header={formatMessage(
+        { id: 'projects_role.turn_x_to_public' },
+        { 0: String(component.name) },
+        { ignoreTag: true },
+      )}
       isOpen={isOpen}
       onClose={onClose}
       onConfirm={onConfirm}

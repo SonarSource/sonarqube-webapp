@@ -21,7 +21,7 @@
 import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { DuplicationsIndicator } from '~design-system';
 import { RawQuery } from '~shared/types/router';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import {
   duplicationValueToRating,
   getDuplicationsRatingLabel,
@@ -73,9 +73,10 @@ function renderAccessibleLabel(option: number) {
     ? getIntl().formatMessage({
         id: ['projects.facets.duplication.label', option.toString()].join('.'),
       })
-    : translateWithParameters(
-        'projects.facets.label_no_data_x',
-        getIntl().formatMessage({ id: 'metric_domain.Duplications' }),
+    : getIntl().formatMessage(
+        { id: 'projects.facets.label_no_data_x' },
+        { 0: String(getIntl().formatMessage({ id: 'metric_domain.Duplications' })) },
+        { ignoreTag: true },
       );
 }
 

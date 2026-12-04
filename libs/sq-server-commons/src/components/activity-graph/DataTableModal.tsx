@@ -27,7 +27,7 @@ import { FormattedMessage } from 'react-intl';
 import DateFormatter from '~shared/components/intl/DateFormatter';
 import TimeFormatter from '~shared/components/intl/TimeFormatter';
 import { FlagMessage, Modal } from '../../design-system';
-import { translateWithParameters } from '../../helpers/l10n';
+
 import { formatMeasure } from '~adapters/helpers/measures';
 import { ParsedAnalysis, Serie } from '../../types/project-activity';
 import EventInner from './EventInner';
@@ -151,10 +151,11 @@ export default function DataTableModal(props: DataTableModalProps) {
     <>
       {rowCount === MAX_DATA_TABLE_ROWS && (
         <FlagMessage variant="warning">
-          {translateWithParameters(
-            'project_activity.graphs.data_table.max_lines_warning',
-            MAX_DATA_TABLE_ROWS,
-          )}
+          <FormattedMessage
+            id="project_activity.graphs.data_table.max_lines_warning"
+            ignoreTag
+            values={{ 0: String(MAX_DATA_TABLE_ROWS) }}
+          />
         </FlagMessage>
       )}
       <StyledTable className="sw:mt-2">

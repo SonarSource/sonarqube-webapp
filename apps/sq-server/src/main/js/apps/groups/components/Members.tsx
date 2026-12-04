@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import {
   ButtonIcon,
   ButtonSize,
@@ -26,7 +27,7 @@ import {
   IconMoreVertical,
 } from '@sonarsource/echoes-react';
 import * as React from 'react';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { Group } from '~sq-server-commons/types/types';
 import EditMembersModal from './EditMembersModal';
 import ViewMembersModal from './ViewMembersModal';
@@ -38,6 +39,8 @@ interface Props {
 }
 
 export default function Members(props: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const [openModal, setOpenModal] = React.useState(false);
   const { isManaged, group } = props;
 
@@ -50,9 +53,10 @@ export default function Members(props: Readonly<Props>) {
 
   const isReadonly = isManaged || group.default;
 
-  const title = translateWithParameters(
-    isReadonly ? 'groups.users.view' : 'groups.users.edit',
-    group.name,
+  const title = formatMessage(
+    { id: isReadonly ? 'groups.users.view' : 'groups.users.edit' },
+    { 0: String(group.name) },
+    { ignoreTag: true },
   );
 
   return (

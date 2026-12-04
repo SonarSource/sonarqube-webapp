@@ -73,7 +73,7 @@ import {
   isShortcut,
 } from '~sq-server-commons/helpers/keyboardEventHelpers';
 import { KeyboardKeys } from '~sq-server-commons/helpers/keycodes';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { serializeDate } from '~sq-server-commons/helpers/query';
 import { withBranchLikes } from '~sq-server-commons/queries/branch';
@@ -804,9 +804,10 @@ export class App extends React.PureComponent<Props, State> {
       return getIntl().formatMessage({ id: 'bulk_change' });
     }
 
-    return translateWithParameters(
-      'issues.bulk_change_X_issues',
-      this.getCheckedIssuesCount(checked, checkAll, paging),
+    return getIntl().formatMessage(
+      { id: 'issues.bulk_change_X_issues' },
+      { 0: String(this.getCheckedIssuesCount(checked, checkAll, paging)) },
+      { ignoreTag: true },
     );
   };
 

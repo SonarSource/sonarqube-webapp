@@ -21,7 +21,7 @@
 import { useIntl } from 'react-intl';
 import { Image } from '~shared/components/common/Image';
 import { useAlmIconSrc } from '~adapters/helpers/almIcons';
-import { translateWithParameters } from '../../helpers/l10n';
+
 import { AlmKeys } from '../../types/alm-settings';
 
 interface Props {
@@ -39,9 +39,10 @@ export function IntegrationIcon({ isGitHubUser, isGitLabUser }: Readonly<Props>)
     return (
       <Image
         alt="github"
-        aria-label={translateWithParameters(
-          'project_permission.managed',
-          formatMessage({ id: 'alm.github' }),
+        aria-label={formatMessage(
+          { id: 'project_permission.managed' },
+          { 0: String(formatMessage({ id: 'alm.github' })) },
+          { ignoreTag: true },
         )}
         className="sw:ml-2"
         height={16}
@@ -54,9 +55,10 @@ export function IntegrationIcon({ isGitHubUser, isGitLabUser }: Readonly<Props>)
     return (
       <Image
         alt="gitlab"
-        aria-label={translateWithParameters(
-          'project_permission.managed',
-          formatMessage({ id: 'alm.gitlab' }),
+        aria-label={formatMessage(
+          { id: 'project_permission.managed' },
+          { 0: String(formatMessage({ id: 'alm.gitlab' })) },
+          { ignoreTag: true },
         )}
         className="sw:ml-2"
         height={16}

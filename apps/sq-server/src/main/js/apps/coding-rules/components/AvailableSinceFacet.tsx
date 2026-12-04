@@ -21,7 +21,7 @@
 import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import * as React from 'react';
 import { DatePicker, FacetBox } from '~design-system';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { CodingRulesQuery } from '~sq-server-commons/types/coding-rules';
 
 interface Props {
@@ -55,7 +55,15 @@ export default class AvailableSinceFacet extends React.PureComponent<Props> {
       <FacetBox
         className="it__search-navigator-facet-box"
         count={count}
-        countLabel={count ? translateWithParameters('x_selected', count) : undefined}
+        countLabel={
+          count
+            ? getIntl().formatMessage(
+                { id: 'x_selected' },
+                { 0: String(count) },
+                { ignoreTag: true },
+              )
+            : undefined
+        }
         data-property={this.property}
         id={headerId}
         name={getIntl().formatMessage({ id: 'coding_rules.facet.available_since' })}

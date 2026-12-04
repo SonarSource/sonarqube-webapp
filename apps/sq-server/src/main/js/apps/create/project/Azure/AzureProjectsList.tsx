@@ -21,9 +21,9 @@
 import { Link, MessageCallout, MessageVariety } from '@sonarsource/echoes-react';
 import { uniqBy } from 'lodash';
 import * as React from 'react';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import ListFooter from '~shared/components/controls/ListFooter';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { queryToSearchString } from '~shared/helpers/query';
 import { AzureProject, AzureRepository } from '~sq-server-commons/types/alm-integration';
 import { CreateProjectModes } from '~sq-server-commons/types/create-project';
@@ -42,6 +42,8 @@ export interface AzureProjectsListProps {
 const PAGE_SIZE = 10;
 
 export default function AzureProjectsList(props: AzureProjectsListProps) {
+  const { formatMessage } = useIntl();
+
   const { loadingRepositories, projects = [], repositories, searchResults, searchQuery } = props;
 
   const [page, setPage] = React.useState(1);
@@ -86,9 +88,10 @@ export default function AzureProjectsList(props: AzureProjectsListProps) {
         return (
           projects.find((p) => p.name === r.projectName) || {
             name: r.projectName,
-            description: translateWithParameters(
-              'onboarding.create_project.azure.search_results_for_project_X',
-              r.projectName,
+            description: formatMessage(
+              { id: 'onboarding.create_project.azure.search_results_for_project_X' },
+              { 0: String(r.projectName) },
+              { ignoreTag: true },
             ),
           }
         );

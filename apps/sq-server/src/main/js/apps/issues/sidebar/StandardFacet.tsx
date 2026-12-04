@@ -37,7 +37,7 @@ import { getStandards, renderCWECategory } from '~shared/helpers/security-standa
 import { StandardsInformation, StandardsInformationKey } from '~shared/types/security';
 import { ListStyleFacet } from '~sq-server-commons/components/controls/ListStyleFacet';
 import { FacetItemsList } from '~sq-server-commons/components/facets/FacetItemsList';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { Facet, IssuesQuery } from '~sq-server-commons/types/issues';
 import { createEmptyStandardsInformation } from '~sq-server-commons/utils/compliance-standards';
 import { formatFacetStat } from '~sq-server-commons/utils/issues-utils';
@@ -481,7 +481,11 @@ export class StandardFacet extends React.PureComponent<Props, State> {
       <FacetBox
         className="it__search-navigator-facet-box it__search-navigator-facet-header"
         count={count}
-        countLabel={translateWithParameters('x_selected', count)}
+        countLabel={getIntl().formatMessage(
+          { id: 'x_selected' },
+          { 0: String(count) },
+          { ignoreTag: true },
+        )}
         data-property={this.property}
         hasEmbeddedFacets
         id={this.getFacetHeaderId(this.property)}

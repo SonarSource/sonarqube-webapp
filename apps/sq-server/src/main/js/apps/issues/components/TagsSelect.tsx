@@ -22,7 +22,6 @@ import { FormattedMessage, useIntl } from 'react-intl';
 import { BadgeCounter, Button, DropdownMenu, IconChevronDown } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { MultiSelector } from '~design-system';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 
 interface Props {
   allowCreation: boolean;
@@ -67,7 +66,7 @@ export default function TagsSelect(props: Props) {
       items={
         <MultiSelector
           allowNewElements={allowCreation}
-          createElementLabel={translateWithParameters('issue.create_tag')}
+          createElementLabel={formatMessage({ id: 'issue.create_tag' }, {}, { ignoreTag: true })}
           elements={searchResults}
           headerLabel={formatMessage({ id: 'issue_bulk_change.select_tags' })}
           noResultsLabel={formatMessage({ id: 'no_results' })}

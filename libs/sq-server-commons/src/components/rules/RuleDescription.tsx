@@ -31,7 +31,7 @@ import { RuleDescriptionSection, RuleDescriptionSections } from '~shared/types/r
 import { FlagMessage, ToggleButton } from '../../design-system';
 import applyCodeDifferences from '../../helpers/code-difference';
 import { highlightHtmlCode } from '../../helpers/highlightHtmlCode';
-import { translateWithParameters } from '../../helpers/l10n';
+
 import OtherContextOption from './OtherContextOption';
 
 const OTHERS_KEY = 'others';
@@ -144,10 +144,11 @@ export default function RuleDescription({
         )}
         {!isHunterAgent && defaultContext && (
           <FlagMessage className="sw:mb-4" variant="info">
-            {translateWithParameters(
-              'coding_rules.description_context.default_information',
-              defaultContext.displayName,
-            )}
+            <FormattedMessage
+              id="coding_rules.description_context.default_information"
+              ignoreTag
+              values={{ 0: String(defaultContext.displayName) }}
+            />
           </FlagMessage>
         )}
         {!isHunterAgent && (
@@ -163,10 +164,11 @@ export default function RuleDescription({
 
             {selectedContext.key !== OTHERS_KEY && (
               <h2>
-                {translateWithParameters(
-                  'coding_rules.description_context.subtitle',
-                  selectedContext.displayName,
-                )}
+                <FormattedMessage
+                  id="coding_rules.description_context.subtitle"
+                  ignoreTag
+                  values={{ 0: String(selectedContext.displayName) }}
+                />
               </h2>
             )}
           </div>

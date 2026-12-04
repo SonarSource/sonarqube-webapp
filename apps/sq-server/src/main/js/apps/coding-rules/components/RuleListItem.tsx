@@ -39,7 +39,7 @@ import { Rule, RuleActivationAdvanced, RuleStatus } from '~shared/types/rules';
 import Tooltip from '~sq-server-commons/components/controls/Tooltip';
 import SoftwareImpactPillList from '~sq-server-commons/components/shared/SoftwareImpactPillList';
 import TagsList from '~sq-server-commons/components/tags/TagsList';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { getRuleUrl } from '~sq-server-commons/helpers/urls';
 import { useStandardExperienceModeQuery } from '~sq-server-commons/queries/mode';
 import {
@@ -161,10 +161,10 @@ function RuleListItem(props: Readonly<Props>) {
       <div className="sw:mr-2 sw:shrink-0">
         {activation.inherit === 'OVERRIDES' && (
           <Tooltip
-            content={translateWithParameters(
-              'coding_rules.overrides',
-              selectedProfile.name,
-              selectedProfile.parentName,
+            content={formatMessage(
+              { id: 'coding_rules.overrides' },
+              { 0: String(selectedProfile.name), 1: String(selectedProfile.parentName) },
+              { ignoreTag: true },
             )}
           >
             <OverridenIcon className="sw:ml-1" />
@@ -172,10 +172,10 @@ function RuleListItem(props: Readonly<Props>) {
         )}
         {activation.inherit === 'INHERITED' && (
           <Tooltip
-            content={translateWithParameters(
-              'coding_rules.inherits',
-              selectedProfile.name,
-              selectedProfile.parentName,
+            content={formatMessage(
+              { id: 'coding_rules.inherits' },
+              { 0: String(selectedProfile.name), 1: String(selectedProfile.parentName) },
+              { ignoreTag: true },
             )}
           >
             <IconInheritance className="sw:ml-1" />

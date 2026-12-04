@@ -33,7 +33,7 @@ import {
 } from '~sq-server-commons/components/activity-graph/utils';
 import ActivityLink from '~sq-server-commons/components/common/ActivityLink';
 import { parseDate } from '~sq-server-commons/helpers/dates';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { localizeMetric } from '~sq-server-commons/helpers/measures';
 import { useStandardExperienceModeQuery } from '~sq-server-commons/queries/mode';
 import { BranchLike } from '~sq-server-commons/types/branch-like';
@@ -46,7 +46,7 @@ import { Component } from '~sq-server-commons/types/types';
 import { getAnalysisVariations } from '~sq-server-commons/utils/overview-utils';
 import Analysis from './Analysis';
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 
 export interface ActivityPanelProps {
   analyses?: AnalysisType[];
@@ -65,6 +65,8 @@ const MAX_GRAPH_NB = 2;
 const MAX_SERIES_PER_GRAPH = 3;
 
 export function ActivityPanel(props: ActivityPanelProps) {
+  const { formatMessage } = useIntl();
+
   const {
     analyses = [],
     branchLike,
@@ -127,9 +129,12 @@ export function ActivityPanel(props: ActivityPanelProps) {
 
         <GraphsHistory
           analyses={[]}
-          ariaLabel={translateWithParameters(
-            'overview.activity.graph_shows_data_for_x',
-            displayedMetrics.map((metricKey) => localizeMetric(metricKey)).join(', '),
+          ariaLabel={formatMessage(
+            { id: 'overview.activity.graph_shows_data_for_x' },
+            {
+              0: String(displayedMetrics.map((metricKey) => localizeMetric(metricKey)).join(', ')),
+            },
+            { ignoreTag: true },
           )}
           canShowDataAsTable={false}
           graph={graph}

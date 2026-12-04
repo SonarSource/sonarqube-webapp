@@ -18,9 +18,10 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { ButtonIcon, ButtonVariety, IconDelete } from '@sonarsource/echoes-react';
 import * as React from 'react';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { DefaultSpecializedInputProps, getEmptyValue, getPropertyName } from '../../utils';
 import PrimitiveInput from './PrimitiveInput';
 
@@ -66,10 +67,10 @@ class MultiValueInput extends React.PureComponent<Props> {
         {!isLast && (
           <ButtonIcon
             Icon={IconDelete}
-            ariaLabel={translateWithParameters(
-              'settings.definition.delete_value',
-              getPropertyName(setting.definition),
-              value,
+            ariaLabel={getIntl().formatMessage(
+              { id: 'settings.definition.delete_value' },
+              { 0: String(getPropertyName(setting.definition)), 1: String(value) },
+              { ignoreTag: true },
             )}
             className="js-remove-value sw:ml-2 sw:flex sw:self-end"
             onClick={() => {

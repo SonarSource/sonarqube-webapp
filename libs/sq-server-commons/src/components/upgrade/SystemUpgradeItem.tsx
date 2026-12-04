@@ -29,7 +29,7 @@ import {
   getEditionDownloadFilename,
   getEditionDownloadUrl,
 } from '../../helpers/editions';
-import { translateWithParameters } from '../../helpers/l10n';
+
 import { EditionKey } from '../../types/editions';
 import { ProductName, SystemUpgrade } from '../../types/system';
 import { UpgradeSectionKind } from '../../utils/update-notification-helpers';
@@ -103,7 +103,13 @@ export function SystemUpgradeItem(props: Readonly<SystemUpgradeItemProps>) {
         {lastUpgrade.releaseDate !== undefined && (
           <DateFormatter date={lastUpgrade.releaseDate} long>
             {(formattedDate) => (
-              <span>{translateWithParameters('system.released_x', formattedDate)}</span>
+              <span>
+                <FormattedMessage
+                  id="system.released_x"
+                  ignoreTag
+                  values={{ 0: String(formattedDate) }}
+                />
+              </span>
             )}
           </DateFormatter>
         )}
@@ -137,7 +143,11 @@ export function SystemUpgradeItem(props: Readonly<SystemUpgradeItemProps>) {
               to={downloadUrl}
               variety={ButtonVariety.Primary}
             >
-              {translateWithParameters('system.download_x', lastUpgrade.version)}
+              <FormattedMessage
+                id="system.download_x"
+                ignoreTag
+                values={{ 0: String(lastUpgrade.version) }}
+              />
             </Button>
 
             <DocumentationLink className="sw:ml-4" to={DocLink.ServerUpgradeRoadmap}>

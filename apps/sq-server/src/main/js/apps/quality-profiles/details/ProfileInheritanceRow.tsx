@@ -18,12 +18,13 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl, FormattedMessage } from 'react-intl';
 import classNames from 'classnames';
 import { ContentCell, DiscreetLink, TableRow } from '~design-system';
 import { QualityProfileNewBadge } from '~shared/components/quality-profiles/QualityProfileNewBadge';
 import { addons } from '~sq-server-addons/index';
 import { useAvailableFeatures } from '~sq-server-commons/context/available-features/withAvailableFeatures';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { QUALITY_PROFILE_SONAR_AGENTIC_AI } from '~sq-server-commons/helpers/quality-profiles';
 import { getRulesUrl } from '~sq-server-commons/helpers/urls';
 import { Feature } from '~sq-server-commons/types/features';
@@ -43,6 +44,8 @@ interface Props {
 }
 
 export default function ProfileInheritanceRow(props: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const { className, depth, language, profile, displayLink = true, type = 'current' } = props;
   const { hasFeature } = useAvailableFeatures();
   const activeRulesUrl = getRulesUrl({ qprofile: profile.key, activation: 'true' });
@@ -78,36 +81,54 @@ export default function ProfileInheritanceRow(props: Readonly<Props>) {
       <ContentCell>
         {profile.activeRuleCount > 0 ? (
           <DiscreetLink to={activeRulesUrl}>
-            {translateWithParameters('quality_profile.x_active_rules', profile.activeRuleCount)}
+            <FormattedMessage
+              id="quality_profile.x_active_rules"
+              ignoreTag
+              values={{ 0: String(profile.activeRuleCount) }}
+            />
           </DiscreetLink>
         ) : (
-          translateWithParameters('quality_profile.x_active_rules', 0)
+          formatMessage(
+            { id: 'quality_profile.x_active_rules' },
+            { 0: String(0) },
+            { ignoreTag: true },
+          )
         )}
       </ContentCell>
 
       <ContentCell>
         {profile.inactiveRuleCount > 0 ? (
           <DiscreetLink to={inactiveRulesUrl}>
-            {translateWithParameters(
-              'quality_profile.x_inactive_rules',
-              profile.inactiveRuleCount ?? 0,
-            )}
+            <FormattedMessage
+              id="quality_profile.x_inactive_rules"
+              ignoreTag
+              values={{ 0: String(profile.inactiveRuleCount ?? 0) }}
+            />
           </DiscreetLink>
         ) : (
-          translateWithParameters('quality_profile.x_inactive_rules', 0)
+          formatMessage(
+            { id: 'quality_profile.x_inactive_rules' },
+            { 0: String(0) },
+            { ignoreTag: true },
+          )
         )}
       </ContentCell>
 
       <ContentCell>
         {profile.overridingRuleCount != null && profile.overridingRuleCount > 0 ? (
           <DiscreetLink to={overridingRulesUrl}>
-            {translateWithParameters(
-              'quality_profiles.x_overridden_rules',
-              profile.overridingRuleCount,
-            )}
+            <FormattedMessage
+              id="quality_profiles.x_overridden_rules"
+              ignoreTag
+              values={{ 0: String(profile.overridingRuleCount) }}
+            />
           </DiscreetLink>
         ) : (
-          translateWithParameters('quality_profiles.x_overridden_rules', 0)
+          formatMessage(
+            { id: 'quality_profiles.x_overridden_rules' },
+            { 0: String(0) },
+            { ignoreTag: true },
+          )
         )}
       </ContentCell>
     </TableRow>

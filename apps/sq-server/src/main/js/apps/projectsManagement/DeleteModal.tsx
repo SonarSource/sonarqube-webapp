@@ -24,7 +24,7 @@ import * as React from 'react';
 import { FlagMessage, Modal } from '~design-system';
 import { Project, bulkDeleteProjects } from '~sq-server-commons/api/project-management';
 import { toISO8601WithOffsetString } from '~sq-server-commons/helpers/dates';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { FormattedMessage } from 'react-intl';
 
 export interface Props {
@@ -84,11 +84,16 @@ export default class DeleteModal extends React.PureComponent<Props, State> {
   renderWarning = () => (
     <FlagMessage variant="warning">
       {this.props.selection.length
-        ? translateWithParameters(
-            'projects_management.delete_selected_warning',
-            this.props.selection.length,
+        ? getIntl().formatMessage(
+            { id: 'projects_management.delete_selected_warning' },
+            { 0: String(this.props.selection.length) },
+            { ignoreTag: true },
           )
-        : translateWithParameters('projects_management.delete_all_warning', this.props.total)}
+        : getIntl().formatMessage(
+            { id: 'projects_management.delete_all_warning' },
+            { 0: String(this.props.total) },
+            { ignoreTag: true },
+          )}
     </FlagMessage>
   );
 

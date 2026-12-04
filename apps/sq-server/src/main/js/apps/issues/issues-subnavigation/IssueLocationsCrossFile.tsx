@@ -18,11 +18,12 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import styled from '@emotion/styled';
 import { cssVar } from '@sonarsource/echoes-react';
 import { PureComponent } from 'react';
 import { BareButton } from '~shared/components/controls/BareButton';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { collapsePath } from '~sq-server-commons/helpers/path';
 import { FlowLocation, Issue } from '~sq-server-commons/types/types';
 import IssueLocation from './IssueLocation';
@@ -174,10 +175,11 @@ export default class IssueLocationsCrossFile extends PureComponent<Props, State>
           {this.renderGroup(firstGroup, 0, { onlyFirst: true })}
           <div>
             <ExpandButton onClick={this.handleMoreLocationsClick}>
-              {translateWithParameters(
-                'issues.show_x_more_locations',
-                locations.length - VISIBLE_LOCATIONS_COLLAPSE,
-              )}
+              <FormattedMessage
+                id="issues.show_x_more_locations"
+                ignoreTag
+                values={{ 0: String(locations.length - VISIBLE_LOCATIONS_COLLAPSE) }}
+              />
             </ExpandButton>
           </div>
           {this.renderGroup(lastGroup, groups.length - 1, { onlyLast: true })}

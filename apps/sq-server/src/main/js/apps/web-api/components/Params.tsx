@@ -22,7 +22,7 @@ import { Label, Text } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { ContentCell, Table, TableRow } from '~design-system';
 import { SafeHTMLInjection } from '~shared/helpers/sanitize';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { WebApi } from '~sq-server-commons/types/types';
 import DeprecatedBadge from './DeprecatedBadge';
 import InternalBadge from './InternalBadge';
@@ -64,7 +64,7 @@ export default class Params extends React.PureComponent<Props> {
 
           {param.since && (
             <Text as="div" className="sw:mt-1" isSubtle>
-              {translateWithParameters('since_x', param.since)}
+              <FormattedMessage id="since_x" ignoreTag values={{ 0: String(param.since) }} />
             </Text>
           )}
 

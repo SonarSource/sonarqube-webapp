@@ -28,7 +28,7 @@ import { Project } from '~sq-server-commons/api/project-management';
 import MandatoryFieldsExplanation from '~sq-server-commons/components/ui/MandatoryFieldsExplanation';
 import { toISO8601WithOffsetString } from '~sq-server-commons/helpers/dates';
 import { addGlobalErrorMessageFromAPI } from '~sq-server-commons/helpers/globalMessages';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { useGithubProvisioningEnabledQuery } from '~sq-server-commons/queries/identity-provider/github';
 import { PermissionTemplate } from '~sq-server-commons/types/types';
 
@@ -145,12 +145,17 @@ export default class BulkApplyTemplateModal extends React.PureComponent<Props, S
         <UseQuery query={useGithubProvisioningEnabledQuery}>
           {({ data: githubProvisioningStatus }) => (
             <FlagMessage className="sw:my-2" variant="error">
-              {translateWithParameters(
-                'permission_templates.bulk_apply_permission_template.apply_to_only_managed_projects',
-                githubProvisioningStatus
-                  ? getIntl().formatMessage({ id: 'alm.github' })
-                  : getIntl().formatMessage({ id: 'alm.gitlab' }),
-              )}
+              <FormattedMessage
+                id="permission_templates.bulk_apply_permission_template.apply_to_only_managed_projects"
+                ignoreTag
+                values={{
+                  0: String(
+                    githubProvisioningStatus
+                      ? getIntl().formatMessage({ id: 'alm.github' })
+                      : getIntl().formatMessage({ id: 'alm.gitlab' }),
+                  ),
+                }}
+              />
             </FlagMessage>
           )}
         </UseQuery>
@@ -159,13 +164,15 @@ export default class BulkApplyTemplateModal extends React.PureComponent<Props, S
       return (
         <FlagMessage className="sw:my-2" variant="warning">
           {this.props.selection.length
-            ? translateWithParameters(
-                'permission_templates.bulk_apply_permission_template.apply_to_selected',
-                this.props.selection.length,
+            ? getIntl().formatMessage(
+                { id: 'permission_templates.bulk_apply_permission_template.apply_to_selected' },
+                { 0: String(this.props.selection.length) },
+                { ignoreTag: true },
               )
-            : translateWithParameters(
-                'permission_templates.bulk_apply_permission_template.apply_to_all',
-                this.props.total,
+            : getIntl().formatMessage(
+                { id: 'permission_templates.bulk_apply_permission_template.apply_to_all' },
+                { 0: String(this.props.total) },
+                { ignoreTag: true },
               )}
         </FlagMessage>
       );
@@ -175,18 +182,24 @@ export default class BulkApplyTemplateModal extends React.PureComponent<Props, S
       <UseQuery query={useGithubProvisioningEnabledQuery}>
         {({ data: githubProvisioningStatus }) => (
           <FlagMessage className="sw:my-2" variant="warning">
-            {translateWithParameters(
-              'permission_templates.bulk_apply_permission_template.apply_to_selected',
-              localProjects.length,
-            )}
+            <FormattedMessage
+              id="permission_templates.bulk_apply_permission_template.apply_to_selected"
+              ignoreTag
+              values={{ 0: String(localProjects.length) }}
+            />
             <br />
-            {translateWithParameters(
-              'permission_templates.bulk_apply_permission_template.apply_to_managed_projects',
-              managedProjects.length,
-              githubProvisioningStatus
-                ? getIntl().formatMessage({ id: 'alm.github' })
-                : getIntl().formatMessage({ id: 'alm.gitlab' }),
-            )}
+            <FormattedMessage
+              id="permission_templates.bulk_apply_permission_template.apply_to_managed_projects"
+              ignoreTag
+              values={{
+                0: String(managedProjects.length),
+                1: String(
+                  githubProvisioningStatus
+                    ? getIntl().formatMessage({ id: 'alm.github' })
+                    : getIntl().formatMessage({ id: 'alm.gitlab' }),
+                ),
+              }}
+            />
           </FlagMessage>
         )}
       </UseQuery>

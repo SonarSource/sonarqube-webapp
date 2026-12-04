@@ -30,7 +30,7 @@ import {
 import { useEffect, useState } from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
 import { Modal } from '~design-system';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { useCheckGitHubConfigQuery } from '~sq-server-commons/queries/identity-provider/github';
 import { GitHubProvisioningStatus } from '~sq-server-commons/types/provisioning';
 import TestConfiguration from './TestConfiguration';
@@ -82,23 +82,30 @@ export default function GitHubConfigurationValidity({
         : [];
 
     const invalidOrgsMessages = invalidOrgs.map((org) =>
-      translateWithParameters(
-        `${intlPrefix}.invalid_org`,
-        org.organization,
-        org[applicationField].errorMessage ?? '',
+      formatMessage(
+        { id: `${intlPrefix}.invalid_org` },
+        { 0: String(org.organization), 1: String(org[applicationField].errorMessage ?? '') },
+        { ignoreTag: true },
       ),
     );
 
     if (isValidApp && invalidOrgs.length === 0) {
       setMessages([
-        translateWithParameters(
-          `${intlPrefix}.valid${data.installations.length === 1 ? '_one' : ''}`,
-          formatMessage({
-            id: `settings.authentication.github.form.provisioning_with_github_short.${applicationField}`,
-          }),
-          data.installations.length === 1
-            ? data.installations[0].organization
-            : data.installations.length,
+        formatMessage(
+          { id: `${intlPrefix}.valid${data.installations.length === 1 ? '_one' : ''}` },
+          {
+            0: String(
+              formatMessage({
+                id: `settings.authentication.github.form.provisioning_with_github_short.${applicationField}`,
+              }),
+            ),
+            1: String(
+              data.installations.length === 1
+                ? data.installations[0].organization
+                : data.installations.length,
+            ),
+          },
+          { ignoreTag: true },
         ),
       ]);
       setAlertVariant('success');
@@ -107,9 +114,10 @@ export default function GitHubConfigurationValidity({
       setAlertVariant('warning');
     } else {
       setMessages([
-        translateWithParameters(
-          `${intlPrefix}.invalid`,
-          data?.application[applicationField].errorMessage ?? '',
+        formatMessage(
+          { id: `${intlPrefix}.invalid` },
+          { 0: String(data?.application[applicationField].errorMessage ?? '') },
+          { ignoreTag: true },
         ),
         ...invalidOrgsMessages,
       ]);
@@ -160,10 +168,11 @@ export default function GitHubConfigurationValidity({
                 </MessageInline>
               ) : (
                 <MessageInline className="sw:w-full sw:mb-2" variety="danger">
-                  {translateWithParameters(
-                    `${intlPrefix}.invalid`,
-                    data?.application[applicationField].errorMessage ?? '',
-                  )}
+                  <FormattedMessage
+                    id={`${intlPrefix}.invalid`}
+                    ignoreTag
+                    values={{ 0: String(data?.application[applicationField].errorMessage ?? '') }}
+                  />
                 </MessageInline>
               )}
               <Text as="ul" className="sw:list-none sw:max-w-full sw:pl-5 sw:m-0">
@@ -184,7 +193,11 @@ export default function GitHubConfigurationValidity({
                   <li className="sw:flex sw:items-center" key={fo}>
                     <IconQuestionMark />
                     <Text className="sw:ml-2" isSubtle>
-                      {translateWithParameters(`${intlPrefix}.details.org_not_found`, fo)}
+                      <FormattedMessage
+                        id={`${intlPrefix}.details.org_not_found`}
+                        ignoreTag
+                        values={{ 0: String(fo) }}
+                      />
                     </Text>
                   </li>
                 ))}

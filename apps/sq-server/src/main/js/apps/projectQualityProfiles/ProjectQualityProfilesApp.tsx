@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { differenceBy } from 'lodash';
 import * as React from 'react';
 import { addGlobalSuccessMessage } from '~design-system';
@@ -29,7 +30,7 @@ import {
   searchQualityProfiles,
 } from '~sq-server-commons/api/quality-profiles';
 import withComponentContext from '~sq-server-commons/context/componentContext/withComponentContext';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { BaseProfile } from '~sq-server-commons/types/quality-profiles';
 import { Component } from '~sq-server-commons/types/types';
 import handleRequiredAuthorization from '../../app/utils/handleRequiredAuthorization';
@@ -167,9 +168,10 @@ export class ProjectQualityProfilesApp extends React.PureComponent<Props, State>
           });
 
           addGlobalSuccessMessage(
-            translateWithParameters(
-              'project_quality_profile.successfully_updated',
-              newProfile.languageName,
+            getIntl().formatMessage(
+              { id: 'project_quality_profile.successfully_updated' },
+              { 0: String(newProfile.languageName) },
+              { ignoreTag: true },
             ),
           );
         }
@@ -236,9 +238,10 @@ export class ProjectQualityProfilesApp extends React.PureComponent<Props, State>
       this.setState({ projectProfiles: newProjectProfiles, showProjectProfileInModal: undefined });
 
       addGlobalSuccessMessage(
-        translateWithParameters(
-          'project_quality_profile.successfully_updated',
-          defaultProfile.languageName,
+        getIntl().formatMessage(
+          { id: 'project_quality_profile.successfully_updated' },
+          { 0: String(defaultProfile.languageName) },
+          { ignoreTag: true },
         ),
       );
     }

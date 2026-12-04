@@ -18,10 +18,11 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import { ButtonIcon, ButtonVariety, IconDelete } from '@sonarsource/echoes-react';
 import { InputField } from '~design-system';
 import { ExtendedSettingDefinition } from '~shared/types/settings';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { DefinitionV2 } from '~sq-server-commons/types/settings';
 import { getPropertyName } from '../../utils';
 
@@ -33,6 +34,8 @@ interface Props {
 }
 
 export default function AuthenticationMultiValueField(props: Props) {
+  const { formatMessage } = useIntl();
+
   const { settingValue = [], definition, placeholder: placeHolder } = props;
 
   const displayValue = [...settingValue, ''];
@@ -73,10 +76,10 @@ export default function AuthenticationMultiValueField(props: Props) {
                 <div className="sw:ml-2">
                   <ButtonIcon
                     Icon={IconDelete}
-                    ariaLabel={translateWithParameters(
-                      'settings.definition.delete_value',
-                      getPropertyName(definition),
-                      value,
+                    ariaLabel={formatMessage(
+                      { id: 'settings.definition.delete_value' },
+                      { 0: String(getPropertyName(definition)), 1: String(value) },
+                      { ignoreTag: true },
                     )}
                     className="js-remove-value"
                     onClick={() => {

@@ -20,7 +20,6 @@
 
 import { FormattedMessage, useIntl } from 'react-intl';
 import ConfirmModal from '~sq-server-commons/components/controls/ConfirmModal';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 
 export interface DeleteModalProps {
   id?: string;
@@ -40,7 +39,13 @@ function showProjectCountWarning(projectCount?: number) {
   }
 
   return projectCount ? (
-    <p>{translateWithParameters('settings.almintegration.delete.info', projectCount)} </p>
+    <p>
+      <FormattedMessage
+        id="settings.almintegration.delete.info"
+        ignoreTag
+        values={{ 0: String(projectCount) }}
+      />{' '}
+    </p>
   ) : null;
 }
 

@@ -24,7 +24,7 @@ import { FormattedMessage, useIntl } from 'react-intl';
 import { Checkbox, FlagMessage, Link, Modal } from '~design-system';
 import { DocLink } from '~sq-server-commons/helpers/doc-links';
 import { useDocUrl } from '~sq-server-commons/helpers/docs';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { useDeactivateUserMutation } from '~sq-server-commons/queries/users';
 import { RestUserDetailed } from '~sq-server-commons/types/users';
 
@@ -60,7 +60,11 @@ export default function DeactivateForm(props: Props) {
     <Modal
       body={
         <form autoComplete="off" id={DEACTIVATE_FORM_ID} onSubmit={handleDeactivate}>
-          {translateWithParameters('users.deactivate_user.confirmation', user.name, user.login)}
+          <FormattedMessage
+            id="users.deactivate_user.confirmation"
+            ignoreTag
+            values={{ 0: String(user.name), 1: String(user.login) }}
+          />
           <Checkbox
             checked={anonymize}
             className="sw:flex sw:items-center sw:mt-4"

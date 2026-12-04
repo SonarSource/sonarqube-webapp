@@ -22,7 +22,7 @@ import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { CoverageIndicator } from '~design-system';
 import { MetricKey } from '~shared/types/metrics';
 import { RawQuery } from '~shared/types/router';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import {
   getCoverageRatingAverageValue,
   getCoverageRatingLabel,
@@ -75,9 +75,10 @@ function renderAccessibleLabel(option: number) {
     ? getIntl().formatMessage({
         id: ['projects.facets.coverage.label', option.toString()].join('.'),
       })
-    : translateWithParameters(
-        'projects.facets.label_no_data_x',
-        getIntl().formatMessage({ id: 'metric_domain.Coverage' }),
+    : getIntl().formatMessage(
+        { id: 'projects.facets.label_no_data_x' },
+        { 0: String(getIntl().formatMessage({ id: 'metric_domain.Coverage' })) },
+        { ignoreTag: true },
       );
 }
 

@@ -27,7 +27,7 @@ import { QGStatus } from '~shared/types/common';
 import { MetricType } from '~shared/types/metrics';
 import MetaLink from '~sq-server-commons/components/common/MetaLink';
 import Tooltip from '~sq-server-commons/components/controls/Tooltip';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { orderLinks } from '~sq-server-commons/helpers/projectLinks';
 import { formatMeasure } from '~adapters/helpers/measures';
 import { MyProject, ProjectLink } from '~sq-server-commons/types/types';
@@ -38,7 +38,7 @@ interface Props {
 
 export default function ProjectCard({ project }: Readonly<Props>) {
   const { links } = project;
-  const intl = useIntl();
+  const { formatMessage } = useIntl();
 
   const orderedLinks: ProjectLink[] = orderLinks(
     links.map((link, i) => {
@@ -55,10 +55,7 @@ export default function ProjectCard({ project }: Readonly<Props>) {
   const { lastAnalysisDate } = project;
 
   const formatted = formatMeasure(project.qualityGate, MetricType.Level);
-  const qualityGateLabel = intl.formatMessage(
-    { id: 'overview.quality_gate_x' },
-    { status: formatted },
-  );
+  const qualityGateLabel = formatMessage({ id: 'overview.quality_gate_x' }, { status: formatted });
 
   return (
     <Card>
@@ -66,7 +63,13 @@ export default function ProjectCard({ project }: Readonly<Props>) {
         {lastAnalysisDate !== undefined ? (
           <Text isSubtle>
             <DateFromNow date={lastAnalysisDate}>
-              {(fromNow) => translateWithParameters('my_account.projects.analyzed_x', fromNow)}
+              {(fromNow) =>
+                formatMessage(
+                  { id: 'my_account.projects.analyzed_x' },
+                  { 0: String(fromNow) },
+                  { ignoreTag: true },
+                )
+              }
             </DateFromNow>
           </Text>
         ) : (

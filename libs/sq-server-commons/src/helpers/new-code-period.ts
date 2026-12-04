@@ -19,11 +19,11 @@
  */
 
 import { getIntl } from './l10nBundle';
+import { hasMessage } from './l10n';
 import { ApplicationPeriod } from '../types/application';
 import { NewCodeDefinitionType } from '../types/new-code-definition';
 import { Period } from '../types/types';
 import { parseDate } from './dates';
-import { translateWithParameters } from './l10n';
 
 export function getNewCodePeriodDate(period?: { date?: string }): Date | undefined {
   return period?.date ? parseDate(period.date) : undefined;
@@ -63,7 +63,12 @@ export function getNewCodePeriodLabel(
     default: // No change in the parameter
   }
 
-  return translateWithParameters(`overview.period.${period.mode.toLowerCase()}`, parameter);
+  const messageId = `overview.period.${period.mode.toLowerCase()}`;
+  if (!hasMessage(messageId)) {
+    return `${messageId}.${parameter}`;
+  }
+
+  return getIntl().formatMessage({ id: messageId }, { 0: String(parameter) }, { ignoreTag: true });
 }
 
 export function isApplicationNewCodePeriod(

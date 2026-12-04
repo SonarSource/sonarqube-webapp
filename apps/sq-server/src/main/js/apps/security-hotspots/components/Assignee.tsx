@@ -31,7 +31,7 @@ import {
 import { assignSecurityHotspot } from '~sq-server-commons/api/security-hotspots';
 import { getUsers } from '~sq-server-commons/api/users';
 import { CurrentUserContext } from '~sq-server-commons/context/current-user/CurrentUserContext';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import {
   Hotspot,
   HotspotResolution,
@@ -117,7 +117,11 @@ export default function Assignee(props: Props) {
 
           addGlobalSuccessMessage(
             userOption.value
-              ? translateWithParameters('hotspots.assign.success', userOption.label)
+              ? formatMessage(
+                  { id: 'hotspots.assign.success' },
+                  { 0: String(userOption.label) },
+                  { ignoreTag: true },
+                )
               : formatMessage({ id: 'hotspots.assign.unassign.success' }),
           );
         })

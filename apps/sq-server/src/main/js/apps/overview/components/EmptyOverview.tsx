@@ -29,7 +29,7 @@ import { ComponentQualifier } from '~shared/types/component';
 import { getScannableProjects } from '~sq-server-commons/api/components';
 import withCurrentUserContext from '~sq-server-commons/context/current-user/withCurrentUserContext';
 import { getBranchLikeDisplayName } from '~sq-server-commons/helpers/branch-like';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { getProjectTutorialLocation } from '~sq-server-commons/helpers/urls';
 import { hasGlobalPermission } from '~sq-server-commons/helpers/users';
 import { useTaskForComponentQuery } from '~sq-server-commons/queries/component';
@@ -112,10 +112,11 @@ export function EmptyOverview(props: Readonly<EmptyOverviewProps>) {
     return (
       <SynchInProgress>
         <Spinner className="sw:mr-2" />
-        {translateWithParameters(
-          'provisioning.permission_synch_in_progress',
-          formatMessage({ id: ['alm', permissionInSyncFor].join('.') }),
-        )}
+        <FormattedMessage
+          id="provisioning.permission_synch_in_progress"
+          ignoreTag
+          values={{ 0: String(formatMessage({ id: ['alm', permissionInSyncFor].join('.') })) }}
+        />
       </SynchInProgress>
     );
   }
@@ -130,15 +131,19 @@ export function EmptyOverview(props: Readonly<EmptyOverviewProps>) {
   let warning;
 
   if (isLoggedIn(currentUser) && isMainBranch(branchLike) && hasBranches && hasBadBranchConfig) {
-    warning = translateWithParameters(
-      'provisioning.no_analysis_on_main_branch.bad_configuration',
-      getBranchLikeDisplayName(branchLike),
-      formatMessage({ id: 'branches.main_branch' }),
+    warning = formatMessage(
+      { id: 'provisioning.no_analysis_on_main_branch.bad_configuration' },
+      {
+        0: String(getBranchLikeDisplayName(branchLike)),
+        1: String(formatMessage({ id: 'branches.main_branch' })),
+      },
+      { ignoreTag: true },
     );
   } else {
-    warning = translateWithParameters(
-      'provisioning.no_analysis_on_main_branch',
-      getBranchLikeDisplayName(branchLike),
+    warning = formatMessage(
+      { id: 'provisioning.no_analysis_on_main_branch' },
+      { 0: String(getBranchLikeDisplayName(branchLike)) },
+      { ignoreTag: true },
     );
   }
 

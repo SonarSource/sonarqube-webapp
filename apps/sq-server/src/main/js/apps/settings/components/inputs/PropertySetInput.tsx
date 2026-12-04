@@ -18,10 +18,11 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { ButtonIcon, ButtonVariety, IconDelete, Text } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { ActionCell, ContentCell, Table, TableRow } from '~design-system';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import {
   DefaultSpecializedInputProps,
   getEmptyValue,
@@ -91,10 +92,10 @@ class PropertySetInput extends React.PureComponent<Props> {
             {!isLast && (
               <ButtonIcon
                 Icon={IconDelete}
-                ariaLabel={translateWithParameters(
-                  'settings.definitions.delete_fields',
-                  getPropertyName(setting.definition),
-                  index,
+                ariaLabel={getIntl().formatMessage(
+                  { id: 'settings.definitions.delete_fields' },
+                  { 0: String(getPropertyName(setting.definition)), 1: String(index) },
+                  { ignoreTag: true },
                 )}
                 className="js-remove-value"
                 onClick={() => {

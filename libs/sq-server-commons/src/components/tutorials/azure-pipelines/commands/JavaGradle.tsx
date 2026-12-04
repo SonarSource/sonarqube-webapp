@@ -18,10 +18,10 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { useIntl } from 'react-intl';
+import { useIntl, FormattedMessage } from 'react-intl';
 import { Text } from '@sonarsource/echoes-react';
 import { NumberedList, NumberedListItem } from '../../../../design-system';
-import { translateWithParameters } from '../../../../helpers/l10n';
+
 import SentenceWithHighlights from '../../components/SentenceWithHighlights';
 import { BuildTools } from '../../types';
 import JavaToolInstallation from '../JavaToolInstallation';
@@ -59,10 +59,13 @@ export default function JavaGradle(props: JavaGradleProps) {
         <JavaToolInstallation />
 
         <NumberedListItem>
-          {translateWithParameters(
-            'onboarding.tutorial.with.azure_pipelines.BranchAnalysis.java',
-            formatMessage({ id: ['onboarding.build', BuildTools.Gradle].join('.') }),
-          )}
+          <FormattedMessage
+            id="onboarding.tutorial.with.azure_pipelines.BranchAnalysis.java"
+            ignoreTag
+            values={{
+              0: String(formatMessage({ id: ['onboarding.build', BuildTools.Gradle].join('.') })),
+            }}
+          />
           <Text as="ul" className="sw:max-w-full sw:ml-6 sw:mb-4">
             <li>
               <SentenceWithHighlights

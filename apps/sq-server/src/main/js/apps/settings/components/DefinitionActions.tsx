@@ -23,7 +23,7 @@ import { Button, ButtonGroup, ButtonVariety, Text } from '@sonarsource/echoes-re
 import * as React from 'react';
 import { Modal } from '~design-system';
 import { ExtendedSettingDefinition } from '~shared/types/settings';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { Setting } from '~sq-server-commons/types/settings';
 import { getDefaultValue, getPropertyName, isEmptyValue } from '../utils';
 
@@ -116,9 +116,10 @@ export default class DefinitionActions extends React.PureComponent<Props, State>
 
           {showReset && (
             <Button
-              ariaLabel={translateWithParameters(
-                'settings.definition.reset',
-                getPropertyName(setting.definition),
+              ariaLabel={getIntl().formatMessage(
+                { id: 'settings.definition.reset' },
+                { 0: String(getPropertyName(setting.definition)) },
+                { ignoreTag: true },
               )}
               isDisabled={this.props.isResetting}
               isLoading={this.props.isResetting}

@@ -18,12 +18,13 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '../../helpers/l10nBundle';
 import { Text } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { FormattedMessage } from 'react-intl';
 import { BareButton } from '~shared/components/controls/BareButton';
 import { ChevronDownIcon, QualityGateIndicator, StandoutLink } from '../../design-system';
-import { translateWithParameters } from '../../helpers/l10n';
+
 import { getProjectUrl } from '../../helpers/urls';
 import { AnalysisEvent } from '../../types/project-activity';
 import ClickEventBoundary from '../controls/ClickEventBoundary';
@@ -102,7 +103,13 @@ export class RichQualityGateEventInner extends React.PureComponent<Props, State>
                       title={project.name}
                       to={getProjectUrl(project.key, project.branch)}
                     >
-                      <span aria-label={translateWithParameters('project_x', project.name)}>
+                      <span
+                        aria-label={getIntl().formatMessage(
+                          { id: 'project_x' },
+                          { 0: String(project.name) },
+                          { ignoreTag: true },
+                        )}
+                      >
                         {project.name}
                       </span>
                     </StandoutLink>

@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { useIntl } from 'react-intl';
 import { SelectAsync, SelectOption } from '@sonarsource/echoes-react';
 import * as React from 'react';
@@ -25,7 +26,7 @@ import { searchAssignees } from '~adapters/api/users';
 import Avatar from '~adapters/components/ui/Avatar';
 import { isDefined } from '~shared/helpers/types';
 import { CurrentUserContext } from '~sq-server-commons/context/current-user/CurrentUserContext';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { Issue } from '~sq-server-commons/types/types';
 import { RestUser, UserActive, isLoggedIn, isUserActive } from '~sq-server-commons/types/users';
 
@@ -49,7 +50,13 @@ function userToOption(user: RestUser | UserActive) {
   const userInfo = user.name ?? user.login;
   return {
     value: user.login,
-    label: isUserActive(user) ? userInfo : translateWithParameters('user.x_deleted', userInfo),
+    label: isUserActive(user)
+      ? userInfo
+      : getIntl().formatMessage(
+          { id: 'user.x_deleted' },
+          { 0: String(userInfo) },
+          { ignoreTag: true },
+        ),
     Icon: <Avatar className="sw:my-1" hash={user.avatar} name={user.name} size="xs" />,
   };
 }
@@ -92,7 +99,11 @@ export default function AssigneeSelect(props: Readonly<AssigneeSelectProps>) {
       ariaLabel={formatMessage({ id: 'issue_bulk_change.assignee.change' })}
       className={className}
       data={options ?? defaultOptions}
-      helpText={translateWithParameters('select.search.tooShort', MIN_QUERY_LENGTH)}
+      helpText={formatMessage(
+        { id: 'select.search.tooShort' },
+        { 0: String(MIN_QUERY_LENGTH) },
+        { ignoreTag: true },
+      )}
       id={inputId}
       label={label}
       labelNotFound={formatMessage({ id: 'select.search.noMatches' })}

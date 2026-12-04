@@ -25,13 +25,13 @@ import {
   IconMoreVertical,
 } from '@sonarsource/echoes-react';
 import * as React from 'react';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { Provider } from '~sq-server-commons/types/types';
 import { RestUserDetailed, isUserActive } from '~sq-server-commons/types/users';
 import DeactivateForm from './DeactivateForm';
 import PasswordForm from './PasswordForm';
 import UserForm from './UserForm';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 
 interface Props {
   manageProvider: Provider | undefined;
@@ -39,6 +39,8 @@ interface Props {
 }
 
 export default function UserActions(props: Readonly<Props>) {
+  const { formatMessage } = useIntl();
+
   const { user, manageProvider } = props;
 
   const [openForm, setOpenForm] = React.useState<string | undefined>(undefined);
@@ -93,7 +95,11 @@ export default function UserActions(props: Readonly<Props>) {
       >
         <ButtonIcon
           Icon={IconMoreVertical}
-          ariaLabel={translateWithParameters('users.manage_user', user.login)}
+          ariaLabel={formatMessage(
+            { id: 'users.manage_user' },
+            { 0: String(user.login) },
+            { ignoreTag: true },
+          )}
           className="it__user-actions-toggle"
           id={`user-settings-action-dropdown-${user.login}`}
           variety={ButtonVariety.DefaultGhost}

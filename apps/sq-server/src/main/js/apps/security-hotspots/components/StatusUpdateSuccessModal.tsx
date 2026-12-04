@@ -23,7 +23,7 @@ import * as React from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
 import { Checkbox, Modal } from '~design-system';
 import { save } from '~shared/helpers/storage';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { formatMeasure } from '~adapters/helpers/measures';
 import { HotspotStatusOption } from '~sq-server-commons/types/security-hotspots';
 import { SHOW_STATUS_DIALOG_STORAGE_KEY } from '../constants';
@@ -65,7 +65,11 @@ export default function StatusUpdateSuccessModal(props: StatusUpdateSuccessModal
         {modalTitle}
       </p>
       <h2 className="sw:heading-lg sw:text-center">
-        {translateWithParameters('hotspots.successful_status_change_to_x', statusLabel)}
+        <FormattedMessage
+          id="hotspots.successful_status_change_to_x"
+          ignoreTag
+          values={{ 0: String(statusLabel) }}
+        />
       </h2>
       <div className="sw:text-center sw:mt-8 sw:typo-default">
         <FormattedMessage
@@ -103,7 +107,11 @@ export default function StatusUpdateSuccessModal(props: StatusUpdateSuccessModal
             props.onClose();
           }}
         >
-          {translateWithParameters('hotspots.see_x_hotspots', statusLabel)}
+          <FormattedMessage
+            id="hotspots.see_x_hotspots"
+            ignoreTag
+            values={{ 0: String(statusLabel) }}
+          />
         </Button>
         <Button onClick={props.onClose} variety={ButtonVariety.Primary}>
           <FormattedMessage id="hotspots.continue_to_next_hotspot" />

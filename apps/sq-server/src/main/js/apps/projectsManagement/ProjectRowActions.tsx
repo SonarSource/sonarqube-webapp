@@ -30,12 +30,12 @@ import { useState } from 'react';
 import { throwGlobalError } from '~adapters/helpers/error';
 import { getComponentNavigation } from '~sq-server-commons/api/navigation';
 import { Project } from '~sq-server-commons/api/project-management';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { getComponentPermissionsUrl } from '~sq-server-commons/helpers/urls';
 import { LoggedInUser } from '~sq-server-commons/types/users';
 import ApplyTemplate from '../permissions/project/components/ApplyTemplate';
 import RestoreAccessModal from './RestoreAccessModal';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 
 export interface Props {
   currentUser: Pick<LoggedInUser, 'login' | 'local'>;
@@ -43,6 +43,8 @@ export interface Props {
 }
 
 export default function ProjectRowActions({ currentUser, project }: Props) {
+  const { formatMessage } = useIntl();
+
   const [applyTemplateModal, setApplyTemplateModal] = useState(false);
   const [hasAccess, setHasAccess] = useState<boolean | undefined>(undefined);
   const [loading, setLoading] = useState(false);
@@ -124,9 +126,10 @@ export default function ProjectRowActions({ currentUser, project }: Props) {
       >
         <ButtonIcon
           Icon={IconMoreVertical}
-          ariaLabel={translateWithParameters(
-            'projects_management.show_actions_for_x',
-            project.name,
+          ariaLabel={formatMessage(
+            { id: 'projects_management.show_actions_for_x' },
+            { 0: String(project.name) },
+            { ignoreTag: true },
           )}
           className="it__user-actions-toggle"
           size={ButtonSize.Medium}

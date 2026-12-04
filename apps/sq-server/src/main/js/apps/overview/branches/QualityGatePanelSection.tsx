@@ -18,11 +18,12 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import * as React from 'react';
 import { BorderlessAccordion, CardSeparator } from '~design-system';
 import { MeasureEnhanced } from '~shared/types/measures';
 import FailedConditions from '~sq-server-commons/components/overview/FailedConditions';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { QualityGateStatus } from '~sq-server-commons/types/quality-gates';
 import { QualityGate } from '~sq-server-commons/types/types';
 
@@ -36,6 +37,8 @@ export interface QualityGatePanelSectionProps {
 }
 
 export function QualityGatePanelSection(props: QualityGatePanelSectionProps) {
+  const { formatMessage } = useIntl();
+
   const { isApplication, isLastStatus, measures, qgStatus, qualityGate, isNewCode } = props;
   const [collapsed, setCollapsed] = React.useState(false);
 
@@ -44,8 +47,16 @@ export function QualityGatePanelSection(props: QualityGatePanelSectionProps) {
   }, [collapsed]);
 
   const toggleLabel = collapsed
-    ? translateWithParameters('overview.quality_gate.show_project_conditions_x', qgStatus.name)
-    : translateWithParameters('overview.quality_gate.hide_project_conditions_x', qgStatus.name);
+    ? formatMessage(
+        { id: 'overview.quality_gate.show_project_conditions_x' },
+        { 0: String(qgStatus.name) },
+        { ignoreTag: true },
+      )
+    : formatMessage(
+        { id: 'overview.quality_gate.hide_project_conditions_x' },
+        { 0: String(qgStatus.name) },
+        { ignoreTag: true },
+      );
 
   return (
     <>

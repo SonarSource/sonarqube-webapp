@@ -18,7 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { useIntl } from 'react-intl';
 
 interface Props {
   name: string;
@@ -26,14 +26,21 @@ interface Props {
 }
 
 export default function ParameterChange({ name, value }: Props) {
+  const { formatMessage } = useIntl();
+
   return (
     <p className="sw:break-words">
       {value == null
-        ? translateWithParameters(
-            'quality_profiles.changelog.parameter_reset_to_default_value',
-            name,
+        ? formatMessage(
+            { id: 'quality_profiles.changelog.parameter_reset_to_default_value' },
+            { 0: String(name) },
+            { ignoreTag: true },
           )
-        : translateWithParameters('quality_profiles.parameter_set_to', name, value)}
+        : formatMessage(
+            { id: 'quality_profiles.parameter_set_to' },
+            { 0: String(name), 1: String(value) },
+            { ignoreTag: true },
+          )}
     </p>
   );
 }

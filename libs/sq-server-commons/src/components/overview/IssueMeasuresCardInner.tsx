@@ -21,11 +21,11 @@
 import { Badge, Label, LinkHighlight, LinkStandalone } from '@sonarsource/echoes-react';
 import classNames from 'classnames';
 import * as React from 'react';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { Path } from 'react-router';
 import { MetricKey } from '~shared/types/metrics';
 import { NoDataIcon } from '../../design-system';
-import { translateWithParameters } from '../../helpers/l10n';
+
 import { localizeMetric } from '../../helpers/measures';
 
 interface IssueMeasuresCardInnerProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -41,6 +41,8 @@ interface IssueMeasuresCardInnerProps extends React.HTMLAttributes<HTMLDivElemen
 }
 
 export function IssueMeasuresCardInner(props: Readonly<IssueMeasuresCardInnerProps>) {
+  const { formatMessage } = useIntl();
+
   const {
     header,
     metric,
@@ -79,12 +81,16 @@ export function IssueMeasuresCardInner(props: Readonly<IssueMeasuresCardInnerPro
               <LinkStandalone
                 aria-label={
                   value
-                    ? translateWithParameters(
-                        'overview.see_more_details_on_x_of_y',
-                        value,
-                        localizeMetric(metric),
+                    ? formatMessage(
+                        { id: 'overview.see_more_details_on_x_of_y' },
+                        { 0: String(value), 1: String(localizeMetric(metric)) },
+                        { ignoreTag: true },
                       )
-                    : translateWithParameters('no_measure_value_x', localizeMetric(metric))
+                    : formatMessage(
+                        { id: 'no_measure_value_x' },
+                        { 0: String(localizeMetric(metric)) },
+                        { ignoreTag: true },
+                      )
                 }
                 className="it__overview-measures-value sw:w-fit sw:text-lg"
                 highlight={LinkHighlight.Default}

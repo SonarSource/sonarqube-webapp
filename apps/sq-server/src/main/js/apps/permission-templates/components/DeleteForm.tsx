@@ -22,7 +22,7 @@ import { Button, ButtonVariety, Spinner } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { useState } from 'react';
 import { Modal } from '~design-system';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { PermissionTemplate } from '~sq-server-commons/types/types';
 
 import { FormattedMessage, useIntl } from 'react-intl';
@@ -46,9 +46,10 @@ export default function DeleteForm({ onClose, onSubmit, permissionTemplate: t }:
 
   return (
     <Modal
-      body={translateWithParameters(
-        'permission_template.do_you_want_to_delete_template_xxx',
-        t.name,
+      body={formatMessage(
+        { id: 'permission_template.do_you_want_to_delete_template_xxx' },
+        { 0: String(t.name) },
+        { ignoreTag: true },
       )}
       headerTitle={header}
       onClose={onClose}

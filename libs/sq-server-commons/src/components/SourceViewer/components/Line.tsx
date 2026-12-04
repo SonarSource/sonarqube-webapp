@@ -23,7 +23,7 @@ import classNames from 'classnames';
 import { times } from 'lodash';
 import * as React from 'react';
 import { LineCoverage, LineMeta, LineNumber, LineWrapper } from '../../../design-system';
-import { translateWithParameters } from '../../../helpers/l10n';
+
 import { getCodeUrl, getPathUrlAsString } from '../../../helpers/urls';
 import { Issue, LinearIssueLocation, SourceLine } from '../../../types/types';
 import { useSourceViewerContext } from '../SourceViewerContext';
@@ -137,18 +137,26 @@ export default function Line(props: LineProps) {
     switch (line.coverageStatus) {
       case 'uncovered':
         return line.conditions
-          ? translateWithParameters('source_viewer.tooltip.uncovered.conditions', line.conditions)
+          ? formatMessage(
+              { id: 'source_viewer.tooltip.uncovered.conditions' },
+              { 0: String(line.conditions) },
+              { ignoreTag: true },
+            )
           : formatMessage({ id: 'source_viewer.tooltip.uncovered' });
       case 'covered':
         return line.conditions
-          ? translateWithParameters('source_viewer.tooltip.covered.conditions', line.conditions)
+          ? formatMessage(
+              { id: 'source_viewer.tooltip.covered.conditions' },
+              { 0: String(line.conditions) },
+              { ignoreTag: true },
+            )
           : formatMessage({ id: 'source_viewer.tooltip.covered' });
       case 'partially-covered':
         return line.conditions
-          ? translateWithParameters(
-              'source_viewer.tooltip.partially-covered.conditions',
-              line.coveredConditions ?? 0,
-              line.conditions,
+          ? formatMessage(
+              { id: 'source_viewer.tooltip.partially-covered.conditions' },
+              { 0: String(line.coveredConditions ?? 0), 1: String(line.conditions) },
+              { ignoreTag: true },
             )
           : formatMessage({ id: 'source_viewer.tooltip.partially-covered' });
       default:
@@ -172,7 +180,11 @@ export default function Line(props: LineProps) {
       onMouseLeave={handleLineMouseLeave}
     >
       <LineNumber
-        ariaLabel={translateWithParameters('source_viewer.line_X', line.line)}
+        ariaLabel={formatMessage(
+          { id: 'source_viewer.line_X' },
+          { 0: String(line.line) },
+          { ignoreTag: true },
+        )}
         displayOptions={displayLineNumberOptions}
         firstLineNumber={firstLineNumber}
         lineNumber={line.line}

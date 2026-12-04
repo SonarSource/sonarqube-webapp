@@ -27,16 +27,18 @@ import {
 } from '@sonarsource/echoes-react';
 import { useState } from 'react';
 import DateTimeFormatter from '~shared/components/intl/DateTimeFormatter';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { WebhookResponse } from '~sq-server-commons/types/webhook';
 import LatestDeliveryForm from './LatestDeliveryForm';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 
 interface Props {
   webhook: WebhookResponse;
 }
 
 export default function WebhookItemLatestDelivery({ webhook }: Props) {
+  const { formatMessage } = useIntl();
+
   const [modalOpen, setModalOpen] = useState(false);
 
   if (!webhook.latestDelivery) {
@@ -56,10 +58,20 @@ export default function WebhookItemLatestDelivery({ webhook }: Props) {
       )}
       <div className="sw:ml-2 sw:flex sw:items-center">
         <DateTimeFormatter date={webhook.latestDelivery.at} />
-        <span title={translateWithParameters('webhooks.last_execution.open_for_x', webhook.name)}>
+        <span
+          title={formatMessage(
+            { id: 'webhooks.last_execution.open_for_x' },
+            { 0: String(webhook.name) },
+            { ignoreTag: true },
+          )}
+        >
           <ButtonIcon
             Icon={IconMoreVertical}
-            ariaLabel={translateWithParameters('webhooks.last_execution.open_for_x', webhook.name)}
+            ariaLabel={formatMessage(
+              { id: 'webhooks.last_execution.open_for_x' },
+              { 0: String(webhook.name) },
+              { ignoreTag: true },
+            )}
             className="sw:ml-2"
             onClick={() => {
               setModalOpen(true);

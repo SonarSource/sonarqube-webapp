@@ -56,7 +56,7 @@ it('should render correctly for "previous_version"', async () => {
 
 it('should render correctly for "previous_analysis"', async () => {
   renderProjectLeakPeriodInfo({ mode: 'previous_analysis' });
-  expect(await screen.findByText('overview.period.previous_analysis.')).toBeInTheDocument();
+  expect(await screen.findByText('overview.period.previous_analysis')).toBeInTheDocument();
   expect(await screen.findByText(/overview\.previous_analysis_x\..*ago/)).toBeInTheDocument();
 });
 

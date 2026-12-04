@@ -29,7 +29,7 @@ import {
   setDefaultPermissionTemplate,
   updatePermissionTemplate,
 } from '~sq-server-commons/api/permissions';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { queryToSearchString } from '~shared/helpers/query';
 import { PermissionTemplate } from '~sq-server-commons/types/types';
 import { PERMISSION_TEMPLATES_PATH } from '../utils';
@@ -215,7 +215,11 @@ class ActionsCell extends React.PureComponent<Props, State> {
         >
           <ButtonIcon
             Icon={IconMoreVertical}
-            ariaLabel={translateWithParameters('permission_templates.show_actions_for_x', t.name)}
+            ariaLabel={getIntl().formatMessage(
+              { id: 'permission_templates.show_actions_for_x' },
+              { 0: String(t.name) },
+              { ignoreTag: true },
+            )}
             className="it__permission-actions"
           />
         </DropdownMenu>

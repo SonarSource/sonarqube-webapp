@@ -18,7 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import styled from '@emotion/styled';
 import { cssVar, Text } from '@sonarsource/echoes-react';
 import Avatar from '~adapters/components/ui/Avatar';
@@ -27,7 +27,7 @@ import IssueChangelogDiff from '~shared/components/issues/IssueChangelogDiff';
 import { HtmlFormatter } from '~shared/components/typography/HtmlFormatter';
 import { SafeHTMLInjection, SanitizeLevel } from '~shared/helpers/sanitize';
 import CommentActions from '~sq-server-commons/components/findings/CommentActions';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { Hotspot, ReviewHistoryType } from '~sq-server-commons/types/security-hotspots';
 import { getHotspotReviewHistory } from '../utils';
 
@@ -38,6 +38,8 @@ export interface HotspotReviewHistoryProps {
 }
 
 export default function HotspotReviewHistory(props: Readonly<HotspotReviewHistoryProps>) {
+  const { formatMessage } = useIntl();
+
   const { hotspot, onDeleteComment, onEditComment } = props;
   const history = getHotspotReviewHistory(hotspot);
 
@@ -55,7 +57,13 @@ export default function HotspotReviewHistory(props: Readonly<HotspotReviewHistor
                 <div className="sw:flex sw:items-center sw:gap-1">
                   <Avatar hash={user.avatar} name={user.name} size="xs" />
                   <span className="sw:typo-semibold">
-                    {user.active ? user.name : translateWithParameters('user.x_deleted', user.name)}
+                    {user.active
+                      ? user.name
+                      : formatMessage(
+                          { id: 'user.x_deleted' },
+                          { 0: String(user.name) },
+                          { ignoreTag: true },
+                        )}
                   </span>
                 </div>
               )}

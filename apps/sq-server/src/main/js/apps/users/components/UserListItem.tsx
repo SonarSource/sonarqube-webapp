@@ -29,7 +29,7 @@ import {
 import * as React from 'react';
 import { ActionCell, Avatar, ContentCell, TableRow } from '~design-system';
 import DateFromNow from '~shared/components/intl/DateFromNow';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { useUserGroupsCountQuery } from '~sq-server-commons/queries/group-memberships';
 import { useUserTokensQuery } from '~sq-server-commons/queries/users';
 import { IdentityProvider, Provider } from '~sq-server-commons/types/types';
@@ -94,11 +94,15 @@ export default function UserListItem(props: Readonly<UserListItemProps>) {
           {groupsCount}
           <ButtonIcon
             Icon={IconMoreVertical}
-            ariaLabel={translateWithParameters(
-              manageProvider === undefined
-                ? 'users.update_users_groups'
-                : 'users.view_users_groups',
-              user.login,
+            ariaLabel={formatMessage(
+              {
+                id:
+                  manageProvider === undefined
+                    ? 'users.update_users_groups'
+                    : 'users.view_users_groups',
+              },
+              { 0: String(user.login) },
+              { ignoreTag: true },
             )}
             className="it__user-groups sw:ml-2"
             onClick={() => {
@@ -120,13 +124,17 @@ export default function UserListItem(props: Readonly<UserListItemProps>) {
 
           <ButtonIcon
             Icon={IconMoreVertical}
-            ariaLabel={translateWithParameters('users.update_tokens_for_x', name ?? login)}
+            ariaLabel={formatMessage(
+              { id: 'users.update_tokens_for_x' },
+              { 0: String(name ?? login) },
+              { ignoreTag: true },
+            )}
             className="it__user-tokens sw:ml-2"
             onClick={() => {
               setOpenTokenForm(true);
             }}
             size={ButtonSize.Medium}
-            tooltipContent={translateWithParameters('users.update_tokens')}
+            tooltipContent={formatMessage({ id: 'users.update_tokens' }, {}, { ignoreTag: true })}
             variety={ButtonVariety.DefaultGhost}
           />
         </Spinner>

@@ -25,13 +25,13 @@ import {
   IconMoreVertical,
 } from '@sonarsource/echoes-react';
 import { useState } from 'react';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { WebhookResponse, WebhookUpdatePayload } from '~sq-server-commons/types/webhook';
 import CreateWebhookForm from './CreateWebhookForm';
 import DeleteWebhookForm from './DeleteWebhookForm';
 import DeliveriesForm from './DeliveriesForm';
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 
 interface Props {
   onDelete: (webhook: string) => Promise<void>;
@@ -40,6 +40,8 @@ interface Props {
 }
 
 export default function WebhookActions(props: Props) {
+  const { formatMessage } = useIntl();
+
   const { onDelete, onUpdate, webhook } = props;
 
   const [deleting, setDeleting] = useState(false);
@@ -87,7 +89,11 @@ export default function WebhookActions(props: Props) {
       >
         <ButtonIcon
           Icon={IconMoreVertical}
-          ariaLabel={translateWithParameters('webhooks.show_actions', webhook.name)}
+          ariaLabel={formatMessage(
+            { id: 'webhooks.show_actions' },
+            { 0: String(webhook.name) },
+            { ignoreTag: true },
+          )}
           className="it__webhook-actions"
           variety={ButtonVariety.Default}
         />

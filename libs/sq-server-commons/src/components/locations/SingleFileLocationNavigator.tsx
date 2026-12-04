@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { getIntl } from '../../helpers/l10nBundle';
 import styled from '@emotion/styled';
 import { cssVar } from '@sonarsource/echoes-react';
 import classNames from 'classnames';
@@ -25,7 +26,7 @@ import * as React from 'react';
 import { IssueMessageHighlighting } from '~shared/components/issues/IssueMessageHighlighting';
 import { LocationMarker, StyledMarker } from '../../design-system';
 import { selectableItemState } from '../../design-system/components';
-import { translateWithParameters } from '../../helpers/l10n';
+
 import { MessageFormatting } from '../../types/issues';
 import LocationMessage from '../common/LocationMessage';
 
@@ -84,7 +85,11 @@ export default class SingleFileLocationNavigator extends React.PureComponent<Pro
           {message ? (
             <IssueMessageHighlighting message={message} messageFormattings={messageFormattings} />
           ) : (
-            translateWithParameters('issue.location_x', index + 1)
+            getIntl().formatMessage(
+              { id: 'issue.location_x' },
+              { 0: String(index + 1) },
+              { ignoreTag: true },
+            )
           )}
         </LocationMessage>
       </StyledButton>

@@ -28,7 +28,7 @@ import * as React from 'react';
 import { useIntl } from 'react-intl';
 import { MetricType } from '~shared/types/metrics';
 import { RawQuery } from '~shared/types/router';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { useStandardExperienceModeQuery } from '~sq-server-commons/queries/mode';
 import { formatMeasure } from '~adapters/helpers/measures';
 import { Facet } from '../types';
@@ -52,17 +52,23 @@ export default function RatingFacet(props: Readonly<Props>) {
   const renderAccessibleLabel = React.useCallback(
     (option: number) => {
       if (option === 1) {
-        return translateWithParameters(
-          'projects.facets.rating_label_single_x',
-          formatMessage({ id: ['metric_domain', name].join('.') }),
-          formatMeasure(option, MetricType.Rating),
+        return formatMessage(
+          { id: 'projects.facets.rating_label_single_x' },
+          {
+            0: String(formatMessage({ id: ['metric_domain', name].join('.') })),
+            1: String(formatMeasure(option, MetricType.Rating)),
+          },
+          { ignoreTag: true },
         );
       }
 
-      return translateWithParameters(
-        'projects.facets.rating_label_multi_x',
-        formatMessage({ id: ['metric_domain', name].join('.') }),
-        formatMeasure(option, MetricType.Rating),
+      return formatMessage(
+        { id: 'projects.facets.rating_label_multi_x' },
+        {
+          0: String(formatMessage({ id: ['metric_domain', name].join('.') })),
+          1: String(formatMeasure(option, MetricType.Rating)),
+        },
+        { ignoreTag: true },
       );
     },
     [name, formatMessage],

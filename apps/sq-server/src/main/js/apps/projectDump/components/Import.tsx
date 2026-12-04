@@ -25,7 +25,7 @@ import { FlagMessage, Link } from '~design-system';
 import DateFromNow from '~shared/components/intl/DateFromNow';
 import DateTimeFormatter from '~shared/components/intl/DateTimeFormatter';
 import { StaleTime } from '~shared/queries/common';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { getComponentBackgroundTaskUrl } from '~sq-server-commons/helpers/urls';
 import { useLastActivityQuery } from '~sq-server-commons/queries/ce';
 import {
@@ -127,7 +127,11 @@ export default function Import(props: Readonly<Props>) {
           <DateTimeFormatter date={task.executedAt}>
             {(formatted) => (
               <FlagMessage variant="success">
-                {translateWithParameters('project_dump.import_success', formatted)}
+                <FormattedMessage
+                  id="project_dump.import_success"
+                  ignoreTag
+                  values={{ 0: String(formatted) }}
+                />
               </FlagMessage>
             )}
           </DateTimeFormatter>
@@ -142,7 +146,13 @@ export default function Import(props: Readonly<Props>) {
         <Spinner />
         <DateTimeFormatter date={task.submittedAt}>
           {(formatted) => (
-            <span>{translateWithParameters('project_dump.pending_import', formatted)}</span>
+            <span>
+              <FormattedMessage
+                id="project_dump.pending_import"
+                ignoreTag
+                values={{ 0: String(formatted) }}
+              />
+            </span>
           )}
         </DateTimeFormatter>
       </>
@@ -156,7 +166,13 @@ export default function Import(props: Readonly<Props>) {
         {task.startedAt && (
           <DateFromNow date={task.startedAt}>
             {(fromNow) => (
-              <span>{translateWithParameters('project_dump.in_progress_import', fromNow)}</span>
+              <span>
+                <FormattedMessage
+                  id="project_dump.in_progress_import"
+                  ignoreTag
+                  values={{ 0: String(fromNow) }}
+                />
+              </span>
             )}
           </DateFromNow>
         )}

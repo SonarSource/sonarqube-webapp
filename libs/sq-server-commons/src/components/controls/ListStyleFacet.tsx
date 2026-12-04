@@ -31,7 +31,7 @@ import { MetricType } from '~shared/types/metrics';
 import { Paging } from '~shared/types/paging';
 import { RawQuery } from '~shared/types/router';
 import { FacetBox, FacetItem, FlagMessage, InputSearch } from '../../design-system';
-import { translateWithParameters } from '../../helpers/l10n';
+
 import { queriesEqual } from '../../helpers/query';
 import { formatMeasure } from '~adapters/helpers/measures';
 import { FacetItemsList } from '../facets/FacetItemsList';
@@ -369,11 +369,21 @@ export class ListStyleFacet<S> extends React.Component<Props<S>, State<S>> {
           nbShown={limitedList.length + selectedBelowLimit.length}
           showLess={this.state.showFullList ? this.hideFullList : undefined}
           showLessAriaLabel={
-            showLessAriaLabel ?? translateWithParameters('show_less_filter_x', facetHeader)
+            showLessAriaLabel ??
+            getIntl().formatMessage(
+              { id: 'show_less_filter_x' },
+              { 0: String(facetHeader) },
+              { ignoreTag: true },
+            )
           }
           showMore={this.showFullList}
           showMoreAriaLabel={
-            showMoreAriaLabel ?? translateWithParameters('show_more_filter_x', facetHeader)
+            showMoreAriaLabel ??
+            getIntl().formatMessage(
+              { id: 'show_more_filter_x' },
+              { 0: String(facetHeader) },
+              { ignoreTag: true },
+            )
           }
           total={sortedItems.length}
         />
@@ -501,7 +511,11 @@ export class ListStyleFacet<S> extends React.Component<Props<S>, State<S>> {
       <FacetBox
         className="it__search-navigator-facet-box it__search-navigator-facet-header"
         count={nbSelectedItems}
-        countLabel={translateWithParameters('x_selected', nbSelectedItems)}
+        countLabel={getIntl().formatMessage(
+          { id: 'x_selected' },
+          { 0: String(nbSelectedItems) },
+          { ignoreTag: true },
+        )}
         data-property={property}
         disabled={disabled}
         disabledHelper={disabledHelper}

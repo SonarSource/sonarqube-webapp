@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Semaphore } from '~shared/helpers/Semaphore';
 import { StaleTime, getNextPageParam, getPreviousPageParam } from '~shared/queries/common';
@@ -29,7 +30,6 @@ import {
 import { getUsersGroups } from '../api/user_groups';
 import { getUsers } from '../api/users';
 import { SelectListFilter } from '../components/controls/SelectList';
-import { translateWithParameters } from '../helpers/l10n';
 
 const DOMAIN = 'group-memberships';
 const GROUP_SUB_DOMAIN = 'users-of-group';
@@ -177,6 +177,8 @@ export function useAddGroupMembershipMutation() {
 }
 
 export function useRemoveGroupMembershipMutation() {
+  const { formatMessage } = useIntl();
+
   const queryClient = useQueryClient();
 
   return useMutation({
@@ -188,7 +190,11 @@ export function useRemoveGroupMembershipMutation() {
       });
       if (!memberships.page.total) {
         throw new Error(
-          translateWithParameters('group_membership.remove_user.error', userId, groupId),
+          formatMessage(
+            { id: 'group_membership.remove_user.error' },
+            { 0: String(userId), 1: String(groupId) },
+            { ignoreTag: true },
+          ),
         );
       }
       return removeGroupMembership(memberships.groupMemberships[0].id);

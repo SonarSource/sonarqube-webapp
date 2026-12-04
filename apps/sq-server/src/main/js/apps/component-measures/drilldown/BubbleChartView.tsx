@@ -34,11 +34,7 @@ import { isDefined } from '~shared/helpers/types';
 import { Metric } from '~shared/types/measures';
 import { MetricKey } from '~shared/types/metrics';
 import { Paging } from '~shared/types/paging';
-import {
-  getLocalizedMetricDomain,
-  getLocalizedMetricName,
-  translateWithParameters,
-} from '~sq-server-commons/helpers/l10n';
+import { getLocalizedMetricDomain, getLocalizedMetricName } from '~sq-server-commons/helpers/l10n';
 import { isDiffMetric } from '~sq-server-commons/helpers/measures';
 import { getComponentDrilldownUrl } from '~sq-server-commons/helpers/urls';
 import { formatMeasure } from '~adapters/helpers/measures';
@@ -160,9 +156,10 @@ export default function BubbleChartView(props: Readonly<Props>) {
   const renderChartHeader = () => {
     const title = isProjectOverview(domain)
       ? formatMessage({ id: ['component_measures.overview', domain, 'title'].join('.') })
-      : translateWithParameters(
-          'component_measures.domain_x_overview',
-          getLocalizedMetricDomain(domain),
+      : formatMessage(
+          { id: 'component_measures.domain_x_overview' },
+          { 0: String(getLocalizedMetricDomain(domain)) },
+          { ignoreTag: true },
         );
 
     const description = getDescription(domain);
@@ -206,9 +203,15 @@ export default function BubbleChartView(props: Readonly<Props>) {
                   <FormattedMessage id="component_measures.legend.color" />
                 </strong>{' '}
                 {bubbleMetrics.colors.length > 1
-                  ? translateWithParameters(
-                      'component_measures.legend.worse_of_x_y',
-                      ...bubbleMetrics.colors.map((metric) => getLocalizedMetricName(metric)),
+                  ? formatMessage(
+                      { id: 'component_measures.legend.worse_of_x_y' },
+                      Object.fromEntries(
+                        bubbleMetrics.colors.map((metric, index) => [
+                          index,
+                          String(getLocalizedMetricName(metric)),
+                        ]),
+                      ),
+                      { ignoreTag: true },
                     )
                   : getLocalizedMetricName(bubbleMetrics.colors[0])}
               </span>

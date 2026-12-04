@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { useIntl } from 'react-intl';
 import {
   BUBBLE_BORDER_COLORS,
   BUBBLE_COLORS,
@@ -26,7 +27,7 @@ import {
   ColorsLegend,
 } from '~design-system';
 import { MetricType } from '~shared/types/metrics';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { formatMeasure } from '~adapters/helpers/measures';
 
 export interface ColorRatingsLegendProps {
@@ -36,14 +37,24 @@ export interface ColorRatingsLegendProps {
 }
 
 export default function ColorRatingsLegend(props: ColorRatingsLegendProps) {
+  const { formatMessage } = useIntl();
+
   const { className, filters } = props;
   const RATINGS = [1, 2, 3, 4, 5];
 
   const ratingsColors = RATINGS.map((rating: BubbleColorVal) => {
     const formattedMeasure = formatMeasure(rating, MetricType.Rating);
     return {
-      overlay: translateWithParameters('component_measures.legend.help_x', formattedMeasure),
-      ariaLabel: translateWithParameters('component_measures.legend.help_x', formattedMeasure),
+      overlay: formatMessage(
+        { id: 'component_measures.legend.help_x' },
+        { 0: String(formattedMeasure) },
+        { ignoreTag: true },
+      ),
+      ariaLabel: formatMessage(
+        { id: 'component_measures.legend.help_x' },
+        { 0: String(formattedMeasure) },
+        { ignoreTag: true },
+      ),
       label: formattedMeasure,
       value: rating,
       selected: !filters[rating],

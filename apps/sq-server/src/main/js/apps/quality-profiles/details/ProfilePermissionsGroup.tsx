@@ -22,7 +22,7 @@ import { Button, ButtonIcon, ButtonVariety, IconDelete } from '@sonarsource/echo
 import * as React from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
 import { GenericAvatar, Modal, UserGroupIcon } from '~design-system';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { useRemoveGroupMutation } from '~sq-server-commons/queries/quality-profiles';
 import { Group } from './ProfilePermissions';
 
@@ -61,9 +61,10 @@ export function ProfilePermissionsGroup({ group, profile }: Readonly<Props>) {
       </div>
       <ButtonIcon
         Icon={IconDelete}
-        ariaLabel={translateWithParameters(
-          'quality_profiles.permissions.remove.group_x',
-          group.name,
+        ariaLabel={formatMessage(
+          { id: 'quality_profiles.permissions.remove.group_x' },
+          { 0: String(group.name) },
+          { ignoreTag: true },
         )}
         onClick={() => {
           setDeleteDialogOpened(true);

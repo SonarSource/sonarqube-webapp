@@ -22,7 +22,7 @@ import { FormattedMessage, useIntl } from 'react-intl';
 import * as React from 'react';
 import { ComponentQualifier } from '~shared/types/component';
 import { AppStateContext } from '../../context/app-state/AppStateContext';
-import { translateWithParameters } from '../../helpers/l10n';
+
 import { Task } from '../../types/tasks';
 import Link from '../common/Link';
 import { useLicenseIsValid } from './useLicenseIsValid';
@@ -44,16 +44,19 @@ export function AnalysisLicenseError(props: Props) {
 
   if (licenseIsValid && currentTask.errorType !== 'LICENSING_LOC') {
     return (
-      <>
-        {translateWithParameters(
-          'component_navigation.status.last_blocked_due_to_bad_license_X',
-          formatMessage({
-            id: ['qualifier', currentTask.componentQualifier ?? ComponentQualifier.Project].join(
-              '.',
-            ),
-          }),
-        )}
-      </>
+      <FormattedMessage
+        id="component_navigation.status.last_blocked_due_to_bad_license_X"
+        ignoreTag
+        values={{
+          0: String(
+            formatMessage({
+              id: ['qualifier', currentTask.componentQualifier ?? ComponentQualifier.Project].join(
+                '.',
+              ),
+            }),
+          ),
+        }}
+      />
     );
   }
 

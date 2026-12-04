@@ -23,13 +23,13 @@ import { SizeIndicator } from '~design-system';
 import { ComponentQualifier } from '~shared/types/component';
 import { Measure } from '~shared/types/measures';
 import { MetricKey, MetricType } from '~shared/types/metrics';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { localizeMetric } from '~sq-server-commons/helpers/measures';
 import { getComponentDrilldownUrl } from '~sq-server-commons/helpers/urls';
 import { formatMeasure } from '~adapters/helpers/measures';
 import { Component } from '~sq-server-commons/types/types';
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 
 interface MetaSizeProps {
   component: Component;
@@ -37,6 +37,8 @@ interface MetaSizeProps {
 }
 
 export default function MetaSize({ component, measures }: MetaSizeProps) {
+  const { formatMessage } = useIntl();
+
   const isApp = component.qualifier === ComponentQualifier.Application;
   const ncloc = measures.find((measure) => measure.metric === MetricKey.ncloc);
   const projects = isApp
@@ -61,9 +63,10 @@ export default function MetaSize({ component, measures }: MetaSizeProps) {
           <>
             <Text size={TextSize.Large}>
               <Link
-                aria-label={translateWithParameters(
-                  'project.info.see_more_info_on_x_locs',
-                  ncloc.value,
+                aria-label={formatMessage(
+                  { id: 'project.info.see_more_info_on_x_locs' },
+                  { 0: String(ncloc.value) },
+                  { ignoreTag: true },
                 )}
                 highlight={LinkHighlight.Default}
                 to={url}

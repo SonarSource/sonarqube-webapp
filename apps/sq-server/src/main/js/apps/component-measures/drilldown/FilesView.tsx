@@ -29,7 +29,7 @@ import { MetricType } from '~shared/types/metrics';
 import { Paging } from '~shared/types/paging';
 import { isInput, isShortcut } from '~sq-server-commons/helpers/keyboardEventHelpers';
 import { KeyboardKeys } from '~sq-server-commons/helpers/keycodes';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { isDiffMetric, isPeriodBestValue } from '~sq-server-commons/helpers/measures';
 import { formatMeasure } from '~adapters/helpers/measures';
 import { BranchLike } from '~sq-server-commons/types/branch-like';
@@ -188,14 +188,19 @@ export default class FilesView extends React.PureComponent<Props, State> {
         />
         {hidingBestMeasures && this.props.paging && (
           <FlagMessage className="sw:mt-4" variant="info">
-            {translateWithParameters(
-              'component_measures.hidden_best_score_metrics',
-              formatMeasure(
-                this.props.paging.total - filteredComponents.length,
-                MetricType.Integer,
-              ),
-              formatMeasure(this.props.metric.bestValue, this.props.metric.type),
-            )}
+            <FormattedMessage
+              id="component_measures.hidden_best_score_metrics"
+              ignoreTag
+              values={{
+                0: String(
+                  formatMeasure(
+                    this.props.paging.total - filteredComponents.length,
+                    MetricType.Integer,
+                  ),
+                ),
+                1: String(formatMeasure(this.props.metric.bestValue, this.props.metric.type)),
+              }}
+            />
             <Button
               ariaLabel={getIntl().formatMessage({
                 id: 'component_measures.hidden_best_score_metrics_show_label',

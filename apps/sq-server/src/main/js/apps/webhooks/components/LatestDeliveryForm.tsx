@@ -22,7 +22,7 @@ import { useIntl } from 'react-intl';
 import { useCallback, useEffect, useState } from 'react';
 import { Modal } from '~design-system';
 import { getDelivery } from '~sq-server-commons/api/webhooks';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { WebhookDelivery, WebhookResponse } from '~sq-server-commons/types/webhook';
 import DeliveryItem from './DeliveryItem';
 
@@ -39,7 +39,11 @@ export default function LatestDeliveryForm(props: Props) {
   const [loading, setLoading] = useState(true);
   const [payload, setPayload] = useState<string | undefined>(undefined);
 
-  const header = translateWithParameters('webhooks.latest_delivery_for_x', webhook.name);
+  const header = formatMessage(
+    { id: 'webhooks.latest_delivery_for_x' },
+    { 0: String(webhook.name) },
+    { ignoreTag: true },
+  );
 
   const fetchPayload = useCallback(async () => {
     try {

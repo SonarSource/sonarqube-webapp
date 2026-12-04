@@ -18,9 +18,9 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { useIntl } from 'react-intl';
+import { useIntl, FormattedMessage } from 'react-intl';
 import { FlagMessage } from '~design-system';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { useGithubProvisioningEnabledQuery } from '~sq-server-commons/queries/identity-provider/github';
 import { useGitLabProvisioningEnabledQuery } from '~sq-server-commons/queries/identity-provider/gitlab';
 import { AlmKeys } from '~sq-server-commons/types/alm-settings';
@@ -34,12 +34,17 @@ export default function ProvisioningWarning() {
   if (gitHubProvisioningStatus || gitLabProvisioningStatus) {
     return (
       <FlagMessage className="sw:w-fit sw:mb-4" variant="warning">
-        {translateWithParameters(
-          'permission_templates.provisioning_warning',
-          formatMessage({
-            id: ['alm', gitHubProvisioningStatus ? AlmKeys.GitHub : AlmKeys.GitLab].join('.'),
-          }),
-        )}
+        <FormattedMessage
+          id="permission_templates.provisioning_warning"
+          ignoreTag
+          values={{
+            0: String(
+              formatMessage({
+                id: ['alm', gitHubProvisioningStatus ? AlmKeys.GitHub : AlmKeys.GitLab].join('.'),
+              }),
+            ),
+          }}
+        />
       </FlagMessage>
     );
   }

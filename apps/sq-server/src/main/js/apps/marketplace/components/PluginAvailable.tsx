@@ -18,10 +18,11 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import styled from '@emotion/styled';
 import { Text } from '@sonarsource/echoes-react';
 import { Badge, ContentCell } from '~design-system';
-import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
+
 import { AvailablePlugin, InstalledPlugin } from '~sq-server-commons/types/plugins';
 import PluginChangeLogButton from './PluginChangeLogButton';
 import PluginDescription from './PluginDescription';
@@ -57,13 +58,18 @@ export default function PluginAvailable(props: Readonly<PluginAvailableProps>) {
         {plugin.update.requires.length > 0 && (
           <p className="sw:mt-2">
             <strong className="sw:typo-semibold">
-              {translateWithParameters(
-                'marketplace.installing_this_plugin_will_also_install_x',
-                plugin.update.requires
-                  .filter(({ key }) => !installedPluginKeys.includes(key))
-                  .map((requiredPlugin) => requiredPlugin.name)
-                  .join(', '),
-              )}
+              <FormattedMessage
+                id="marketplace.installing_this_plugin_will_also_install_x"
+                ignoreTag
+                values={{
+                  0: String(
+                    plugin.update.requires
+                      .filter(({ key }) => !installedPluginKeys.includes(key))
+                      .map((requiredPlugin) => requiredPlugin.name)
+                      .join(', '),
+                  ),
+                }}
+              />
             </strong>
           </p>
         )}
