@@ -46,7 +46,7 @@ export function GlobalNav() {
 
   return (
     <Layout.GlobalNavigation>
-      <Layout.GlobalNavigation.Primary>
+      <Layout.GlobalNavigation.Primary className="sw:-mx-1 sw:min-w-0 sw:overflow-hidden sw:px-1">
         <Layout.GlobalNavigation.Home>
           <LogoWithAriaText />
         </Layout.GlobalNavigation.Home>

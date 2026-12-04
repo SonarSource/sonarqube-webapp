@@ -20,9 +20,16 @@
 
 import { DropdownMenu, Layout } from '@sonarsource/echoes-react';
 import { FormattedMessage } from 'react-intl';
+import { useCurrentUser } from '~adapters/helpers/users';
+import { getSecurityAlertsUrl } from '~shared/helpers/security-alerts-urls';
+import { isDefined } from '~shared/helpers/types';
+import { useArchitectureEnterpriseAvailability } from '~shared/hooks/useArchitectureEnterpriseAvailability';
 import { Extension } from '~shared/types/common';
+import { addons } from '~sq-server-addons/index';
 import withAppStateContext from '~sq-server-commons/context/app-state/withAppStateContext';
+import { useAvailableFeatures } from '~sq-server-commons/context/available-features/withAvailableFeatures';
 import { AppState } from '~sq-server-commons/types/appstate';
+import { Feature } from '~sq-server-commons/types/features';
 
 const renderGlobalPageLink = ({ key, name }: Extension) => {
   return (
@@ -34,16 +41,43 @@ const renderGlobalPageLink = ({ key, name }: Extension) => {
 
 function GlobalNavMore({ appState: { globalPages = [] } }: Readonly<{ appState: AppState }>) {
   const withoutPortfolios = globalPages.filter((page) => page.key !== 'governance/portfolios');
+  const isScaEnabled = useAvailableFeatures().hasFeature(Feature.Sca);
+  const { isLoggedIn } = useCurrentUser();
+  // Both pages require authentication, so hide their entries from anonymous users.
+  const showSecurityAlerts = isLoggedIn && isScaEnabled && isDefined(addons.securityAlerts);
+  const vortexDashboard = isLoggedIn ? addons.vortexDashboard : undefined;
+  const ArchitectureGlobalNavItem = addons.architecture?.ArchitectureGlobalNavItem;
+  const { isArchitectureEnterpriseActive } = useArchitectureEnterpriseAvailability();
+  const showArchitecture = isDefined(ArchitectureGlobalNavItem) && isArchitectureEnterpriseActive;
 
-  if (withoutPortfolios.length === 0) {
+  if (
+    withoutPortfolios.length === 0 &&
+    !showSecurityAlerts &&
+    !vortexDashboard &&
+    !showArchitecture
+  ) {
     return null;
   }
 
   return (
     <Layout.GlobalNavigation.DropdownItem
-      disableActiveHighlight
       id="moreMenuDropdown"
-      items={withoutPortfolios.map(renderGlobalPageLink)}
+      items={
+        <>
+          {showSecurityAlerts && (
+            <DropdownMenu.ItemLink to={getSecurityAlertsUrl()}>
+              <FormattedMessage id="security_alerts.page" />
+            </DropdownMenu.ItemLink>
+          )}
+          {vortexDashboard && (
+            <DropdownMenu.ItemLink to={vortexDashboard.VORTEX_DASHBOARD_PATH}>
+              <FormattedMessage id="vortex_dashboard.nav_item" />
+            </DropdownMenu.ItemLink>
+          )}
+          {showArchitecture && <ArchitectureGlobalNavItem />}
+          {withoutPortfolios.map(renderGlobalPageLink)}
+        </>
+      }
     >
       <FormattedMessage id="more" />
     </Layout.GlobalNavigation.DropdownItem>
