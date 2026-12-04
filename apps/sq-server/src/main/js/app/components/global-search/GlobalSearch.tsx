@@ -40,6 +40,8 @@ import { GlobalSearchResult } from './GlobalSearchResult';
 import GlobalSearchResults from './GlobalSearchResults';
 import { ComponentResult, More, Results, sortQualifiers } from './utils';
 
+const DROPDOWN_MENU_ID = 'global-search-dropdown-menu';
+
 interface Props {
   router: Router;
 }
@@ -365,8 +367,8 @@ export class GlobalSearch extends React.PureComponent<Props, State> {
                 overlay={
                   open && (
                     <DropdownMenu
-                      aria-owns="global-search-input"
                       className="it__global-navbar-search-dropdown sw:overflow-y-auto sw:overflow-x-hidden"
+                      id={DROPDOWN_MENU_ID}
                       innerRef={(node: HTMLUListElement | null) => {
                         this.node = node;
                       }}
@@ -398,6 +400,9 @@ export class GlobalSearch extends React.PureComponent<Props, State> {
                 zLevel={PopupZLevel.Global}
               >
                 <SearchInput
+                  aria-controls={DROPDOWN_MENU_ID}
+                  aria-expanded={open}
+                  aria-haspopup="menu"
                   hasAutoFocus={open}
                   hasPreventScroll
                   id="global-search-input"

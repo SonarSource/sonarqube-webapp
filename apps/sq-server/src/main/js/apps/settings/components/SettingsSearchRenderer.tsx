@@ -36,6 +36,8 @@ import { Component } from '~sq-server-commons/types/types';
 import { buildSettingLink, isRealSettingKey } from '../utils';
 
 const SEARCH_INPUT_ID = 'settings-search-input';
+const DROPDOWN_MENU_ID = 'settings-search-dropdown-menu';
+
 export interface SettingsSearchRendererProps {
   component?: Component;
   onClickOutside: () => void;
@@ -72,8 +74,8 @@ export default function SettingsSearchRenderer(props: Readonly<SettingsSearchRen
         overlay={
           showResults && (
             <DropdownMenu
-              aria-owns={SEARCH_INPUT_ID}
               className="sw:overflow-y-auto sw:overflow-x-hidden"
+              id={DROPDOWN_MENU_ID}
               maxHeight="50vh"
               size="auto"
             >
@@ -113,6 +115,9 @@ export default function SettingsSearchRenderer(props: Readonly<SettingsSearchRen
       >
         <div className="sw:relative">
           <SearchInput
+            aria-controls={DROPDOWN_MENU_ID}
+            aria-expanded={showResults}
+            aria-haspopup="menu"
             id={SEARCH_INPUT_ID}
             onChange={props.onSearchInputChange}
             onFocus={props.onSearchInputFocus}
