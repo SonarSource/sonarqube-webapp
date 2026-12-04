@@ -18,12 +18,12 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import styled from '@emotion/styled';
 import { cssVar } from '@sonarsource/echoes-react';
 import classNames from 'classnames';
 import React, { useCallback, useEffect, useMemo, useRef } from 'react';
 import { LocationMarker, StyledMarker } from '~design-system';
-import { translate } from '~sq-server-commons/helpers/l10n';
 
 interface Props {
   concealed?: boolean;
@@ -80,7 +80,7 @@ export default function IssueLocation(props: Readonly<Props>) {
             />
           )}
           <StyledLocationName>
-            {normalizedMessage ?? translate('issue.unnamed_location')}
+            {normalizedMessage ?? <FormattedMessage id="issue.unnamed_location" />}
           </StyledLocationName>
         </span>
       </StyledLocation>

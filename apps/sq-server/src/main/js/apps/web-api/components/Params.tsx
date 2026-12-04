@@ -22,11 +22,10 @@ import { Label, Text } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { ContentCell, Table, TableRow } from '~design-system';
 import { SafeHTMLInjection } from '~shared/helpers/sanitize';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 import { WebApi } from '~sq-server-commons/types/types';
 import DeprecatedBadge from './DeprecatedBadge';
 import InternalBadge from './InternalBadge';
-
 import { FormattedMessage } from 'react-intl';
 import { HtmlFormatter } from '~shared/components/typography/HtmlFormatter';
 
@@ -92,7 +91,9 @@ export default class Params extends React.PureComponent<Props> {
     if (value !== undefined) {
       return (
         <div className="sw:mt-1">
-          <Label as="div">{translate('api_documentation', label)}</Label>
+          <Label as="div">
+            <FormattedMessage id={['api_documentation', label].join('.')} />
+          </Label>
           <code className="sw:code">{value}</code>
         </div>
       );

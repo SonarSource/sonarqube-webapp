@@ -51,7 +51,9 @@ function OverallBuiltInCondition({ condition, metric, metrics }: Readonly<Props>
   return (
     <BuiltInStyledItem>
       <span>
-        <Text isHighlighted>{translate(`metric.${metric.key}.description.positive`)}</Text>
+        <Text isHighlighted>
+          <FormattedMessage id={`metric.${metric.key}.description.positive`} />
+        </Text>
       </span>
 
       <BuiltInStyledContentCell className="sw:flex sw:justify-end sw:items-center">

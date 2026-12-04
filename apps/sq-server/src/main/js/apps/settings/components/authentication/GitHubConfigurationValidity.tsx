@@ -152,7 +152,7 @@ export default function GitHubConfigurationValidity({
             <>
               {isValidApp ? (
                 <MessageInline className="sw:w-full sw:mb-2" variety="success">
-                  {translate(`${intlPrefix}.valid.short`)}
+                  <FormattedMessage id={`${intlPrefix}.valid.short`} />
                 </MessageInline>
               ) : (
                 <MessageInline className="sw:w-full sw:mb-2" variety="danger">

@@ -18,10 +18,10 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import { memo } from 'react';
 import DateFormatter from '~shared/components/intl/DateFormatter';
 import { SCMHighlight } from '../../../design-system';
-import { translate } from '../../../helpers/l10n';
 import { SourceLine } from '../../../types/types';
 
 interface Props {
@@ -35,13 +35,17 @@ function SCMPopup({ line }: Props) {
     <div className="sw:select-text sw:text-left">
       {hasAuthor && (
         <div className="sw:flex sw:items-center">
-          <SCMHighlight>{translate('author')}</SCMHighlight>
+          <SCMHighlight>
+            <FormattedMessage id="author" />
+          </SCMHighlight>
           <div className="sw:whitespace-nowrap sw:mr-2">{line.scmAuthor}</div>
         </div>
       )}
       {hasDate && (
         <div className="sw:flex sw:items-center">
-          <SCMHighlight>{translate('source_viewer.tooltip.scm.commited_on')}</SCMHighlight>
+          <SCMHighlight>
+            <FormattedMessage id="source_viewer.tooltip.scm.commited_on" />
+          </SCMHighlight>
           <div className="sw:whitespace-nowrap sw:mr-2">
             <DateFormatter date={line.scmDate!} />
           </div>
@@ -49,7 +53,9 @@ function SCMPopup({ line }: Props) {
       )}
       {line.scmRevision && (
         <div className="sw:flex sw:items-center">
-          <SCMHighlight>{translate('source_viewer.tooltip.scm.revision')}</SCMHighlight>
+          <SCMHighlight>
+            <FormattedMessage id="source_viewer.tooltip.scm.revision" />
+          </SCMHighlight>
           <div className="sw:whitespace-nowrap sw:mr-2">{line.scmRevision}</div>
         </div>
       )}

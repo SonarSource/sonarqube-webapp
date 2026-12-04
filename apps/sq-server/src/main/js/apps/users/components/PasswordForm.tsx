@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import {
   Form,
   FormFieldWidth,
@@ -99,7 +100,7 @@ export default function PasswordForm(props: Readonly<Props>) {
         <Form.Section>
           {errorTranslationKey && (
             <MessageCallout variety={MessageVariety.Danger}>
-              {translate(errorTranslationKey)}
+              <FormattedMessage id={errorTranslationKey} />
             </MessageCallout>
           )}
           {isCurrentUser && (

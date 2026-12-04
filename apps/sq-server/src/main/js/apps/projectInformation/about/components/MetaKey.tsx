@@ -25,7 +25,7 @@ import {
   IconQuestionMark,
   Popover,
 } from '@sonarsource/echoes-react';
-import { useIntl } from 'react-intl';
+import { useIntl, FormattedMessage } from 'react-intl';
 import { CodeSnippet } from '~design-system';
 import { ClipboardIconButton } from '~shared/components/clipboard';
 import { translate } from '~sq-server-commons/helpers/l10n';
@@ -40,7 +40,9 @@ export default function MetaKey({ componentKey, qualifier }: MetaKeyProps) {
   return (
     <>
       <div className="sw:flex sw:items-baseline">
-        <Heading as="h3">{translate('overview.project_key', qualifier)}</Heading>
+        <Heading as="h3">
+          <FormattedMessage id={['overview.project_key', qualifier].join('.')} />
+        </Heading>
         <Popover
           description={translate('overview.project_key.tooltip', qualifier)}
           title={intl.formatMessage(

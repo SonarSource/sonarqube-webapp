@@ -18,8 +18,8 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import { StandoutLink } from '../../design-system';
-import { translate } from '../../helpers/l10n';
 import { getActivityUrl, getMeasureHistoryUrl } from '../../helpers/urls';
 import { BranchLike } from '../../types/branch-like';
 import { GraphType } from '../../types/project-activity';
@@ -44,7 +44,7 @@ export default function ActivityLink(props: ActivityLinkProps) {
           : getActivityUrl(component, branchLike, graph)
       }
     >
-      {label || translate('portfolio.activity_link')}
+      {label || <FormattedMessage id="portfolio.activity_link" />}
     </StandoutLink>
   );
 }

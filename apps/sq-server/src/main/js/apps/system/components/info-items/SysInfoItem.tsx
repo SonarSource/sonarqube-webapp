@@ -18,9 +18,9 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import { map } from 'lodash';
 import { ContentCell, Table, TableRow } from '~design-system';
-import { translate } from '~sq-server-commons/helpers/l10n';
 import { HealthTypes, SysInfoValue } from '~sq-server-commons/types/types';
 import { HEALTH_FIELD, STATE_FIELD } from '../../utils';
 import HealthItem from './HealthItem';
@@ -41,7 +41,7 @@ export default function SysInfoItem({ name, value }: Readonly<Props>) {
   }
   switch (typeof value) {
     case 'boolean':
-      return <>{translate(value ? 'yes' : 'no')}</>;
+      return <FormattedMessage id={value ? 'yes' : 'no'} />;
     case 'object':
       return (
         <Table columnCount={COLUMNS.length} columnWidths={COLUMNS}>

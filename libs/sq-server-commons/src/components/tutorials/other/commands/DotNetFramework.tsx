@@ -22,7 +22,6 @@ import { Heading, LinkStandalone as Link } from '@sonarsource/echoes-react';
 import { FormattedMessage } from 'react-intl';
 import { DocLink } from '../../../../helpers/doc-links';
 import { useDocUrl } from '../../../../helpers/docs';
-import { translate } from '../../../../helpers/l10n';
 import { InlineSnippet } from '../../components/InlineSnippet';
 import { DotNetProps } from './DotNet';
 import DotNetExecute from './DotNetExecute';
@@ -42,7 +41,7 @@ export default function DotNetFramework(props: Readonly<DotNetProps>) {
     <div>
       <div>
         <Heading as="h2" className=" sw:mb-2 sw:mt-8">
-          {translate('onboarding.analysis.msbuild.header')}
+          <FormattedMessage id="onboarding.analysis.msbuild.header" />
         </Heading>
         <p>
           <FormattedMessage

@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import * as React from 'react';
 import { NumberedListItem } from '../../../../design-system';
 import { translate } from '../../../../helpers/l10n';
@@ -79,7 +80,9 @@ export default function CFamily(props: Readonly<CFamilyProps>) {
     <>
       <DefaultProjectKey component={component} monorepo={monorepo} />
       <NumberedListItem>
-        <span>{translate('onboarding.build.other.os')}</span>
+        <span>
+          <FormattedMessage id="onboarding.build.other.os" />
+        </span>
         <RenderOptions
           checked={os}
           label={translate('onboarding.build.other.os')}
@@ -91,7 +94,9 @@ export default function CFamily(props: Readonly<CFamilyProps>) {
         />
         {os === OSs.Linux && (
           <>
-            <div className="sw:mt-4">{translate('onboarding.build.other.architecture')}</div>
+            <div className="sw:mt-4">
+              <FormattedMessage id="onboarding.build.other.architecture" />
+            </div>
             <RenderOptions
               checked={arch}
               label={translate('onboarding.build.other.architecture')}

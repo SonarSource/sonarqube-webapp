@@ -20,7 +20,7 @@
 
 import { LinkStandalone } from '@sonarsource/echoes-react';
 import * as React from 'react';
-import { useIntl } from 'react-intl';
+import { useIntl, FormattedMessage } from 'react-intl';
 import { useLocation } from '~shared/components/hoc/withRouter';
 import { IssueMessageHighlighting } from '~shared/components/issues/IssueMessageHighlighting';
 import { getBranchLikeQuery } from '~shared/helpers/branch-like';
@@ -90,7 +90,7 @@ export default function IssueMessage(props: IssueMessageProps) {
           target="_blank"
           to={whyIsThisAnIssueUrl}
         >
-          {translate('issue.why_this_issue')}
+          <FormattedMessage id="issue.why_this_issue" />
         </StandoutLink>
       )}
     </>

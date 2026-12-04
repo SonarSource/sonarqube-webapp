@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import styled from '@emotion/styled';
 import { cssVar, Text } from '@sonarsource/echoes-react';
 import Avatar from '~adapters/components/ui/Avatar';
@@ -26,7 +27,7 @@ import IssueChangelogDiff from '~shared/components/issues/IssueChangelogDiff';
 import { HtmlFormatter } from '~shared/components/typography/HtmlFormatter';
 import { SafeHTMLInjection, SanitizeLevel } from '~shared/helpers/sanitize';
 import CommentActions from '~sq-server-commons/components/findings/CommentActions';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 import { Hotspot, ReviewHistoryType } from '~sq-server-commons/types/security-hotspots';
 import { getHotspotReviewHistory } from '../utils';
 
@@ -59,10 +60,13 @@ export default function HotspotReviewHistory(props: Readonly<HotspotReviewHistor
                 </div>
               )}
 
-              {type === ReviewHistoryType.Creation && translate('hotspots.review_history.created')}
+              {type === ReviewHistoryType.Creation && (
+                <FormattedMessage id="hotspots.review_history.created" />
+              )}
 
-              {type === ReviewHistoryType.Comment &&
-                translate('hotspots.review_history.comment_added')}
+              {type === ReviewHistoryType.Comment && (
+                <FormattedMessage id="hotspots.review_history.comment_added" />
+              )}
             </Text>
 
             {type === ReviewHistoryType.Diff && diffs && (

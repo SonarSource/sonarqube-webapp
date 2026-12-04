@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import styled from '@emotion/styled';
 import { cssVar } from '@sonarsource/echoes-react';
 import { sortBy, times } from 'lodash';
@@ -150,7 +151,7 @@ function Components(props: ComponentsProps) {
             }
             <TableRow>
               <SubHeader className="sw:font-semibold" colSpan={columnCount}>
-                {isPortfolio && translate('portfolio.details.breakdown')}
+                {isPortfolio && <FormattedMessage id="portfolio.details.breakdown" />}
               </SubHeader>
             </TableRow>
           </>

@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import * as React from 'react';
 import { ComponentQualifier } from '~shared/types/component';
 import { AppStateContext } from '../../context/app-state/AppStateContext';
@@ -55,10 +56,13 @@ export function AnalysisLicenseError(props: Props) {
       <span className="sw:mr-1">{currentTask.errorMessage}</span>
       {appState.canAdmin ? (
         <Link to="/admin/license/app">
-          {translate('license.component_navigation.button', currentTask.errorType)}.
+          <FormattedMessage
+            id={['license.component_navigation.button', currentTask.errorType].join('.')}
+          />
+          .
         </Link>
       ) : (
-        translate('please_contact_administrator')
+        <FormattedMessage id="please_contact_administrator" />
       )}
     </>
   );

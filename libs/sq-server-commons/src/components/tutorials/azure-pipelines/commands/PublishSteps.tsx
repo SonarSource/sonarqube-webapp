@@ -26,7 +26,6 @@ import withAvailableFeatures, {
 import { BasicSeparator, NumberedListItem } from '../../../../design-system';
 import { DocLink } from '../../../../helpers/doc-links';
 import { useDocUrl } from '../../../../helpers/docs';
-import { translate } from '../../../../helpers/l10n';
 import { Feature } from '../../../../types/features';
 import SentenceWithHighlights from '../../components/SentenceWithHighlights';
 
@@ -45,9 +44,7 @@ function PublishSteps(props: Readonly<PublishStepsProps>) {
           translationKey="onboarding.tutorial.with.azure_pipelines.BranchAnalysis.publish_qg"
         />
         <MessageCallout className="sw:mt-2" variety={MessageVariety.Info}>
-          {translate(
-            'onboarding.tutorial.with.azure_pipelines.BranchAnalysis.publish_qg.info.sentence1',
-          )}
+          <FormattedMessage id="onboarding.tutorial.with.azure_pipelines.BranchAnalysis.publish_qg.info.sentence1" />
         </MessageCallout>
       </NumberedListItem>
       <NumberedListItem>
@@ -69,9 +66,7 @@ function PublishSteps(props: Readonly<PublishStepsProps>) {
               values={{
                 link: (
                   <Link enableOpenInNewTab to={docUrl}>
-                    {translate(
-                      'onboarding.tutorial.with.azure_pipelines.BranchAnalysis.branch_protection.link',
-                    )}
+                    <FormattedMessage id="onboarding.tutorial.with.azure_pipelines.BranchAnalysis.branch_protection.link" />
                   </Link>
                 ),
               }}

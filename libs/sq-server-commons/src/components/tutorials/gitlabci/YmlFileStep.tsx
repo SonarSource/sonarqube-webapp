@@ -258,14 +258,16 @@ function YmlFileStep(props: Readonly<YmlFileStepProps>) {
           />
 
           <MessageCallout className="sw:mb-4 sw:mt-2" variety={MessageVariety.Warning}>
-            {translate('onboarding.tutorial.with.gitlab_ci.yaml.premium')}
+            <FormattedMessage id="onboarding.tutorial.with.gitlab_ci.yaml.premium" />
           </MessageCallout>
 
           <p className="sw:mb-1">
-            {translate('onboarding.tutorial.with.gitlab_ci.yaml.baseconfig')}
+            <FormattedMessage id="onboarding.tutorial.with.gitlab_ci.yaml.baseconfig" />
           </p>
 
-          <p>{translate('onboarding.tutorial.with.gitlab_ci.yaml.existing')}</p>
+          <p>
+            <FormattedMessage id="onboarding.tutorial.with.gitlab_ci.yaml.existing" />
+          </p>
         </NumberedListItem>
       )}
     </NumberedList>

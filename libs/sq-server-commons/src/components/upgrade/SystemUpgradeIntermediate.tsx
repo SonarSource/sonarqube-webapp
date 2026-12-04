@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import { Divider, Text } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import DateFormatter from '~shared/components/intl/DateFormatter';
@@ -75,7 +76,7 @@ export default class SystemUpgradeIntermediate extends React.PureComponent<Props
                 )}
                 {upgrade.changeLogUrl && (
                   <Link className="sw:ml-2" to={upgrade.changeLogUrl}>
-                    {translate('system.release_notes')}
+                    <FormattedMessage id="system.release_notes" />
                   </Link>
                 )}
               </p>

@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import { Text } from '@sonarsource/echoes-react';
 import { max, sortBy, values, without } from 'lodash';
 import * as React from 'react';
@@ -34,7 +35,6 @@ import { queriesEqual } from '../../helpers/query';
 import { formatMeasure } from '~adapters/helpers/measures';
 import { FacetItemsList } from '../facets/FacetItemsList';
 import Tooltip from './Tooltip';
-
 import type { JSX } from 'react';
 
 interface SearchResponse<S> {
@@ -379,7 +379,7 @@ export class ListStyleFacet<S> extends React.Component<Props<S>, State<S>> {
 
         {mightHaveMoreResults && this.state.showFullList && (
           <FlagMessage className="sw:flex sw:my-4" variant="warning">
-            {translate('facet_might_have_more_results')}
+            <FormattedMessage id="facet_might_have_more_results" />
           </FlagMessage>
         )}
       </>
@@ -407,7 +407,11 @@ export class ListStyleFacet<S> extends React.Component<Props<S>, State<S>> {
     const { searching, searchMaxResults, searchResults, searchPaging } = this.state;
 
     if (!searching && !searchResults?.length) {
-      return <div className="sw:mb-2">{translate('no_results')}</div>;
+      return (
+        <div className="sw:mb-2">
+          <FormattedMessage id="no_results" />
+        </div>
+      );
     }
 
     if (!searchResults) {
@@ -423,7 +427,7 @@ export class ListStyleFacet<S> extends React.Component<Props<S>, State<S>> {
 
         {searchMaxResults && (
           <FlagMessage className="sw:flex sw:my-4" variant="warning">
-            {translate('facet_might_have_more_results')}
+            <FormattedMessage id="facet_might_have_more_results" />
           </FlagMessage>
         )}
 

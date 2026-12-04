@@ -18,13 +18,13 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import classNames from 'classnames';
 import { throttle, uniqueId } from 'lodash';
 import { cloneElement, Component, createRef, PropsWithChildren, ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { getFirstVisibleChild } from '../../design-system/helpers/positioning';
 import { ONE_SECOND } from '../../helpers/constants';
-import { translate } from '../../helpers/l10n';
 import EscKeydownHandler from './EscKeydownHandler';
 import FocusOutHandler from './FocusOutHandler';
 import ScreenPositionFixer from './ScreenPositionFixer';
@@ -441,7 +441,11 @@ class TooltipInner extends Component<TooltipProps, State> {
         id={this.id}
         role="tooltip"
       >
-        {isInteractive && <span className="sw:sr-only">{translate('tooltip_is_interactive')}</span>}
+        {isInteractive && (
+          <span className="sw:sr-only">
+            <FormattedMessage id="tooltip_is_interactive" />
+          </span>
+        )}
         {overlay}
       </div>
     );

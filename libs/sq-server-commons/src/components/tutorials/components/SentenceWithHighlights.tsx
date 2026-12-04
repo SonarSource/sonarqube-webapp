@@ -20,8 +20,6 @@
 
 import { Text } from '@sonarsource/echoes-react';
 import { FormattedMessage } from 'react-intl';
-import { translate } from '../../../helpers/l10n';
-
 import type { JSX } from 'react';
 
 export interface SentenceWithHighlightsProps {
@@ -40,7 +38,11 @@ export default function SentenceWithHighlights({
   const transhighlightPrefixKeys = highlightPrefixKeys || translationKey;
 
   highlightKeys.forEach((key) => {
-    values[key] = <Text as="strong">{translate(transhighlightPrefixKeys, 'sentence', key)}</Text>;
+    values[key] = (
+      <Text as="strong">
+        <FormattedMessage id={[transhighlightPrefixKeys, 'sentence', key].join('.')} />
+      </Text>
+    );
   });
 
   return <FormattedMessage id={`${translationKey}.sentence`} values={values} />;

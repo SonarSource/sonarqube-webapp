@@ -95,7 +95,9 @@ function renderOption(option: string) {
   return (
     <div className="sw:flex sw:items-center">
       <QualityGateIndicator size="sm" status={option as QGStatus} />
-      <span className="sw:ml-1">{translate('metric.level', option)}</span>
+      <span className="sw:ml-1">
+        <FormattedMessage id={['metric.level', option].join('.')} />
+      </span>
       {option === 'WARN' && (
         <ToggleTip
           className="sw:ml-1"

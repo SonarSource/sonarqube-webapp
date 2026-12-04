@@ -21,7 +21,6 @@
 import { Link, MessageCallout, MessageVariety, Text } from '@sonarsource/echoes-react';
 import { FormattedMessage } from 'react-intl';
 import { CodeSnippet, NumberedListItem } from '../../../design-system';
-import { translate } from '../../../helpers/l10n';
 import { stripTrailingSlash } from '../../../helpers/urls';
 import {
   AlmKeys,
@@ -79,11 +78,15 @@ export default function WebhookStepBitbucket(props: Readonly<WebhookStepBitbucke
           values={{
             link: linkUrl ? (
               <Link enableOpenInNewTab to={linkUrl}>
-                {translate('onboarding.tutorial.with.jenkins.webhook', alm, 'step1.link')}
+                <FormattedMessage
+                  id={['onboarding.tutorial.with.jenkins.webhook', alm, 'step1.link'].join('.')}
+                />
               </Link>
             ) : (
               <strong>
-                {translate('onboarding.tutorial.with.jenkins.webhook', alm, 'step1.link')}
+                <FormattedMessage
+                  id={['onboarding.tutorial.with.jenkins.webhook', alm, 'step1.link'].join('.')}
+                />
               </strong>
             ),
           }}
@@ -103,7 +106,7 @@ export default function WebhookStepBitbucket(props: Readonly<WebhookStepBitbucke
             />
             {branchesEnabled && !isBitbucketCloud && (
               <MessageCallout variety={MessageVariety.Info}>
-                {translate('onboarding.tutorial.with.jenkins.webhook.bitbucket.step1.url.warning')}
+                <FormattedMessage id="onboarding.tutorial.with.jenkins.webhook.bitbucket.step1.url.warning" />
               </MessageCallout>
             )}
           </li>

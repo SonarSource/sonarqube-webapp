@@ -51,13 +51,21 @@ export default function PreRequisitesStep(props: Readonly<PreRequisitesStepProps
         <ul className="sw:mb-4">
           {branchesEnabled && (
             <li>
-              {translate('onboarding.tutorial.with.jenkins.prereqs.plugins.branch_source', alm)}
+              <FormattedMessage
+                id={['onboarding.tutorial.with.jenkins.prereqs.plugins.branch_source', alm].join(
+                  '.',
+                )}
+              />
             </li>
           )}
           {!branchesEnabled && alm === AlmKeys.GitLab && (
-            <li>{translate('onboarding.tutorial.with.jenkins.prereqs.plugins.gitlab_plugin')}</li>
+            <li>
+              <FormattedMessage id="onboarding.tutorial.with.jenkins.prereqs.plugins.gitlab_plugin" />
+            </li>
           )}
-          <li>{translate('onboarding.tutorial.with.jenkins.prereqs.plugins.sonar_scanner')}</li>
+          <li>
+            <FormattedMessage id="onboarding.tutorial.with.jenkins.prereqs.plugins.sonar_scanner" />
+          </li>
         </ul>
         <p className="sw:mb-4">
           <FormattedMessage
@@ -65,14 +73,14 @@ export default function PreRequisitesStep(props: Readonly<PreRequisitesStepProps
             values={{
               link: (
                 <Link enableOpenInNewTab to={docUrl}>
-                  {translate('onboarding.tutorial.with.jenkins.prereqs.step_by_step_guide.link')}
+                  <FormattedMessage id="onboarding.tutorial.with.jenkins.prereqs.step_by_step_guide.link" />
                 </Link>
               ),
             }}
           />
         </p>
         <p className="sw:mb-4">
-          {translate('onboarding.tutorial.with.jenkins.prereqs.following_are_recommendations')}
+          <FormattedMessage id="onboarding.tutorial.with.jenkins.prereqs.following_are_recommendations" />
         </p>
       </Text>
     </TutorialStep>

@@ -18,9 +18,9 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import { useOutletContext } from 'react-router';
 import { FlagMessage } from '~design-system';
-import { translate } from '~sq-server-commons/helpers/l10n';
 import { QualityProfileDetailsContextProps } from '~sq-server-commons/types/quality-profiles';
 import ProfileExporters from './ProfileExporters';
 import ProfileInheritance from './ProfileInheritance';
@@ -38,12 +38,12 @@ export default function ProfileDetails() {
         <div className="sw:col-span-2 sw:flex sw:flex-col sw:gap-12">
           {profile.activeRuleCount === 0 && (profile.projectCount || profile.isDefault) && (
             <FlagMessage variant="warning">
-              {profile.projectCount !== undefined &&
-                profile.projectCount > 0 &&
-                translate('quality_profiles.warning.used_by_projects_no_rules')}
-              {!profile.projectCount &&
-                profile.isDefault &&
-                translate('quality_profiles.warning.is_default_no_rules')}
+              {profile.projectCount !== undefined && profile.projectCount > 0 && (
+                <FormattedMessage id="quality_profiles.warning.used_by_projects_no_rules" />
+              )}
+              {!profile.projectCount && profile.isDefault && (
+                <FormattedMessage id="quality_profiles.warning.is_default_no_rules" />
+              )}
             </FlagMessage>
           )}
 

@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import {
   Spinner,
   IconClock,
@@ -27,7 +28,6 @@ import {
 } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { ContentCell } from '~design-system';
-import { translate } from '~sq-server-commons/helpers/l10n';
 import { TaskStatuses } from '~sq-server-commons/types/tasks';
 
 interface Props {
@@ -77,7 +77,7 @@ export default function TaskStatus({ status }: Readonly<Props>) {
     <ContentCell>
       <div className="sw:flex sw:gap-1 sw:items-center">
         {statusData.iconComponent}
-        {translate(statusData.textKey)}
+        <FormattedMessage id={statusData.textKey} />
       </div>
     </ContentCell>
   );

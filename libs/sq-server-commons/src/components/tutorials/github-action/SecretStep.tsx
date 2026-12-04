@@ -22,7 +22,6 @@ import { Link, LinkStandalone, MessageCallout, MessageVariety } from '@sonarsour
 import { FormattedMessage } from 'react-intl';
 import { ClipboardIconButton } from '~shared/components/clipboard';
 import { BasicSeparator, NumberedList, NumberedListItem } from '../../../design-system';
-import { translate } from '../../../helpers/l10n';
 import { useProjectBindingQuery } from '../../../queries/devops-integration';
 import { AlmSettingsInstance } from '../../../types/alm-settings';
 import { Component } from '../../../types/types';
@@ -55,11 +54,11 @@ export default function SecretStep(props: Readonly<SecretStepProps>) {
                 enableOpenInNewTab
                 to={`${buildGithubLink(almBinding, projectBinding)}/settings/secrets/actions`}
               >
-                {translate('onboarding.tutorial.with.github_action.secret.intro.link')}
+                <FormattedMessage id="onboarding.tutorial.with.github_action.secret.intro.link" />
               </LinkStandalone>
             ) : (
               <span className="sw:typo-semibold">
-                {translate('onboarding.tutorial.with.github_action.secret.intro.link')}
+                <FormattedMessage id="onboarding.tutorial.with.github_action.secret.intro.link" />
               </span>
             ),
         }}
@@ -133,7 +132,7 @@ export default function SecretStep(props: Readonly<SecretStepProps>) {
               extra: <ClipboardIconButton className="sw:ml-1 sw:align-sub" copyValue={baseUrl} />,
               field: (
                 <span className="sw:typo-semibold">
-                  {translate('onboarding.tutorial.env_variables.field')}
+                  <FormattedMessage id="onboarding.tutorial.env_variables.field" />
                 </span>
               ),
               value: <InlineSnippet className="sw:ml-1" snippet={baseUrl} />,

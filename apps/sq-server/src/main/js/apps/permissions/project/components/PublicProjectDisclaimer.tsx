@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import { FlagMessage } from '~design-system';
 import ConfirmModal from '~sq-server-commons/components/controls/ConfirmModal';
 import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
@@ -43,9 +44,15 @@ export default function PublicProjectDisclaimer({ component, isOpen, onClose, on
       onConfirm={onConfirm}
     >
       <FlagMessage className="sw:mb-4" variant="warning">
-        {translate('projects_role.are_you_sure_to_turn_project_to_public.warning', qualifier)}
+        <FormattedMessage
+          id={['projects_role.are_you_sure_to_turn_project_to_public.warning', qualifier].join('.')}
+        />
       </FlagMessage>
-      <p>{translate('projects_role.are_you_sure_to_turn_project_to_public', qualifier)}</p>
+      <p>
+        <FormattedMessage
+          id={['projects_role.are_you_sure_to_turn_project_to_public', qualifier].join('.')}
+        />
+      </p>
     </ConfirmModal>
   );
 }

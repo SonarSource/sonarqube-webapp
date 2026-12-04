@@ -18,9 +18,9 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import { Metric } from '~shared/types/measures';
 import { MetricKey } from '~shared/types/metrics';
-import { translate } from '~sq-server-commons/helpers/l10n';
 import { formatMeasure } from '~adapters/helpers/measures';
 import { Condition } from '~sq-server-commons/types/types';
 import { GreenColorText } from './ConditionValue';
@@ -59,12 +59,12 @@ export default function ConditionValueDescription({
         !NO_DESCRIPTION_CONDITION.includes(condition.metric as MetricKey) && (
           <>
             (
-            {translate(
-              `quality_gates.recommendation.${condition.metric}.${formatMeasure(
+            <FormattedMessage
+              id={`quality_gates.recommendation.${condition.metric}.${formatMeasure(
                 condition.error,
                 metric.type,
-              )}`,
-            )}
+              )}`}
+            />
             )
           </>
         )}

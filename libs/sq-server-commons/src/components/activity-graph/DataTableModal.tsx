@@ -51,7 +51,7 @@ export default function DataTableModal(props: DataTableModalProps) {
     return renderModal(
       props,
       <FlagMessage variant="warning">
-        {translate('project_activity.graphs.data_table.no_data_warning')}
+        <FormattedMessage id="project_activity.graphs.data_table.no_data_warning" />
       </FlagMessage>,
     );
   }
@@ -159,13 +159,17 @@ export default function DataTableModal(props: DataTableModalProps) {
       <StyledTable className="sw:mt-2">
         <thead>
           <tr>
-            <th>{translate('date')}</th>
+            <th>
+              <FormattedMessage id="date" />
+            </th>
             {series.map((serie) => (
               <th className="sw:whitespace-nowrap sw:w-[80px]" key={serie.name}>
                 {serie.translatedName}
               </th>
             ))}
-            <th>{translate('events')}</th>
+            <th>
+              <FormattedMessage id="events" />
+            </th>
           </tr>
         </thead>
         <tbody>{rows}</tbody>

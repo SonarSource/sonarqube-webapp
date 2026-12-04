@@ -18,13 +18,16 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import { Text, Tooltip } from '@sonarsource/echoes-react';
 import { translate } from '../../../helpers/l10n';
 
 export default function IssuePrioritized() {
   return (
     <Tooltip content={translate('issue.prioritized_rule.description')}>
-      <Text isSubtle>{translate('prioritized')}</Text>
+      <Text isSubtle>
+        <FormattedMessage id="prioritized" />
+      </Text>
     </Tooltip>
   );
 }

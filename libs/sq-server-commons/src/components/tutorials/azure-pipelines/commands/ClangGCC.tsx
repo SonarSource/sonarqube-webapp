@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import { Text } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { CodeSnippet, NumberedList, NumberedListItem } from '../../../../design-system';
@@ -85,7 +86,9 @@ unzip build-wrapper.zip`,
 
   return (
     <>
-      <div className="sw:mt-4">{translate('onboarding.tutorial.with.azure_pipelines.os')}</div>
+      <div className="sw:mt-4">
+        <FormattedMessage id="onboarding.tutorial.with.azure_pipelines.os" />
+      </div>
       <RenderOptions
         checked={os}
         label={translate('onboarding.tutorial.with.azure_pipelines.os')}
@@ -98,7 +101,7 @@ unzip build-wrapper.zip`,
       {os === OSs.Linux && (
         <>
           <div className="sw:mt-4">
-            {translate('onboarding.tutorial.with.azure_pipelines.architecture')}
+            <FormattedMessage id="onboarding.tutorial.with.azure_pipelines.architecture" />
           </div>
           <RenderOptions
             checked={arch}

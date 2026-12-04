@@ -37,7 +37,7 @@ export default function DotNetExecute({ commands }: Readonly<DotNetExecuteProps>
   return (
     <>
       <Heading as="h2" className="sw:mt-8 sw:mb-2">
-        {translate('onboarding.analysis.sq_scanner.execute')}
+        <FormattedMessage id="onboarding.analysis.sq_scanner.execute" />
       </Heading>
 
       <InstanceMessage message={translate('onboarding.analysis.msbuild.execute.text')}>

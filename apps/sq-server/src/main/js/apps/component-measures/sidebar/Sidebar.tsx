@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import { Layout } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { SubnavigationGroup, SubnavigationItem } from '~design-system';
@@ -70,7 +71,9 @@ export default function Sidebar(props: Readonly<Props>) {
             ariaCurrent={isProjectOverview(selectedMetric)}
             onClick={handleProjectOverviewClick}
           >
-            {translate('component_measures.overview', PROJECT_OVERVIEW, 'subnavigation')}
+            <FormattedMessage
+              id={['component_measures.overview', PROJECT_OVERVIEW, 'subnavigation'].join('.')}
+            />
           </SubnavigationItem>
         </SubnavigationGroup>
 

@@ -48,7 +48,7 @@ export default function AddGraphMetricPopup({
   if (props.selectedElements.length >= 6) {
     footerNode = (
       <FlagMessage className="sw:m-2" variant="info">
-        {translate('project_activity.graphs.custom.add_metric_info')}
+        <FormattedMessage id="project_activity.graphs.custom.add_metric_info" />
       </FlagMessage>
     );
   } else if (metricsTypeFilter && metricsTypeFilter.length > 0) {

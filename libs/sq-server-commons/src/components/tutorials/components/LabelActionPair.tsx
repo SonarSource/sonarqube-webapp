@@ -18,7 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { translate } from '../../../helpers/l10n';
+import { FormattedMessage } from 'react-intl';
 
 export interface LabelActionPairProps {
   translationKey: string;
@@ -27,7 +27,10 @@ export interface LabelActionPairProps {
 export default function LabelActionPair({ translationKey }: LabelActionPairProps) {
   return (
     <>
-      <strong>{translate(translationKey, 'label')}:</strong> {translate(translationKey, 'action')}
+      <strong>
+        <FormattedMessage id={[translationKey, 'label'].join('.')} />:
+      </strong>{' '}
+      <FormattedMessage id={[translationKey, 'action'].join('.')} />
     </>
   );
 }

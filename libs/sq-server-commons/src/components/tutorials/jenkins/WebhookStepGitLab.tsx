@@ -71,13 +71,13 @@ export default function WebhookStepGitLab({ branchesEnabled }: WebhookStepGitLab
         <Text as="ul" className="sw:max-w-full sw:ml-6">
           <li>
             <strong>
-              {translate('onboarding.tutorial.with.jenkins.webhook.gitlab.step2.repo')}
+              <FormattedMessage id="onboarding.tutorial.with.jenkins.webhook.gitlab.step2.repo" />
             </strong>
           </li>
           {branchesEnabled && (
             <li>
               <strong>
-                {translate('onboarding.tutorial.with.jenkins.webhook.gitlab.step2.mr')}
+                <FormattedMessage id="onboarding.tutorial.with.jenkins.webhook.gitlab.step2.mr" />
               </strong>
             </li>
           )}

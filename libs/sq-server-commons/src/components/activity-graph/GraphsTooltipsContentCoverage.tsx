@@ -18,9 +18,9 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import { MetricKey, MetricType } from '~shared/types/metrics';
 import { TableSeparator } from '../../design-system';
-import { translate } from '../../helpers/l10n';
 import { formatMeasure } from '~adapters/helpers/measures';
 import { MeasureHistory } from '../../types/project-activity';
 
@@ -47,7 +47,9 @@ export default function GraphsTooltipsContentCoverage(props: GraphsTooltipsConte
           <td className="sw:font-bold sw:text-right sw:pr-2 thin" colSpan={2}>
             {formatMeasure(uncoveredValue, MetricType.ShortInteger)}
           </td>
-          <td>{translate('metric.uncovered_lines.name')}</td>
+          <td>
+            <FormattedMessage id="metric.uncovered_lines.name" />
+          </td>
         </tr>
       )}
       {coverageValue && (
@@ -55,7 +57,9 @@ export default function GraphsTooltipsContentCoverage(props: GraphsTooltipsConte
           <td className="sw:font-bold sw:text-right sw:pr-2 thin" colSpan={2}>
             {formatMeasure(coverageValue, MetricType.Percent)}
           </td>
-          <td>{translate('metric.coverage.name')}</td>
+          <td>
+            <FormattedMessage id="metric.coverage.name" />
+          </td>
         </tr>
       )}
     </>

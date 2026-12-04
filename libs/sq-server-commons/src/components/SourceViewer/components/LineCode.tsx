@@ -38,7 +38,6 @@ import {
   LineToken,
   UnderlineLabels,
 } from '../../../design-system';
-import { translate } from '../../../helpers/l10n';
 import { LinearIssueLocation, SourceLine } from '../../../types/types';
 import { IssueSourceViewerScrollContext } from '../../issues/IssueSourceViewerScrollContext';
 import { Token, getHighlightedTokens } from '../helpers/highlight';
@@ -216,7 +215,9 @@ export class LineCode extends PureComponent<React.PropsWithChildren<Props>> {
             )}
 
             {displayNewCodeUnderlineLabel && (
-              <NewCodeUnderlineLabel>{translate('source_viewer.new_code')}</NewCodeUnderlineLabel>
+              <NewCodeUnderlineLabel>
+                <FormattedMessage id="source_viewer.new_code" />
+              </NewCodeUnderlineLabel>
             )}
           </UnderlineLabels>
         )}

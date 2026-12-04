@@ -29,7 +29,7 @@ import {
   getEditionDownloadFilename,
   getEditionDownloadUrl,
 } from '../../helpers/editions';
-import { translate, translateWithParameters } from '../../helpers/l10n';
+import { translateWithParameters } from '../../helpers/l10n';
 import { EditionKey } from '../../types/editions';
 import { ProductName, SystemUpgrade } from '../../types/system';
 import { UpgradeSectionKind } from '../../utils/update-notification-helpers';
@@ -75,7 +75,7 @@ export function SystemUpgradeItem(props: Readonly<SystemUpgradeItemProps>) {
             className="sw:ml-2"
             to="https://www.sonarsource.com/products/sonarqube/whats-new/?referrer=sonarqube"
           >
-            {translate('system.see_whats_new')}
+            <FormattedMessage id="system.see_whats_new" />
           </LinkStandalone>
         )}
       </SubHeading>
@@ -110,7 +110,7 @@ export function SystemUpgradeItem(props: Readonly<SystemUpgradeItemProps>) {
 
         {lastUpgrade.changeLogUrl !== undefined && (
           <LinkStandalone className="sw:ml-2" to={lastUpgrade.changeLogUrl}>
-            {translate('system.release_notes')}
+            <FormattedMessage id="system.release_notes" />
           </LinkStandalone>
         )}
       </div>
@@ -128,7 +128,7 @@ export function SystemUpgradeItem(props: Readonly<SystemUpgradeItemProps>) {
             //
             variety={ButtonVariety.Primary}
           >
-            {translate('learn_more')}
+            <FormattedMessage id="learn_more" />
           </Button>
         ) : (
           <>
@@ -141,7 +141,7 @@ export function SystemUpgradeItem(props: Readonly<SystemUpgradeItemProps>) {
             </Button>
 
             <DocumentationLink className="sw:ml-4" to={DocLink.ServerUpgradeRoadmap}>
-              {translate('system.how_to_upgrade')}
+              <FormattedMessage id="system.how_to_upgrade" />
             </DocumentationLink>
           </>
         )}

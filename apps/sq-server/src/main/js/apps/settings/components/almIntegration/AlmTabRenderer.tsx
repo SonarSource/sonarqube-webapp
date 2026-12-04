@@ -23,7 +23,6 @@ import * as React from 'react';
 import { FormattedMessage } from 'react-intl';
 import { FlagMessage, Link } from '~design-system';
 import { getTabId, getTabPanelId } from '~shared/helpers/tabs';
-import { translate } from '~sq-server-commons/helpers/l10n';
 import {
   AlmBindingDefinition,
   AlmBindingDefinitionBase,
@@ -83,7 +82,9 @@ export default function AlmTabRenderer(props: Readonly<AlmTabRendererProps>) {
       <div>
         <Spinner isLoading={loadingAlmDefinitions}>
           {definitions.length === 0 && (
-            <p className="sw:mt-2">{translate('settings.almintegration.empty', almTab)}</p>
+            <p className="sw:mt-2">
+              <FormattedMessage id={['settings.almintegration.empty', almTab].join('.')} />
+            </p>
           )}
 
           <div className={`sw:flex sw:gap-2 ${definitions.length > 0 ? 'sw:mb-5' : 'sw:my-3'}`}>

@@ -85,7 +85,7 @@ export default function TokensFormItem(props: Readonly<Props>) {
         </div>
       </ContentCell>
       <ContentCell className={className} title={translate('users.tokens', token.type)}>
-        {translate('users.tokens', token.type, 'short')}
+        <FormattedMessage id={['users.tokens', token.type, 'short'].join('.')} />
       </ContentCell>
       <ContentCell className={classNames('sw:w-[128px]', className)} title={token.project?.name}>
         <div className="sw:w-full sw:truncate">{token.project?.name}</div>
@@ -156,7 +156,11 @@ export default function TokensFormItem(props: Readonly<Props>) {
             onClick={handleClick}
             variety={ButtonVariety.DangerOutline}
           >
-            {showConfirmation ? translate('users.tokens.sure') : translate('users.tokens.revoke')}
+            {showConfirmation ? (
+              <FormattedMessage id="users.tokens.sure" />
+            ) : (
+              <FormattedMessage id="users.tokens.revoke" />
+            )}
           </Button>
         )}
       </ContentCell>

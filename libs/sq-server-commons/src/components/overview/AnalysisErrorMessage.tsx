@@ -92,7 +92,7 @@ export function AnalysisErrorMessage(props: Props) {
       messageKey += '.link';
       url = (
         <Link onClick={props.onLeave} to={backgroundTaskUrl}>
-          {translate('background_tasks.page')}
+          <FormattedMessage id="background_tasks.page" />
         </Link>
       );
     }

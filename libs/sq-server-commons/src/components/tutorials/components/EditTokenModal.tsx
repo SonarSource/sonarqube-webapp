@@ -215,7 +215,7 @@ export default class EditTokenModal extends React.PureComponent<Props, State> {
                     />
                     <div>
                       <Button isDisabled={!tokenName} onClick={this.getNewToken}>
-                        {translate('onboarding.token.generate')}
+                        <FormattedMessage id="onboarding.token.generate" />
                       </Button>
                     </div>
                   </div>
@@ -243,16 +243,22 @@ export default class EditTokenModal extends React.PureComponent<Props, State> {
             values={{
               link: (
                 <Link enableOpenInNewTab to="/account/security">
-                  {translate('onboarding.token.text.user_account')}
+                  <FormattedMessage id="onboarding.token.text.user_account" />
                 </Link>
               ),
             }}
           />
         }
-        secondaryButton={<Button isDisabled={loading}>{translate('continue')}</Button>}
+        secondaryButton={
+          <Button isDisabled={loading}>
+            <FormattedMessage id="continue" />
+          </Button>
+        }
         title={header}
       >
-        <Button className="sw:ml-2">{translate('onboarding.token.generate.long')}</Button>
+        <Button className="sw:ml-2">
+          <FormattedMessage id="onboarding.token.generate.long" />
+        </Button>
       </Modal>
     );
   }

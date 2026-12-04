@@ -25,7 +25,7 @@ import { RuleStatusBadge } from '~shared/components/coding-rules/RuleStatusBadge
 import { isDefined } from '~shared/helpers/types';
 import { RuleDetails, RuleStatus } from '~shared/types/rules';
 import Tooltip from '~sq-server-commons/components/controls/Tooltip';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 import { getRuleUrl } from '~sq-server-commons/helpers/urls';
 
 const EXTERNAL_RULE_REPO_PREFIX = 'external_';
@@ -98,7 +98,7 @@ export default function RuleDetailsHeaderMeta(props: Readonly<Props>) {
               <FormattedMessage id="coding_rules.analysis_scope" />
             </span>
             <span className="sw:font-semibold">
-              {translate('coding_rules.scope', ruleDetails.scope)}
+              <FormattedMessage id={['coding_rules.scope', ruleDetails.scope].join('.')} />
             </span>
           </li>
         </>

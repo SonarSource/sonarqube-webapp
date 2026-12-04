@@ -24,7 +24,6 @@ import { ClipboardIconButton } from '~shared/components/clipboard';
 import { CodeSnippet, NumberedList, NumberedListItem } from '../../../../design-system';
 import { DocLink } from '../../../../helpers/doc-links';
 import { useDocUrl } from '../../../../helpers/docs';
-import { translate } from '../../../../helpers/l10n';
 import { InlineSnippet } from '../../components/InlineSnippet';
 import { Arch, OSs } from '../../types';
 import { SONAR_SCANNER_CLI_LATEST_VERSION, getScannerUrlSuffix } from '../../utils';
@@ -44,7 +43,7 @@ export default function DownloadScanner(props: Readonly<DownloadScannerProps>) {
   return (
     <div className="sw:mb-4">
       <Heading as="h2" className="sw:mb-2">
-        {translate('onboarding.analysis.sq_scanner.header', os)}
+        <FormattedMessage id={['onboarding.analysis.sq_scanner.header', os].join('.')} />
       </Heading>
       {isLocal ? (
         <p className="sw:mb-2">
@@ -70,19 +69,19 @@ export default function DownloadScanner(props: Readonly<DownloadScannerProps>) {
             wrap
           />
           <Heading as="h2" className="sw:mb-2 sw:mt-4">
-            {translate('onboarding.analysis.sq_scanner.sonar_token_env.header')}
+            <FormattedMessage id="onboarding.analysis.sq_scanner.sonar_token_env.header" />
           </Heading>
           <NumberedList>
             <NumberedListItem className="sw:flex sw:items-center">
               <span className="sw:mr-1">
-                {translate('onboarding.analysis.sq_scanner.sonar_token_env.var_name')}:
+                <FormattedMessage id="onboarding.analysis.sq_scanner.sonar_token_env.var_name" />:
               </span>
               <InlineSnippet snippet="SONAR_TOKEN" />
               <ClipboardIconButton className="sw:ml-2" copyValue="SONAR_TOKEN" />
             </NumberedListItem>
             <NumberedListItem className="sw:flex sw:items-center">
               <span className="sw:mr-1">
-                {translate('onboarding.analysis.sq_scanner.sonar_token_env.var_value')}:
+                <FormattedMessage id="onboarding.analysis.sq_scanner.sonar_token_env.var_value" />:
               </span>
               <InlineSnippet snippet={token} />
               <ClipboardIconButton className="sw:ml-2" copyValue={token} />

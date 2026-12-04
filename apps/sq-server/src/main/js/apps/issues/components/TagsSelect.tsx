@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import { BadgeCounter, Button, DropdownMenu, IconChevronDown } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { MultiSelector } from '~design-system';
@@ -87,7 +88,7 @@ export default function TagsSelect(props: Props) {
           </>
         }
       >
-        {translate('select_verb')}
+        <FormattedMessage id="select_verb" />
       </Button>
     </DropdownMenu>
   );

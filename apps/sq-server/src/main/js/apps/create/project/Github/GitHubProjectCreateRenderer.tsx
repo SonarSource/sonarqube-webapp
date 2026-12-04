@@ -176,7 +176,7 @@ export default function GitHubProjectCreateRenderer(
                 }}
               />
             ) : (
-              translate('onboarding.create_project.github.warning.message')
+              <FormattedMessage id="onboarding.create_project.github.warning.message" />
             )}
           </span>
         </MessageCallout>
@@ -212,7 +212,7 @@ export default function GitHubProjectCreateRenderer(
                         }}
                       />
                     ) : (
-                      translate('onboarding.create_project.github.no_orgs')
+                      <FormattedMessage id="onboarding.create_project.github.no_orgs" />
                     )}
                   </span>
                 </MessageCallout>

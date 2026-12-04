@@ -18,10 +18,10 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import { MessageCallout, MessageVariety, Text } from '@sonarsource/echoes-react';
 import { ClipboardIconButton } from '~shared/components/clipboard';
 import { NumberedListItem } from '../../../../design-system';
-import { translate } from '../../../../helpers/l10n';
 import { InlineSnippet } from '../../components/InlineSnippet';
 import SentenceWithHighlights from '../../components/SentenceWithHighlights';
 
@@ -34,7 +34,7 @@ export default function DotNetPrereqsScanner() {
       />
       <br />
       <MessageCallout className="sw:mt-2" variety={MessageVariety.Info}>
-        {translate('onboarding.tutorial.with.jenkins.dotnet.scanner.prereqs.info')}
+        <FormattedMessage id="onboarding.tutorial.with.jenkins.dotnet.scanner.prereqs.info" />
       </MessageCallout>
       <Text as="ol" className="sw:ml-12 sw:list-[lower-alpha]">
         <li>

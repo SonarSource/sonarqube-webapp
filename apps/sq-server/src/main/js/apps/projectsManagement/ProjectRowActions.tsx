@@ -30,12 +30,11 @@ import { useState } from 'react';
 import { throwGlobalError } from '~adapters/helpers/error';
 import { getComponentNavigation } from '~sq-server-commons/api/navigation';
 import { Project } from '~sq-server-commons/api/project-management';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 import { getComponentPermissionsUrl } from '~sq-server-commons/helpers/urls';
 import { LoggedInUser } from '~sq-server-commons/types/users';
 import ApplyTemplate from '../permissions/project/components/ApplyTemplate';
 import RestoreAccessModal from './RestoreAccessModal';
-
 import { FormattedMessage } from 'react-intl';
 
 export interface Props {
@@ -85,7 +84,9 @@ export default function ProjectRowActions({ currentUser, project }: Props) {
               <>
                 {hasAccess === true && (
                   <DropdownMenu.ItemLink to={getComponentPermissionsUrl(project.key)}>
-                    {translate(project.managed ? 'show_permissions' : 'edit_permissions')}
+                    <FormattedMessage
+                      id={project.managed ? 'show_permissions' : 'edit_permissions'}
+                    />
                   </DropdownMenu.ItemLink>
                 )}
                 {hasAccess === false && (!project.managed || currentUser.local) ? (

@@ -18,12 +18,12 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import type * as Echoes from '@sonarsource/echoes-react';
 import { Button, ButtonVariety } from '@sonarsource/echoes-react';
 import { FormikValues } from 'formik';
 import * as React from 'react';
 import { Modal } from '../../design-system';
-import { translate } from '../../helpers/l10n';
 import ValidationForm, { ChildrenProps } from './ValidationForm';
 
 interface Props<V> {
@@ -77,7 +77,7 @@ export default class ValidationModal<V extends FormikValues> extends React.PureC
                     isDisabled={formState.isSubmitting}
                     onClick={this.props.onClose}
                   >
-                    {translate('cancel')}
+                    <FormattedMessage id="cancel" />
                   </Button>
                 }
               />

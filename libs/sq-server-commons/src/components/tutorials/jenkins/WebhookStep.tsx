@@ -20,6 +20,7 @@
 
 /* eslint-disable react-js/no-unused-prop-types */
 
+import { FormattedMessage } from 'react-intl';
 import { NumberedList, TutorialStep } from '../../../design-system';
 import { translate } from '../../../helpers/l10n';
 import {
@@ -76,7 +77,7 @@ export default function WebhookStep(props: WebhookStepProps) {
   return (
     <TutorialStep title={translate('onboarding.tutorial.with.jenkins.webhook', alm, 'title')}>
       <p className="sw:mb-4">
-        {translate('onboarding.tutorial.with.jenkins.webhook.intro.sentence')}
+        <FormattedMessage id="onboarding.tutorial.with.jenkins.webhook.intro.sentence" />
       </p>
       <NumberedList>{renderAlmSpecificInstructions(props)}</NumberedList>
     </TutorialStep>

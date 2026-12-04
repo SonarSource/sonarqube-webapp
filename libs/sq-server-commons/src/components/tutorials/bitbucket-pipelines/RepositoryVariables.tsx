@@ -22,7 +22,6 @@ import { LinkStandalone } from '@sonarsource/echoes-react';
 import { FormattedMessage } from 'react-intl';
 import { ClipboardIconButton } from '~shared/components/clipboard';
 import { BasicSeparator, NumberedList, NumberedListItem } from '../../../design-system';
-import { translate } from '../../../helpers/l10n';
 import { useProjectBindingQuery } from '../../../queries/devops-integration';
 import { AlmSettingsInstance } from '../../../types/alm-settings';
 import { Component } from '../../../types/types';
@@ -56,11 +55,11 @@ export default function RepositoryVariables(props: RepositoryVariablesProps) {
                   projectBinding,
                 )}/admin/pipelines/repository-variables`}
               >
-                {translate('onboarding.tutorial.with.bitbucket_pipelines.variables.intro.link')}
+                <FormattedMessage id="onboarding.tutorial.with.bitbucket_pipelines.variables.intro.link" />
               </LinkStandalone>
             ) : (
               <span className="sw:typo-semibold">
-                {translate('onboarding.tutorial.with.bitbucket_pipelines.variables.intro.link')}
+                <FormattedMessage id="onboarding.tutorial.with.bitbucket_pipelines.variables.intro.link" />
               </span>
             ),
         }}
@@ -109,7 +108,7 @@ export default function RepositoryVariables(props: RepositoryVariablesProps) {
               extra: <ClipboardIconButton className="sw:ml-1 sw:align-sub" copyValue={baseUrl} />,
               field: (
                 <span className="sw:typo-semibold">
-                  {translate('onboarding.tutorial.env_variables.field')}
+                  <FormattedMessage id="onboarding.tutorial.env_variables.field" />
                 </span>
               ),
               value: <InlineSnippet className="sw:ml-1" snippet={baseUrl} />,

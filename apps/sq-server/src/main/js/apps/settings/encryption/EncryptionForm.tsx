@@ -100,7 +100,9 @@ export default function EncryptionForm({ generateSecretKey }: Readonly<Props>) {
       </form>
       {encryptedValue && (
         <div className="sw:my-2">
-          <label>{translate('encryption.encrypted_value')}</label>
+          <FormattedMessage id="encryption.encrypted_value">
+            {(message) => <label>{message}</label>}
+          </FormattedMessage>
           <div className="sw:flex">
             <CodeSnippet
               className="it__encrypted-value sw:max-w-full sw:break-words sw:p-1"

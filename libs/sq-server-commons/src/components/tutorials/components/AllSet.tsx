@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import styled from '@emotion/styled';
 import { animated, config, useSpring } from '@react-spring/web';
 import { Heading, IconCheck } from '@sonarsource/echoes-react';
@@ -27,7 +28,6 @@ import withAvailableFeatures, {
   WithAvailableFeaturesProps,
 } from '../../../context/available-features/withAvailableFeatures';
 import { FlagVisual } from '../../../design-system';
-import { translate } from '../../../helpers/l10n';
 import { AlmKeys } from '../../../types/alm-settings';
 import { Feature } from '../../../types/features';
 
@@ -59,23 +59,25 @@ function AllSet(props: Readonly<AllSetProps>) {
     >
       <FlagVisual />
       <Heading as="h2" className="sw:mt-3 sw:mb-12">
-        {translate('onboarding.tutorial.ci_outro.done')}
+        <FormattedMessage id="onboarding.tutorial.ci_outro.done" />
       </Heading>
       <MessageContainer>
         <p className="sw:typo-default sw:mb-4">
-          {translate('onboarding.tutorial.ci_outro.refresh_text')}
+          <FormattedMessage id="onboarding.tutorial.ci_outro.refresh_text" />
         </p>
         <ul className="sw:mb-6">
           <li className="sw:mb-4 sw:flex">
             <IconCheck className="sw:mr-2 sw:pt-25" />
-            {branchSupportEnabled
-              ? translate('onboarding.tutorial.ci_outro.commit.why', alm)
-              : translate('onboarding.tutorial.ci_outro.commit.why.no_branches')}
+            {branchSupportEnabled ? (
+              <FormattedMessage id={['onboarding.tutorial.ci_outro.commit.why', alm].join('.')} />
+            ) : (
+              <FormattedMessage id="onboarding.tutorial.ci_outro.commit.why.no_branches" />
+            )}
           </li>
           {willRefreshAutomatically && (
             <li className="sw:mb-4 sw:flex">
               <IconCheck className="sw:mr-2 sw:pt-25" />
-              {translate('onboarding.tutorial.ci_outro.refresh.why')}
+              <FormattedMessage id="onboarding.tutorial.ci_outro.refresh.why" />
             </li>
           )}
         </ul>

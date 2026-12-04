@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import { Text } from '@sonarsource/echoes-react';
 import { NumberedList, NumberedListItem, TutorialStep } from '../../../design-system';
 import { translate } from '../../../helpers/l10n';
@@ -33,7 +34,9 @@ export default function PipelineStep(props: PipelineStepProps) {
   const { alm } = props;
   return (
     <TutorialStep title={translate('onboarding.tutorial.with.jenkins.pipeline.title')}>
-      <p className="sw:mb-4">{translate('onboarding.tutorial.with.jenkins.pipeline.intro')}</p>
+      <p className="sw:mb-4">
+        <FormattedMessage id="onboarding.tutorial.with.jenkins.pipeline.intro" />
+      </p>
       <NumberedList>
         <NumberedListItem>
           <SentenceWithHighlights

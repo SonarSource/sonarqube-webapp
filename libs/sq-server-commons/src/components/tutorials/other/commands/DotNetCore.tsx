@@ -18,9 +18,9 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import { Heading, MessageCallout, MessageVariety } from '@sonarsource/echoes-react';
 import { CodeSnippet } from '../../../../design-system';
-import { translate } from '../../../../helpers/l10n';
 import { DotNetProps } from './DotNet';
 import DotNetExecute from './DotNetExecute';
 
@@ -36,16 +36,18 @@ export default function DotNetCore(props: Readonly<DotNetProps>) {
   return (
     <div>
       <Heading as="h2" className="sw:mt-8 sw:mb-2">
-        {translate('onboarding.analysis.dotnetcore.global')}
+        <FormattedMessage id="onboarding.analysis.dotnetcore.global" />
       </Heading>
-      <p className="sw:mt-4">{translate('onboarding.analysis.dotnetcore.global.text')}</p>
+      <p className="sw:mt-4">
+        <FormattedMessage id="onboarding.analysis.dotnetcore.global.text" />
+      </p>
       <CodeSnippet
         className="sw:px-4"
         isOneLine
         snippet="dotnet tool install --global dotnet-sonarscanner"
       />
       <MessageCallout className="sw:mt-2" variety={MessageVariety.Info}>
-        {translate('onboarding.analysis.dotnetcore.global.text.path')}
+        <FormattedMessage id="onboarding.analysis.dotnetcore.global.text.path" />
       </MessageCallout>
       <DotNetExecute commands={commands} />
     </div>

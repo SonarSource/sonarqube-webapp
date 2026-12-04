@@ -104,7 +104,9 @@ export default function DomainSubnavigation(props: Readonly<Props>) {
         typeof item === 'string' ? (
           showFullMeasures && (
             <SubnavigationSubheading key={item}>
-              {translate('component_measures.subnavigation_category', item)}
+              <FormattedMessage
+                id={['component_measures.subnavigation_category', item].join('.')}
+              />
             </SubnavigationSubheading>
           )
         ) : (

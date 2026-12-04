@@ -20,7 +20,6 @@
 
 import { Link } from '@sonarsource/echoes-react';
 import { FormattedMessage } from 'react-intl';
-import { translate } from '../../../helpers/l10n';
 
 export default function ExtensionInstallationStepContent() {
   return (
@@ -33,16 +32,12 @@ export default function ExtensionInstallationStepContent() {
               enableOpenInNewTab
               to="https://marketplace.visualstudio.com/items?itemName=SonarSource.sonarqube"
             >
-              {translate(
-                'onboarding.tutorial.with.azure_pipelines.ExtensionInstallation.sentence.link',
-              )}
+              <FormattedMessage id="onboarding.tutorial.with.azure_pipelines.ExtensionInstallation.sentence.link" />
             </Link>
           ),
           button: (
             <strong>
-              {translate(
-                'onboarding.tutorial.with.azure_pipelines.ExtensionInstallation.sentence.button',
-              )}
+              <FormattedMessage id="onboarding.tutorial.with.azure_pipelines.ExtensionInstallation.sentence.button" />
             </strong>
           ),
         }}

@@ -23,7 +23,6 @@ import classNames from 'classnames';
 import { FormattedMessage } from 'react-intl';
 import { DocLink } from '../../../helpers/doc-links';
 import { useDocUrl } from '../../../helpers/docs';
-import { translate } from '../../../helpers/l10n';
 
 export interface ProjectTokenScopeInfoProps {
   className?: string;
@@ -40,7 +39,7 @@ export default function ProjectTokenScopeInfo({ className }: Readonly<ProjectTok
         values={{
           link: (
             <Link enableOpenInNewTab to="/account/security">
-              {translate('onboarding.token.text.user_account')}
+              <FormattedMessage id="onboarding.token.text.user_account" />
             </Link>
           ),
           doc_link: (

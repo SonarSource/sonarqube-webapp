@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import { cssVar, Spinner } from '@sonarsource/echoes-react';
 import { findLastIndex, keyBy } from 'lodash';
 import * as React from 'react';
@@ -220,7 +221,7 @@ class CrossComponentSourceViewerClass extends React.PureComponent<ClassProps, St
     if (notAccessible) {
       return (
         <FlagMessage className="sw:mt-2" variant="warning">
-          {translate('code_viewer.no_source_code_displayed_due_to_security')}
+          <FormattedMessage id="code_viewer.no_source_code_displayed_due_to_security" />
         </FlagMessage>
       );
     }

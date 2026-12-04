@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import styled from '@emotion/styled';
 import { cssVar } from '@sonarsource/echoes-react';
 import { Fragment, useCallback, useRef } from 'react';
@@ -105,9 +106,11 @@ export default function IssueLocationsNavigator(props: Readonly<Props>) {
               header={
                 <span>
                   <strong>
-                    {flow.locations.length > 1
-                      ? translateWithParameters('issue.flow.x_steps', flow.locations.length)
-                      : translate('issue.flow.1_step')}
+                    {flow.locations.length > 1 ? (
+                      translateWithParameters('issue.flow.x_steps', flow.locations.length)
+                    ) : (
+                      <FormattedMessage id="issue.flow.1_step" />
+                    )}
                   </strong>{' '}
                   {getExecutionFlowLabel(flow, hasFlowsWithType)}
                 </span>

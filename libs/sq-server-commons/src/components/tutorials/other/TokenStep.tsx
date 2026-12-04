@@ -205,7 +205,9 @@ export default class TokenStep extends React.PureComponent<Props, State> {
     const { loading, tokenName, tokenExpiration, tokenExpirationOptions } = this.state;
     const toggleTipContent = (
       <>
-        <div>{translate('onboarding.token.name.help')}</div>
+        <div>
+          <FormattedMessage id="onboarding.token.name.help" />
+        </div>
         <DocumentationLink enableOpenInNewTab to={DocLink.AccountTokens}>
           <FormattedMessage id="learn_more" />
         </DocumentationLink>
@@ -245,7 +247,7 @@ export default class TokenStep extends React.PureComponent<Props, State> {
               />
               <div>
                 <Button isDisabled={!tokenName || loading} isLoading={loading} type="submit">
-                  {translate('onboarding.token.generate')}
+                  <FormattedMessage id="onboarding.token.generate" />
                 </Button>
               </div>
             </div>
@@ -262,7 +264,9 @@ export default class TokenStep extends React.PureComponent<Props, State> {
 
     const toggleTipContent = (
       <>
-        <div>{translate('onboarding.token.name.help')}</div>
+        <div>
+          <FormattedMessage id="onboarding.token.name.help" />
+        </div>
         <DocumentationLink enableOpenInNewTab to={DocLink.AccountTokens}>
           <FormattedMessage id="learn_more" />
         </DocumentationLink>
@@ -351,7 +355,7 @@ export default class TokenStep extends React.PureComponent<Props, State> {
             values={{
               link: (
                 <Link enableOpenInNewTab to="/account/security">
-                  {translate('onboarding.token.text.user_account')}
+                  <FormattedMessage id="onboarding.token.text.user_account" />
                 </Link>
               ),
             }}
@@ -360,7 +364,9 @@ export default class TokenStep extends React.PureComponent<Props, State> {
 
         {this.canContinue() && (
           <div className="sw:mt-4">
-            <Button onClick={this.handleContinueClick}>{translate('continue')}</Button>
+            <Button onClick={this.handleContinueClick}>
+              <FormattedMessage id="continue" />
+            </Button>
           </div>
         )}
       </div>

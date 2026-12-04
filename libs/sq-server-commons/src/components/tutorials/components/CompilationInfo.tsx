@@ -22,7 +22,6 @@ import { LinkStandalone as Link, MessageCallout, MessageVariety } from '@sonarso
 import { FormattedMessage } from 'react-intl';
 import { DocLink } from '../../../helpers/doc-links';
 import { useDocUrl } from '../../../helpers/docs';
-import { translate } from '../../../helpers/l10n';
 
 export interface CompilationInfoProps {
   className?: string;
@@ -40,7 +39,7 @@ export function CompilationInfo({ className = 'sw:my-2' }: Readonly<CompilationI
             values={{
               link: (
                 <Link enableOpenInNewTab to={docUrl(DocLink.CFamilyCompilationDatabase)}>
-                  {translate('onboarding.tutorial.cfamilly.compilation_database_info.link')}
+                  <FormattedMessage id="onboarding.tutorial.cfamilly.compilation_database_info.link" />
                 </Link>
               ),
             }}

@@ -31,7 +31,7 @@ import {
 } from '@sonarsource/echoes-react';
 import classNames from 'classnames';
 import * as React from 'react';
-import { useIntl } from 'react-intl';
+import { useIntl, FormattedMessage } from 'react-intl';
 import { defaultFormatterOptions } from '~shared/components/intl/DateTimeFormatter';
 import TimeFormatter from '~shared/components/intl/TimeFormatter';
 import ClickEventBoundary from '~sq-server-commons/components/controls/ClickEventBoundary';
@@ -145,7 +145,7 @@ export default function ProjectActivityAnalysis(props: Readonly<ProjectActivityA
                             setDialog(Dialog.AddVersion);
                           }}
                         >
-                          {translate('project_activity.add_version')}
+                          <FormattedMessage id="project_activity.add_version" />
                         </DropdownMenu.ItemButton>
                       )}
                       {canAddEvent && (
@@ -155,7 +155,7 @@ export default function ProjectActivityAnalysis(props: Readonly<ProjectActivityA
                             setDialog(Dialog.AddEvent);
                           }}
                         >
-                          {translate('project_activity.add_custom_event')}
+                          <FormattedMessage id="project_activity.add_custom_event" />
                         </DropdownMenu.ItemButton>
                       )}
                       {(canAddVersion || canAddEvent) && canDeleteAnalyses && (
@@ -168,7 +168,7 @@ export default function ProjectActivityAnalysis(props: Readonly<ProjectActivityA
                             setDialog(Dialog.RemoveAnalysis);
                           }}
                         >
-                          {translate('project_activity.delete_analysis')}
+                          <FormattedMessage id="project_activity.delete_analysis" />
                         </DropdownMenu.ItemButtonDestructive>
                       )}
                     </>
@@ -223,7 +223,7 @@ export default function ProjectActivityAnalysis(props: Readonly<ProjectActivityA
       {isBaseline && (
         <BaselineMarker className="sw:typo-default sw:mt-2">
           <span className="sw:py-25 sw:px-1">
-            {translate('project_activity.new_code_period_start')}
+            <FormattedMessage id="project_activity.new_code_period_start" />
           </span>
           <Tooltip content={translate('project_activity.new_code_period_start.help')} side="top">
             <Button

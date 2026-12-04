@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import styled from '@emotion/styled';
 import { cssVar, Text } from '@sonarsource/echoes-react';
 import { differenceInDays } from 'date-fns';
@@ -29,7 +30,6 @@ import DateTimeFormatter, {
 } from '~shared/components/intl/DateTimeFormatter';
 import { ComponentQualifier } from '~shared/types/component';
 import Tooltip from '~sq-server-commons/components/controls/Tooltip';
-import { translate } from '~sq-server-commons/helpers/l10n';
 import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import {
   getNewCodePeriodDate,
@@ -60,7 +60,7 @@ export default class LeakPeriodLegend extends React.PureComponent<LeakPeriodLege
     if (component.qualifier === ComponentQualifier.Application) {
       return (
         <LeakPeriodLabel className="sw:px-2 sw:py-1 sw:rounded-1">
-          {translate('issues.new_code_period')}
+          <FormattedMessage id="issues.new_code_period" />
         </LeakPeriodLabel>
       );
     }
@@ -73,7 +73,7 @@ export default class LeakPeriodLegend extends React.PureComponent<LeakPeriodLege
     const label = (
       <LeakPeriodLabel className="sw:px-2 sw:py-1 sw:rounded-1" isSubtle>
         <Text isHighlighted isSubtle>
-          {translate('component_measures.leak_legend.new_code')}
+          <FormattedMessage id="component_measures.leak_legend.new_code" />
         </Text>{' '}
         {leakPeriodLabel}
       </LeakPeriodLabel>

@@ -25,7 +25,6 @@ import { ComponentQualifier, Visibility } from '~shared/types/component';
 import { Measure } from '~shared/types/measures';
 import { getProjectLinks } from '~sq-server-commons/api/projectLinks';
 import { useLanguagesWithRules } from '~sq-server-commons/context/languages/withLanguages';
-import { translate } from '~sq-server-commons/helpers/l10n';
 import { Component, ProjectLink } from '~sq-server-commons/types/types';
 import AiCodeStatus from './AiCodeStatus';
 import MetaDescription from './components/MetaDescription';
@@ -67,7 +66,7 @@ export default function AboutProject(props: Readonly<AboutProjectProps>) {
   return (
     <>
       <Heading as="h2" className="sw:mb-4">
-        {translate(isApp ? 'application' : 'project', 'about.title')}
+        <FormattedMessage id={[isApp ? 'application' : 'project', 'about.title'].join('.')} />
       </Heading>
       {!isApp && (component.qualityGate || filteredQualityProfiles.length > 0) && (
         <ProjectInformationSection className="sw:pt-0 sw:flex sw:flex-col sw:gap-4">

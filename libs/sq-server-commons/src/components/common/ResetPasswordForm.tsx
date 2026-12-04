@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import {
   Button,
   ButtonVariety,
@@ -90,7 +91,7 @@ export default function ResetPasswordForm({
         {success && (
           <div className="sw:pb-4">
             <MessageInline variety={MessageVariety.Success}>
-              {translate('my_profile.password.changed')}
+              <FormattedMessage id="my_profile.password.changed" />
             </MessageInline>
           </div>
         )}
@@ -130,7 +131,7 @@ export default function ResetPasswordForm({
           type="submit"
           variety={ButtonVariety.Primary}
         >
-          {translate('update_verb')}
+          <FormattedMessage id="update_verb" />
         </Button>
       </Form.Footer>
     </Form>

@@ -26,7 +26,6 @@ import { getAlmSettings } from '~sq-server-commons/api/alm-settings';
 import withCurrentUserContext from '~sq-server-commons/context/current-user/withCurrentUserContext';
 import { getBoundAlmKeys } from '~sq-server-commons/helpers/alm-settings';
 import { IMPORT_COMPATIBLE_ALMS } from '~sq-server-commons/helpers/constants';
-import { translate } from '~sq-server-commons/helpers/l10n';
 import { hasGlobalPermission } from '~sq-server-commons/helpers/users';
 import { AlmKeys, AlmSettingsInstance } from '~sq-server-commons/types/alm-settings';
 import { Permissions } from '~sq-server-commons/types/permissions';
@@ -98,9 +97,11 @@ export class ProjectCreationMenu extends React.PureComponent<Props, State> {
                 <ItemDivider />
 
                 <ItemLink to={{ pathname: '/projects/create' }}>
-                  {boundAlms.length === 0
-                    ? translate('my_account.add_project.more')
-                    : translate('my_account.add_project.more_others')}
+                  {boundAlms.length === 0 ? (
+                    <FormattedMessage id="my_account.add_project.more" />
+                  ) : (
+                    <FormattedMessage id="my_account.add_project.more_others" />
+                  )}
                 </ItemLink>
               </>
             )}

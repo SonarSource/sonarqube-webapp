@@ -18,12 +18,12 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import { sortBy } from 'lodash';
 import * as React from 'react';
 import { MeasureEnhanced } from '~shared/types/measures';
 import { MetricKey } from '~shared/types/metrics';
 import { CardSeparator, Link } from '../../design-system';
-import { translate } from '../../helpers/l10n';
 import { CONDITION_ORDER_PRIORITIES } from '../../helpers/quality-gates';
 import { BranchLike } from '../../types/branch-like';
 import { QualityGateStatusConditionEnhanced } from '../../types/quality-gates';
@@ -127,7 +127,9 @@ function QualityGateConditions(props: Readonly<QualityGateConditionsProps>) {
       {renderCollapsed && (
         <li className="sw:flex sw:justify-center sw:my-3">
           <Link onClick={handleToggleCollapsed} preventDefault to={{}}>
-            <span className="sw:font-semibold sw:text-sm">{translate('show_more')}</span>
+            <span className="sw:font-semibold sw:text-sm">
+              <FormattedMessage id="show_more" />
+            </span>
           </Link>
         </li>
       )}

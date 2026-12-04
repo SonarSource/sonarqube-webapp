@@ -27,7 +27,6 @@ import { isInput } from '~sq-server-commons/helpers/keyboardEventHelpers';
 import { KeyboardKeys } from '~sq-server-commons/helpers/keycodes';
 import { translate } from '~sq-server-commons/helpers/l10n';
 import { getKeyboardShortcutEnabled } from '~sq-server-commons/helpers/preferences';
-
 import { FormattedMessage } from 'react-intl';
 
 type Section = {
@@ -148,7 +147,9 @@ export const SECTIONS: Array<Section> = [
 function renderSection() {
   return SECTIONS.map((section) => (
     <div className="sw:mb-4" key={section.subTitle}>
-      <SubTitle>{translate(section.subTitle)}</SubTitle>
+      <SubTitle>
+        <FormattedMessage id={section.subTitle} />
+      </SubTitle>
 
       <Table columnCount={2} columnWidths={['30%', '70%']}>
         {section.rows.map((row) => (
@@ -157,7 +158,9 @@ function renderSection() {
               <KeyboardHint command={row.command} title="" />
             </ContentCell>
 
-            <ContentCell>{translate(row.description)}</ContentCell>
+            <ContentCell>
+              <FormattedMessage id={row.description} />
+            </ContentCell>
           </TableRow>
         ))}
       </Table>

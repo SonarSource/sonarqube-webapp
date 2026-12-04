@@ -18,8 +18,8 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import { CheckIcon, FlagErrorIcon, FlagWarningIcon } from '../../design-system';
-import { translate } from '../../helpers/l10n';
 import { HealthTypes } from '../../types/types';
 
 export interface StatusIndicatorProps {
@@ -37,7 +37,7 @@ export default function StatusIndicator({ color }: Readonly<StatusIndicatorProps
 
   return (
     <>
-      {translate('system.current_health', color.toLowerCase())}
+      <FormattedMessage id={['system.current_health', color.toLowerCase()].join('.')} />
       <Icon aria-hidden className="sw:ml-2" />
     </>
   );

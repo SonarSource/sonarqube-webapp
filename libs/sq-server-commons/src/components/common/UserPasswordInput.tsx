@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import { FormFieldWidth, IconCheck, IconX, Text, TextInput } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { translate } from '../../helpers/l10n';
@@ -122,7 +123,9 @@ export default function UserPasswordInput(props: Readonly<Props>) {
 function PasswordConstraint({ value }: Readonly<{ value: string }>) {
   return (
     <div className="sw:mt-2">
-      <Text isSubtle>{translate('user.password.conditions')}</Text>
+      <Text isSubtle>
+        <FormattedMessage id="user.password.conditions" />
+      </Text>
       <ul className="sw:list-none sw:p-0 sw:mt-1">
         <Condition
           condition={contains12Characters(value)}

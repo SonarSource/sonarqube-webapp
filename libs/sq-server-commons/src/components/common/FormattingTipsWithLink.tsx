@@ -44,7 +44,7 @@ export default class FormattingTipsWithLink extends React.PureComponent<Props> {
     return (
       <div className={this.props.className}>
         <LinkStandalone onClick={this.handleClick} to={getFormattingHelpUrl()}>
-          {translate('formatting.helplink')}
+          <FormattedMessage id="formatting.helplink" />
         </LinkStandalone>
 
         <p className="sw:mt-2">

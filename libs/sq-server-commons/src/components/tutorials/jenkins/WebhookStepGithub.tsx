@@ -21,7 +21,6 @@
 import { Link, Text } from '@sonarsource/echoes-react';
 import { FormattedMessage } from 'react-intl';
 import { CodeSnippet, NumberedListItem } from '../../../design-system';
-import { translate } from '../../../helpers/l10n';
 import { AlmSettingsInstance, ProjectAlmBindingResponse } from '../../../types/alm-settings';
 import LabelActionPair from '../components/LabelActionPair';
 import SentenceWithHighlights from '../components/SentenceWithHighlights';
@@ -51,11 +50,11 @@ export default function WebhookStepGithub(props: Readonly<WebhookStepGithubProps
           values={{
             link: linkUrl ? (
               <Link enableOpenInNewTab to={linkUrl}>
-                {translate('onboarding.tutorial.with.jenkins.webhook.github.step1.link')}
+                <FormattedMessage id="onboarding.tutorial.with.jenkins.webhook.github.step1.link" />
               </Link>
             ) : (
               <strong className="sw:font-semibold">
-                {translate('onboarding.tutorial.with.jenkins.webhook.github.step1.link')}
+                <FormattedMessage id="onboarding.tutorial.with.jenkins.webhook.github.step1.link" />
               </strong>
             ),
           }}
@@ -77,13 +76,13 @@ export default function WebhookStepGithub(props: Readonly<WebhookStepGithubProps
         <Text as="ul" className="sw:max-w-full sw:ml-6">
           <li>
             <strong>
-              {translate('onboarding.tutorial.with.jenkins.webhook.github.step2.repo')}
+              <FormattedMessage id="onboarding.tutorial.with.jenkins.webhook.github.step2.repo" />
             </strong>
           </li>
           {branchesEnabled && (
             <li>
               <strong>
-                {translate('onboarding.tutorial.with.jenkins.webhook.github.step2.pr')}
+                <FormattedMessage id="onboarding.tutorial.with.jenkins.webhook.github.step2.pr" />
               </strong>
             </li>
           )}

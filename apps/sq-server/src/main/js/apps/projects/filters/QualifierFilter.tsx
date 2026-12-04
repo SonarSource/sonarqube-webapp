@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import * as React from 'react';
 import { FacetBox, FacetItem } from '~design-system';
 import { isDefined } from '~shared/helpers/types';
@@ -83,5 +84,9 @@ export default function QualifierFacet(props: QualifierFacetProps) {
 }
 
 function renderOption(option: string) {
-  return <div className="sw:flex sw:items-center">{translate('qualifier', option)}</div>;
+  return (
+    <div className="sw:flex sw:items-center">
+      <FormattedMessage id={['qualifier', option].join('.')} />
+    </div>
+  );
 }

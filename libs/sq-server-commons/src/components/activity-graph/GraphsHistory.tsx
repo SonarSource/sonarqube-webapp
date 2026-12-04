@@ -18,10 +18,11 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import { Spinner, Text } from '@sonarsource/echoes-react';
 import { uniqBy } from 'lodash';
 import { useEffect, useMemo, useState } from 'react';
-import { translate, translateWithParameters } from '../../helpers/l10n';
+import { translateWithParameters } from '../../helpers/l10n';
 import { GraphType, MeasureHistory, ParsedAnalysis, Serie } from '../../types/project-activity';
 import GraphHistory from './GraphHistory';
 import { getSeriesMetricType, hasHistoryData, isCustomGraph } from './utils';
@@ -80,11 +81,13 @@ export default function GraphsHistory(props: Readonly<Props>) {
         <Spinner isLoading={loading}>
           {!hasHistoryData(series) && (
             <Text className="sw:max-w-full" isSubtle>
-              {translate(
-                isCustom
-                  ? 'project_activity.graphs.custom.no_history'
-                  : 'component_measures.no_history',
-              )}
+              <FormattedMessage
+                id={
+                  isCustom
+                    ? 'project_activity.graphs.custom.no_history'
+                    : 'component_measures.no_history'
+                }
+              />
             </Text>
           )}
         </Spinner>

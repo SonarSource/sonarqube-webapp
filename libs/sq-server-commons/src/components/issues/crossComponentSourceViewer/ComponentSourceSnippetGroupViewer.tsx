@@ -300,8 +300,13 @@ export default class ComponentSourceSnippetGroupViewer extends React.PureCompone
                 values={{
                   status: (
                     <strong>
-                      {translate('issue.status', issue.status)} (
-                      {issue.resolution ? translate('issue.resolution', issue.resolution) : '-'})
+                      <FormattedMessage id={['issue.status', issue.status].join('.')} /> (
+                      {issue.resolution ? (
+                        <FormattedMessage id={['issue.resolution', issue.resolution].join('.')} />
+                      ) : (
+                        '-'
+                      )}
+                      )
                     </strong>
                   ),
                 }}
@@ -417,7 +422,7 @@ function GetFixButton({ issue }: Readonly<{ issue: TypeIssue }>) {
             handler(TabKeys.CodeFix);
           }}
         >
-          {translate('issues.code_fix.see_fix_suggestion')}
+          <FormattedMessage id="issues.code_fix.see_fix_suggestion" />
         </Button>
       )}
       {suggestion === undefined && (
@@ -429,7 +434,7 @@ function GetFixButton({ issue }: Readonly<{ issue: TypeIssue }>) {
           }}
           variety={ButtonVariety.Default}
         >
-          {translate('issues.code_fix.get_fix_suggestion')}
+          <FormattedMessage id="issues.code_fix.get_fix_suggestion" />
         </Button>
       )}
     </Spinner>

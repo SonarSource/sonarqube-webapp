@@ -35,7 +35,6 @@ import { PERMISSION_TEMPLATES_PATH } from '../utils';
 import DeleteForm from './DeleteForm';
 import Form from './Form';
 import { SetDefaultConfirmationModal } from './SetDefaultConfirmationModal';
-
 import { FormattedMessage } from 'react-intl';
 
 interface Props {
@@ -170,7 +169,7 @@ class ActionsCell extends React.PureComponent<Props, State> {
         qualifier,
         <span>
           <FormattedMessage id="permission_templates.set_default_for" />{' '}
-          {translate('qualifiers', qualifier)}
+          <FormattedMessage id={['qualifiers', qualifier].join('.')} />
         </span>,
       ),
     );

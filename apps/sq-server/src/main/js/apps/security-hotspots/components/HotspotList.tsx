@@ -24,12 +24,10 @@ import { groupBy } from 'lodash';
 import * as React from 'react';
 import { HotspotRating, HotspotRatingEnum, SubnavigationHeading } from '~design-system';
 import ListFooter from '~shared/components/controls/ListFooter';
-import { translate } from '~sq-server-commons/helpers/l10n';
 import { RawHotspot } from '~sq-server-commons/types/security-hotspots';
 import { StandardSecurityCategories } from '~sq-server-commons/types/types';
 import { RISK_EXPOSURE_LEVELS, groupByCategory } from '../utils';
 import HotspotCategory from './HotspotCategory';
-
 import { cssVar } from '@sonarsource/echoes-react';
 import { FormattedMessage } from 'react-intl';
 
@@ -132,7 +130,7 @@ export default class HotspotList extends React.Component<Props, State> {
                       <FormattedMessage id="hotspots.risk_exposure" />:
                     </span>
                     <HotspotRating className="sw:ml-2 sw:mr-1" rating={riskGroup.risk} />
-                    {translate('risk_exposure', riskGroup.risk)}
+                    <FormattedMessage id={['risk_exposure', riskGroup.risk].join('.')} />
                   </span>
                 </SubnavigationHeading>
                 <div>

@@ -18,11 +18,11 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import { Image } from '~shared/components/common/Image';
 import { ItemLink } from '~design-system';
 import { useCurrentTheme } from '~shared/helpers/css';
 import { almIconUrl, almKeyToIconKey } from '~sq-server-commons/helpers/almIcons';
-import { translate } from '~sq-server-commons/helpers/l10n';
 import { queryToSearchString } from '~shared/helpers/query';
 import { ProjectCreationMode } from '../types';
 
@@ -47,7 +47,7 @@ export default function ProjectCreationMenuItem(props: ProjectCreationMenuItemPr
           width={16}
         />
       )}
-      {translate('my_account.add_project', alm)}
+      <FormattedMessage id={['my_account.add_project', alm].join('.')} />
     </ItemLink>
   );
 }

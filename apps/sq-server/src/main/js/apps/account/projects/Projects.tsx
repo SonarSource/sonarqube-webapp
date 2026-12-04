@@ -18,8 +18,8 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import ListFooter from '~shared/components/controls/ListFooter';
-import { translate } from '~sq-server-commons/helpers/l10n';
 import { MyProject } from '~sq-server-commons/types/types';
 import ProjectCard from './ProjectCard';
 
@@ -36,9 +36,11 @@ export default function Projects(props: Readonly<Props>) {
   return (
     <div id="account-projects">
       <div>
-        {projects.length === 0
-          ? translate('my_account.projects.no_results')
-          : translate('my_account.projects.description')}
+        {projects.length === 0 ? (
+          <FormattedMessage id="my_account.projects.no_results" />
+        ) : (
+          <FormattedMessage id="my_account.projects.description" />
+        )}
       </div>
 
       {projects.length > 0 && (

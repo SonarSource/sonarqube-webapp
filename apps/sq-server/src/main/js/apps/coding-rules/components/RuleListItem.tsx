@@ -196,7 +196,9 @@ function RuleListItem(props: Readonly<Props>) {
         <div className="sw:ml-4">
           <Tooltip content={translate('coding_rules.need_extend_or_copy')}>
             <Button isDisabled variety={ButtonVariety.DangerOutline}>
-              {translate('coding_rules', activation ? 'deactivate' : 'activate')}
+              <FormattedMessage
+                id={['coding_rules', activation ? 'deactivate' : 'activate'].join('.')}
+              />
             </Button>
           </Tooltip>
         </div>

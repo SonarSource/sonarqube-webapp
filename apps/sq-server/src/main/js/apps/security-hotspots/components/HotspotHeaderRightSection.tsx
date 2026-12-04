@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import { Text } from '@sonarsource/echoes-react';
 import classNames from 'classnames';
 import React from 'react';
@@ -40,7 +41,11 @@ export default function HotspotHeaderRightSection(props: Props) {
       <HotspotHeaderInfo title={translate('hotspots.risk_exposure')}>
         <div className="sw:flex sw:items-center">
           <HotspotRating className="sw:mr-1" rating={hotspot.rule.vulnerabilityProbability} />
-          <Text isSubtle>{translate('risk_exposure', hotspot.rule.vulnerabilityProbability)}</Text>
+          <Text isSubtle>
+            <FormattedMessage
+              id={['risk_exposure', hotspot.rule.vulnerabilityProbability].join('.')}
+            />
+          </Text>
         </div>
       </HotspotHeaderInfo>
       <HotspotHeaderInfo title={translate('category')}>

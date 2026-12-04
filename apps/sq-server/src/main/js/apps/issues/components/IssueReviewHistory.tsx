@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import styled from '@emotion/styled';
 import { cssVar, Spinner, Text } from '@sonarsource/echoes-react';
 import Avatar from '~adapters/components/ui/Avatar';
@@ -27,7 +28,7 @@ import { HtmlFormatter } from '~shared/components/typography/HtmlFormatter';
 import { SafeHTMLInjection, SanitizeLevel } from '~shared/helpers/sanitize';
 import CommentActions from '~sq-server-commons/components/findings/CommentActions';
 import { useGetIssueReviewHistory } from '~sq-server-commons/components/issues/crossComponentSourceViewer/utils';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 import { useIssueChangelogQuery } from '~sq-server-commons/queries/issues';
 import { useStandardExperienceModeQuery } from '~sq-server-commons/queries/mode';
 import { ReviewHistoryType } from '~sq-server-commons/types/security-hotspots';
@@ -96,11 +97,13 @@ export default function IssueReviewHistory(props: Readonly<HotspotReviewHistoryP
                   </div>
                 )}
 
-                {type === ReviewHistoryType.Creation &&
-                  translate('issue.activity.review_history.created')}
+                {type === ReviewHistoryType.Creation && (
+                  <FormattedMessage id="issue.activity.review_history.created" />
+                )}
 
-                {type === ReviewHistoryType.Comment &&
-                  translate('issue.activity.review_history.comment_added')}
+                {type === ReviewHistoryType.Comment && (
+                  <FormattedMessage id="issue.activity.review_history.comment_added" />
+                )}
               </Text>
 
               {type === ReviewHistoryType.Diff && diffs && (

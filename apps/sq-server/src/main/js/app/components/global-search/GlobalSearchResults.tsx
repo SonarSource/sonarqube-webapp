@@ -19,7 +19,7 @@
  */
 
 import * as React from 'react';
-import { useIntl } from 'react-intl';
+import { useIntl, FormattedMessage } from 'react-intl';
 import { ItemDivider, ItemHeader } from '~design-system';
 import { translate } from '~sq-server-commons/helpers/l10n';
 import GlobalSearchShowMore from './GlobalSearchShowMore';
@@ -53,7 +53,9 @@ export default function GlobalSearchResults(props: Props): React.ReactElement<Pr
         <li key={`group-${qualifier}`}>
           <ul aria-labelledby={translate('qualifiers', qualifier)} key={`header-${qualifier}`}>
             <ItemHeader>
-              <p id={translate('qualifiers', qualifier)}>{translate('qualifiers', qualifier)}</p>
+              <p id={translate('qualifiers', qualifier)}>
+                <FormattedMessage id={['qualifiers', qualifier].join('.')} />
+              </p>
             </ItemHeader>
             {components.map((component) => props.renderResult(component))}
             {more !== undefined && more > 0 && (

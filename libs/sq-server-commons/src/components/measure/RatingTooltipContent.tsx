@@ -18,9 +18,10 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import { MetricKey, MetricType } from '~shared/types/metrics';
 import withAppStateContext from '../../context/app-state/withAppStateContext';
-import { translate, translateWithParameters } from '../../helpers/l10n';
+import { translateWithParameters } from '../../helpers/l10n';
 import { isDiffMetric } from '../../helpers/measures';
 import {
   DIFF_METRIC_PREFIX_LENGTH,
@@ -62,7 +63,7 @@ function RatingTooltipContent(props: Readonly<RatingTooltipContentProps>) {
     finalMetricKey !== 'maintainability_rating' &&
     finalMetricKey !== MetricKey.software_quality_maintainability_rating
   ) {
-    return <>{translate('metric', finalMetricKey, 'tooltip', ratingLetter)}</>;
+    return <FormattedMessage id={['metric', finalMetricKey, 'tooltip', ratingLetter].join('.')} />;
   }
 
   const maintainabilityGrid = getMaintainabilityGrid(settings[GlobalSettingKeys.RatingGrid] ?? '');

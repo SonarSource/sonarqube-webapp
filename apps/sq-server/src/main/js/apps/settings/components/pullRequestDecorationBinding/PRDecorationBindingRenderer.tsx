@@ -39,7 +39,6 @@ import {
 } from '~design-system';
 import AlmSettingsInstanceSelector from '~sq-server-commons/components/devops-platform/AlmSettingsInstanceSelector';
 import MandatoryFieldsExplanation from '~sq-server-commons/components/ui/MandatoryFieldsExplanation';
-import { translate } from '~sq-server-commons/helpers/l10n';
 import { getGlobalSettingsUrl } from '~sq-server-commons/helpers/urls';
 import {
   AlmSettingsInstance,
@@ -121,7 +120,7 @@ export default function PRDecorationBindingRenderer(props: PRDecorationBindingRe
               />
             </p>
           ) : (
-            translate('settings.pr_decoration.binding.no_bindings')
+            <FormattedMessage id="settings.pr_decoration.binding.no_bindings" />
           )}
         </FlagMessage>
       </div>
@@ -285,7 +284,7 @@ export default function PRDecorationBindingRenderer(props: PRDecorationBindingRe
                       }}
                     />
                   ) : (
-                    translate('settings.pr_decoration.binding.check_configuration.contact_admin')
+                    <FormattedMessage id="settings.pr_decoration.binding.check_configuration.contact_admin" />
                   )}
                 </p>
               )}

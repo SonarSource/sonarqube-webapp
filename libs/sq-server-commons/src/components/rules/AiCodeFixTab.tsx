@@ -26,7 +26,6 @@ import { OverviewQGPassedIcon } from '~shared/components/visual-components/Overv
 import { getBranchLikeQuery } from '~shared/helpers/branch-like';
 import { HttpStatus } from '~shared/types/request';
 import { InProgressVisual } from '../../design-system';
-import { translate } from '../../helpers/l10n';
 import { usePrefetchSuggestion, useUnifiedSuggestionsQuery } from '../../queries/fix-suggestions';
 import { useRawSourceQuery } from '../../queries/sources';
 import { BranchLike } from '../../types/branch-like';
@@ -60,7 +59,7 @@ export function AiCodeFixTab({ branchLike, issue, language }: Readonly<Props>) {
         <div className="sw:flex sw:flex-col sw:items-center">
           <OverviewQGPassedIcon className="sw:mt-6" />
           <p className="sw:typo-semibold sw:mt-4">
-            {translate('issues.code_fix.let_us_suggest_fix')}
+            <FormattedMessage id="issues.code_fix.let_us_suggest_fix" />
           </p>
           <Button
             className="sw:mt-4"
@@ -77,25 +76,31 @@ export function AiCodeFixTab({ branchLike, issue, language }: Readonly<Props>) {
         <div className="sw:flex sw:pt-6 sw:flex-col sw:items-center">
           <InProgressVisual />
           <p className="sw:typo-semibold sw:mt-4">
-            {translate('issues.code_fix.fix_is_being_generated')}
+            <FormattedMessage id="issues.code_fix.fix_is_being_generated" />
           </p>
         </div>
       )}
       {isTooManyRequestsError && (
         <div className="sw:flex sw:flex-col sw:items-center">
           <OverviewQGNotComputedIcon className="sw:mt-6" />
-          <p className="sw:typo-semibold sw:mt-4">{translate('issues.code_fix.not_available')}</p>
-          <p className="sw:my-4">{translate('issues.code_fix.reached_usage_limit')}</p>
+          <p className="sw:typo-semibold sw:mt-4">
+            <FormattedMessage id="issues.code_fix.not_available" />
+          </p>
+          <p className="sw:my-4">
+            <FormattedMessage id="issues.code_fix.reached_usage_limit" />
+          </p>
         </div>
       )}
       {isGenericError && (
         <div className="sw:flex sw:flex-col sw:items-center">
           <OverviewQGNotComputedIcon className="sw:mt-6" />
           <p className="sw:typo-semibold sw:mt-4">
-            {translate('issues.code_fix.something_went_wrong')}
+            <FormattedMessage id="issues.code_fix.something_went_wrong" />
           </p>
-          <p className="sw:my-4">{translate('issues.code_fix.not_able_to_generate_fix')}</p>
-          {translate('issues.code_fix.check_how_to_fix')}
+          <p className="sw:my-4">
+            <FormattedMessage id="issues.code_fix.not_able_to_generate_fix" />
+          </p>
+          <FormattedMessage id="issues.code_fix.check_how_to_fix" />
           {!isIssueRawError && (
             <Button className="sw:mt-4" onClick={() => refetch()} variety={ButtonVariety.Default}>
               <FormattedMessage id="issues.code_fix.get_fix_suggestion" />

@@ -96,7 +96,9 @@ export default function NotificationsList({
           columnCount={channels.length + 1}
           header={
             <tr>
-              <th className="sw:typo-semibold">{translate('notification.for')}</th>
+              <th className="sw:typo-semibold">
+                <FormattedMessage id="notification.for" />
+              </th>
 
               {channels.map((channel) => (
                 <th className="sw:typo-semibold sw:text-right" key={channel}>

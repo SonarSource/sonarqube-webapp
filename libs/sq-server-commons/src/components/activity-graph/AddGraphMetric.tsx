@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import { Button, IconChevronDown } from '@sonarsource/echoes-react';
 import { sortBy } from 'lodash';
 import * as React from 'react';
@@ -26,7 +27,7 @@ import { Metric } from '~shared/types/measures';
 import { MetricKey, MetricType } from '~shared/types/metrics';
 import { Dropdown, PopupZLevel } from '../../design-system';
 import { HIDDEN_METRICS } from '../../helpers/constants';
-import { getLocalizedMetricName, translate } from '../../helpers/l10n';
+import { getLocalizedMetricName } from '../../helpers/l10n';
 import { isDiffMetric } from '../../helpers/measures';
 import { MQR_CONDITIONS_MAP, STANDARD_CONDITIONS_MAP } from '../../helpers/quality-gates';
 import { useStandardExperienceModeQuery } from '../../queries/mode';
@@ -150,7 +151,7 @@ export default function AddGraphMetric(props: Readonly<Props>) {
     >
       <Button suffix={<IconChevronDown />}>
         <span className="sw:typo-default sw:flex">
-          {translate('project_activity.graphs.custom.add')}
+          <FormattedMessage id="project_activity.graphs.custom.add" />
         </span>
       </Button>
     </Dropdown>

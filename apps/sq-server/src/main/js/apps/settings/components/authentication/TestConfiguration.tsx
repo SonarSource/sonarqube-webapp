@@ -18,9 +18,9 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import { Button, MessageInline, MessageVariety, Spinner } from '@sonarsource/echoes-react';
 import React from 'react';
-import { translate } from '~sq-server-commons/helpers/l10n';
 
 const intlPrefix = 'settings.authentication.configuration';
 
@@ -39,7 +39,11 @@ export default function GitLabConfigurationValidity(props: Readonly<Props>) {
     <>
       <div className="sw:flex sw:items-center">
         <Spinner className="sw:mr-2 sw:my-2" isLoading={loading} />
-        {loading && <p>{translate(`${intlPrefix}.validity_check_loading`)}</p>}
+        {loading && (
+          <p>
+            <FormattedMessage id={`${intlPrefix}.validity_check_loading`} />
+          </p>
+        )}
       </div>
       <div
         aria-atomic
@@ -59,7 +63,7 @@ export default function GitLabConfigurationValidity(props: Readonly<Props>) {
         isDisabled={loading}
         onClick={onTestConf}
       >
-        {translate(`${intlPrefix}.test`)}
+        <FormattedMessage id={`${intlPrefix}.test`} />
       </Button>
     </>
   );

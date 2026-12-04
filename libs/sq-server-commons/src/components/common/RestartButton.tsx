@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import { Button, ButtonVariety } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { restart } from '../../api/system';
@@ -41,9 +42,15 @@ export default class RestartButton extends React.PureComponent<Props> {
         confirmButtonText={translate('restart')}
         modalBody={
           <>
-            <p className="sw:my-2">{translate('system.are_you_sure_to_restart')}</p>
-            <p className="sw:mb-2">{translate('system.forcing_shutdown_not_recommended')}</p>
-            <p>{translate('system.restart_does_not_reload_sonar_properties')}</p>
+            <p className="sw:my-2">
+              <FormattedMessage id="system.are_you_sure_to_restart" />
+            </p>
+            <p className="sw:mb-2">
+              <FormattedMessage id="system.forcing_shutdown_not_recommended" />
+            </p>
+            <p>
+              <FormattedMessage id="system.restart_does_not_reload_sonar_properties" />
+            </p>
           </>
         }
         modalHeader={translate('system.restart_server')}
@@ -56,9 +63,11 @@ export default class RestartButton extends React.PureComponent<Props> {
             onClick={onClick}
             variety={ButtonVariety.DangerOutline}
           >
-            {systemStatus === 'RESTARTING'
-              ? translate('system.restart_in_progress')
-              : translate('system.restart_server')}
+            {systemStatus === 'RESTARTING' ? (
+              <FormattedMessage id="system.restart_in_progress" />
+            ) : (
+              <FormattedMessage id="system.restart_server" />
+            )}
           </Button>
         )}
       </ConfirmButton>

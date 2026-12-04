@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import styled from '@emotion/styled';
 import { Text } from '@sonarsource/echoes-react';
 import { translate } from '~sq-server-commons/helpers/l10n';
@@ -35,11 +36,15 @@ export default function StatusDescription(props: StatusDescriptionProps) {
       <h2>
         <Text isHighlighted>
           {`${translate('status')}: `}
-          {translate('hotspots.status_option', statusOption)}
+          <FormattedMessage id={['hotspots.status_option', statusOption].join('.')} />
         </Text>
       </h2>
       <Description className="sw:mt-1">
-        <Text isSubtle>{translate('hotspots.status_option', statusOption, 'description')}</Text>
+        <Text isSubtle>
+          <FormattedMessage
+            id={['hotspots.status_option', statusOption, 'description'].join('.')}
+          />
+        </Text>
       </Description>
     </div>
   );

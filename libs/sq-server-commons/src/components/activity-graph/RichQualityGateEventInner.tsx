@@ -23,7 +23,7 @@ import * as React from 'react';
 import { FormattedMessage } from 'react-intl';
 import { BareButton } from '~shared/components/controls/BareButton';
 import { ChevronDownIcon, QualityGateIndicator, StandoutLink } from '../../design-system';
-import { translate, translateWithParameters } from '../../helpers/l10n';
+import { translateWithParameters } from '../../helpers/l10n';
 import { getProjectUrl } from '../../helpers/urls';
 import { AnalysisEvent } from '../../types/project-activity';
 import ClickEventBoundary from '../controls/ClickEventBoundary';
@@ -58,7 +58,7 @@ export class RichQualityGateEventInner extends React.PureComponent<Props, State>
         <div className="sw:flex sw:justify-between">
           <div className="sw:flex sw:items-center">
             <Text className="sw:mr-1" isHighlighted isSubtle>
-              {translate('event.category', event.category)}
+              <FormattedMessage id={['event.category', event.category].join('.')} />
             </Text>
 
             <div className="sw:ml-2 sw:flex sw:items-center">
@@ -74,7 +74,7 @@ export class RichQualityGateEventInner extends React.PureComponent<Props, State>
               )}
 
               <span className="sw:ml-1">
-                {translate(`event.quality_gate.${event.qualityGate.status}`)}
+                <FormattedMessage id={`event.quality_gate.${event.qualityGate.status}`} />
               </span>
             </div>
           </div>
@@ -85,7 +85,7 @@ export class RichQualityGateEventInner extends React.PureComponent<Props, State>
                 className="sw:flex sw:items-center sw:ml-2"
                 onClick={this.toggleProjectsList}
               >
-                {expanded ? translate('hide') : translate('more')}
+                {expanded ? <FormattedMessage id="hide" /> : <FormattedMessage id="more" />}
                 <ChevronDownIcon transform={expanded ? 'rotate(180)' : undefined} />
               </BareButton>
             </ClickEventBoundary>
@@ -111,7 +111,7 @@ export class RichQualityGateEventInner extends React.PureComponent<Props, State>
                 <div className="sw:flex sw:items-center sw:ml-2">
                   <QualityGateIndicator size="sm" status={event.qualityGate.status} />
                   <span className="sw:ml-2">
-                    {translate(`event.quality_gate.${event.qualityGate.status}`)}
+                    <FormattedMessage id={`event.quality_gate.${event.qualityGate.status}`} />
                   </span>
                 </div>
               </li>

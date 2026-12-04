@@ -23,7 +23,6 @@ import { Image } from '~shared/components/common/Image';
 import DocumentationLink from '~sq-server-commons/components/common/DocumentationLink';
 import { DocLink } from '~sq-server-commons/helpers/doc-links';
 import { translate } from '~sq-server-commons/helpers/l10n';
-
 import { FormattedMessage } from 'react-intl';
 
 export interface EmptyHotspotsPageProps {
@@ -45,10 +44,10 @@ export default function EmptyHotspotsPage(props: EmptyHotspotsPageProps) {
         src={`/images/${filtered && !filterByFile ? 'filter-large' : 'hotspot-large'}.svg`}
       />
       <span className="sw:mt-10 sw:typo-semibold">
-        {translate(`hotspots.${emptyTranslationKey}.title`)}
+        <FormattedMessage id={`hotspots.${emptyTranslationKey}.title`} />
       </span>
       <Text className="sw:w-abs-400 sw:text-center sw:mt-4" isSubtle>
-        {translate(`hotspots.${emptyTranslationKey}.description`)}
+        <FormattedMessage id={`hotspots.${emptyTranslationKey}.description`} />
       </Text>
       {!(filtered || isStaticListOfHotspots) && (
         <DocumentationLink className="sw:mt-4" to={DocLink.SecurityHotspots}>

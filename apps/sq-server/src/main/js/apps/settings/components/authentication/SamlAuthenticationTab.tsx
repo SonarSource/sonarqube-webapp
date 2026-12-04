@@ -222,11 +222,13 @@ export default function SamlAuthenticationTab(props: SamlAuthenticationProps) {
               }}
               onConfirm={() => handleConfirmChangeProvisioning()}
             >
-              {translate(
-                'settings.authentication.saml.confirm',
-                newScimStatus ? 'scim' : 'jit',
-                'description',
-              )}
+              <FormattedMessage
+                id={[
+                  'settings.authentication.saml.confirm',
+                  newScimStatus ? 'scim' : 'jit',
+                  'description',
+                ].join('.')}
+              />
             </ConfirmModal>
           </>
         )}

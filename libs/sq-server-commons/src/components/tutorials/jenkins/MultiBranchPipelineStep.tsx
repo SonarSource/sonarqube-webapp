@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import { Text } from '@sonarsource/echoes-react';
 import { CodeSnippet, NumberedList, NumberedListItem, TutorialStep } from '../../../design-system';
 import { translate } from '../../../helpers/l10n';
@@ -61,7 +62,7 @@ export default function MultiBranchPipelineStep(props: MultiBranchPipelineStepPr
   return (
     <TutorialStep title={translate('onboarding.tutorial.with.jenkins.multi_branch_pipeline.title')}>
       <p className="sw:mb-4">
-        {translate('onboarding.tutorial.with.jenkins.multi_branch_pipeline.intro')}
+        <FormattedMessage id="onboarding.tutorial.with.jenkins.multi_branch_pipeline.intro" />
       </p>
       <NumberedList>
         <NumberedListItem>
@@ -170,9 +171,7 @@ export default function MultiBranchPipelineStep(props: MultiBranchPipelineStepPr
             )}
             <li>
               <strong>
-                {translate(
-                  'onboarding.tutorial.with.jenkins.multi_branch_pipeline.step2.behaviors.label',
-                )}
+                <FormattedMessage id="onboarding.tutorial.with.jenkins.multi_branch_pipeline.step2.behaviors.label" />
                 :
               </strong>
               <Text as="ul" className="sw:max-w-full sw:ml-4 sw:mt-1">
@@ -192,9 +191,7 @@ export default function MultiBranchPipelineStep(props: MultiBranchPipelineStepPr
                 </li>
                 <li>
                   <strong>
-                    {translate(
-                      'onboarding.tutorial.with.jenkins.multi_branch_pipeline.step2.behaviors.ref_specs.label',
-                    )}
+                    <FormattedMessage id="onboarding.tutorial.with.jenkins.multi_branch_pipeline.step2.behaviors.ref_specs.label" />
                     :
                   </strong>
                   <Text as="ul" className="sw:list-none sw:max-w-full sw:ml-4 sw:mt-1">
@@ -223,9 +220,7 @@ export default function MultiBranchPipelineStep(props: MultiBranchPipelineStepPr
             </li>
           </Text>
           <p className="sw:ml-12">
-            {translate(
-              'onboarding.tutorial.with.jenkins.multi_branch_pipeline.step2.leave_defaults',
-            )}
+            <FormattedMessage id="onboarding.tutorial.with.jenkins.multi_branch_pipeline.step2.leave_defaults" />
           </p>
         </NumberedListItem>
         <NumberedListItem>

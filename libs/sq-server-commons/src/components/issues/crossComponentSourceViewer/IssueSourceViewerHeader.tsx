@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import styled from '@emotion/styled';
 import {
   ButtonIcon,
@@ -156,7 +157,7 @@ export function IssueSourceViewerHeader(props: Readonly<Props>) {
               ...DEFAULT_ISSUES_QUERY,
             })}
           >
-            {translate('source_viewer.view_all_issues')}
+            <FormattedMessage id="source_viewer.view_all_issues" />
           </Link>
         </div>
       )}

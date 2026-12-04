@@ -25,7 +25,6 @@ import { Visibility } from '~shared/types/component';
 import { translate } from '~sq-server-commons/helpers/l10n';
 import { useGithubProvisioningEnabledQuery } from '~sq-server-commons/queries/identity-provider/github';
 import { useGitLabProvisioningEnabledQuery } from '~sq-server-commons/queries/identity-provider/gitlab';
-
 import { FormattedMessage } from 'react-intl';
 
 export interface Props {
@@ -74,7 +73,9 @@ export default function ChangeDefaultVisibilityForm(props: Readonly<Props>) {
         value={visibility}
       />
 
-      <FlagMessage variant="warning">{translate(changeVisibilityTranslationKey)}</FlagMessage>
+      <FlagMessage variant="warning">
+        <FormattedMessage id={changeVisibilityTranslationKey} />
+      </FlagMessage>
     </form>
   );
 

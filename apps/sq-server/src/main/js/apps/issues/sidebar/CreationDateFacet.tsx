@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import { Text } from '@sonarsource/echoes-react';
 import { isSameDay } from 'date-fns';
 import { isEmpty, max } from 'lodash';
@@ -254,7 +255,9 @@ export class CreationDateFacet extends React.PureComponent<Props> {
     if (createdAfter && createdAfterIncludesTime) {
       return (
         <div className="search-navigator-facet-container">
-          <strong>{translate('after')} </strong>
+          <strong>
+            <FormattedMessage id="after" />{' '}
+          </strong>
           <DateTimeFormatter date={createdAfter} />
         </div>
       );

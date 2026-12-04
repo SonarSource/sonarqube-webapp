@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import classNames from 'classnames';
 import { Visibility } from '~shared/types/component';
 import { translate } from '../../helpers/l10n';
@@ -36,7 +37,9 @@ export default function PrivacyBadgeContainer({
 }: PrivacyBadgeContainerProps) {
   return (
     <Tooltip content={translate('visibility', visibility, 'description', qualifier)}>
-      <div className={classNames('badge', className)}>{translate('visibility', visibility)}</div>
+      <div className={classNames('badge', className)}>
+        <FormattedMessage id={['visibility', visibility].join('.')} />
+      </div>
     </Tooltip>
   );
 }

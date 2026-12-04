@@ -22,7 +22,6 @@ import { Text } from '@sonarsource/echoes-react';
 import { FormattedMessage } from 'react-intl';
 import { ClipboardIconButton } from '~shared/components/clipboard';
 import { CodeSnippet } from '../../../../design-system';
-import { translate } from '../../../../helpers/l10n';
 import { InlineSnippet } from '../../components/InlineSnippet';
 import SentenceWithHighlights from '../../components/SentenceWithHighlights';
 import { BuildTools } from '../../types';
@@ -67,17 +66,17 @@ sonar.projectName=${projectName}
           values={{
             section: (
               <b>
-                {translate(
-                  'onboarding.tutorial.with.azure_pipelines.BranchAnalysis.prepare.run_analysis.section',
-                )}
+                <FormattedMessage id="onboarding.tutorial.with.azure_pipelines.BranchAnalysis.prepare.run_analysis.section" />
               </b>
             ),
             run_analysis_value: (
               <b>
-                {translate(
-                  'onboarding.tutorial.with.azure_pipelines.BranchAnalysis.prepare.run_analysis.values',
-                  buildTool,
-                )}
+                <FormattedMessage
+                  id={[
+                    'onboarding.tutorial.with.azure_pipelines.BranchAnalysis.prepare.run_analysis.values',
+                    buildTool,
+                  ].join('.')}
+                />
               </b>
             ),
           }}
@@ -100,9 +99,7 @@ sonar.projectName=${projectName}
                 values={{
                   project_key: (
                     <b className="sw:mx-1">
-                      {translate(
-                        'onboarding.tutorial.with.azure_pipelines.BranchAnalysis.run.key.sentence.project_key',
-                      )}
+                      <FormattedMessage id="onboarding.tutorial.with.azure_pipelines.BranchAnalysis.run.key.sentence.project_key" />
                     </b>
                   ),
                   key: (
@@ -123,16 +120,12 @@ sonar.projectName=${projectName}
                   values={{
                     advanced: (
                       <b className="sw:mx-1">
-                        {translate(
-                          'onboarding.tutorial.with.azure_pipelines.BranchAnalysis.prepare_additional.ccpp.advanced',
-                        )}
+                        <FormattedMessage id="onboarding.tutorial.with.azure_pipelines.BranchAnalysis.prepare_additional.ccpp.advanced" />
                       </b>
                     ),
                     additional: (
                       <b className="sw:mx-1">
-                        {translate(
-                          'onboarding.tutorial.with.azure_pipelines.BranchAnalysis.prepare_additional.ccpp.additional',
-                        )}
+                        <FormattedMessage id="onboarding.tutorial.with.azure_pipelines.BranchAnalysis.prepare_additional.ccpp.additional" />
                       </b>
                     ),
                     property: (
@@ -173,9 +166,7 @@ sonar.projectName=${projectName}
               values={{
                 project_key: (
                   <b className="sw:mx-1">
-                    {translate(
-                      'onboarding.tutorial.with.azure_pipelines.BranchAnalysis.run.key.sentence.project_key',
-                    )}
+                    <FormattedMessage id="onboarding.tutorial.with.azure_pipelines.BranchAnalysis.run.key.sentence.project_key" />
                   </b>
                 ),
                 key: (

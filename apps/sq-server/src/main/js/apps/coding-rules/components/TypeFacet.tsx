@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import * as React from 'react';
 import Facet, { BasicProps } from '~sq-server-commons/components/facets/Facet';
 import IssueTypeIcon from '~sq-server-commons/components/icon-mappers/IssueTypeIcon';
@@ -28,7 +29,7 @@ export default class TypeFacet extends React.PureComponent<BasicProps> {
   renderName = (type: string) => (
     <>
       <IssueTypeIcon className="sw:mr-1" type={type} />
-      {translate('issue.type', type)}
+      <FormattedMessage id={['issue.type', type].join('.')} />
     </>
   );
 

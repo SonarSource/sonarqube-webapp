@@ -40,9 +40,11 @@ export default function ExecBuildWrapper(props: Readonly<ExecBuildWrapperProps>)
   return (
     <>
       <Heading as="h2" className="sw:mt-8 sw:mb-2">
-        {translate('onboarding.analysis.build_wrapper.execute')}
+        <FormattedMessage id="onboarding.analysis.build_wrapper.execute" />
       </Heading>
-      <p className="sw:mb-2">{translate('onboarding.analysis.build_wrapper.execute_text')}</p>
+      <p className="sw:mb-2">
+        <FormattedMessage id="onboarding.analysis.build_wrapper.execute_text" />
+      </p>
       <CodeSnippet
         className="sw:px-4"
         isOneLine

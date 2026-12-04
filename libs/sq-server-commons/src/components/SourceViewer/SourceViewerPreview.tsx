@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import { ICell, INotebookContent, isCode, isMarkdown } from '@jupyterlab/nbformat';
 import { Spinner } from '@sonarsource/echoes-react';
 import React, { forwardRef, useEffect, useMemo, useRef, useState } from 'react';
@@ -32,7 +33,6 @@ import {
 } from '~shared/helpers/hljs/hljs-underline-plugin';
 import { ComponentContext } from '../../context/componentContext/ComponentContext';
 import { Card, FlagMessage } from '../../design-system';
-import { translate } from '../../helpers/l10n';
 import { getIssuesUrl } from '../../helpers/urls';
 import { useRawSourceQuery } from '../../queries/sources';
 import { JupyterCodeCell } from '~adapters/components/source-viewer/JupyterNotebookViewer';
@@ -116,7 +116,7 @@ export default function SourceViewerPreview(props: Readonly<Props>) {
   if (typeof data !== 'string') {
     return (
       <FlagMessage className="sw:mt-2" variant="warning">
-        {translate('component_viewer.no_component')}
+        <FormattedMessage id="component_viewer.no_component" />
       </FlagMessage>
     );
   }
@@ -124,7 +124,7 @@ export default function SourceViewerPreview(props: Readonly<Props>) {
   if (!jupyterNotebook?.cells) {
     return (
       <FlagMessage className="sw:mt-2" variant="warning">
-        {translate('source_viewer.jupyter.preview.error')}
+        <FormattedMessage id="source_viewer.jupyter.preview.error" />
       </FlagMessage>
     );
   }

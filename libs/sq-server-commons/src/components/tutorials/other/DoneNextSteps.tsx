@@ -28,7 +28,6 @@ import withAppStateContext from '../../../context/app-state/withAppStateContext'
 import { BasicSeparator, FlagVisual } from '../../../design-system';
 import { DocLink } from '../../../helpers/doc-links';
 import { useDocUrl } from '../../../helpers/docs';
-import { translate } from '../../../helpers/l10n';
 import { AppState } from '../../../types/appstate';
 import { EditionKey } from '../../../types/editions';
 
@@ -65,30 +64,26 @@ function DoneNextSteps({ appState }: Readonly<Props>) {
 
         <p>
           <strong className="sw:font-semibold sw:mr-1">
-            {translate('onboarding.analysis.auto_refresh_after_analysis.done')}
+            <FormattedMessage id="onboarding.analysis.auto_refresh_after_analysis.done" />
           </strong>
-          {translate('onboarding.analysis.auto_refresh_after_analysis.auto_refresh')}
+          <FormattedMessage id="onboarding.analysis.auto_refresh_after_analysis.auto_refresh" />
         </p>
         <div className="sw:mt-4">
           {hasLicensedEdition ? (
             <>
               <span>
-                {translate('onboarding.analysis.auto_refresh_after_analysis.check_these_links')}
+                <FormattedMessage id="onboarding.analysis.auto_refresh_after_analysis.check_these_links" />
               </span>
               <ul className="sw:flex sw:flex-col sw:gap-2 sw:mt-2">
                 <li>
                   <Link enableOpenInNewTab to={docUrl(DocLink.BranchAnalysis)}>
-                    {translate(
-                      'onboarding.analysis.auto_refresh_after_analysis.check_these_links.branches',
-                    )}
+                    <FormattedMessage id="onboarding.analysis.auto_refresh_after_analysis.check_these_links.branches" />
                   </Link>
                 </li>
 
                 <li>
                   <Link enableOpenInNewTab to={docUrl(DocLink.PullRequestAnalysis)}>
-                    {translate(
-                      'onboarding.analysis.auto_refresh_after_analysis.check_these_links.pr_analysis',
-                    )}
+                    <FormattedMessage id="onboarding.analysis.auto_refresh_after_analysis.check_these_links.pr_analysis" />
                   </Link>
                 </li>
               </ul>
@@ -102,23 +97,17 @@ function DoneNextSteps({ appState }: Readonly<Props>) {
                     enableOpenInNewTab
                     to="https://www.sonarsource.com/plans-and-pricing/developer/"
                   >
-                    {translate(
-                      'onboarding.analysis.auto_refresh_after_analysis.community.check_these_links.edition',
-                    )}
+                    <FormattedMessage id="onboarding.analysis.auto_refresh_after_analysis.community.check_these_links.edition" />
                   </Link>
                 ),
                 branches: (
                   <Link enableOpenInNewTab to={docUrl(DocLink.BranchAnalysis)}>
-                    {translate(
-                      'onboarding.analysis.auto_refresh_after_analysis.check_these_links.branches',
-                    )}
+                    <FormattedMessage id="onboarding.analysis.auto_refresh_after_analysis.check_these_links.branches" />
                   </Link>
                 ),
                 pull_requests: (
                   <Link enableOpenInNewTab to={docUrl(DocLink.PullRequestAnalysis)}>
-                    {translate(
-                      'onboarding.analysis.auto_refresh_after_analysis.check_these_links.pr_analysis',
-                    )}
+                    <FormattedMessage id="onboarding.analysis.auto_refresh_after_analysis.check_these_links.pr_analysis" />
                   </Link>
                 ),
               }}

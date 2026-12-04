@@ -18,11 +18,11 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import { IconCheckCircle, IconError, Text } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import isEmail from 'validator/lib/isEmail';
 import { InputField } from '../../design-system';
-import { translate } from '../../helpers/l10n';
 import FocusOutHandler from '../controls/FocusOutHandler';
 
 export interface Props {
@@ -84,7 +84,7 @@ export default function EmailIput(props: Readonly<Props>) {
       </div>
       {isEmailValid === false && (
         <Text className="sw:mt-2" colorOverride="echoes-color-text-danger">
-          {translate('users.email.invalid')}
+          <FormattedMessage id="users.email.invalid" />
         </Text>
       )}
     </FocusOutHandler>

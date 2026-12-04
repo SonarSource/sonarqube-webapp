@@ -59,7 +59,7 @@ function SonarLintBadgeFull() {
         iconLeft={<SonarLintLogo />}
         to={SONARLINT_URL}
       >
-        {translate('issue.quick_fix')}
+        <FormattedMessage id="issue.quick_fix" />
       </LinkStandalone>
     </Tooltip>
   );

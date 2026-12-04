@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import { Display, Text, ToggleTip } from '@sonarsource/echoes-react';
 import { ReactNode } from 'react';
 import { QGStatus } from '~shared/types/common';
@@ -38,7 +39,9 @@ export default function QualityGateStatus(props: Readonly<Props>) {
       <QualityGateIndicator size="xl" status={status} />
       <div className="sw:flex sw:flex-col sw:ml-2 sw:justify-around">
         <div className="sw:flex sw:items-center">
-          <Text isSubtle>{translate('overview.quality_gate')}</Text>
+          <Text isSubtle>
+            <FormattedMessage id="overview.quality_gate" />
+          </Text>
           <ToggleTip
             ariaLabel={translate('toggle_tip.aria_label.quality_gate')}
             className="sw:ml-2"
@@ -48,7 +51,9 @@ export default function QualityGateStatus(props: Readonly<Props>) {
         </div>
         <div className="sw:flex sw:items-center sw:gap-2">
           <Display>
-            {translate('metric.level', status === 'NONE' ? 'NOT_COMPUTED' : status)}
+            <FormattedMessage
+              id={['metric.level', status === 'NONE' ? 'NOT_COMPUTED' : status].join('.')}
+            />
           </Display>
           {statusSuffix}
         </div>

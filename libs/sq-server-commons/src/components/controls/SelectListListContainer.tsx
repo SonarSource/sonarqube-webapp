@@ -18,11 +18,11 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import styled from '@emotion/styled';
 import { cssVar, Divider, Text } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { Checkbox } from '../../design-system';
-import { translate } from '../../helpers/l10n';
 import { SelectListFilter } from './SelectList';
 import SelectListListElement from './SelectListListElement';
 
@@ -99,7 +99,9 @@ export default class SelectListListContainer extends React.PureComponent<Props, 
                     selectedElements.length > 0 && elements.length !== selectedElements.length
                   }
                 >
-                  <span className="sw:ml-4">{translate('bulk_change')}</span>
+                  <span className="sw:ml-4">
+                    <FormattedMessage id="bulk_change" />
+                  </span>
                 </Checkbox>
               </li>
               <li className="sw:my-1">

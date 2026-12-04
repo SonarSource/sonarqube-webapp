@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import * as React from 'react';
 import { NumberedListItem } from '../../../../design-system';
 import { translate } from '../../../../helpers/l10n';
@@ -122,7 +123,7 @@ export default function CFamily(props: Readonly<LanguageProps>) {
     <>
       <DefaultProjectKey component={component} />
       <NumberedListItem>
-        {translate('onboarding.build.other.os')}
+        <FormattedMessage id="onboarding.build.other.os" />
         <RenderOptions
           checked={os}
           label={translate('onboarding.build.other.os')}
@@ -142,7 +143,7 @@ export default function CFamily(props: Readonly<LanguageProps>) {
         {os === OSs.Linux && (
           <>
             <div className="sw:mt-4">
-              {translate('onboarding.tutorial.with.azure_pipelines.architecture')}
+              <FormattedMessage id="onboarding.tutorial.with.azure_pipelines.architecture" />
             </div>
             <RenderOptions
               checked={arch}

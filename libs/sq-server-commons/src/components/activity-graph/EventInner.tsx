@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import { Text, ToggleTip } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { useCurrentBranchQuery } from '~adapters/queries/branch';
@@ -49,7 +50,7 @@ export default function EventInner({ event, readonly }: EventInnerProps) {
     return (
       <div>
         <Text className="sw:mr-1" isHighlighted isSubtle>
-          {translate('event.category', event.category)}
+          <FormattedMessage id={['event.category', event.category].join('.')} />
         </Text>
         <Text isSubtle>
           <RichQualityProfileEventInner event={event} />
@@ -71,7 +72,7 @@ export default function EventInner({ event, readonly }: EventInnerProps) {
         <span className="sw:inline-flex sw:items-center sw:gap-1">
           <Text isSubtle>
             <strong>
-              {translate('event.category', event.category)}
+              <FormattedMessage id={['event.category', event.category].join('.')} />
               {event.category === 'VERSION' && ':'}
             </strong>{' '}
             {event.name}

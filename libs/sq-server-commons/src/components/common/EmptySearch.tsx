@@ -18,18 +18,20 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import { Text, TextSize } from '@sonarsource/echoes-react';
 import { FishVisual } from '../../design-system';
-import { translate } from '../../helpers/l10n';
 
 export default function EmptySearch() {
   return (
     <div className="sw:flex sw:flex-col sw:items-center sw:py-8">
       <FishVisual />
       <Text className="sw:mt-6" isHighlighted size={TextSize.Large}>
-        {translate('no_results_search')}
+        <FormattedMessage id="no_results_search" />
       </Text>
-      <p className="sw:typo-default sw:mt-2">{translate('no_results_search.2')}</p>
+      <p className="sw:typo-default sw:mt-2">
+        <FormattedMessage id="no_results_search.2" />
+      </p>
     </div>
   );
 }

@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import { ToggleButton } from '../../../design-system';
 import { translate } from '../../../helpers/l10n';
 
@@ -44,7 +45,11 @@ export default function RenderOptions({
 
   return (
     <div className="sw:mt-4">
-      {titleLabelKey && <label className="sw:block sw:mb-1">{translate(titleLabelKey)}</label>}
+      {titleLabelKey && (
+        <FormattedMessage id={titleLabelKey}>
+          {(message) => <label className="sw:block sw:mb-1">{message}</label>}
+        </FormattedMessage>
+      )}
 
       <ToggleButton
         label={label}

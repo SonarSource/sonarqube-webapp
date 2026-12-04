@@ -21,7 +21,6 @@
 import { Button, ButtonVariety, Heading } from '@sonarsource/echoes-react';
 import { FormattedMessage } from 'react-intl';
 import { CodeSnippet } from '../../../../design-system';
-import { translate } from '../../../../helpers/l10n';
 import { InlineSnippet } from '../../components/InlineSnippet';
 import { Arch, OSs } from '../../types';
 import { getBuildWrapperFolder } from '../../utils';
@@ -38,7 +37,7 @@ export default function DownloadBuildWrapper(props: Readonly<DownloadBuildWrappe
   return (
     <div className="sw:mb-4">
       <Heading as="h2" className="sw:mb-2">
-        {translate('onboarding.analysis.build_wrapper.header', os)}
+        <FormattedMessage id={['onboarding.analysis.build_wrapper.header', os].join('.')} />
       </Heading>
       {isLocal ? (
         <>
@@ -56,7 +55,7 @@ export default function DownloadBuildWrapper(props: Readonly<DownloadBuildWrappe
               to={`/static/cpp/${getBuildWrapperFolder(os, arch)}.zip`}
               variety={ButtonVariety.Primary}
             >
-              {translate('download_verb')}
+              <FormattedMessage id="download_verb" />
             </Button>
           </p>
         </>

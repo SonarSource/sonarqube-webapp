@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import { Button, ButtonVariety } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { useState } from 'react';
@@ -109,7 +110,7 @@ export default function GroupForm(props: Props) {
           onClick={create ? handleCreateGroup : handleUpdateGroup}
           variety={ButtonVariety.Primary}
         >
-          {create ? translate('create') : translate('update_verb')}
+          {create ? <FormattedMessage id="create" /> : <FormattedMessage id="update_verb" />}
         </Button>
       }
       secondaryButtonLabel={translate('cancel')}

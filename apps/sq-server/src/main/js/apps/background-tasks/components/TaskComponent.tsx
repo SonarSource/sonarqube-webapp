@@ -23,7 +23,6 @@ import { IconGitBranch, IconPullrequest, Text } from '@sonarsource/echoes-react'
 import { ContentCell, QualifierIcon, StandoutLink } from '~design-system';
 import { isApplication, isPortfolioLike } from '~shared/helpers/component';
 import { getProjectOverviewUrl } from '~shared/helpers/urls';
-import { translate } from '~sq-server-commons/helpers/l10n';
 import {
   getBranchUrl,
   getPortfolioUrl,
@@ -31,7 +30,6 @@ import {
   getPullRequestUrl,
 } from '~sq-server-commons/helpers/urls';
 import { Task } from '~sq-server-commons/types/tasks';
-
 import { FormattedMessage } from 'react-intl';
 
 interface Props {
@@ -69,7 +67,9 @@ export default function TaskComponent({ task }: Readonly<Props>) {
             </span>
           )}
 
-          <span>{translate('background_task.type', task.type)}</span>
+          <span>
+            <FormattedMessage id={['background_task.type', task.type].join('.')} />
+          </span>
         </p>
 
         <Text as="div" className="sw:mt-2" isSubtle>

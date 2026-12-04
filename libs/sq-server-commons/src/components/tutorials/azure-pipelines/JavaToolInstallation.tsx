@@ -43,7 +43,7 @@ function renderSentenceWithFieldAndValue(props: {
 export default function JavaToolInstallation() {
   return (
     <NumberedListItem>
-      {translate('onboarding.tutorial.with.azure_pipelines.BranchAnalysis.java_installer.title')}
+      <FormattedMessage id="onboarding.tutorial.with.azure_pipelines.BranchAnalysis.java_installer.title" />
       <Text as="ul" className="sw:max-w-full sw:ml-6">
         <li>
           {renderSentenceWithFieldAndValue({
@@ -53,9 +53,7 @@ export default function JavaToolInstallation() {
             value: '17',
           })}
           {' ' /* explicit space between the two strings */}
-          {translate(
-            'onboarding.tutorial.with.azure_pipelines.BranchAnalysis.java_installer.or_higher',
-          )}
+          <FormattedMessage id="onboarding.tutorial.with.azure_pipelines.BranchAnalysis.java_installer.or_higher" />
         </li>
         <li>
           {renderSentenceWithFieldAndValue({

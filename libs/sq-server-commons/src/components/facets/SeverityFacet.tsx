@@ -35,7 +35,9 @@ export default function SeverityFacet(props: Readonly<BasicProps & { property?: 
     (severity: string, disabled: boolean) => (
       <div className="sw:flex sw:items-center">
         <SoftwareImpactSeverityIcon disabled={disabled} severity={severity} />
-        <span className="sw:ml-1">{translate('severity_impact', severity)}</span>
+        <span className="sw:ml-1">
+          <FormattedMessage id={['severity_impact', severity].join('.')} />
+        </span>
       </div>
     ),
     [],

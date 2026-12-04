@@ -30,12 +30,11 @@ import { MetricKey, MetricType } from '~shared/types/metrics';
 import ColorBoxLegend from '~sq-server-commons/components/charts/ColorBoxLegend';
 import ColorGradientLegend from '~sq-server-commons/components/charts/ColorGradientLegend';
 import { getComponentMeasureUniqueKey } from '~sq-server-commons/helpers/component';
-import { getLocalizedMetricName, translate } from '~sq-server-commons/helpers/l10n';
+import { getLocalizedMetricName } from '~sq-server-commons/helpers/l10n';
 import { isDiffMetric } from '~sq-server-commons/helpers/measures';
 import { formatMeasure } from '~adapters/helpers/measures';
 import { ComponentMeasureEnhanced, ComponentMeasureIntern } from '~sq-server-commons/types/types';
 import EmptyResult from './EmptyResult';
-
 import { FormattedMessage } from 'react-intl';
 
 interface TreeMapViewProps {
@@ -245,11 +244,13 @@ class TreeMapView extends React.PureComponent<Props, State> {
             <strong className="sw:mr-1">
               <FormattedMessage id="component_measures.legend.size" />
             </strong>
-            {translate(
-              'metric',
-              sizeMeasure?.metric ? sizeMeasure.metric.key : MetricKey.ncloc,
-              'name',
-            )}
+            <FormattedMessage
+              id={[
+                'metric',
+                sizeMeasure?.metric ? sizeMeasure.metric.key : MetricKey.ncloc,
+                'name',
+              ].join('.')}
+            />
           </span>
           <span>{this.renderLegend()}</span>
         </Text>

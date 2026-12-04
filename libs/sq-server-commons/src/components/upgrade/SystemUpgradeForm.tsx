@@ -93,13 +93,13 @@ export function SystemUpgradeForm(props: Readonly<Props>) {
             className="sw:mr-8"
             to="https://www.sonarsource.com/products/sonarqube/downloads/?referrer=sonarqube"
           >
-            {translate('system.see_sonarqube_downloads')}
+            <FormattedMessage id="system.see_sonarqube_downloads" />
           </LinkStandalone>
         )
       }
       secondaryButton={
         <Button onClick={onClose} variety={ButtonVariety.Default}>
-          {translate('cancel')}
+          <FormattedMessage id="cancel" />
         </Button>
       }
       title={translate(

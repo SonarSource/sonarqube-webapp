@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import { Button, ButtonVariety, Spinner } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { HtmlFormatter } from '~shared/components/typography/HtmlFormatter';
@@ -68,7 +69,7 @@ export function AnalysisWarningsModal(props: Props) {
                   }}
                   variety={ButtonVariety.DangerOutline}
                 >
-                  {translate('dismiss_permanently')}
+                  <FormattedMessage id="dismiss_permanently" />
                 </Button>
 
                 <Spinner className="sw:ml-2" isLoading={isPending && variables?.key === key} />

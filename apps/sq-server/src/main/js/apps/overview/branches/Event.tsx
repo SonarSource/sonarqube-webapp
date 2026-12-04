@@ -86,7 +86,7 @@ export function Event({ event }: Props) {
           )}
         </div>
         <span className="sw:typo-semibold">
-          {translate(`event.quality_gate.${event.qualityGate.status}`)}
+          <FormattedMessage id={`event.quality_gate.${event.qualityGate.status}`} />
         </span>
       </div>
     );

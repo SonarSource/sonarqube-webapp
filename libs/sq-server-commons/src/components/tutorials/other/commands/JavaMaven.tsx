@@ -49,7 +49,7 @@ export default function JavaMaven(props: Readonly<JavaMavenProps>) {
   return (
     <div>
       <Heading as="h2" className="sw:mb-2">
-        {translate('onboarding.analysis.java.maven.header')}
+        <FormattedMessage id="onboarding.analysis.java.maven.header" />
       </Heading>
       <p className="sw:mb-2">
         <InstanceMessage message={translate('onboarding.analysis.java.maven.text')} />

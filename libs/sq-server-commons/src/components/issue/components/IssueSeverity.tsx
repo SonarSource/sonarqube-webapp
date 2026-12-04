@@ -18,11 +18,11 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import { Text } from '@sonarsource/echoes-react';
 import SoftwareImpactSeverityIcon from '~shared/components/icon-mappers/SoftwareImpactSeverityIcon';
 import { IssueSeverity as IssueSeverityType } from '~shared/types/issues';
 import { IconProps } from '../../../design-system';
-import { translate } from '../../../helpers/l10n';
 import { Issue } from '../../../types/types';
 
 interface Props extends IconProps {
@@ -37,7 +37,7 @@ export default function IssueSeverity({ issue, ...iconProps }: Readonly<Props>) 
         severity={issue.severity as IssueSeverityType}
         {...iconProps}
       />
-      {translate('severity', issue.severity)}
+      <FormattedMessage id={['severity', issue.severity].join('.')} />
     </Text>
   );
 }

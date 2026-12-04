@@ -18,8 +18,8 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import { isEmpty } from 'lodash';
-import { translate } from '../../helpers/l10n';
 import SeverityIcon from '../icon-mappers/SeverityIcon';
 
 interface Props {
@@ -34,7 +34,7 @@ export default function SeverityHelper({ className, severity }: Readonly<Props>)
   return (
     <span className={className}>
       <SeverityIcon aria-hidden className="sw:mr-1" severity={severity} />
-      {translate('severity', severity)}
+      <FormattedMessage id={['severity', severity].join('.')} />
     </span>
   );
 }

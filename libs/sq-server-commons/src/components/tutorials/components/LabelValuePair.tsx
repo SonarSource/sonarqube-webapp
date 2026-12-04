@@ -18,8 +18,8 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import { ClipboardIconButton } from '~shared/components/clipboard';
-import { translate } from '../../../helpers/l10n';
 
 export interface LabelValuePairProps {
   translationKey: string;
@@ -29,7 +29,10 @@ export interface LabelValuePairProps {
 export default function LabelValuePair({ translationKey, value }: LabelValuePairProps) {
   return (
     <div className="sw:flex sw:items-center">
-      <b className="sw:mr-1 sw:font-semibold">{translate(translationKey, 'label')}:</b> {value}
+      <b className="sw:mr-1 sw:font-semibold">
+        <FormattedMessage id={[translationKey, 'label'].join('.')} />:
+      </b>{' '}
+      {value}
       <ClipboardIconButton className="sw:ml-1" copyValue={value} />
     </div>
   );

@@ -61,7 +61,7 @@ export default function ExecScanner(props: ExecScannerProps) {
   return (
     <div>
       <Heading as="h3" className="sw:mt-4 sw:mb-2">
-        {translate('onboarding.analysis.sq_scanner.execute')}
+        <FormattedMessage id="onboarding.analysis.sq_scanner.execute" />
       </Heading>
       <InstanceMessage message={translate('onboarding.analysis.sq_scanner.execute.text')}>
         {(transformedMessage) => <p className="sw:mb-2">{transformedMessage}</p>}
@@ -73,7 +73,7 @@ export default function ExecScanner(props: ExecScannerProps) {
           values={{
             link: (
               <Link enableOpenInNewTab to={docUrl}>
-                {translate('onboarding.analysis.sq_scanner.docs_link')}
+                <FormattedMessage id="onboarding.analysis.sq_scanner.docs_link" />
               </Link>
             ),
           }}

@@ -24,7 +24,6 @@ import { Image } from '~shared/components/common/Image';
 import { getBranchLikeQuery } from '~shared/helpers/branch-like';
 import { getTabPanelId } from '~shared/helpers/tabs';
 import { ComponentQualifier } from '~shared/types/component';
-import { translate } from '~sq-server-commons/helpers/l10n';
 import { CodeScope } from '~sq-server-commons/helpers/urls';
 import { queryToSearchString } from '~shared/helpers/query';
 import { Branch } from '~sq-server-commons/types/branch-like';
@@ -76,7 +75,9 @@ export default function MeasuresPanelNoNewCode(props: MeasuresPanelNoNewCodeProp
         src="/images/source-code.svg"
       />
       <Text as="div" className="sw:ml-4 sw:max-w-abs-500" isSubtle>
-        <p className="sw:mb-2 sw:mt-4">{translate(badExplanationKey)}</p>
+        <p className="sw:mb-2 sw:mt-4">
+          <FormattedMessage id={badExplanationKey} />
+        </p>
         {hasBadNewCodeSettingSameRef && showSettingsLink && (
           <p>
             <FormattedMessage

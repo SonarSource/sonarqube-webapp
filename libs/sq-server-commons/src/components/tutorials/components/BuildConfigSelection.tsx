@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import { MessageCallout, MessageVariety } from '@sonarsource/echoes-react';
 import { translate } from '../../../helpers/l10n';
 import { AutoConfig, BuildTools, TutorialConfig, TutorialModes } from '../types';
@@ -46,7 +47,7 @@ export default function BuildConfigSelection(props: Readonly<BuildConfigSelectio
 
   return (
     <>
-      {translate('onboarding.build')}
+      <FormattedMessage id="onboarding.build" />
       <RenderOptions
         checked={config.buildTool}
         label={translate('onboarding.build')}
@@ -57,7 +58,7 @@ export default function BuildConfigSelection(props: Readonly<BuildConfigSelectio
 
       {ci === TutorialModes.Jenkins && isCFamily(config.buildTool) && (
         <MessageCallout className="sw:mt-2 sw:w-abs-600" variety={MessageVariety.Info}>
-          {translate('onboarding.tutorial.with.jenkins.jenkinsfile.cfamilly.agent_setup')}
+          <FormattedMessage id="onboarding.tutorial.with.jenkins.jenkinsfile.cfamilly.agent_setup" />
         </MessageCallout>
       )}
 
@@ -66,7 +67,9 @@ export default function BuildConfigSelection(props: Readonly<BuildConfigSelectio
         supportsAutoConfig(config.buildTool) &&
         onSelectAutoConfig && (
           <>
-            <div className="sw:mt-4">{translate('onboarding.build.cpp.autoconfig')}</div>
+            <div className="sw:mt-4">
+              <FormattedMessage id="onboarding.build.cpp.autoconfig" />
+            </div>
             <RenderOptions
               checked={config.autoConfig}
               label="onboarding.build.cpp.autoconfig"
@@ -75,7 +78,9 @@ export default function BuildConfigSelection(props: Readonly<BuildConfigSelectio
               options={[AutoConfig.Automatic, AutoConfig.Manual]}
             />
             <MessageCallout className="sw:mt-2 sw:w-abs-600" variety={MessageVariety.Info}>
-              {translate(`onboarding.build.cpp.autoconfig.${config.autoConfig}.description`)}
+              <FormattedMessage
+                id={`onboarding.build.cpp.autoconfig.${config.autoConfig}.description`}
+              />
             </MessageCallout>
           </>
         )}

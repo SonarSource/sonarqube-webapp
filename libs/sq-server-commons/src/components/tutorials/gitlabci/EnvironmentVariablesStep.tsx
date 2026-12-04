@@ -49,7 +49,7 @@ export default function EnvironmentVariablesStep(props: EnvironmentVariablesStep
   const renderForm = () => (
     <NumberedList>
       <NumberedListItem>
-        {translate('onboarding.tutorial.with.gitlab_ci.variables.section.title')}
+        <FormattedMessage id="onboarding.tutorial.with.gitlab_ci.variables.section.title" />
 
         <FormattedMessage
           id="onboarding.tutorial.with.gitlab_ci.variables.section.description"
@@ -80,7 +80,9 @@ export default function EnvironmentVariablesStep(props: EnvironmentVariablesStep
               id="onboarding.tutorial.with.gitlab_ci.variables.step3"
               values={{
                 value: (
-                  <b>{translate('onboarding.tutorial.with.gitlab_ci.variables.step3.value')}</b>
+                  <b>
+                    <FormattedMessage id="onboarding.tutorial.with.gitlab_ci.variables.step3.value" />
+                  </b>
                 ),
               }}
             />
@@ -91,7 +93,7 @@ export default function EnvironmentVariablesStep(props: EnvironmentVariablesStep
               values={{
                 value: (
                   <b>
-                    {translate('onboarding.tutorial.with.gitlab_ci.variables.section.step4.value')}
+                    <FormattedMessage id="onboarding.tutorial.with.gitlab_ci.variables.section.step4.value" />
                   </b>
                 ),
               }}
@@ -101,7 +103,7 @@ export default function EnvironmentVariablesStep(props: EnvironmentVariablesStep
         <BasicSeparator className="sw:my-6" />
       </NumberedListItem>
       <NumberedListItem>
-        {translate('onboarding.tutorial.with.gitlab_ci.variables.section2.title')}
+        <FormattedMessage id="onboarding.tutorial.with.gitlab_ci.variables.section2.title" />
 
         <FormattedMessage
           id="onboarding.tutorial.with.gitlab_ci.variables.section2.description"
@@ -131,7 +133,11 @@ export default function EnvironmentVariablesStep(props: EnvironmentVariablesStep
               id="onboarding.tutorial.env_variables"
               values={{
                 extra: <ClipboardIconButton className="sw:ml-1 sw:align-sub" copyValue={baseUrl} />,
-                field: <b>{translate('onboarding.tutorial.env_variables.field')}</b>,
+                field: (
+                  <b>
+                    <FormattedMessage id="onboarding.tutorial.env_variables.field" />
+                  </b>
+                ),
                 value: <InlineSnippet snippet={baseUrl} />,
               }}
             />
@@ -141,7 +147,9 @@ export default function EnvironmentVariablesStep(props: EnvironmentVariablesStep
               id="onboarding.tutorial.with.gitlab_ci.variables.step3"
               values={{
                 value: (
-                  <b>{translate('onboarding.tutorial.with.gitlab_ci.variables.step3.value')}</b>
+                  <b>
+                    <FormattedMessage id="onboarding.tutorial.with.gitlab_ci.variables.step3.value" />
+                  </b>
                 ),
               }}
             />
@@ -152,7 +160,7 @@ export default function EnvironmentVariablesStep(props: EnvironmentVariablesStep
               values={{
                 value: (
                   <b>
-                    {translate('onboarding.tutorial.with.gitlab_ci.variables.section.step4.value')}
+                    <FormattedMessage id="onboarding.tutorial.with.gitlab_ci.variables.section.step4.value" />
                   </b>
                 ),
               }}

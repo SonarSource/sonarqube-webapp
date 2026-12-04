@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import { Link } from '@sonarsource/echoes-react';
 import { groupBy, sortBy } from 'lodash';
 import React, { Fragment, PureComponent } from 'react';
@@ -25,7 +26,6 @@ import { isPullRequest } from '~shared/helpers/branch-like';
 import { getProjectOverviewUrl } from '~shared/helpers/urls';
 import { ComponentQualifier } from '~shared/types/component';
 import { FlagMessage, QualifierIcon } from '../../../design-system';
-import { translate } from '../../../helpers/l10n';
 import { collapsedDirFromPath, fileFromPath } from '../../../helpers/path';
 import { getCodeUrl } from '../../../helpers/urls';
 import { BranchLike } from '../../../types/branch-like';
@@ -117,7 +117,7 @@ export default class DuplicationPopup extends PureComponent<Props> {
       <div className="sw:max-w-abs-400">
         {inRemovedComponent && (
           <FlagMessage variant="warning">
-            {translate('duplications.dups_found_on_deleted_resource')}
+            <FormattedMessage id="duplications.dups_found_on_deleted_resource" />
           </FlagMessage>
         )}
         {duplications.length > 0 &&

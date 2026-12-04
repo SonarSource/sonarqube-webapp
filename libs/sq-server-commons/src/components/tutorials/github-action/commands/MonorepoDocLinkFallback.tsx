@@ -18,9 +18,9 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import { NumberedListItem } from '../../../../design-system';
 import { DocLink } from '../../../../helpers/doc-links';
-import { translate } from '../../../../helpers/l10n';
 import DocumentationLink from '../../../common/DocumentationLink';
 
 export default function MonorepoDocLinkFallback() {
@@ -31,7 +31,7 @@ export default function MonorepoDocLinkFallback() {
         enableOpenInNewTab
         to={DocLink.AlmGitHubMonorepoWorkfileExample}
       >
-        {translate('onboarding.tutorial.with.github_action.monorepo.see_yaml_instructions')}
+        <FormattedMessage id="onboarding.tutorial.with.github_action.monorepo.see_yaml_instructions" />
       </DocumentationLink>
     </NumberedListItem>
   );

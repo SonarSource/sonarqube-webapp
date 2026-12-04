@@ -22,7 +22,6 @@ import { Link, MessageCallout, MessageVariety } from '@sonarsource/echoes-react'
 import { FormattedMessage } from 'react-intl';
 import { DocLink } from '../../../../helpers/doc-links';
 import { useDocUrl } from '../../../../helpers/docs';
-import { translate } from '../../../../helpers/l10n';
 
 export default function AlertClassicEditor() {
   const docUrl = useDocUrl(DocLink.AlmAzureIntegration);
@@ -35,7 +34,7 @@ export default function AlertClassicEditor() {
           values={{
             doc_link: (
               <Link enableOpenInNewTab to={docUrl}>
-                {translate('onboarding.tutorial.with.azure_pipelines.BranchAnalysis.info.doc_link')}
+                <FormattedMessage id="onboarding.tutorial.with.azure_pipelines.BranchAnalysis.info.doc_link" />
               </Link>
             ),
           }}

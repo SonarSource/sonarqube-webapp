@@ -18,13 +18,13 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import styled from '@emotion/styled';
 import { Button, cssVar, Heading } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { enforceMinHeadingLevel } from '~shared/helpers/headings';
 import { RuleDescriptionSection } from '~shared/types/rules';
 import { FlagMessage } from '../../design-system';
-import { translate } from '../../helpers/l10n';
 import { getIntl } from '../../helpers/l10nBundle';
 import RuleDescription from './RuleDescription';
 import DefenseInDepth from './educationPrinciples/DefenseInDepth';
@@ -75,7 +75,9 @@ export default class MoreInfoRuleDescription extends React.PureComponent<Props> 
       <div className="sw:my-6 rule-desc">
         {displayEducationalPrinciplesNotification && (
           <FlagMessage variant="info">
-            <p className="sw:my-1">{translate('coding_rules.more_info.notification_message')}</p>
+            <p className="sw:my-1">
+              <FormattedMessage id="coding_rules.more_info.notification_message" />
+            </p>
 
             <Button
               className="sw:whitespace-nowrap"
@@ -83,7 +85,7 @@ export default class MoreInfoRuleDescription extends React.PureComponent<Props> 
                 this.handleNotificationScroll();
               }}
             >
-              {translate('coding_rules.more_info.scroll_message')}
+              <FormattedMessage id="coding_rules.more_info.scroll_message" />
             </Button>
           </FlagMessage>
         )}

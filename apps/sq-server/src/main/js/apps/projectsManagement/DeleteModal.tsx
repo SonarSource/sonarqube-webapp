@@ -24,7 +24,6 @@ import { FlagMessage, Modal } from '~design-system';
 import { Project, bulkDeleteProjects } from '~sq-server-commons/api/project-management';
 import { toISO8601WithOffsetString } from '~sq-server-commons/helpers/dates';
 import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
-
 import { FormattedMessage } from 'react-intl';
 
 export interface Props {
@@ -101,7 +100,9 @@ export default class DeleteModal extends React.PureComponent<Props, State> {
           <>
             {this.renderWarning()}
             <p className="sw:mt-2">
-              {translate('qualifiers.delete_confirm', this.props.qualifier)}
+              <FormattedMessage
+                id={['qualifiers.delete_confirm', this.props.qualifier].join('.')}
+              />
             </p>
           </>
         }

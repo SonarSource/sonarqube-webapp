@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import * as React from 'react';
 import { NumberedListItem } from '../../../../design-system';
 import { translate } from '../../../../helpers/l10n';
@@ -55,7 +56,7 @@ export default function DotNet(props: LanguageProps) {
   return (
     <>
       <NumberedListItem>
-        {translate('onboarding.tutorial.with.jenkins.jenkinsfile.dotnet.build_agent')}
+        <FormattedMessage id="onboarding.tutorial.with.jenkins.jenkinsfile.dotnet.build_agent" />
         <RenderOptions
           checked={flavorComponent}
           label={translate('onboarding.tutorial.with.jenkins.jenkinsfile.dotnet.build_agent')}

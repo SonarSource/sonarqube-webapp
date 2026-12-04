@@ -19,7 +19,6 @@
  */
 
 import { FormattedMessage } from 'react-intl';
-import { translate } from '~sq-server-commons/helpers/l10n';
 import { HotspotStatusFilter } from '~sq-server-commons/types/security-hotspots';
 
 interface HotspotListMetaProps {
@@ -44,9 +43,9 @@ export default function HotspotListMeta(props: Readonly<HotspotListMetaProps>) {
   return (
     <output>
       <span className="sw:sr-only">
-        {(hotspotsTotal === 0 || !hasSelectedHotspot) &&
-          !loading &&
-          translate(`hotspots.${emptyTranslationKey}.title`)}
+        {(hotspotsTotal === 0 || !hasSelectedHotspot) && !loading && (
+          <FormattedMessage id={`hotspots.${emptyTranslationKey}.title`} />
+        )}
       </span>
       {(hotspotsTotal > 0 || hasSelectedHotspot) && (
         <span className="sw:typo-default">

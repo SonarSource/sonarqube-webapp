@@ -18,8 +18,8 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import { ActionCell, ContentCell, TableRowInteractive } from '~design-system';
-import { translate } from '~sq-server-commons/helpers/l10n';
 import { WebhookResponse, WebhookUpdatePayload } from '~sq-server-commons/types/webhook';
 import WebhookActions from './WebhookActions';
 import WebhookItemLatestDelivery from './WebhookItemLatestDelivery';
@@ -35,7 +35,9 @@ export default function WebhookItem({ onDelete, onUpdate, webhook }: Props) {
     <TableRowInteractive>
       <ContentCell>{webhook.name}</ContentCell>
       <ContentCell>{webhook.url}</ContentCell>
-      <ContentCell>{webhook.hasSecret ? translate('yes') : translate('no')}</ContentCell>
+      <ContentCell>
+        {webhook.hasSecret ? <FormattedMessage id="yes" /> : <FormattedMessage id="no" />}
+      </ContentCell>
       <ContentCell>
         <WebhookItemLatestDelivery webhook={webhook} />
       </ContentCell>

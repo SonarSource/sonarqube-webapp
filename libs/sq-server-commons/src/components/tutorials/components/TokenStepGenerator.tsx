@@ -39,7 +39,7 @@ export default function TokenStepGenerator(props: Readonly<TokenStepGeneratorPro
         extra: <EditTokenModal component={component} currentUser={currentUser} />,
         field: (
           <span className="sw:typo-semibold">
-            {translate('onboarding.tutorial.env_variables.field')}
+            <FormattedMessage id="onboarding.tutorial.env_variables.field" />
           </span>
         ),
         value: translate('onboarding.tutorial.env_variables.token_generator.value'),

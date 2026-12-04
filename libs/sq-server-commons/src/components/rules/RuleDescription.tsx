@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import styled from '@emotion/styled';
 import { cssVar } from '@sonarsource/echoes-react';
 import * as React from 'react';
@@ -129,7 +130,7 @@ export default function RuleDescription({
       >
         {!isHunterAgent && (
           <h2 className="sw:typo-semibold sw:mb-4">
-            {translate('coding_rules.description_context.title')}
+            <FormattedMessage id="coding_rules.description_context.title" />
           </h2>
         )}
         {isDefined(introductionSection) && (

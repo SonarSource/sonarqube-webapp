@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import * as React from 'react';
 import SoftwareImpactSeverityIcon from '~shared/components/icon-mappers/SoftwareImpactSeverityIcon';
 import { SEVERITIES } from '../../helpers/constants';
@@ -33,7 +34,9 @@ export default function StandardSeverityFacet(
     (severity: string, disabled: boolean) => (
       <div className="sw:flex sw:items-center">
         <SoftwareImpactSeverityIcon disabled={disabled} severity={severity} />
-        <span className="sw:ml-1">{translate('severity', severity)}</span>
+        <span className="sw:ml-1">
+          <FormattedMessage id={['severity', severity].join('.')} />
+        </span>
       </div>
     ),
     [],

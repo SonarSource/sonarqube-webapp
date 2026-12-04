@@ -25,13 +25,12 @@ import {
   IconMoreVertical,
 } from '@sonarsource/echoes-react';
 import * as React from 'react';
-import { translate, translateWithParameters } from '~sq-server-commons/helpers/l10n';
+import { translateWithParameters } from '~sq-server-commons/helpers/l10n';
 import { Provider } from '~sq-server-commons/types/types';
 import { RestUserDetailed, isUserActive } from '~sq-server-commons/types/users';
 import DeactivateForm from './DeactivateForm';
 import PasswordForm from './PasswordForm';
 import UserForm from './UserForm';
-
 import { FormattedMessage } from 'react-intl';
 
 interface Props {
@@ -61,7 +60,11 @@ export default function UserActions(props: Readonly<Props>) {
                   setOpenForm('update');
                 }}
               >
-                {isInstanceManaged ? translate('update_scm') : translate('update_details')}
+                {isInstanceManaged ? (
+                  <FormattedMessage id="update_scm" />
+                ) : (
+                  <FormattedMessage id="update_details" />
+                )}
               </DropdownMenu.ItemButton>
             </UserForm>
 

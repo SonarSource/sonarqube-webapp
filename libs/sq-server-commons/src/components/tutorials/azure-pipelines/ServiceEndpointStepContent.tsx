@@ -21,7 +21,6 @@
 import { FormattedMessage } from 'react-intl';
 import { ClipboardIconButton } from '~shared/components/clipboard';
 import { NumberedList, NumberedListItem } from '../../../design-system';
-import { translate } from '../../../helpers/l10n';
 import { TokenType } from '../../../types/token';
 import { Component } from '../../../types/types';
 import { LoggedInUser } from '../../../types/users';
@@ -67,7 +66,8 @@ export default function ServiceEndpointStepContent(props: Readonly<ServiceEndpoi
       </NumberedListItem>
       <NumberedListItem>
         <span>
-          {translate('onboarding.tutorial.with.azure_pipelines.ServiceEndpoint.step4.sentence')}:
+          <FormattedMessage id="onboarding.tutorial.with.azure_pipelines.ServiceEndpoint.step4.sentence" />
+          :
         </span>
         <EditTokenModal
           component={component}
@@ -76,10 +76,10 @@ export default function ServiceEndpointStepContent(props: Readonly<ServiceEndpoi
         />
       </NumberedListItem>
       <NumberedListItem>
-        {translate('onboarding.tutorial.with.azure_pipelines.ServiceEndpoint.step5.sentence')}
+        <FormattedMessage id="onboarding.tutorial.with.azure_pipelines.ServiceEndpoint.step5.sentence" />
       </NumberedListItem>
       <NumberedListItem>
-        {translate('onboarding.tutorial.with.azure_pipelines.ServiceEndpoint.step6.sentence')}
+        <FormattedMessage id="onboarding.tutorial.with.azure_pipelines.ServiceEndpoint.step6.sentence" />
       </NumberedListItem>
     </NumberedList>
   );

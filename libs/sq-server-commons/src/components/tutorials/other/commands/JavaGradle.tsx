@@ -69,7 +69,7 @@ export default function JavaGradle(props: Readonly<JavaGradleProps>) {
   return (
     <div>
       <Heading as="h2" className="sw:mb-2">
-        {translate('onboarding.analysis.java.gradle.header')}
+        <FormattedMessage id="onboarding.analysis.java.gradle.header" />
       </Heading>
       <InstanceMessage message={translate('onboarding.analysis.java.gradle.text.1')}>
         {(transformedMessage) => (
@@ -108,7 +108,9 @@ export default function JavaGradle(props: Readonly<JavaGradleProps>) {
           />
         </Text>
       </p>
-      <p className="sw:mt-2 sw:mb-2">{translate('onboarding.analysis.java.gradle.text.2')}</p>
+      <p className="sw:mt-2 sw:mb-2">
+        <FormattedMessage id="onboarding.analysis.java.gradle.text.2" />
+      </p>
       <CodeSnippet className="sw:p-4" snippet={command} />
       <p className="sw:mt-4">
         <FormattedMessage

@@ -18,12 +18,12 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import { LinkStandalone, Text } from '@sonarsource/echoes-react';
 import classNames from 'classnames';
 import { Image } from '~shared/components/common/Image';
 import { useAlmIconSrc } from '~adapters/helpers/almIcons';
 import { Card } from '../../../design-system';
-import { translate } from '../../../helpers/l10n';
 import { AlmKeys } from '../../../types/alm-settings';
 import { OSs, TutorialModes } from '../types';
 
@@ -74,7 +74,7 @@ export default function GithubCFamilyExampleRepositories(
         </LinkStandalone>
       </div>
       <Text as="p" className="sw:mt-4" isSubtle>
-        {translate('onboarding.tutorial.cfamily.examples_repositories_description')}
+        <FormattedMessage id="onboarding.tutorial.cfamily.examples_repositories_description" />
       </Text>
     </Card>
   );

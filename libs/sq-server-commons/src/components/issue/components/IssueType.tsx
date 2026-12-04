@@ -18,9 +18,9 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import { Text, cssVar } from '@sonarsource/echoes-react';
 import { IconProps } from '../../../design-system';
-import { translate } from '../../../helpers/l10n';
 import { Issue } from '../../../types/types';
 import IssueTypeIcon from '../../icon-mappers/IssueTypeIcon';
 
@@ -37,7 +37,7 @@ export default function IssueType({ issue, ...iconProps }: Readonly<Props>) {
         type={issue.type}
         {...iconProps}
       />
-      {translate('issue.type', issue.type)}
+      <FormattedMessage id={['issue.type', issue.type].join('.')} />
     </Text>
   );
 }

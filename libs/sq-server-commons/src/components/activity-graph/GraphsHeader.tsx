@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import { ButtonGroup, Select } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { Metric } from '~shared/types/measures';
@@ -63,7 +64,7 @@ export default function GraphsHeader(props: Readonly<Props>) {
     <div className={className}>
       <ButtonGroup>
         <label className="sw:typo-semibold" htmlFor="graph-type">
-          {translate('project_activity.graphs.choose_type')}
+          <FormattedMessage id="project_activity.graphs.choose_type" />
         </label>
         <Select
           data={getGraphTypes(noCustomGraph).map((type) => ({

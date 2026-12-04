@@ -18,12 +18,12 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import styled from '@emotion/styled';
 import { cssVar, Text } from '@sonarsource/echoes-react';
 import classNames from 'classnames';
 import { isDefined } from '~shared/helpers/types';
 import { MetricType } from '~shared/types/metrics';
-import { translate } from '../../helpers/l10n';
 import { formatMeasure } from '~adapters/helpers/measures';
 
 interface Props {
@@ -39,7 +39,7 @@ export default function FilesCounter({ className, current, total }: Props) {
         {isDefined(current) && formatMeasure(current, MetricType.Integer) + '/'}
         {formatMeasure(total, MetricType.Integer)}
       </Counter>{' '}
-      {translate('component_measures.items')}
+      <FormattedMessage id="component_measures.items" />
     </Text>
   );
 }

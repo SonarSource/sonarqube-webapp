@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import { Link, Spinner } from '@sonarsource/echoes-react';
 import classNames from 'classnames';
 import * as React from 'react';
@@ -58,9 +59,11 @@ export function AnalysisStatus(props: Readonly<HeaderMetaProps>) {
         <Spinner />
 
         <span className="sw:ml-1">
-          {isInProgress
-            ? translate('project_navigation.analysis_status.in_progress')
-            : translate('project_navigation.analysis_status.pending')}
+          {isInProgress ? (
+            <FormattedMessage id="project_navigation.analysis_status.in_progress" />
+          ) : (
+            <FormattedMessage id="project_navigation.analysis_status.pending" />
+          )}
         </span>
       </div>
     );
@@ -70,7 +73,9 @@ export function AnalysisStatus(props: Readonly<HeaderMetaProps>) {
     return (
       <>
         <FlagMessage className={className} data-test="analysis-status" variant="error">
-          <span>{translate('project_navigation.analysis_status.failed')}</span>
+          <span>
+            <FormattedMessage id="project_navigation.analysis_status.failed" />
+          </span>
 
           {/* TODO: replace the Link below with a lighweight/discreet button component */}
           {/* when it is available in Echoes */}
@@ -82,7 +87,7 @@ export function AnalysisStatus(props: Readonly<HeaderMetaProps>) {
             onClick={openModal}
             to={{}}
           >
-            {translate('project_navigation.analysis_status.details_link')}
+            <FormattedMessage id="project_navigation.analysis_status.details_link" />
           </Link>
         </FlagMessage>
 
@@ -101,7 +106,9 @@ export function AnalysisStatus(props: Readonly<HeaderMetaProps>) {
     return (
       <>
         <FlagMessage className={className} data-test="analysis-status" variant="warning">
-          <span>{translate('project_navigation.analysis_status.warnings')}</span>
+          <span>
+            <FormattedMessage id="project_navigation.analysis_status.warnings" />
+          </span>
 
           {/* TODO: replace the Link below with a lighweight/discreet button component */}
           {/* when it is available in Echoes */}
@@ -113,7 +120,7 @@ export function AnalysisStatus(props: Readonly<HeaderMetaProps>) {
             onClick={openModal}
             to={{}}
           >
-            {translate('project_navigation.analysis_status.details_link')}
+            <FormattedMessage id="project_navigation.analysis_status.details_link" />
           </Link>
         </FlagMessage>
 

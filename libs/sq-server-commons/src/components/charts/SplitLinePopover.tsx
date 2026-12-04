@@ -18,6 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import { ButtonIcon, IconInfo, Popover } from '@sonarsource/echoes-react';
 import { ScaleTime } from 'd3-scale';
 import * as React from 'react';
@@ -45,7 +46,7 @@ export default function SplitLinePopover({ paddingLeft, splitPointDate, xScale }
       description={translate('project_activity.graphs.rating_split.description')}
       footer={
         <DocumentationLink standalone to={DocLink.MetricDefinitions}>
-          {translate('learn_more')}
+          <FormattedMessage id="learn_more" />
         </DocumentationLink>
       }
       isOpen={popoverOpen}

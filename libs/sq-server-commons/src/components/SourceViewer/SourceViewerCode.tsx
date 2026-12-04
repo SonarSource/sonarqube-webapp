@@ -18,12 +18,12 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { FormattedMessage } from 'react-intl';
 import { Button, Spinner, Text } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { MetricKey } from '~shared/types/metrics';
 import { SonarCodeColorizer } from '../../design-system';
 import { decorateWithUnderlineFlags } from '../../helpers/code-viewer';
-import { translate } from '../../helpers/l10n';
 import { BranchLike } from '../../types/branch-like';
 import {
   Duplication,
@@ -292,12 +292,12 @@ export default class SourceViewerCode extends React.PureComponent<Props, State> 
                 <div className="sw:flex sw:items-center">
                   <Spinner isLoading />
                   <Text className="sw:ml-2" isSubtle>
-                    {translate('source_viewer.loading_more_code')}
+                    <FormattedMessage id="source_viewer.loading_more_code" />
                   </Text>
                 </div>
               ) : (
                 <Button onClick={this.props.loadSourcesBefore}>
-                  {translate('source_viewer.load_more_code')}
+                  <FormattedMessage id="source_viewer.load_more_code" />
                 </Button>
               )}
             </div>
@@ -331,12 +331,12 @@ export default class SourceViewerCode extends React.PureComponent<Props, State> 
                 <div className="sw:flex sw:items-center">
                   <Spinner isLoading />
                   <Text className="sw:ml-2" isSubtle>
-                    {translate('source_viewer.loading_more_code')}
+                    <FormattedMessage id="source_viewer.loading_more_code" />
                   </Text>
                 </div>
               ) : (
                 <Button onClick={this.props.loadSourcesAfter}>
-                  {translate('source_viewer.load_more_code')}
+                  <FormattedMessage id="source_viewer.load_more_code" />
                 </Button>
               )}
             </div>

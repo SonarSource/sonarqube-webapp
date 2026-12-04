@@ -142,7 +142,7 @@ export class DefinitionChangeEventInner extends React.PureComponent<Props, State
       <div className="sw:w-full sw:typo-default sw:py-25">
         <div className="sw:flex sw:justify-between">
           <Text className="sw:mr-1" isHighlighted isSubtle>
-            {translate('event.category', event.category)}
+            <FormattedMessage id={['event.category', event.category].join('.')} />
           </Text>
 
           {!readonly && (
@@ -151,7 +151,7 @@ export class DefinitionChangeEventInner extends React.PureComponent<Props, State
                 className="sw:flex sw:items-center sw:ml-2"
                 onClick={this.toggleProjectsList}
               >
-                {expanded ? translate('hide') : translate('more')}
+                {expanded ? <FormattedMessage id="hide" /> : <FormattedMessage id="more" />}
                 <ChevronDownIcon transform={expanded ? 'rotate(180)' : undefined} />
               </BareButton>
             </ClickEventBoundary>
