@@ -29,7 +29,7 @@ Software Quality Reports provenance: checked against the pinned latest revision 
 
 Codedata source: [`aae09cb71e5801355473f1bf9da0aa36c1e78b6f`](https://github.com/SonarSource/sonarcloud-codedata/blob/aae09cb71e5801355473f1bf9da0aa36c1e78b6f/file-sources-api-service/api-definitions/openapi.yaml). This source is semantically unchanged from the checked-in full snapshot. Merge only public `/byok/*` operations, excluding CORS preflight methods and private service routes.
 
-GitLab Configurations source revision: [`59c49dce3c3f4c733263199f13155e57588c57c7`](https://github.com/SonarSource/sonarqube-unification/blob/59c49dce3c3f4c733263199f13155e57588c57c7/integration/integration-bindings/integration-bindings-api/gitlab-configurations-gateway-api.yaml).
+GitLab Configurations source revision: [`7874894b078ebf73e54a91742ebc6cdaa30bc169`](https://github.com/SonarSource/sonarqube-unification/blob/7874894b078ebf73e54a91742ebc6cdaa30bc169/integration/integration-bindings/integration-bindings-api/gitlab-configurations-gateway-api.yaml).
 
 Replace only the requested local source file. Do not add another service unless the user explicitly expands the scope.
 
