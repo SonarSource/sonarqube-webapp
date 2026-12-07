@@ -91,6 +91,26 @@ describe('MQR mode', () => {
       'issues.facet.authors',
       'issues.facet.prioritized_rule.category',
     ]);
+
+    expect(
+      screen.getByRole('button', {
+        name: 'about_x.issues.facet.impactSoftwareQualities',
+      }),
+    ).toBeInTheDocument();
+
+    expect(
+      screen.getByRole('button', {
+        name: 'about_x.issues.facet.cleanCodeAttributeCategories',
+      }),
+    ).toBeInTheDocument();
+
+    expect(
+      screen.getByRole('button', { name: 'about_x.severity_impact.levels' }),
+    ).toBeInTheDocument();
+
+    expect(
+      screen.getByRole('button', { name: 'about_x.issues.facet.issueStatuses.help.title' }),
+    ).toBeInTheDocument();
   });
 
   it('should render Detection Cause facet when FromSonarQubeUpdate feature is enabled', async () => {
@@ -103,6 +123,10 @@ describe('MQR mode', () => {
 
     expect(
       await screen.findByRole('button', { name: 'issues.facet.detection_cause' }),
+    ).toBeInTheDocument();
+
+    expect(
+      screen.getByRole('button', { name: 'about_x.issues.facet.detection_cause' }),
     ).toBeInTheDocument();
   });
 
@@ -123,7 +147,7 @@ describe('MQR mode', () => {
         .get(),
     ).toBeInTheDocument();
     // help icon
-    await user.click(byRole('button', { name: 'help' }).getAt(2));
+    await user.click(byRole('button', { name: 'about_x.issues.qg_mismatch.title' }).get());
     expect(screen.getByText('issues.qg_mismatch.title')).toBeInTheDocument();
 
     expect(
@@ -324,7 +348,7 @@ describe('Standard mode', () => {
     ).toBeInTheDocument();
 
     // help icon
-    await user.click(byRole('button', { name: 'help' }).getAt(0));
+    await user.click(byRole('button', { name: 'about_x.issues.qg_mismatch.title' }).get());
     expect(screen.getByText('issues.qg_mismatch.title')).toBeInTheDocument();
 
     expect(

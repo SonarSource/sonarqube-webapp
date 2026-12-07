@@ -42,10 +42,18 @@ type Props =
     };
 
 export function FacetHelp({ property, title, description, noDescription, link, linkText }: Props) {
-  const intl = useIntl();
+  const { formatMessage } = useIntl();
+
   return (
     <ToggleTip
-      ariaLabel={intl.formatMessage({ id: 'help' })}
+      ariaLabel={
+        property
+          ? formatMessage(
+              { id: 'about_x' },
+              { x: formatMessage({ id: `issues.facet.${property}` }) },
+            )
+          : formatMessage({ id: 'about_x' }, { x: title })
+      }
       description={
         property
           ? !noDescription && (
@@ -61,12 +69,12 @@ export function FacetHelp({ property, title, description, noDescription, link, l
       }
       footer={
         <DocumentationLink enableOpenInNewTab standalone to={link}>
-          {property ? intl.formatMessage({ id: `issues.facet.${property}.help.link` }) : linkText}
+          {property ? formatMessage({ id: `issues.facet.${property}.help.link` }) : linkText}
         </DocumentationLink>
       }
       title={
         property !== undefined
-          ? intl.formatMessage({ id: `issues.facet.${property}.help.title` })
+          ? formatMessage({ id: `issues.facet.${property}.help.title` })
           : title
       }
     />

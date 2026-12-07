@@ -19,12 +19,14 @@
  */
 
 import dashboards from './dashboards.json' with { type: 'json' };
+import dictionary from './dictionary.json' with { type: 'json' };
 import onboardingDashboard from './onboarding-dashboard.json' with { type: 'json' };
 import quality from './quality.json' with { type: 'json' };
 import security from './security.json' with { type: 'json' };
 
 export const sharedMessages = {
   ...dashboards,
+  ...dictionary,
   ...onboardingDashboard,
   ...quality,
   ...security,
