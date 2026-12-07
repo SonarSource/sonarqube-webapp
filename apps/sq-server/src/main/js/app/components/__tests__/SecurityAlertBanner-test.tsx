@@ -21,9 +21,12 @@
 import { waitFor } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
 import { server } from '~shared/api/mocks/server';
+import { GROUP_NOTIFICATION_CHANNEL } from '~shared/components/group-notifications/constants';
 import { byRole } from '~shared/helpers/testSelector';
+import * as groupNotificationsQueries from '~sq-server-commons/queries/group-notifications';
 import { mockCurrentUser, mockLoggedInUser } from '~sq-server-commons/helpers/testMocks';
 import { renderComponent } from '~sq-server-commons/helpers/testReactTestingUtils';
+import * as sqsFeatureFlags from '~sq-server-commons/sq-server-adapters/helpers/feature-flags';
 import { NotificationGroupType } from '~sq-server-commons/types/notifications';
 import { SecurityAlertBanner } from '../SecurityAlertBanner';
 
@@ -48,7 +51,7 @@ const OLD_ALERT_RESPONSE = {
 const SUBSCRIBED_RESPONSE = {
   groupSubscriptions: [
     {
-      channelKey: 'BannerChannel',
+      channelKey: GROUP_NOTIFICATION_CHANNEL.Banner,
       groupName: 'security-team',
       notificationType: NotificationGroupType.SecurityAlertRaised,
     },
@@ -58,7 +61,7 @@ const SUBSCRIBED_RESPONSE = {
 const UNSUBSCRIBED_RESPONSE = {
   groupSubscriptions: [
     {
-      channelKey: 'BannerChannel',
+      channelKey: GROUP_NOTIFICATION_CHANNEL.Banner,
       groupName: 'other-group',
       notificationType: 'some-other-type',
     },
@@ -68,7 +71,7 @@ const UNSUBSCRIBED_RESPONSE = {
 const EMAIL_ONLY_RESPONSE = {
   groupSubscriptions: [
     {
-      channelKey: 'EmailNotificationChannel',
+      channelKey: GROUP_NOTIFICATION_CHANNEL.Email,
       groupName: 'security-team',
       notificationType: NotificationGroupType.SecurityAlertRaised,
     },
@@ -78,6 +81,16 @@ const EMAIL_ONLY_RESPONSE = {
 const EMPTY_SUBSCRIPTIONS_RESPONSE = {
   groupSubscriptions: [],
 };
+
+const getDefaultSqsFlag = sqsFeatureFlags.useFlag;
+
+function mockGroupNotificationFlag(enabled: boolean) {
+  jest
+    .spyOn(sqsFeatureFlags, 'useFlag')
+    .mockImplementation((name) =>
+      name === 'scaEnableGroupNotificationSubscriptions' ? enabled : getDefaultSqsFlag(name),
+    );
+}
 
 beforeEach(() => {
   server.use(
@@ -89,6 +102,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  jest.restoreAllMocks();
   server.resetHandlers();
 });
 
@@ -98,10 +112,30 @@ const ui = {
 };
 
 it('renders nothing when user is not logged in', () => {
+  const querySpy = jest.spyOn(groupNotificationsQueries, 'useMyGroupSubscriptionsQuery');
+
   renderComponent(<SecurityAlertBanner />, '/', {
     currentUser: mockCurrentUser({ isLoggedIn: false }),
   });
+
+  expect(querySpy).toHaveBeenCalledWith({ enabled: false });
   expect(ui.banner.query()).not.toBeInTheDocument();
+});
+
+it('does not load group subscriptions or render when the feature is disabled', async () => {
+  mockGroupNotificationFlag(false);
+  server.use(http.get('/api/v2/security-alerts/alerts', () => HttpResponse.json(ALERT_RESPONSE)));
+  const querySpy = jest.spyOn(groupNotificationsQueries, 'useMyGroupSubscriptionsQuery');
+  querySpy.mockReturnValue({
+    data: SUBSCRIBED_RESPONSE,
+  } as unknown as ReturnType<typeof groupNotificationsQueries.useMyGroupSubscriptionsQuery>);
+
+  renderComponent(<SecurityAlertBanner />, '/', {
+    currentUser: mockLoggedInUser(),
+  });
+
+  expect(querySpy).toHaveBeenCalledWith({ enabled: false });
+  await expect(ui.banner.find()).rejects.toThrow();
 });
 
 it('renders nothing when there are no open alerts', async () => {

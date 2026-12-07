@@ -22,21 +22,27 @@ import { Layout, Link } from '@sonarsource/echoes-react';
 import { useContext } from 'react';
 import { FormattedMessage } from 'react-intl';
 import { GROUP_NOTIFICATION_CHANNEL } from '~shared/components/group-notifications/constants';
+import { SECURITY_ALERT_BANNER_RECENCY_MS } from '~shared/helpers/security-alerts';
 import { getSecurityAlertsUrl } from '~shared/helpers/security-alerts-urls';
 import { useNewestSecurityAlertQuery } from '~shared/queries/security-alerts';
 import { SecurityAlertSortField, SortDirection } from '~shared/types/security-alert';
 import { CurrentUserContext } from '~sq-server-commons/context/current-user/CurrentUserContext';
 import { useMyGroupSubscriptionsQuery } from '~sq-server-commons/queries/group-notifications';
+import { useFlag } from '~sq-server-commons/sq-server-adapters/helpers/feature-flags';
 import { NotificationGroupType } from '~sq-server-commons/types/notifications';
 
 export function SecurityAlertBanner() {
   const { currentUser } = useContext(CurrentUserContext);
+  const scaEnableGroupNotificationSubscriptions = useFlag(
+    'scaEnableGroupNotificationSubscriptions',
+  );
 
   const { data: subscriptions } = useMyGroupSubscriptionsQuery({
-    enabled: currentUser.isLoggedIn,
+    enabled: scaEnableGroupNotificationSubscriptions && currentUser.isLoggedIn,
   });
 
   const receivesAlerts =
+    scaEnableGroupNotificationSubscriptions &&
     currentUser.isLoggedIn &&
     (subscriptions?.groupSubscriptions ?? []).some(
       (s) =>
@@ -47,9 +53,9 @@ export function SecurityAlertBanner() {
   const { data } = useNewestSecurityAlertQuery(undefined, { enabled: receivesAlerts });
   const alert = data?.securityAlerts[0];
 
-  const ONE_WEEK_MS = 7 * 24 * 60 * 60 * 1000;
   const isNewWithinPastWeek =
-    !!alert && Date.now() - new Date(alert.firstDetectedAt).getTime() <= ONE_WEEK_MS;
+    !!alert &&
+    Date.now() - new Date(alert.firstDetectedAt).getTime() <= SECURITY_ALERT_BANNER_RECENCY_MS;
 
   if (!receivesAlerts || !isNewWithinPastWeek) {
     return null;
