@@ -288,6 +288,10 @@ export function getCweTop25RankingOrder(
   return CWE_TOP_25_RANKINGS[key];
 }
 
+export function getCweTop25RankingOrderForYear(year: string): readonly string[] | undefined {
+  return CWE_TOP_25_RANKINGS[`cwe-${year}`];
+}
+
 export function getStandardLevels(key: StandardsInformationKey): string[] {
   const definition = getStandardDefinition(key);
   return definition?.levels ?? [];
