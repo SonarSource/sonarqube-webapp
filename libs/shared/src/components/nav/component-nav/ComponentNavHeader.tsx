@@ -33,6 +33,7 @@ interface Props {
   component: LightComponent;
   getItemAvatar?: (component: History | LightComponent, size: AvatarSize) => ReactNode;
   getItemUrl?: (component: History) => To;
+  groupLabel?: ReactNode;
   recentHistoryFilter?: (history: History) => boolean;
 }
 
@@ -48,6 +49,7 @@ export function ComponentNavHeader(props: Readonly<Props>) {
     component,
     getItemAvatar = defaultGetItemAvatar,
     getItemUrl,
+    groupLabel,
     recentHistoryFilter = () => true,
   } = props;
   const recentlyBrowsed = RecentHistory.get()
@@ -62,29 +64,34 @@ export function ComponentNavHeader(props: Readonly<Props>) {
     <DropdownMenu
       align="start"
       id="component-nav-dropdown-menu"
-      items={[
-        <DropdownMenu.ItemButtonCheckable
-          isChecked
-          key={component.key}
-          prefix={getItemAvatar(component, 'xs')}
-        >
-          {component.name}
-        </DropdownMenu.ItemButtonCheckable>,
-        ...recentlyBrowsed.map((component) => (
-          <DropdownMenu.ItemLink
-            isActive={false}
-            key={component.key}
-            prefix={getItemAvatar(component, 'xs')}
-            to={getItemUrl ? getItemUrl(component) : getProjectOverviewUrl(component.key)}
-          >
+      items={
+        <>
+          <DropdownMenu.GroupLabel>
+            {groupLabel ?? <FormattedMessage id={`qualifiers.${component.qualifier}`} />}
+          </DropdownMenu.GroupLabel>
+          <DropdownMenu.ItemButtonCheckable isChecked prefix={getItemAvatar(component, 'xs')}>
             {component.name}
+          </DropdownMenu.ItemButtonCheckable>
+          {recentlyBrowsed.map((recentComponent) => (
+            <DropdownMenu.ItemLink
+              isActive={false}
+              key={recentComponent.key}
+              prefix={getItemAvatar(recentComponent, 'xs')}
+              to={
+                getItemUrl
+                  ? getItemUrl(recentComponent)
+                  : getProjectOverviewUrl(recentComponent.key)
+              }
+            >
+              {recentComponent.name}
+            </DropdownMenu.ItemLink>
+          ))}
+          <DropdownMenu.Separator />
+          <DropdownMenu.ItemLink className="sw:min-w-abs-250" to={allProjectsUrl}>
+            <FormattedMessage id="navigation.view_all" />
           </DropdownMenu.ItemLink>
-        )),
-        <DropdownMenu.Separator key="separator" />,
-        <DropdownMenu.ItemLink className="sw:min-w-abs-250" key="all-projects" to={allProjectsUrl}>
-          <FormattedMessage id="navigation.view_all" />
-        </DropdownMenu.ItemLink>,
-      ]}
+        </>
+      }
       side="right"
     >
       <SidebarNavigationHeader component={component} getItemAvatar={getItemAvatar} isInteractive />

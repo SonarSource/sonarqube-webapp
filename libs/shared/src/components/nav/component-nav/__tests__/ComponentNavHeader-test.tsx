@@ -51,7 +51,60 @@ it('keeps every recently browsed item when no recentHistoryFilter is provided', 
   fireEvent.keyDown(byRole('button', { name: /MyComponent/ }).get(), { key: 'ArrowDown' });
 
   expect(await byRole('menu').find()).toBeInTheDocument();
-  expect(byRole('menuitem', { name: /Other/ }).get()).toBeInTheDocument();
+  expect(byRole('menu').byText('qualifiers.TRK').get()).toBeInTheDocument();
+  const other = byRole('menuitem', { name: /Other/ }).get();
+  expect(other).toBeInTheDocument();
+  expect(other).not.toHaveAttribute('aria-current');
+});
+
+it('renders the portfolio heading when viewing a portfolio', async () => {
+  jest
+    .mocked(RecentHistory.get)
+    .mockReturnValue([
+      { key: 'other-portfolio', name: 'OtherPortfolio', qualifier: ComponentQualifier.Portfolio },
+    ]);
+
+  renderWithRouter(
+    <ComponentNavHeader
+      allProjectsUrl="/portfolios"
+      component={{
+        key: 'my-portfolio',
+        name: 'MyPortfolio',
+        qualifier: ComponentQualifier.Portfolio,
+      }}
+    />,
+  );
+
+  fireEvent.keyDown(byRole('button', { name: /MyPortfolio/ }).get(), { key: 'ArrowDown' });
+
+  expect(await byRole('menu').find()).toBeInTheDocument();
+  expect(byRole('menu').byText('qualifiers.VW').get()).toBeInTheDocument();
+});
+
+it('renders a custom group label when provided', async () => {
+  jest
+    .mocked(RecentHistory.get)
+    .mockReturnValue([
+      { key: 'other-portfolio', name: 'OtherPortfolio', qualifier: ComponentQualifier.Portfolio },
+    ]);
+
+  renderWithRouter(
+    <ComponentNavHeader
+      allProjectsUrl="/portfolios"
+      component={{
+        key: 'my-portfolio',
+        name: 'MyPortfolio',
+        qualifier: ComponentQualifier.Portfolio,
+      }}
+      groupLabel="Custom heading"
+    />,
+  );
+
+  fireEvent.keyDown(byRole('button', { name: /MyPortfolio/ }).get(), { key: 'ArrowDown' });
+
+  expect(await byRole('menu').find()).toBeInTheDocument();
+  expect(byRole('menu').byText('Custom heading').get()).toBeInTheDocument();
+  expect(byRole('menu').byText('qualifiers.VW').query()).not.toBeInTheDocument();
 });
 
 it('excludes recently browsed items rejected by a custom recentHistoryFilter', async () => {

@@ -631,7 +631,15 @@ describe('ComponentNav', () => {
       });
     });
 
-    it('should display the recently browsed projects when clicking on the sidebar header', async () => {
+    it('should only show projects and applications in the recently browsed list when viewing a project', async () => {
+      jest.mocked(RecentHistory.get).mockReturnValue([
+        ...defaultRecentHistory,
+        {
+          key: 'my-app',
+          name: 'MyApp',
+          qualifier: ComponentQualifier.Application,
+        },
+      ]);
       const projectComponent = mockComponent({
         breadcrumbs: [
           { key: 'my-project', name: 'MyProject', qualifier: ComponentQualifier.Project },
@@ -644,10 +652,40 @@ describe('ComponentNav', () => {
       fireEvent.keyDown(getInteractiveElement(byText('MyProject').get()), { key: 'ArrowDown' });
 
       expect(await ui.headerMenu.find()).toBeInTheDocument();
+      expect(ui.headerMenu.byText('projects.navigation.heading').get()).toBeInTheDocument();
       expect(ui.headerMenuItemsList()).toEqual([
         expect.stringContaining('MyProject'),
         expect.stringContaining('Foo'),
-        expect.stringContaining('PortFoolio'),
+        expect.stringContaining('MyApp'),
+        'navigation.view_all',
+      ]);
+    });
+
+    it('should show only projects in recent history when applications are not enabled', async () => {
+      jest.mocked(RecentHistory.get).mockReturnValue([
+        ...defaultRecentHistory,
+        {
+          key: 'stale-app',
+          name: 'Stale application',
+          qualifier: ComponentQualifier.Application,
+        },
+      ]);
+      const projectComponent = mockComponent({
+        breadcrumbs: [
+          { key: 'my-project', name: 'MyProject', qualifier: ComponentQualifier.Project },
+        ],
+        analysisDate: '2024-01-01',
+      });
+
+      renderComponentNav({ component: projectComponent }, [], EditionKey.community);
+
+      fireEvent.keyDown(getInteractiveElement(byText('MyProject').get()), { key: 'ArrowDown' });
+
+      expect(await ui.headerMenu.find()).toBeInTheDocument();
+      expect(ui.headerMenu.byText('qualifiers.TRK').get()).toBeInTheDocument();
+      expect(ui.headerMenuItemsList()).toEqual([
+        expect.stringContaining('MyProject'),
+        expect.stringContaining('Foo'),
         'navigation.view_all',
       ]);
     });
@@ -675,6 +713,7 @@ describe('ComponentNav', () => {
       fireEvent.keyDown(getInteractiveElement(byText('MyPortfolio').get()), { key: 'ArrowDown' });
 
       expect(await ui.headerMenu.find()).toBeInTheDocument();
+      expect(ui.headerMenu.byText('qualifiers.VW').get()).toBeInTheDocument();
       expect(ui.headerMenuItemsList()).toEqual([
         expect.stringContaining('MyPortfolio'),
         expect.stringContaining('PortFoolio'),
@@ -685,6 +724,118 @@ describe('ComponentNav', () => {
         'href',
         '/portfolios',
       );
+    });
+
+    it('should update recent history when switching from a project to a sub-portfolio', async () => {
+      jest.mocked(RecentHistory.get).mockReturnValue([
+        ...defaultRecentHistory,
+        {
+          key: 'peer-sub-portfolio',
+          name: 'PeerSubPortfolio',
+          qualifier: ComponentQualifier.SubPortfolio,
+        },
+        {
+          key: 'my-app',
+          name: 'MyApp',
+          qualifier: ComponentQualifier.Application,
+        },
+      ]);
+      const projectComponent = mockComponent({
+        breadcrumbs: [
+          { key: 'my-project', name: 'MyProject', qualifier: ComponentQualifier.Project },
+        ],
+        analysisDate: '2024-01-01',
+      });
+      const subPortfolioComponent = mockComponent({
+        breadcrumbs: [
+          {
+            key: 'my-sub-portfolio',
+            name: 'MySubPortfolio',
+            qualifier: ComponentQualifier.SubPortfolio,
+          },
+        ],
+        key: 'my-sub-portfolio',
+        name: 'MySubPortfolio',
+        qualifier: ComponentQualifier.SubPortfolio,
+      });
+
+      const { rerender, user } = renderComponentNav({ component: projectComponent });
+
+      fireEvent.keyDown(getInteractiveElement(byText('MyProject').get()), { key: 'ArrowDown' });
+
+      expect(await ui.headerMenu.find()).toBeInTheDocument();
+      expect(ui.headerMenu.byText('projects.navigation.heading').get()).toBeInTheDocument();
+      expect(ui.headerMenuItemsList()).toEqual([
+        expect.stringContaining('MyProject'),
+        expect.stringContaining('Foo'),
+        expect.stringContaining('MyApp'),
+        'navigation.view_all',
+      ]);
+
+      await user.keyboard('{Escape}');
+      expect(ui.headerMenu.query()).not.toBeInTheDocument();
+
+      measuresHandler.setComponents({
+        component: subPortfolioComponent,
+        ancestors: [],
+        children: [],
+      });
+      rerender(<ComponentNav component={subPortfolioComponent} />);
+
+      fireEvent.keyDown(getInteractiveElement(byText('MySubPortfolio').get()), {
+        key: 'ArrowDown',
+      });
+
+      expect(await ui.headerMenu.find()).toBeInTheDocument();
+      expect(ui.headerMenu.byText('qualifiers.SVW').get()).toBeInTheDocument();
+      expect(ui.headerMenuItemsList()).toEqual([
+        expect.stringContaining('MySubPortfolio'),
+        expect.stringContaining('PortFoolio'),
+        expect.stringContaining('PeerSubPortfolio'),
+        'navigation.view_all',
+      ]);
+      expect(getInteractiveElement(byText('navigation.view_all').get())).toHaveAttribute(
+        'href',
+        '/portfolios',
+      );
+    });
+
+    it('should only show projects and applications in the recently browsed list when viewing an application', async () => {
+      jest.mocked(RecentHistory.get).mockReturnValue([
+        ...defaultRecentHistory,
+        {
+          key: 'other-application',
+          name: 'OtherApplication',
+          qualifier: ComponentQualifier.Application,
+        },
+      ]);
+      const applicationComponent = mockComponent({
+        breadcrumbs: [
+          {
+            key: 'my-application',
+            name: 'MyApplication',
+            qualifier: ComponentQualifier.Application,
+          },
+        ],
+        key: 'my-application',
+        name: 'MyApplication',
+        qualifier: ComponentQualifier.Application,
+      });
+
+      renderComponentNav({ component: applicationComponent });
+
+      fireEvent.keyDown(getInteractiveElement(byText('MyApplication').get()), {
+        key: 'ArrowDown',
+      });
+
+      expect(await ui.headerMenu.find()).toBeInTheDocument();
+      expect(ui.headerMenu.byText('projects.navigation.heading').get()).toBeInTheDocument();
+      expect(ui.headerMenuItemsList()).toEqual([
+        expect.stringContaining('MyApplication'),
+        expect.stringContaining('Foo'),
+        expect.stringContaining('OtherApplication'),
+        'navigation.view_all',
+      ]);
     });
 
     it('should render a non-interactive header without a dropdown when there is no recent history to show', () => {
@@ -725,7 +876,10 @@ function renderComponentNav(
     availableFeatures: features,
     appState: {
       edition,
-      qualifiers: edition === EditionKey.enterprise ? [ComponentQualifier.Portfolio] : [],
+      qualifiers: [
+        ...(edition === EditionKey.enterprise ? [ComponentQualifier.Portfolio] : []),
+        ...(edition !== EditionKey.community ? [ComponentQualifier.Application] : []),
+      ],
     } as AppState,
     initialCurrentUser,
     initialEntries,

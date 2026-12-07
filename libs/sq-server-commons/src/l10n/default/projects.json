@@ -65,6 +65,7 @@
   "project_dashboard.overview.banner.description": "The Overview page has a new look, putting your project health metrics front and center. Looking for the previous Overview page? It's still available, now as the <link>analysis summary page.</link>",
   "project_activity.page": "Activity",
   "projects.page": "Projects",
+  "projects.navigation.heading": "Projects and applications",
   "projects.add": "Create Project",
   "projects.coverage": "Project coverage",
   "projects.coverage.spotlight.title": "See which projects are not yet imported or analyzed.",

@@ -76,7 +76,7 @@ export function ComponentNav(props: Readonly<Props>) {
   const intl = useIntl();
   const location = useLocation();
   const { component, isInProgress, isPending } = props;
-  const { edition } = useAppState();
+  const { edition, qualifiers } = useAppState();
   const { hasFeature } = useAvailableFeatures();
   const { data: branchLikes = [] } = useProjectBranchesQuery(component);
   const { data: branchLike } = useCurrentBranchQuery(component);
@@ -84,6 +84,7 @@ export function ComponentNav(props: Readonly<Props>) {
   const { qualifier } = breadcrumbs.at(-1) ?? {};
   const hasBranches = branchLikes.length > 1;
   const isPortfolio = isPortfolioLike(component.qualifier);
+  const supportsApplications = qualifiers.includes(ComponentQualifier.Application);
   const isAnalyzed = hasBranches || isInProgress || isPending || isDefined(component.analysisDate);
   // Portfolios aren't scanner-based and therefore have no analysis onboarding.
   const showOnboarding = !isPortfolio && !isAnalyzed;
@@ -94,9 +95,12 @@ export function ComponentNav(props: Readonly<Props>) {
   const isApplicationChildInaccessible =
     isApplication(component.qualifier) && !component.canBrowseAllChildProjects;
 
-  const recentHistoryFilter = useCallback(
-    (history: History) => !isPortfolio || isPortfolioLike(history.qualifier),
-    [isPortfolio],
+  const shouldShowInRecentHistory = useCallback(
+    (historyItem: History) =>
+      getAllowedHistoryQualifiers(isPortfolio, supportsApplications).includes(
+        historyItem.qualifier as ComponentQualifier,
+      ),
+    [supportsApplications, isPortfolio],
   );
 
   useEffect(() => {
@@ -121,7 +125,12 @@ export function ComponentNav(props: Readonly<Props>) {
         component={component}
         getItemAvatar={isPortfolio ? getPortfolioAvatar : undefined}
         getItemUrl={getComponentUrl}
-        recentHistoryFilter={recentHistoryFilter}
+        groupLabel={
+          !isPortfolio && supportsApplications ? (
+            <FormattedMessage id="projects.navigation.heading" />
+          ) : undefined
+        }
+        recentHistoryFilter={shouldShowInRecentHistory}
       />
 
       <Layout.SidebarNavigation.Body>
@@ -195,6 +204,21 @@ export function ComponentNav(props: Readonly<Props>) {
       </Layout.SidebarNavigation.Body>
     </Layout.SidebarNavigation>
   );
+}
+
+function getAllowedHistoryQualifiers(
+  isViewingPortfolio: boolean,
+  supportsApplications: boolean,
+): ComponentQualifier[] {
+  if (isViewingPortfolio) {
+    return [ComponentQualifier.Portfolio, ComponentQualifier.SubPortfolio];
+  }
+
+  if (supportsApplications) {
+    return [ComponentQualifier.Project, ComponentQualifier.Application];
+  }
+
+  return [ComponentQualifier.Project];
 }
 
 function getComponentUrl(component: History) {
