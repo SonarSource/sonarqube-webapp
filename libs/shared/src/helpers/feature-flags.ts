@@ -22,6 +22,9 @@ import { DEFAULT_PERFORMANCE_LIMITS } from './architecture';
 
 // Shared defaults define the names and value types available through both product adapters
 export const sharedFeatureFlagDefaults = {
+  cbomPortfolioProcessingLimit: 100,
+  securityStlTaintCryptoPostureEnableCbomUpload: false,
+  securityStlTaintCryptoPostureEnableCustomPolicies: false,
   designArchitectureSquadExtensionPack: false,
   designArchitectureSquadPerformanceLimits: DEFAULT_PERFORMANCE_LIMITS,
   scaEnableGroupNotificationSubscriptions: false,
