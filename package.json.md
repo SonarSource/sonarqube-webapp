@@ -147,7 +147,7 @@ Used by sq-cloud-e2e-tests to easily provide environment variables when running 
 
 ### glob
 
-Finds files matching patterns in validation scripts, Jest configuration, and Cloud test-metrics reporting. The direct dependency is pinned to 14.0.2, which includes the fix for CVE-2026-118773.
+Finds files matching patterns in validation scripts, Jest configuration, and Cloud test-metrics reporting. The direct dependency is pinned to 15.0.0, which includes the fix for CVE-2026-118773.
 
 ### http-proxy-middleware
 
