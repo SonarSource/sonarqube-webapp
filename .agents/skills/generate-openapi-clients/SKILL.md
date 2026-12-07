@@ -34,6 +34,8 @@ GitLab Configurations source revision: [`7874894b078ebf73e54a91742ebc6cdaa30bc16
 
 CAG Hub source: [9fdd8cab951285692ff6b561a4c1a1fa4e720b33](https://github.com/SonarSource/sonarqube-unification/blob/9fdd8cab951285692ff6b561a4c1a1fa4e720b33/cag/hub/private/cag-hub-api/openapi.yaml).
 
+Enterprises snapshot refreshed from revision [`5331b490453a755d4fa819c662991444bdc7798d`](https://github.com/SonarSource/sonarcloud-organizations/blob/5331b490453a755d4fa819c662991444bdc7798d/portal-api/api-definitions/enterprises/external_api.yaml); retains the `ValidatedDomain.region` addition merged in [#9406](https://github.com/SonarSource/sonarcloud-webapp/pull/9406).
+
 Replace only the requested local source file. Do not add another service unless the user explicitly expands the scope.
 
 When adding a service, check its specification into the specs directory, add its merge input in `generate-client.mjs` with `tag: { name: 'source:<service>' }`, and update this source table with its repository, upstream path, local filename, gateway prefix, and merge prefix. Record the immutable revision and upstream link in a provenance note below the source table. Service API entry points use `~sq-cloud-openapi/*/api` wildcard aliases in root/Cloud TypeScript and Cloud Jest configurations; adding a service requires no new alias entries. Keep the shared types entry point explicit.
