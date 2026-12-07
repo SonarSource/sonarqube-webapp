@@ -19,11 +19,14 @@ Use `gh` or an equivalent authenticated GitHub client to resolve the requested b
 
 | Service                  | Repository                             | Repository path                                              | Local file                      | Gateway prefix              | Merge prefix              |
 | ------------------------ | -------------------------------------- | ------------------------------------------------------------ | ------------------------------- | --------------------------- | ------------------------- |
+| Codedata                 | `SonarSource/sonarcloud-codedata`      | `file-sources-api-service/api-definitions/openapi.yaml`      | `codedata.yaml`                 | `/codedata`                 | `Codedata_`               |
 | Enterprises              | `SonarSource/sonarcloud-organizations` | `portal-api/api-definitions/enterprises/external_api.yaml`   | `enterprises.yaml`              | `/enterprises`              | `Enterprises_`            |
 | Organizations            | `SonarSource/sonarcloud-organizations` | `portal-api/api-definitions/organizations/external_api.yaml` | `organizations.yaml`            | `/organizations`            | `Organizations_`          |
 | Software Quality Reports | `SonarSource/sonarcloud-organizations` | `portal-api/api-definitions/sq-reports/external_api.yaml`    | `software-quality-reports.yaml` | `/software-quality-reports` | `SoftwareQualityReports_` |
 
 Software Quality Reports provenance: checked against the pinned latest revision [`5331b490453a755d4fa819c662991444bdc7798d`](https://github.com/SonarSource/sonarcloud-organizations/blob/5331b490453a755d4fa819c662991444bdc7798d/portal-api/api-definitions/sq-reports/external_api.yaml); the contract is semantically unchanged from the checked-in snapshot.
+
+Codedata source: [`aae09cb71e5801355473f1bf9da0aa36c1e78b6f`](https://github.com/SonarSource/sonarcloud-codedata/blob/aae09cb71e5801355473f1bf9da0aa36c1e78b6f/file-sources-api-service/api-definitions/openapi.yaml). This source is semantically unchanged from the checked-in full snapshot. Merge only public `/byok/*` operations, excluding CORS preflight methods and private service routes.
 
 Replace only the requested local source file. Do not add another service unless the user explicitly expands the scope.
 
