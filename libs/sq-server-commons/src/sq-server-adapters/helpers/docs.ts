@@ -33,6 +33,7 @@ export enum SharedDocLink {
   AnalyzingDependencies = '/advanced-security/analyzing-projects-for-dependencies/',
   ArchitectureModel = '/design-and-architecture/configuring-the-architecture-analysis/',
   ArchitectureModelDeclaration = '/design-and-architecture/configuring-the-architecture-analysis/#declaration',
+  CbomSupportedLanguages = '/advanced-security/cryptographic-posture#supported-languages-and-libraries',
   CIAnalysisSetup = '/analyzing-source-code/ci-integration/overview/',
   CIAnalysisTokenGitHub = '/analyzing-source-code/ci-integration/github-actions/#storing-the-authentication-token-in-github-for-your-project',
   CIAnalysisTokenGitLab = '/analyzing-source-code/ci-integration/gitlab-ci-cd/#configuring-analysis-parameters',
