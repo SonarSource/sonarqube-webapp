@@ -17,10 +17,13 @@ requires the full checkout, including the private generator projects.
 
 Use `gh` or an equivalent authenticated GitHub client to resolve the requested branch or tag to an immutable revision and fetch the source files. The checked-in copies under `private/libs/sq-cloud-openapi/specs` allow regeneration without network access.
 
-| Service       | Repository                             | Repository path                                              | Local file           | Gateway prefix   | Merge prefix     |
-| ------------- | -------------------------------------- | ------------------------------------------------------------ | -------------------- | ---------------- | ---------------- |
-| Enterprises   | `SonarSource/sonarcloud-organizations` | `portal-api/api-definitions/enterprises/external_api.yaml`   | `enterprises.yaml`   | `/enterprises`   | `Enterprises_`   |
-| Organizations | `SonarSource/sonarcloud-organizations` | `portal-api/api-definitions/organizations/external_api.yaml` | `organizations.yaml` | `/organizations` | `Organizations_` |
+| Service                  | Repository                             | Repository path                                              | Local file                      | Gateway prefix              | Merge prefix              |
+| ------------------------ | -------------------------------------- | ------------------------------------------------------------ | ------------------------------- | --------------------------- | ------------------------- |
+| Enterprises              | `SonarSource/sonarcloud-organizations` | `portal-api/api-definitions/enterprises/external_api.yaml`   | `enterprises.yaml`              | `/enterprises`              | `Enterprises_`            |
+| Organizations            | `SonarSource/sonarcloud-organizations` | `portal-api/api-definitions/organizations/external_api.yaml` | `organizations.yaml`            | `/organizations`            | `Organizations_`          |
+| Software Quality Reports | `SonarSource/sonarcloud-organizations` | `portal-api/api-definitions/sq-reports/external_api.yaml`    | `software-quality-reports.yaml` | `/software-quality-reports` | `SoftwareQualityReports_` |
+
+Software Quality Reports provenance: checked against the pinned latest revision [`5331b490453a755d4fa819c662991444bdc7798d`](https://github.com/SonarSource/sonarcloud-organizations/blob/5331b490453a755d4fa819c662991444bdc7798d/portal-api/api-definitions/sq-reports/external_api.yaml); the contract is semantically unchanged from the checked-in snapshot.
 
 Replace only the requested local source file. Do not add another service unless the user explicitly expands the scope.
 
