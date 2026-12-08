@@ -74,7 +74,7 @@ export function ComponentNavPortfolioMenu({ component, isAnalyzed }: Readonly<Pr
   const showDependencies = showRisks && isDefined(scaAddon);
   const showSecurityReports = isEnterprise && isDefined(addons.securityReports);
   const scaEnableRemediationDashboard = useFlag('scaEnableRemediationDashboard');
-  // With the flag on, Remediation joins the Analysis accordion for every component with risks.
+  // With the flag on, Remediation joins the Reporting accordion for every component with risks.
   // Otherwise it stays a top-level item, shown only where Lightwell applies.
   const showRemediation = showRisks && isDefined(scaAddon);
   const showLightwellRemediation = isGovernanceEnabled && showRemediation;
@@ -148,13 +148,6 @@ export function ComponentNavPortfolioMenu({ component, isAnalyzed }: Readonly<Pr
           </Layout.SidebarNavigation.AccordionItem.Item>
         )}
 
-        {scaEnableRemediationDashboard &&
-          isAnalyzed &&
-          showRemediation &&
-          scaAddon?.RemediationMenuItem && (
-            <scaAddon.RemediationMenuItem componentKey={component.key} />
-          )}
-
         {isAnalyzed &&
           showLightwellBackportCandidates &&
           scaAddon?.LightwellBackportCandidatesMenuItem && (
@@ -181,6 +174,10 @@ export function ComponentNavPortfolioMenu({ component, isAnalyzed }: Readonly<Pr
             >
               <FormattedMessage id="layout.security_reports" />
             </Layout.SidebarNavigation.AccordionItem.Item>
+          )}
+
+          {scaEnableRemediationDashboard && showRemediation && scaAddon?.RemediationMenuItem && (
+            <scaAddon.RemediationMenuItem componentKey={component.key} />
           )}
 
           <Layout.SidebarNavigation.AccordionItem.Item
