@@ -359,6 +359,7 @@
   "settings.pr_decoration.binding.check_configuration.failure.check_global_settings.link": "global settings",
   "settings.pr_decoration.binding.check_configuration.contact_admin": "Please contact your system administrator.",
   "settings.pr_decoration.binding.check_configuration.success": "Configuration valid.",
+  "settings.pr_decoration.binding.credentials.optional": "A personal access token is stored for your account. Leave this field empty to keep it, or enter a new token to replace it.",
   "settings.pr_decoration.binding.form.name": "Configuration name",
   "settings.pr_decoration.binding.form.name.help": "Each DevOps Platform instance must be configured globally first, and given a unique name. Pick the instance your project is hosted on.",
   "settings.pr_decoration.binding.form.monorepo": "Enable monorepository support",

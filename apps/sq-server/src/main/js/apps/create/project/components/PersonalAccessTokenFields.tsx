@@ -36,6 +36,8 @@ interface PersonalAccessTokenFieldsProps {
   almKey: AlmKeys;
   almSetting: AlmInstanceBase;
   isInvalid: boolean;
+  // Only GitLab supports an optional token, for a binding with a valid stored token.
+  isRequired?: boolean;
   onPasswordChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
   onUsernameChange?: (event: React.ChangeEvent<HTMLInputElement>) => void;
   password: string;
@@ -210,6 +212,7 @@ function BitbucketCloudFields({
 
 function GitlabFields({
   isInvalid,
+  isRequired = true,
   onPasswordChange,
   password,
 }: Readonly<PersonalAccessTokenFieldsProps>) {
@@ -217,7 +220,7 @@ function GitlabFields({
     <>
       <TextInput
         id="personal_access_token_validation"
-        isRequired
+        isRequired={isRequired}
         label={<FormattedMessage id="onboarding.create_project.enter_pat" />}
         messageInvalid={
           <FormattedMessage id="onboarding.create_project.pat_incorrect.gitlab.hint" />

@@ -293,12 +293,13 @@ it('should update the nav binding error notif after saving a binding', async () 
 describe('credentials', () => {
   it('should not ask for a credential when the stored one is valid', async () => {
     const { ui, user } = getPageObjects();
-    almIntegrations.almInstancePATMap['conf-final-1'] = { status: true };
+    almIntegrations.almInstancePATMap['conf-azure-1'] = { status: true };
     renderPRDecorationBinding(mockComponent(), PROVISIONER);
     expect(await ui.mainTitle.find()).toBeInTheDocument();
 
-    await ui.selectConfiguration('conf-final-1');
-    await ui.setInput('gitlab.repository', 'Repository');
+    await ui.selectConfiguration('conf-azure-1');
+    await ui.setInput('azure.project', 'Project');
+    await ui.setInput('azure.repository', 'Repository');
 
     await waitFor(() => {
       expect(ui.saveButton.get()).toBeEnabled();
@@ -337,7 +338,7 @@ describe('credentials', () => {
     await waitFor(() => {
       expect(ui.saveButton.get()).toBeEnabled();
     });
-    expect(ui.token.query()).not.toBeInTheDocument();
+    expect(ui.token.get()).not.toBeRequired();
   });
 
   it('should require a credential, then set it, check it and bind in that order', async () => {
@@ -468,9 +469,8 @@ describe('credentials', () => {
     await user.type(await ui.token.find(), 'my-token');
 
     await ui.selectConfiguration('conf-final-2');
-    await waitFor(() => {
-      expect(ui.token.query()).not.toBeInTheDocument();
-    });
+    expect(await ui.optionalTokenHint.find()).toBeInTheDocument();
+    expect(ui.token.get()).toHaveValue('');
     expect(checkPersonalAccessTokenIsValid).toHaveBeenCalledWith('conf-final-2');
 
     await ui.selectConfiguration('conf-final-1');
@@ -510,6 +510,111 @@ describe('credentials', () => {
     expect(ui.saveButton.query()).not.toBeInTheDocument();
     expect(ui.token.query()).not.toBeInTheDocument();
     expect(checkPersonalAccessTokenIsValid).not.toHaveBeenCalled();
+  });
+
+  it('should show an optional token field when a valid GitLab token is stored', async () => {
+    const { ui, user } = getPageObjects();
+    almIntegrations.almInstancePATMap['conf-final-1'] = { status: true };
+    renderPRDecorationBinding(mockComponent(), PROVISIONER);
+    expect(await ui.mainTitle.find()).toBeInTheDocument();
+
+    await ui.selectConfiguration('conf-final-1');
+    await ui.setInput('gitlab.repository', 'Repository');
+
+    expect(await ui.optionalTokenHint.find()).toBeInTheDocument();
+    expect(ui.token.get()).not.toBeRequired();
+    expect(ui.saveButton.get()).toBeEnabled();
+
+    await user.click(ui.saveButton.get());
+    await waitFor(() => {
+      expect(updateBoundProject).toHaveBeenCalled();
+    });
+    expect(setAlmPersonalAccessToken).not.toHaveBeenCalled();
+  });
+
+  it('should replace a valid stored GitLab token when the user enters a new one', async () => {
+    const { ui, user } = getPageObjects();
+    almIntegrations.almInstancePATMap['conf-final-1'] = { status: true };
+    renderPRDecorationBinding(mockComponent(), PROVISIONER);
+    expect(await ui.mainTitle.find()).toBeInTheDocument();
+
+    await ui.selectConfiguration('conf-final-1');
+    await ui.setInput('gitlab.repository', 'Repository');
+    await user.type(await ui.token.find(), 'new-token');
+    await user.click(ui.saveButton.get());
+
+    await waitFor(() => {
+      expect(updateBoundProject).toHaveBeenCalled();
+    });
+    expect(setAlmPersonalAccessToken).toHaveBeenCalledWith('conf-final-1', 'new-token', undefined);
+    const [setOrder] = jest.mocked(setAlmPersonalAccessToken).mock.invocationCallOrder;
+    const [bindOrder] = jest.mocked(updateBoundProject).mock.invocationCallOrder;
+    expect(bindOrder).toBeGreaterThan(setOrder);
+  });
+
+  it('should require a token when the replacement token is rejected', async () => {
+    const { ui, user } = getPageObjects();
+    almIntegrations.almInstancePATMap['conf-final-1'] = { status: true };
+    jest.mocked(setAlmPersonalAccessToken).mockImplementationOnce(() => {
+      almIntegrations.almInstancePATMap['conf-final-1'] = {
+        status: false,
+        error: 'Token rejected',
+      };
+      return Promise.resolve();
+    });
+    renderPRDecorationBinding(mockComponent(), PROVISIONER);
+    expect(await ui.mainTitle.find()).toBeInTheDocument();
+
+    await ui.selectConfiguration('conf-final-1');
+    await ui.setInput('gitlab.repository', 'Repository');
+    await user.type(await ui.token.find(), 'wrong-token');
+    await user.click(ui.saveButton.get());
+
+    expect(await byText('Token rejected').find()).toBeInTheDocument();
+    expect(updateBoundProject).not.toHaveBeenCalled();
+    expect(ui.token.get()).toHaveValue('wrong-token');
+    expect(ui.token.get()).toBeRequired();
+    expect(ui.optionalTokenHint.query()).not.toBeInTheDocument();
+  });
+
+  it('should check the stored token again when the replacement check fails', async () => {
+    const { ui, user } = getPageObjects();
+    almIntegrations.almInstancePATMap['conf-final-1'] = { status: true };
+    jest.mocked(setAlmPersonalAccessToken).mockImplementationOnce(() => {
+      almIntegrations.almInstancePATMap['conf-final-1'] = {
+        status: false,
+        error: 'Token rejected',
+      };
+      jest.mocked(checkPersonalAccessTokenIsValid).mockRejectedValueOnce(new Error('network'));
+      return Promise.resolve();
+    });
+    renderPRDecorationBinding(mockComponent(), PROVISIONER);
+    expect(await ui.mainTitle.find()).toBeInTheDocument();
+
+    await ui.selectConfiguration('conf-final-1');
+    await ui.setInput('gitlab.repository', 'Repository');
+    await user.type(await ui.token.find(), 'new-token');
+    await user.click(ui.saveButton.get());
+
+    await waitFor(() => {
+      expect(ui.optionalTokenHint.query()).not.toBeInTheDocument();
+    });
+    expect(ui.token.get()).toBeRequired();
+    expect(updateBoundProject).not.toHaveBeenCalled();
+  });
+
+  it('should not show a token field when a valid token is stored for other DevOps platforms', async () => {
+    const { ui } = getPageObjects();
+    almIntegrations.almInstancePATMap['conf-azure-1'] = { status: true };
+    renderPRDecorationBinding(mockComponent(), PROVISIONER);
+    expect(await ui.mainTitle.find()).toBeInTheDocument();
+
+    await ui.selectConfiguration('conf-azure-1');
+
+    await waitFor(() => {
+      expect(checkPersonalAccessTokenIsValid).toHaveBeenCalledWith('conf-azure-1');
+    });
+    expect(ui.token.query()).not.toBeInTheDocument();
   });
 
   it('should not check the credential while the form is unchanged', async () => {
@@ -577,6 +682,7 @@ function getPageObjects() {
     input: (id: string, role: 'combobox' | 'switch' | 'textbox') =>
       byRole(role, { name: new RegExp(`settings.pr_decoration.binding.form.${id}`) }),
     saveButton: byRole('button', { name: 'save' }),
+    optionalTokenHint: byText('settings.pr_decoration.binding.credentials.optional'),
     resetButton: byRole('button', { name: 'reset_verb' }),
     validateButton: byRole('button', {
       name: 'settings.pr_decoration.binding.check_configuration',

@@ -227,10 +227,13 @@ export function useSavePersonalAccessTokenMutation() {
       // Setting the token does not check it, so it must be validated right after.
       return checkPersonalAccessTokenIsValid(almSetting);
     },
+    // The stored token is now the new one, so the cached check result must follow it.
     onSuccess: (result, { almSetting }) => {
-      if (result.status) {
-        client.setQueryData(getCredentialCheckQueryKey(almSetting), result);
-      }
+      client.setQueryData(getCredentialCheckQueryKey(almSetting), result);
+    },
+    // The token may have been set before the failure, so the cached result is no longer reliable.
+    onError: (_, { almSetting }) => {
+      void client.invalidateQueries({ queryKey: getCredentialCheckQueryKey(almSetting) });
     },
   });
 }

@@ -159,6 +159,11 @@ export function PRDecorationBinding(props: Props) {
     { enabled: isCredentialCheckEnabled },
   );
   const areCredentialsRequired = isCredentialCheckEnabled && credentialCheck?.status === false;
+  // A valid GitLab token can still have no access to the project, so the user can replace it.
+  const areCredentialsOptional =
+    isCredentialCheckEnabled &&
+    selectedInstance?.alm === AlmKeys.GitLab &&
+    credentialCheck?.status === true;
   const hasRequiredCredentials =
     !areCredentialsRequired ||
     (Boolean(password) && (selectedInstance?.alm !== AlmKeys.BitbucketCloud || Boolean(username)));
@@ -282,7 +287,7 @@ export function PRDecorationBinding(props: Props) {
 
   // Resolves to true when the binding can be saved: the stored credential is valid, or the new one was saved and checked.
   const saveCredentialsIfNeeded = async (almSetting: string) => {
-    if (!areCredentialsRequired) {
+    if (!areCredentialsRequired && !(areCredentialsOptional && password)) {
       return true;
     }
 
@@ -358,12 +363,13 @@ export function PRDecorationBinding(props: Props) {
       checkingConfiguration={checkingConfiguration}
       configurationErrors={configurationErrors}
       credentials={
-        areCredentialsRequired && selectedInstance
+        (areCredentialsRequired || areCredentialsOptional) && selectedInstance
           ? {
               almSetting: selectedInstance,
               error: credentialError,
               isExpired:
                 credentialCheck?.error !== undefined && tokenExistedBefore(credentialCheck.error),
+              isOptional: areCredentialsOptional,
               onPasswordChange: handlePasswordChange,
               onUsernameChange: handleUsernameChange,
               password,

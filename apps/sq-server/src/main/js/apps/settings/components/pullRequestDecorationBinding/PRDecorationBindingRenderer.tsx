@@ -55,6 +55,7 @@ export interface PRDecorationBindingCredentials {
   almSetting: AlmSettingsInstance;
   error?: string;
   isExpired: boolean;
+  isOptional: boolean;
   onPasswordChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
   onUsernameChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
   password: string;
@@ -203,10 +204,16 @@ export default function PRDecorationBindingRenderer(props: PRDecorationBindingRe
                   </MessageCallout>
                 )
               )}
+              {credentials.isOptional && (
+                <Text>
+                  <FormattedMessage id="settings.pr_decoration.binding.credentials.optional" />
+                </Text>
+              )}
               <PersonalAccessTokenFields
                 almKey={credentials.almSetting.alm}
                 almSetting={credentials.almSetting}
                 isInvalid={Boolean(credentials.error)}
+                isRequired={!credentials.isOptional}
                 onPasswordChange={credentials.onPasswordChange}
                 onUsernameChange={credentials.onUsernameChange}
                 password={credentials.password}
