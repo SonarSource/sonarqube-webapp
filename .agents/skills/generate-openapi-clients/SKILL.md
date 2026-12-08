@@ -25,6 +25,7 @@ Use `gh` or an equivalent authenticated GitHub client to resolve the requested b
 | Organizations            | `SonarSource/sonarcloud-organizations` | `portal-api/api-definitions/organizations/external_api.yaml`                                       | `organizations.yaml`            | `/organizations`                 | `Organizations_`          |
 | Software Quality Reports | `SonarSource/sonarcloud-organizations` | `portal-api/api-definitions/sq-reports/external_api.yaml`                                          | `software-quality-reports.yaml` | `/software-quality-reports`      | `SoftwareQualityReports_` |
 | CAG Hub                  | `SonarSource/sonarqube-unification`    | `cag/hub/private/cag-hub-api/openapi.yaml`                                                         | `cag-hub.yaml`                  | `/cag` (already in source paths) | `CagHub_`                 |
+| Billing                  | `SonarSource/sonar-billing`            | `billing-external/billing-external-application/src/main/resources/api/billing-external.yml`        | `billing.yaml`                  | `/billing`                       | `Billing_`                |
 
 Software Quality Reports provenance: checked against the pinned latest revision [`5331b490453a755d4fa819c662991444bdc7798d`](https://github.com/SonarSource/sonarcloud-organizations/blob/5331b490453a755d4fa819c662991444bdc7798d/portal-api/api-definitions/sq-reports/external_api.yaml); the contract is semantically unchanged from the checked-in snapshot.
 
@@ -37,6 +38,8 @@ CAG Hub source: [9fdd8cab951285692ff6b561a4c1a1fa4e720b33](https://github.com/So
 Enterprises snapshot refreshed from revision [`5331b490453a755d4fa819c662991444bdc7798d`](https://github.com/SonarSource/sonarcloud-organizations/blob/5331b490453a755d4fa819c662991444bdc7798d/portal-api/api-definitions/enterprises/external_api.yaml); retains the `ValidatedDomain.region` addition merged in [#9406](https://github.com/SonarSource/sonarcloud-webapp/pull/9406).
 
 Organizations snapshot: refreshed from the pinned latest revision [`5331b490453a755d4fa819c662991444bdc7798d`](https://github.com/SonarSource/sonarcloud-organizations/blob/5331b490453a755d4fa819c662991444bdc7798d/portal-api/api-definitions/organizations/external_api.yaml). The source adds optional `windowDays` to issue and SCA resolution history, adds `ORGANIZATION` and `INTRODUCED_ISSUES` to the issue resolution parameters, and adds `sampleCount` to issue resolution distributions. No routes were added or removed.
+
+Billing source: [44dca48099fcb4fcffe230634550a1452d0f50d7](https://github.com/SonarSource/sonar-billing/blob/44dca48099fcb4fcffe230634550a1452d0f50d7/billing-external/billing-external-application/src/main/resources/api/billing-external.yml).
 
 Replace only the requested local source file. Do not add another service unless the user explicitly expands the scope.
 
