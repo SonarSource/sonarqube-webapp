@@ -475,6 +475,8 @@
   "remediation_agent.error.hunter_findings_unreadable.context": "The agent could not read the Hunter Agent finding it was given. Please try again later.",
   "remediation_agent.error.hunter_model_probe_failed": "AI service did not respond",
   "remediation_agent.error.hunter_model_probe_failed.context": "The configured AI model failed a start-up check. Verify the AI provider configuration and try again.",
+  "remediation_agent.error.targets_not_in_project": "Items do not belong to this project",
+  "remediation_agent.error.targets_not_in_project.context": "Some of the selected items do not belong to this project. Select items from this project and try again.",
   "agent_activity.status.skipped": "Skipped",
   "agent_activity.status.skipped.description": "No changes since last run",
   "dependencies.risks_list": "Risks list",

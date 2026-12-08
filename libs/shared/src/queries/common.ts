@@ -354,6 +354,11 @@ export const getPreviousPagingParam = <T extends { paging: Paging }>(params: T) 
   params.paging.pageIndex === 1 ? undefined : params.paging.pageIndex - 1;
 
 const MAX_FETCHED_PAGES = 50;
+
+/** Whether {@link useFetchAllPages} stops fetching once this many pages have been fetched. */
+export function hasReachedPageLimit(fetchedPages: number) {
+  return fetchedPages >= MAX_FETCHED_PAGES;
+}
 const TRUNCATED_ERROR_MESSAGE = 'Stopped fetching pages before draining the query';
 
 type DrainableQuery = Pick<
@@ -382,7 +387,7 @@ export function useFetchAllPages<T extends DrainableQuery>(query: T, queryKey: Q
   const { fetchNextPage, hasNextPage, isFetchNextPageError, isFetchingNextPage } = query;
 
   const fetchedPages = queryClient.getQueryData<InfiniteData<unknown>>(queryKey)?.pages.length ?? 0;
-  const reachedPageLimit = fetchedPages >= MAX_FETCHED_PAGES;
+  const reachedPageLimit = hasReachedPageLimit(fetchedPages);
   const stoppedEarly = hasNextPage && (isFetchNextPageError || reachedPageLimit);
   const queryKeyLabel = queryKey.join('/');
 

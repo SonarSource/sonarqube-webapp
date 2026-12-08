@@ -22,6 +22,8 @@ import { DEFAULT_PERFORMANCE_LIMITS } from './architecture';
 
 // Shared defaults define the names and value types available through both product adapters
 export const sharedFeatureFlagDefaults = {
+  // Off on SonarQube Server until the architecture-remediation-agent endpoint is available there.
+  codenextBravoEnableArchitectureRemediation: false,
   cbomPortfolioProcessingLimit: 100,
   securityStlTaintCryptoPostureEnableCbomUpload: false,
   securityStlTaintCryptoPostureEnableCustomPolicies: false,
