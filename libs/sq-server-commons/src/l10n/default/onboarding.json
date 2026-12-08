@@ -61,7 +61,7 @@
   "onboarding.create_project.azure.no_url.admin": "Your Azure DevOps instance configuration is missing a URL. We cannot import projects in the current state. You can configure instances under {url}.",
   "onboarding.create_project.azure.no_url": "Your Azure DevOps instance configuration is missing a URL. We cannot import projects in the current state. Please contact your system administrator.",
   "onboarding.create_project.enter_pat": "Personal Access Token",
-  "onboarding.create_project.bitbucket_cloud.enter_password": "API token",
+  "onboarding.create_project.bitbucket_cloud.enter_api_token": "API token",
   "onboarding.create_project.bitbucket_cloud.enter_username": "Atlassian account email address",
   "onboarding.create_project.pat_incorrect.azure": "Your personal access couldn't be validated.",
   "onboarding.create_project.pat_incorrect.bitbucket": "Your personal access couldn't be validated.",

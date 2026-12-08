@@ -676,7 +676,7 @@ function getPageObjects() {
     token: byRole('textbox', { name: /onboarding.create_project.enter_pat/ }),
     email: byRole('textbox', { name: /onboarding.create_project.bitbucket_cloud.enter_username/ }),
     apiToken: byRole('textbox', {
-      name: /onboarding.create_project.bitbucket_cloud.enter_password/,
+      name: /onboarding.create_project.bitbucket_cloud.enter_api_token/,
     }),
     selectConfiguration,
     input: (id: string, role: 'combobox' | 'switch' | 'textbox') =>

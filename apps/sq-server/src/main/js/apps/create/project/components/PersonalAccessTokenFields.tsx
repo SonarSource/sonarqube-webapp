@@ -198,7 +198,7 @@ function BitbucketCloudFields({
         }
         id="enter_password_validation"
         isRequired
-        label={<FormattedMessage id="onboarding.create_project.bitbucket_cloud.enter_password" />}
+        label={<FormattedMessage id="onboarding.create_project.bitbucket_cloud.enter_api_token" />}
         minLength={1}
         onChange={onPasswordChange}
         type="text"

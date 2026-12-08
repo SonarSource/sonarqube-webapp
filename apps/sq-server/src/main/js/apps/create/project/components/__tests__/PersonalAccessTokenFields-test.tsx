@@ -29,7 +29,9 @@ import { PersonalAccessTokenFields } from '../PersonalAccessTokenFields';
 const ui = {
   token: byRole('textbox', { name: /onboarding.create_project.enter_pat/ }),
   email: byRole('textbox', { name: /onboarding.create_project.bitbucket_cloud.enter_username/ }),
-  apiToken: byRole('textbox', { name: /onboarding.create_project.bitbucket_cloud.enter_password/ }),
+  apiToken: byRole('textbox', {
+    name: /onboarding.create_project.bitbucket_cloud.enter_api_token/,
+  }),
   gitlabHint: byText('onboarding.create_project.pat_incorrect.gitlab.hint'),
 };
 

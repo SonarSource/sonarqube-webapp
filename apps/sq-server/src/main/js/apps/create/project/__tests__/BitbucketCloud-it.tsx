@@ -54,7 +54,7 @@ const ui = {
     name: 'onboarding.create_project.monorepo.title.alm.bitbucketcloud',
   }),
   password: byRole('textbox', {
-    name: /onboarding\.create_project\.bitbucket_cloud\.enter_password/,
+    name: /onboarding\.create_project\.bitbucket_cloud\.enter_api_token/,
   }),
   patFormTitle: byText('onboarding.create_project.pat_form.title'),
   personalAccessTokenInput: byRole('textbox', {
@@ -99,7 +99,7 @@ it('should ask for PAT when it is not set yet and show the import project featur
   await user.click(byRole('option', { name: /conf-bitbucketcloud-1/ }).get());
 
   expect(
-    await screen.findByText('onboarding.create_project.bitbucket_cloud.enter_password'),
+    await screen.findByText('onboarding.create_project.bitbucket_cloud.enter_api_token'),
   ).toBeInTheDocument();
   expect(
     screen.getByText('onboarding.create_project.enter_password.instructions.bitbucket_cloud'),
