@@ -26,6 +26,7 @@ Use `gh` or an equivalent authenticated GitHub client to resolve the requested b
 | Software Quality Reports | `SonarSource/sonarcloud-organizations` | `portal-api/api-definitions/sq-reports/external_api.yaml`                                          | `software-quality-reports.yaml` | `/software-quality-reports`      | `SoftwareQualityReports_` |
 | CAG Hub                  | `SonarSource/sonarqube-unification`    | `cag/hub/private/cag-hub-api/openapi.yaml`                                                         | `cag-hub.yaml`                  | `/cag` (already in source paths) | `CagHub_`                 |
 | Billing                  | `SonarSource/sonar-billing`            | `billing-external/billing-external-application/src/main/resources/api/billing-external.yml`        | `billing.yaml`                  | `/billing`                       | `Billing_`                |
+| GitHub configurations    | `SonarSource/sonarqube-unification`    | `integration/integration-bindings/integration-bindings-api/github-configurations-gateway-api.yaml` | `github-configurations.yaml`    | `/github-configurations`         | `GithubConfigurations_`   |
 
 Software Quality Reports provenance: checked against the pinned latest revision [`5331b490453a755d4fa819c662991444bdc7798d`](https://github.com/SonarSource/sonarcloud-organizations/blob/5331b490453a755d4fa819c662991444bdc7798d/portal-api/api-definitions/sq-reports/external_api.yaml); the contract is semantically unchanged from the checked-in snapshot.
 
@@ -34,6 +35,7 @@ Codedata source: [`aae09cb71e5801355473f1bf9da0aa36c1e78b6f`](https://github.com
 GitLab Configurations source revision: [`7874894b078ebf73e54a91742ebc6cdaa30bc169`](https://github.com/SonarSource/sonarqube-unification/blob/7874894b078ebf73e54a91742ebc6cdaa30bc169/integration/integration-bindings/integration-bindings-api/gitlab-configurations-gateway-api.yaml).
 
 CAG Hub source: [9fdd8cab951285692ff6b561a4c1a1fa4e720b33](https://github.com/SonarSource/sonarqube-unification/blob/9fdd8cab951285692ff6b561a4c1a1fa4e720b33/cag/hub/private/cag-hub-api/openapi.yaml).
+GitHub configurations source revision: [`8be6af658b6f7cbbf3eb665db80999c93ecab0c0`](https://github.com/SonarSource/sonarqube-unification/blob/8be6af658b6f7cbbf3eb665db80999c93ecab0c0/integration/integration-bindings/integration-bindings-api/github-configurations-gateway-api.yaml).
 
 Enterprises snapshot refreshed from revision [`5331b490453a755d4fa819c662991444bdc7798d`](https://github.com/SonarSource/sonarcloud-organizations/blob/5331b490453a755d4fa819c662991444bdc7798d/portal-api/api-definitions/enterprises/external_api.yaml); retains the `ValidatedDomain.region` addition merged in [#9406](https://github.com/SonarSource/sonarcloud-webapp/pull/9406).
 
