@@ -163,11 +163,12 @@ function numberRound(
 function shortIntFormatter(
   formatMessage: FormatMessageFunction,
   value: string | number,
-  option?: { roundingFunc?: (x: number) => number },
+  option?: { billionSuffixKey?: string; roundingFunc?: (x: number) => number },
 ): string {
+  const billionSuffix = option?.billionSuffixKey ?? 'short_number_suffix.g';
   const shortIntFormats = [
-    { unit: 10000000000, formatUnit: 1000000000, fraction: 0, suffix: 'short_number_suffix.g' },
-    { unit: 1000000000, formatUnit: 1000000000, fraction: 1, suffix: 'short_number_suffix.g' },
+    { unit: 10000000000, formatUnit: 1000000000, fraction: 0, suffix: billionSuffix },
+    { unit: 1000000000, formatUnit: 1000000000, fraction: 1, suffix: billionSuffix },
     { unit: 10000000, formatUnit: 1000000, fraction: 0, suffix: 'short_number_suffix.m' },
     { unit: 1000000, formatUnit: 1000000, fraction: 1, suffix: 'short_number_suffix.m' },
     { unit: 10000, formatUnit: 1000, fraction: 0, suffix: 'short_number_suffix.k' },
