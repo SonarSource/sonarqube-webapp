@@ -26,7 +26,15 @@ import type {
   WidgetHeaderMap,
 } from '~feature-dashboards/dashboard-layout/logic/types';
 import { projectDashboardWidgetPropsSchemaByType } from '~feature-dashboards/data/widgets';
-import { type ProjectDashboardWidgetPropMap } from '~feature-dashboards/types/dashboard-widget';
+import {
+  PieChartIssueSlice,
+  PieChartLineSlice,
+  PieChartMetric,
+  type ProjectDashboardWidgetPropMap,
+} from '~feature-dashboards/types/dashboard-widget';
+import { PieChartPastry } from '~feature-dashboards/types/visualization';
+import { IssueStatus } from '~feature-dashboards/data/widgets/shared';
+import { CodeScope } from '~shared/types/dashboard-history';
 import {
   VisualizationType,
   type DashboardWidgetType,
@@ -79,13 +87,12 @@ describe('project widget creation modal', () => {
   };
   const widgetHeaderMap: WidgetHeaderMap<ProjectDashboardWidgetPropMap> = widgetBodyMap;
 
-  it('creates a count widget selected from the project picker', async () => {
+  function setup(isStandardMode = false) {
     const metricPickerOptions = getSqsProjectWidgetMetricPickerOptions(
       createIntl({ locale: 'en' }),
+      false,
+      isStandardMode,
     );
-    const coverageOption = metricPickerOptions.countMetrics
-      .flatMap(({ items }) => items)
-      .find(({ value }) => value === MetricKey.coverage);
     const onSaveWidget = jest.fn();
     const { user } = renderWithRouter(
       <DashboardAddWidgetModal
@@ -112,6 +119,19 @@ describe('project widget creation modal', () => {
       />,
     );
 
+    async function selectOption(label: string, name: string) {
+      await user.click(screen.getByRole('combobox', { name: label }));
+      await user.click(await screen.findByRole('option', { name }));
+    }
+
+    return { user, metricPickerOptions, onSaveWidget, selectOption };
+  }
+
+  it('creates a count widget selected from the project picker', async () => {
+    const { user, metricPickerOptions, onSaveWidget } = setup();
+    const coverageOption = metricPickerOptions.countMetrics
+      .flatMap(({ items }) => items)
+      .find(({ value }) => value === MetricKey.coverage);
     expect(coverageOption).toBeDefined();
 
     await user.click(
@@ -139,4 +159,136 @@ describe('project widget creation modal', () => {
       }),
     );
   });
+
+  it.each([
+    { isStandardMode: false, qualitySlice: 'by_software_quality' },
+    { isStandardMode: true, qualitySlice: 'by_type' },
+  ])(
+    'preserves issue filters and legend across Pie → Donut → Pie in Standard mode $isStandardMode',
+    async ({ isStandardMode, qualitySlice }) => {
+      const { user, onSaveWidget, selectOption } = setup(isStandardMode);
+      await selectOption(
+        'dashboard.add_widget_modal.define_widget.visualization',
+        'dashboard.add_widget_modal.define_widget.visualization.pie_chart',
+      );
+      await selectOption(
+        'dashboard.add_widget_modal.define_widget.metric',
+        'dashboard.add_widget_modal.define_widget.metric.issue_count',
+      );
+      await selectOption(
+        'dashboard.add_widget_modal.define_widget.slice_by',
+        `dashboard.add_widget_modal.define_widget.slice.${qualitySlice}`,
+      );
+      await selectOption(
+        'dashboard.add_widget_modal.define_widget.slice_by',
+        'dashboard.add_widget_modal.define_widget.slice.by_severity',
+      );
+      await selectOption(
+        'dashboard.add_widget_modal.apply_filters_section.select.status.label',
+        'issue.status.OPEN',
+      );
+      const legend = await screen.findByRole('checkbox', {
+        name: 'dashboard.add_widget_modal.customize_visualization.checkbox.show_legend',
+      });
+      expect(legend).toBeChecked();
+      await user.click(legend);
+      expect(legend).not.toBeChecked();
+
+      async function switchVisualization(visualization: string) {
+        await selectOption(
+          'dashboard.add_widget_modal.define_widget.visualization',
+          `dashboard.add_widget_modal.define_widget.visualization.${visualization}`,
+        );
+        expect(
+          screen.getByRole('combobox', {
+            name: 'dashboard.add_widget_modal.define_widget.visualization',
+          }),
+        ).toHaveValue(`dashboard.add_widget_modal.define_widget.visualization.${visualization}`);
+        expect(
+          screen.getByRole('combobox', {
+            name: 'dashboard.add_widget_modal.define_widget.slice_by',
+          }),
+        ).toHaveValue('dashboard.add_widget_modal.define_widget.slice.by_severity');
+        expect(
+          screen.getByRole('combobox', {
+            name: 'dashboard.add_widget_modal.apply_filters_section.select.status.label',
+          }),
+        ).toHaveValue('issue.status.OPEN');
+      }
+
+      await switchVisualization('donut_chart');
+      await switchVisualization('pie_chart');
+      expect(
+        screen.getByRole('checkbox', {
+          name: 'dashboard.add_widget_modal.customize_visualization.checkbox.show_legend',
+        }),
+      ).not.toBeChecked();
+      await user.click(
+        screen.getByRole('button', {
+          name: 'dashboard.add_widget_modal.add_to_dashboard',
+        }),
+      );
+      expect(onSaveWidget).toHaveBeenCalledTimes(1);
+      expect(onSaveWidget).toHaveBeenCalledWith({
+        widgetType: VisualizationType.PieChart,
+        metric: PieChartMetric.IssueCount,
+        slice: PieChartIssueSlice.ImpactSeverities,
+        filter: '',
+        issueStatuses: [IssueStatus.Open],
+        scope: CodeScope.Overall,
+        showLegend: false,
+      });
+    },
+  );
+
+  it.each([false, true])(
+    'clears issue-only filters when switching Donut to line Coverage in Standard mode %s',
+    async (isStandardMode) => {
+      const { user, onSaveWidget, selectOption } = setup(isStandardMode);
+      await selectOption(
+        'dashboard.add_widget_modal.define_widget.visualization',
+        'dashboard.add_widget_modal.define_widget.visualization.donut_chart',
+      );
+      await selectOption(
+        'dashboard.add_widget_modal.define_widget.metric',
+        'dashboard.add_widget_modal.define_widget.metric.issue_count',
+      );
+      await selectOption(
+        'dashboard.add_widget_modal.define_widget.slice_by',
+        'dashboard.add_widget_modal.define_widget.slice.by_severity',
+      );
+      await selectOption(
+        'dashboard.add_widget_modal.apply_filters_section.select.status.label',
+        'issue.status.OPEN',
+      );
+      await selectOption(
+        'dashboard.add_widget_modal.define_widget.metric',
+        'dashboard.add_widget_modal.define_widget.metric.line_count',
+      );
+      await selectOption(
+        'dashboard.add_widget_modal.define_widget.slice_by',
+        'dashboard.add_widget_modal.define_widget.slice.by_coverage',
+      );
+      expect(
+        screen.queryByRole('combobox', {
+          name: 'dashboard.add_widget_modal.apply_filters_section.select.status.label',
+        }),
+      ).not.toBeInTheDocument();
+      await user.click(
+        screen.getByRole('button', {
+          name: 'dashboard.add_widget_modal.add_to_dashboard',
+        }),
+      );
+      expect(onSaveWidget).toHaveBeenCalledTimes(1);
+      expect(onSaveWidget).toHaveBeenCalledWith({
+        widgetType: VisualizationType.DonutChart,
+        pastry: PieChartPastry.Donut,
+        metric: PieChartMetric.LineCount,
+        slice: PieChartLineSlice.Coverage,
+        filter: '',
+        scope: CodeScope.Overall,
+        showLegend: true,
+      });
+    },
+  );
 });
