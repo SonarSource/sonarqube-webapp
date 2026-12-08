@@ -38,6 +38,10 @@ export const sharedFeatureFlagDefaults = {
   scaEnableRemediationDashboard: false,
   scaKeyChangesPrView: false,
   scaShowRiskCopyAiPromptButton: false,
+  // Identifies Hunter Agent issues by their producer and finding category, which also covers
+  // rule-less issues. Off keeps the rule-key logic.
+  // LaunchDarkly key: workflow-standards-enable-was-issues-null-rule-simulation.
+  workflowStandardsEnableWasIssuesNullRuleSimulation: false,
 };
 
 export type SharedFlagSet = typeof sharedFeatureFlagDefaults;
