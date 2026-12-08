@@ -78,7 +78,7 @@
     "@stripe/stripe-js": "10.1.0",
     "@tanstack/react-query": "5.56.2",
     "@xyflow/react": "12.10.1",
-    "axios": "1.21.0",
+    "axios": "1.22.0",
     "classnames": "2.5.1",
     "clipboard": "2.0.11",
     "cron-parser": "5.10.1",
@@ -227,10 +227,12 @@
   },
   "resolutions": {
     "@hey-api/json-schema-ref-parser/js-yaml": "5.5.0",
+    "@sonar/scan/axios@npm:1.21.0": "1.22.0",
     "@types/d3-selection": "3.0.11",
     "@typescript-eslint/utils": "8.74.0",
     "adm-zip": "0.6.1",
     "bidc@npm:^0.0.2": "patch:bidc@npm%3A0.0.2#./.yarn/patches/bidc-npm-0.0.2-9c4989be91.patch",
+    "body-parser@npm:2.3.0": "2.4.0",
     "browserslist": "4.28.8",
     "debug": "^4.4.0",
     "glob@npm:^7.1.4": "7.2.3",
@@ -239,6 +241,8 @@
     "nwsapi": "2.2.24",
     "parse5": "8.1.1",
     "semver": "^7.0.0",
+    "undici@npm:7.28.0": "7.30.5",
+    "undici@npm:7.29.0": "7.30.5",
     "yaml": "^2.0.0"
   }
 }

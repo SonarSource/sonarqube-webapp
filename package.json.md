@@ -226,6 +226,14 @@ We force it to use the explicit version we declare (3.0.11)
 
 `sonarqube-scanner@4.3.8` still depends on `adm-zip@0.5.17`, which is reported as vulnerable on the SonarQube dependency-risks page. We keep the scanner on 4.3.8 because the repository imports it programmatically in the sq-cloud e2e helpers, and force `adm-zip@0.6.1` across transitive deps instead of taking a scanner major bump just to clear that archive dependency.
 
+### axios
+
+`@sonar/scan@5.1.0` pins `axios@1.21.0`, which is affected by [CVE-2026-144616](https://www.cve.org/CVERecord?id=CVE-2026-144616). The resolution updates that scanner dependency to `1.22.0`, matching the webapp. Remove it once the scanner requests a fixed version.
+
+### body-parser
+
+`@cyclonedx/cdxgen` pins `body-parser@2.3.0`, which is affected by CVE-2026-111181. The resolution updates that exact version to `2.4.0`. Remove it once cdxgen requests a fixed version.
+
 ### browserslist
 
 Several build-time dependencies (`autoprefixer`, `core-js-compat`, `webpack`, and the direct root dependency) can otherwise resolve different `browserslist` patch versions, including versions reported as vulnerable on the SonarQube dependency-risks page. We pin `browserslist@4.28.8` everywhere so the browser-targeting toolchain stays aligned on the same fixed version.
@@ -265,6 +273,10 @@ These packages are used to maintain contract validation between the frontend and
 ### semver
 
 We force all direct and transitive consumers to use semver v7 because older major versions have had Mend vulnerability findings. Keep this resolution even when a consumer declares a v6 range; removing it would reintroduce v6 into the dependency graph.
+
+### undici
+
+`@cyclonedx/cdxgen` and `nx` pin `undici@7.28.0` and `undici@7.29.0`, respectively. The resolutions update those exact pins to `7.30.5`. Cheerio’s existing `^7.19.0` range resolves to `7.30.5` through the lockfile. Remove each resolution once its parent requests a fixed version.
 
 ### yaml
 
