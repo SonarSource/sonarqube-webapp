@@ -27,7 +27,7 @@ export function hasMessage(...keys: string[]): boolean {
 }
 
 /**
- * @param messageKey @deprecated Use react-intl instead
+ * @deprecated Use react-intl instead, not used in the product anymore but kept for backward compatibility with community plugins
  */
 export function translate(...keys: string[]): string {
   const messageKey = keys.join('.');
@@ -44,7 +44,7 @@ export function translate(...keys: string[]): string {
 }
 
 /**
- * @param messageKey @deprecated Use react-intl instead
+ * @deprecated Use react-intl instead, not used in the product anymore but kept for backward compatibility with community plugins
  */
 export function translateWithParameters(
   messageKey: string,
