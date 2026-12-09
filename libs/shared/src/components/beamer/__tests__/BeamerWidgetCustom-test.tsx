@@ -31,6 +31,8 @@ import { BeamerWidgetCustom } from '../BeamerWidgetCustom';
 const mockBeamerContextData = jest.fn();
 const mockGetBeamerAPIKey = jest.fn();
 
+jest.unmock('react-intl'); // Assert actual accessible text, including plural forms
+
 /* eslint-disable @typescript-eslint/no-unsafe-return */
 
 jest.mock('~adapters/helpers/vendorConfig', () => ({
@@ -111,7 +113,7 @@ describe('BeamerWidgetCustom', () => {
   it('should render bell icon for logged in user', async () => {
     renderBeamerWidgetCustom();
     expect(await screen.findByRole('button')).toBeInTheDocument();
-    expect(screen.getByRole('button')).toHaveAttribute('aria-label', 'global_nav.news.tooltip');
+    expect(screen.getByRole('button')).toHaveAccessibleName('Product news');
   });
 
   it('should hide counter by default', async () => {
@@ -121,17 +123,41 @@ describe('BeamerWidgetCustom', () => {
     expect(screen.queryByText('3')).not.toBeInTheDocument();
   });
 
-  it('should show unread counter when hideCounter is false', async () => {
+  it.each([
+    { count: 1, name: 'Product news, 1 unread update' },
+    { count: 3, name: 'Product news, 3 unread updates' },
+  ])('should include unread count $count in the accessible name', async ({ count, name }) => {
+    jest.mocked(getBeamerUnreadCount).mockResolvedValue({ count });
+
     renderBeamerWidgetCustom({ hideCounter: false });
 
-    expect(await screen.findByText('3')).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name })).toBeInTheDocument();
+
+    const badge = screen.getByTestId('product-news-unread-count');
+
+    expect(badge).toBeVisible();
+    expect(badge).toHaveAttribute('aria-hidden', 'true');
+    expect(badge).toHaveTextContent(new RegExp(`^${count}$`));
+  });
+
+  it('should remove the unread count from the accessible name when the counter is hidden', async () => {
+    const { rerender } = renderBeamerWidgetCustom({ hideCounter: false });
+
+    expect(
+      await screen.findByRole('button', { name: 'Product news, 3 unread updates' }),
+    ).toBeInTheDocument();
+
+    rerender(<BeamerWidgetCustom hideCounter />);
+
+    expect(screen.getByRole('button', { name: 'Product news' })).toBeInTheDocument();
+    expect(screen.queryByText('3')).not.toBeInTheDocument();
   });
 
   it('should not show counter when hideCounter is false but no unread count', async () => {
     jest.mocked(getBeamerUnreadCount).mockResolvedValue({ count: 0 });
     renderBeamerWidgetCustom({ hideCounter: false });
 
-    expect(await screen.findByRole('button')).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'Product news' })).toBeInTheDocument();
     expect(screen.queryByText('0')).not.toBeInTheDocument();
   });
 
@@ -141,7 +167,7 @@ describe('BeamerWidgetCustom', () => {
 
     await user.click(await screen.findByRole('button'));
 
-    expect(screen.getByText('beamer.panel.title')).toBeInTheDocument();
+    expect(screen.getByText("What's new on SonarQube")).toBeInTheDocument();
     expect(getBeamerNewsList).toHaveBeenCalled();
     expect(markUnreadPosts).toHaveBeenCalled();
   });
@@ -207,7 +233,7 @@ describe('BeamerWidgetCustom', () => {
 
     await user.click(await screen.findByRole('button'));
 
-    expect(screen.getByText('beamer.news.error')).toBeInTheDocument();
+    expect(screen.getByText('Failed to load news')).toBeInTheDocument();
   });
 
   it('should show no news message when news list is empty', async () => {
@@ -218,7 +244,7 @@ describe('BeamerWidgetCustom', () => {
 
     await user.click(await screen.findByRole('button'));
 
-    expect(screen.getByText('beamer.news.no_news')).toBeInTheDocument();
+    expect(screen.getByText('No news available')).toBeInTheDocument();
   });
 
   it('should show load more button when there are more pages', async () => {
@@ -234,7 +260,7 @@ describe('BeamerWidgetCustom', () => {
 
     await user.click(await screen.findByRole('button'));
 
-    const loadMoreButton = screen.getByRole('button', { name: /load_more/ });
+    const loadMoreButton = screen.getByRole('button', { name: 'Load more' });
     expect(loadMoreButton).toBeInTheDocument();
 
     await user.click(loadMoreButton);
@@ -267,9 +293,9 @@ describe('BeamerWidgetCustom', () => {
   it('should render but queries disabled when beamer context data is not available', async () => {
     mockBeamerContextData.mockReturnValue(undefined);
 
-    renderBeamerWidgetCustom();
+    renderBeamerWidgetCustom({ hideCounter: false });
 
-    expect(await screen.findByRole('button')).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'Product news' })).toBeInTheDocument();
     // When context data is undefined, API calls should not be made
     expect(getBeamerUnreadCount).not.toHaveBeenCalled();
   });
@@ -336,10 +362,17 @@ describe('BeamerWidgetCustom', () => {
     expect(await screen.findByText('5')).toBeInTheDocument();
     expect(getBeamerUnreadCount).not.toHaveBeenCalled();
 
-    await user.click(screen.getByRole('button', { name: 'global_nav.news.tooltip' }));
+    await user.click(screen.getByRole('button', { name: 'Product news, 5 unread updates' }));
 
     // markUnreadPosts clears the cache and invalidates the query, triggering a fresh API call
     expect(await screen.findByText('2')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Close' }));
+
+    expect(
+      screen.getByRole('button', { name: 'Product news, 2 unread updates' }),
+    ).toBeInTheDocument();
+
     expect(markUnreadPosts).toHaveBeenCalled();
     expect(getBeamerUnreadCount).toHaveBeenCalled();
   });
@@ -353,6 +386,23 @@ describe('BeamerWidgetCustom', () => {
     const newBadge = screen.getByText('new');
     expect(newBadge).toBeInTheDocument();
   });
+
+  it('should restore the generic accessible name when no unread news remains', async () => {
+    jest.mocked(getBeamerUnreadCount).mockResolvedValue({ count: 0 });
+
+    localStorage.setItem(
+      MOCK_UNREAD_COUNT_CACHE_KEY,
+      JSON.stringify({ data: { count: 3 }, timestamp: Date.now() }),
+    );
+
+    const { user } = renderBeamerWidgetCustom({ hideCounter: false });
+
+    await user.click(await screen.findByRole('button', { name: 'Product news, 3 unread updates' }));
+    await user.click(await screen.findByRole('button', { name: 'Close' }));
+
+    expect(await screen.findByRole('button', { name: 'Product news' })).toBeInTheDocument();
+    expect(screen.queryByText('3')).not.toBeInTheDocument();
+  });
 });
 
 function renderBeamerWidgetCustom(
@@ -361,5 +411,6 @@ function renderBeamerWidgetCustom(
   const { hideCounter, currentUser } = overrides;
   return renderWithContext(<BeamerWidgetCustom hideCounter={hideCounter} />, {
     initialCurrentUser: currentUser ?? mockedCurrentUser,
+    messages: 'real', // Use the product catalog so assertions cover the shipped translations
   });
 }

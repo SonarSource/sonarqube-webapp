@@ -84,7 +84,7 @@ interface ContentProps {
 }
 
 function BeamerWidgetContent({ filter, hideCounter, userId }: Readonly<ContentProps>) {
-  const intl = useIntl();
+  const { formatMessage } = useIntl();
 
   const [isPanelOpen, setIsPanelOpen] = useState(false);
 
@@ -115,6 +115,11 @@ function BeamerWidgetContent({ filter, hideCounter, userId }: Readonly<ContentPr
   }, [markUnreadPostsAsRead]);
 
   const unreadCount = unreadCountData?.count ?? 0;
+  const showUnreadCount = !hideCounter && unreadCount > 0;
+
+  const accessibleLabel = showUnreadCount
+    ? formatMessage({ id: 'global_nav.news.tooltip.unread' }, { count: unreadCount })
+    : formatMessage({ id: 'global_nav.news.tooltip' });
 
   return (
     <div className="sw:relative">
@@ -200,14 +205,21 @@ function BeamerWidgetContent({ filter, hideCounter, userId }: Readonly<ContentPr
       >
         <Layout.GlobalNavigation.Action
           Icon={IconBell}
-          ariaLabel={intl.formatMessage({ id: 'global_nav.news.tooltip' })}
+          ariaLabel={accessibleLabel}
           isIconFilled
           onClick={isStringDefined(filter) ? handleOnClick : undefined}
           size="medium"
           variety="default-ghost"
         />
       </NewsPanel>
-      {!hideCounter && unreadCount > 0 && <UnreadBadge value={unreadCount} />}
+
+      {showUnreadCount && (
+        <UnreadBadge
+          aria-hidden="true"
+          data-testid="product-news-unread-count"
+          value={unreadCount}
+        />
+      )}
     </div>
   );
 }

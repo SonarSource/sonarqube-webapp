@@ -89,7 +89,6 @@
   "event.definition_change.branch_replaced": "''{project}'' ''{oldBranch}'' replaced with ''{newBranch}''",
   "event.failed_conditions": "Failed Conditions:",
   "event.sqUpgrade": "First analysis since updating to {productName} {sqVersion}",
-  "global_nav.news.tooltip": "Product news",
   "layout.home": "Home",
   "layout.login": "Log in",
   "layout.logout": "Log out",
