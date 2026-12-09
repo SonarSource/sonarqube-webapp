@@ -27,18 +27,14 @@ import { UserConfig } from 'vite';
 import { analyzer } from 'vite-bundle-analyzer';
 import requireTransform from 'vite-plugin-require-transform';
 import { ALLOWED_LICENSE_TEXT, ALLOWED_LICENSES, generateLicenseText } from './config/license';
-import { resolveDevHttps } from './config/vite/dev-https';
 import { emotionStyledTargets } from './config/vite/emotion-styled-targets';
 import { productionMockGuard } from './config/vite/production-mock-guard';
 import { qaComponentAttribute } from './config/vite/qa-component-attribute';
 import { translationCatalogGroups } from './config/vite/translation-catalogs';
 
 export const DEFAULT_DEV_SERVER_PORT = 3000;
-export const DEFAULT_WS_PROXY_PORT = 3010;
 
 export const port = Number(process.env.PORT || DEFAULT_DEV_SERVER_PORT);
-export const wsProxyPort = Number(process.env.WS_PORT || DEFAULT_WS_PROXY_PORT);
-export const proxyTarget = (process.env.PROXY || 'http://localhost:9000').replace(/\/$/, '');
 export const isProduction = process.env.NODE_ENV === 'production';
 export const isCI = process.env.CI === 'true';
 export const analyzeBundle = process.env.BUNDLE_ANALYSIS === 'true';
@@ -170,7 +166,6 @@ export const baseViteConfig = {
   },
   server: {
     allowedHosts: ['.ngrok-free.app', '.ngrok.io'],
-    https: resolveDevHttps(process.env, proxyTarget),
     port,
   },
   worker: {

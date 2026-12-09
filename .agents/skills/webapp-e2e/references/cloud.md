@@ -8,7 +8,7 @@ Paths below are relative to `private/sq-cloud-e2e-tests`.
 ## Environment, authentication and resource lifetime
 
 Cloud runs against a deployed environment selected by `ACCEPTANCE_TESTS_URL`.
-Use `.env` from `env.list.example` locally and select the CI environment explicitly.
+Use `.env` from `.env.example` locally and select the CI environment explicitly.
 Authentication state lives under `playwright/.auth`; never commit it or credentials.
 Reuse existing authentication through the GitHub passkey/session helpers or
 Bitbucket TOTP setup. Request user help when interactive sign-in is actually needed.

@@ -21,13 +21,15 @@
 import tailwindcss from '@tailwindcss/vite';
 import { existsSync } from 'fs';
 import { resolve } from 'path';
-import { defineConfig, loadEnv } from 'vite';
-import { analyzeBundle, baseViteConfig, proxyTarget, workspaceRoot } from '../../vite.config.base';
+import { type ConfigEnv, defineConfig, loadEnv } from 'vite';
+import { resolveDevProxy } from '../../config/vite/dev-proxy-auth';
+import { analyzeBundle, baseViteConfig, projectRoot, workspaceRoot } from '../../vite.config.base';
 import { viteDevServerHtmlPlugin } from './config/vite-dev-server-html-plugin.mjs';
 
 // https://vitejs.dev/config/
-export default ({ mode }) => {
-  process.env = { ...process.env, ...loadEnv(mode, process.cwd()) };
+export default async (config: ConfigEnv) => {
+  process.env = { ...process.env, ...loadEnv(config.mode, projectRoot) };
+  const { target: proxyTarget, routes, https, pat } = await resolveDevProxy(config, projectRoot);
 
   const isPublicEdition =
     !existsSync(resolve(workspaceRoot, 'private')) || process.env['EDITION'] === 'public';
@@ -76,6 +78,7 @@ export default ({ mode }) => {
         },
       },
       viteDevServerHtmlPlugin(),
+      pat?.plugin,
     ],
 
     resolve: {
@@ -98,11 +101,10 @@ export default ({ mode }) => {
     },
     server: {
       ...baseViteConfig.server,
+      https,
+      ...pat?.server,
       proxy: {
-        '/api': {
-          target: proxyTarget,
-          changeOrigin: true,
-        },
+        ...routes,
         '/oauth2': {
           target: proxyTarget,
           changeOrigin: true,

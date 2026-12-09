@@ -76,39 +76,26 @@ Run `yarn generate-api` from the root of the full checkout. See the
 ### Run the UI locally for development
 
 ```bash
-# Start the dev server targeting a SonarQube instance located at http://localhost:9000
+# Target a local SonarQube Server at http://localhost:9000
 yarn start-sqs
 
-# Start the dev server targeting a SonarQube instance located at http://my-sonarqube.org
+# Target a remote instance (Cloud or Server)
+PROXY=https://sonarcloud.io yarn start-sqc
 PROXY=http://my-sonarqube.org yarn start-sqs
+```
+
+#### Authenticate the dev proxy with a PAT (optional)
+
+By default, the dev server uses browser cookies (for login, logout, and SSO flows). To authenticate API and WebSocket requests with a personal access token instead, copy `apps/sq-server/.env.example` or `private/apps/sq-cloud/.env.example` to `.env.local`, set `PROXY` and `SONAR_AUTH_TOKEN`, and run:
+
+```bash
+DEV_PROXY_AUTH=pat yarn start-sqc
+DEV_PROXY_AUTH=pat yarn start-sqs
 ```
 
 #### Serve the dev server over HTTPS (optional)
 
-When `PROXY` is an `https://` URL, the dev server can be served over HTTPS too. This needs
-[mkcert](https://github.com/FiloSottile/mkcert) to be installed. The first `yarn start-sqc` or `yarn start-sqs` then creates a
-trusted certificate (it may ask for your password) and uses it. Without mkcert, a warning is shown and the dev server starts
-over HTTP as usual.
-
-```bash
-# macOS
-brew install mkcert
-
-# Linux (see https://github.com/FiloSottile/mkcert#linux for other distributions)
-sudo apt install libnss3-tools && brew install mkcert
-
-# Windows
-choco install mkcert
-
-# Start the dev server over HTTPS
-PROXY=https://sonarcloud.io yarn start-sqc
-
-# Force HTTP
-HTTPS=false PROXY=https://sonarcloud.io yarn start-sqc
-```
-
-The certificate is stored in `~/.sonarqube-webapp/certs` and renewed automatically. Use `HTTPS_KEY` and `HTTPS_CERT` to provide your own.
-If the setup fails (for example when your machine does not allow trusting a certificate), the dev server starts over HTTP and does not ask again, until you run `yarn setup-https` to retry.
+When `PROXY` is `https://`, `yarn start-sqc` and `yarn start-sqs` automatically create and renew a trusted local certificate in `~/.sonarqube-webapp/certs` via [mkcert](https://github.com/FiloSottile/mkcert). Without mkcert—or with `HTTPS=false`—the dev server falls back to HTTP. Use `HTTPS_KEY` and `HTTPS_CERT` for a custom certificate, or `yarn setup-https` to retry after a failed setup.
 
 ### Validate your changes and test
 

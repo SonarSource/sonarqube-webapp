@@ -70,6 +70,8 @@ This also applies when passing extra jest flags like `--updateSnapshot`. Never u
 
 When writing Playwright E2E tests, use `webapp-e2e`. For frontend unit/integration tests (outside `/browse-and-verify`), use `webapp-testing`.
 
+When starting the local dev server for browser verification, use `DEV_PROXY_AUTH=pat` with `yarn start-sqc` / `yarn start-sqs` if the app's `.env.local` is configured (see `README.md`); never read or print `SONAR_AUTH_TOKEN` values from `.env*` files.
+
 ## Lint validation
 
 Before committing or declaring a task done, run the owning project's NX `lint-files` target on only the lint-supported files (`.js`, `.ts`, `.tsx`) you added or modified during the task. Run from the repository root:

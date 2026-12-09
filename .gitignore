@@ -8,6 +8,8 @@ package-lock.json
 __pycache__
 .pytest_cache
 .env
+.env.local
+.env.*.local
 .venv
 *.egg-info
 
