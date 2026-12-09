@@ -30,8 +30,10 @@ import { getBranchLikeQuery, isMainBranch } from '~shared/helpers/branch-like';
 import { isProject } from '~shared/helpers/component';
 import { isDefined } from '~shared/helpers/types';
 import { addons } from '~sq-server-addons/index';
+import { useAvailableFeatures } from '~sq-server-commons/context/available-features/withAvailableFeatures';
 import { getActivityUrl } from '~sq-server-commons/helpers/urls';
 import { BranchLike } from '~sq-server-commons/types/branch-like';
+import { Feature } from '~sq-server-commons/types/features';
 import { Component } from '~sq-server-commons/types/types';
 
 interface Props {
@@ -46,6 +48,9 @@ export function ComponentNavReportingMenu(props: Readonly<Props>) {
   const search = new URLSearchParams({ id: component.key, ...branchParameters }).toString();
 
   const isEnterprise = useIsEnterpriseTier();
+  const { hasFeature } = useAvailableFeatures();
+  const showCryptoPosture =
+    isProject(component.qualifier) && hasFeature(Feature.Cbom) && isDefined(addons.cbom);
 
   return (
     <Layout.SidebarNavigation.AccordionItem
@@ -61,6 +66,10 @@ export function ComponentNavReportingMenu(props: Readonly<Props>) {
         >
           <FormattedMessage id="layout.security_reports" />
         </Layout.SidebarNavigation.AccordionItem.Item>
+      )}
+
+      {showCryptoPosture && addons.cbom && (
+        <addons.cbom.ProjectCryptoPostureMenuItem componentKey={component.key} />
       )}
 
       <Layout.SidebarNavigation.AccordionItem.Item

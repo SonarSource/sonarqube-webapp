@@ -59,3 +59,8 @@ export function isSameBranchLike(a: BranchLikeBase | undefined, b: BranchLikeBas
   // finally if both parameters are `undefined`, consider them equal
   return a === b;
 }
+
+/** SonarQube Server branch UUIDs are case-sensitive Base64url strings. */
+export function normalizeBranchId(branchId: string) {
+  return branchId;
+}

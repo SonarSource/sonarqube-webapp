@@ -124,6 +124,7 @@ function inferPlatformFromFilePath(absoluteFilePath) {
   // contain Cloud-only call sites, even when some components are used by Server.
   if (
     rel.startsWith('private/libs/feature-architecture/') ||
+    rel.startsWith('private/libs/feature-cbom/') ||
     (rel.startsWith('private/libs/feature-vortex-dashboard/') &&
       !rel.startsWith('private/libs/feature-vortex-dashboard/src/compass/'))
   ) {

@@ -126,6 +126,7 @@ function renderComponentRoutes({
   hasArchitectureCoreFeature,
   hasArchitectureEnterpriseFeature,
   hasBranchSupport,
+  hasCbomFeature,
   hasPortfolioFeature,
   hasScaFeature,
   hasSecurityReportsFeature,
@@ -136,6 +137,7 @@ function renderComponentRoutes({
   hasArchitectureCoreFeature: boolean;
   hasArchitectureEnterpriseFeature: boolean;
   hasBranchSupport: boolean;
+  hasCbomFeature: boolean;
   hasPortfolioFeature: boolean;
   hasScaFeature: boolean;
   hasSecurityReportsFeature: boolean;
@@ -160,6 +162,16 @@ function renderComponentRoutes({
           <Route path="project">
             {addons.architecture?.coreRoutes()}
             {hasArchitectureEnterpriseFeature && addons.architecture?.enterpriseRoutes?.()}
+          </Route>
+        )}
+        {hasCbomFeature && addons.cbom && (
+          <Route element={<addons.cbom.CbomAuthGuard />}>
+            <Route path="project">{addons.cbom.projectRoutes}</Route>
+            {hasPortfolioFeature && (
+              <Route element={<addons.cbom.PortfolioCbomContainer />} path="portfolio">
+                {addons.cbom.portfolioRoutes}
+              </Route>
+            )}
           </Route>
         )}
         {projectIssuesRoutes()}
@@ -368,6 +380,7 @@ const router = ({
                 hasArchitectureCoreFeature,
                 hasArchitectureEnterpriseFeature,
                 hasBranchSupport: availableFeatures.includes(Feature.BranchSupport),
+                hasCbomFeature: availableFeatures.includes(Feature.Cbom),
                 hasScaFeature: availableFeatures.includes(Feature.Sca),
                 hasAicaFeature: availableFeatures.includes(Feature.AiCodeAssurance),
                 hasPortfolioFeature: governanceInstalled,

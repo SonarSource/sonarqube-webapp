@@ -250,6 +250,7 @@ it('should show a plain success toast when the user cannot administer the report
   ).not.toBeInTheDocument();
 });
 
+
 function renderComponentReportActions(
   props: Partial<Parameters<typeof ComponentReportActions>[0]> = {},
 ) {

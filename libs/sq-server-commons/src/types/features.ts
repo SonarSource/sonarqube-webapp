@@ -24,6 +24,7 @@ export enum Feature {
   Architecture = 'architecture',
   AdvancedSAST = 'asast',
   BranchSupport = 'branch-support',
+  Cbom = 'cbom',
   FixSuggestions = 'fix-suggestions',
   FixSuggestionsMarketing = 'fix-suggestions-marketing',
   FromSonarQubeUpdate = 'from-sonarqube-update',

@@ -180,6 +180,10 @@ export function ComponentNavPortfolioMenu({ component, isAnalyzed }: Readonly<Pr
             <scaAddon.RemediationMenuItem componentKey={component.key} />
           )}
 
+          {hasFeature(Feature.Cbom) && isDefined(addons.cbom) && (
+            <addons.cbom.PortfolioCryptoPostureMenuItem componentKey={component.key} />
+          )}
+
           <Layout.SidebarNavigation.AccordionItem.Item
             isMatchingFullPath
             to={{ pathname: '/component_measures', search }}

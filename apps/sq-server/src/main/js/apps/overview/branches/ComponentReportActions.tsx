@@ -20,6 +20,8 @@
 
 import { DropdownMenu } from '@sonarsource/echoes-react';
 import { getBranchLikeQuery } from '~shared/helpers/branch-like';
+import { isProject } from '~shared/helpers/component';
+import { isDefined } from '~shared/helpers/types';
 import { ComponentQualifier } from '~shared/types/component';
 import { addons } from '~sq-server-addons/index';
 import ComponentReportActionsRenderer from '~sq-server-commons/components/controls/ComponentReportActionsRenderer';
@@ -47,7 +49,9 @@ interface Props {
 
 export function ComponentReportActions(props: Readonly<Props>) {
   const { appState, branch, component, currentUser } = props;
-  const scaEnabled = useAvailableFeatures().hasFeature(Feature.Sca);
+  const { hasFeature } = useAvailableFeatures();
+  const scaEnabled = hasFeature(Feature.Sca);
+  const cbomEnabled = hasFeature(Feature.Cbom);
   const { data: status, isLoading } = useGetReportStatusQuery(
     {
       componentKey: component.key,
@@ -94,15 +98,32 @@ export function ComponentReportActions(props: Readonly<Props>) {
 
   const currentUserHasEmail = isLoggedIn(currentUser) && !!currentUser.email;
 
+  const showScaActions = scaEnabled && isDefined(addons.sca);
+  const showCbomActions =
+    cbomEnabled &&
+    isDefined(addons.cbom) &&
+    isProject(component.qualifier) &&
+    isLoggedIn(currentUser);
+
   const extraActions =
-    scaEnabled && addons.sca ? (
+    showScaActions || showCbomActions ? (
       <>
-        <DropdownMenu.Separator />
-        <addons.sca.ScaReportOverviewOptions
-          branch={branch?.name}
-          component={component.key}
-          componentName={component.name}
-        />
+        {showScaActions && addons.sca && (
+          <>
+            <DropdownMenu.Separator />
+            <addons.sca.ScaReportOverviewOptions
+              branch={branch?.name}
+              component={component.key}
+              componentName={component.name}
+            />
+          </>
+        )}
+        {showCbomActions && addons.cbom && (
+          <>
+            <DropdownMenu.Separator />
+            <addons.cbom.CbomReportOverviewOptions branch={branch} componentName={component.name} />
+          </>
+        )}
       </>
     ) : null;
 
