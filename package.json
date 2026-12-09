@@ -234,6 +234,7 @@
     "bidc@npm:^0.0.2": "patch:bidc@npm%3A0.0.2#./.yarn/patches/bidc-npm-0.0.2-9c4989be91.patch",
     "body-parser@npm:2.3.0": "2.4.0",
     "browserslist": "4.28.8",
+    "css-what@npm:^6.1.0": "8.1.0",
     "debug": "^4.4.0",
     "glob@npm:^7.1.4": "7.2.3",
     "glob": "15.0.0",

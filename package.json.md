@@ -238,6 +238,10 @@ We force it to use the explicit version we declare (3.0.11)
 
 Several build-time dependencies (`autoprefixer`, `core-js-compat`, `webpack`, and the direct root dependency) can otherwise resolve different `browserslist` patch versions, including versions reported as vulnerable on the SonarQube dependency-risks page. We pin `browserslist@4.28.8` everywhere so the browser-targeting toolchain stays aligned on the same fixed version.
 
+### css-what
+
+`cheerio@1.2.0` (also used by `@cyclonedx/cdxgen`) pulls in `cheerio-select@2.1.0` and `css-select@5.1.0`, which both request `css-what@^6.1.0` (affected by CVE-2026-141399, fixed in `8.1.0`). Neither `cheerio` nor `cheerio-select` has released a version accepting `css-what` v8 yet. The scoped resolution overrides `css-what@npm:^6.1.0` to `8.1.0` (ESM-only, supported by Node 24's `require(esm)` with unchanged `parse`/`SelectorType`/`AttributeAction` API). Remove it once `cheerio` and `cheerio-select` accept `css-what@^8.1.0` without the resolution.
+
 ### debug
 
 We have many transitive dependencies that depend on debug and versions before ^4.3.0 have a vulnerability reported by Mend. It's to hard to track down all the dependencies that would need to be updated to ensure it's at the right version without a resolution.
