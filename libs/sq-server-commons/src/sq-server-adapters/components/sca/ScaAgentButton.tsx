@@ -21,11 +21,16 @@
 /**
  * No-op on SonarQube Server. The SCA agent button is a Cloud-only feature.
  *
- * Props mirror the cloud adapter: { risk: ReleaseRiskBase; branch?: BranchData; triggerSource: ScaAgentTriggerSource }
+ * Props mirror the cloud adapter: { risk: ReleaseRiskBase; branch?: BranchData; checkFixabilityOnLoad?: boolean; triggerSource: ScaAgentTriggerSource }
  * Cannot import from feature-sca here due to circular dependency.
  */
 export default function ScaAgentButton(
-  _props: Readonly<{ branch?: unknown; risk: unknown; triggerSource: unknown }>,
+  _props: Readonly<{
+    branch?: unknown;
+    checkFixabilityOnLoad?: boolean;
+    risk: unknown;
+    triggerSource: unknown;
+  }>,
 ) {
   return null;
 }
