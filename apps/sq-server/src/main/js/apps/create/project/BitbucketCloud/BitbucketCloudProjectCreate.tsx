@@ -140,13 +140,13 @@ export default function BitbucketCloudProjectCreate(props: Readonly<Props>) {
   }, [fetchRepositories, projectsPaging, searchQuery, setProjectsPaging]);
 
   const handleImportRepository = useCallback(
-    (repositorySlug: string) => {
-      if (selectedDopSetting) {
+    (repositorySlugs: string[]) => {
+      if (selectedDopSetting && repositorySlugs.length > 0) {
         onProjectSetupDone({
           creationMode: CreateProjectModes.BitbucketCloud,
           almSetting: selectedDopSetting.key,
           monorepo: false,
-          projects: [{ repositorySlug }],
+          projects: repositorySlugs.map((repositorySlug) => ({ repositorySlug })),
         });
       }
     },

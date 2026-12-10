@@ -29,13 +29,16 @@ import { BitbucketCloudRepository } from '~sq-server-commons/types/alm-integrati
 import { AlmKeys } from '~sq-server-commons/types/alm-settings';
 import { CreateProjectModes } from '~sq-server-commons/types/create-project';
 import AlmRepoItem from '../components/AlmRepoItem';
+import RepositoryImportFooter from '../components/RepositoryImportFooter';
 import { ScrollableRepositoryBox } from '../components/ScrollableRepositoryBox';
+import SelectAllRepositoriesCheckbox from '../components/SelectAllRepositoriesCheckbox';
 import { REPOSITORY_PAGE_SIZE } from '../constants';
+import { useRepositorySelection } from '../useRepositorySelection';
 
 export interface BitbucketCloudSearchFormProps {
   isLastPage: boolean;
   loadingMore: boolean;
-  onImport: (repositorySlug: string) => void;
+  onImport: (repositorySlugs: string[]) => void;
   onLoadMore: () => void;
   onSearch: (searchQuery: string) => void;
   repositories?: BitbucketCloudRepository[];
@@ -53,6 +56,11 @@ export default function BitbucketCloudSearchForm(props: BitbucketCloudSearchForm
   const { isLastPage, loadingMore, repositories = [], searching, searchQuery } = props;
 
   const iconUrl = useAlmIconSrc(AlmKeys.BitbucketServer);
+
+  const selectableKeys = repositories
+    .filter((r) => r.sqProjectKey === undefined)
+    .map((r) => r.slug);
+  const selection = useRepositorySelection(selectableKeys);
 
   if (repositories.length === 0 && searchQuery.length === 0 && !searching) {
     return (
@@ -91,6 +99,11 @@ export default function BitbucketCloudSearchForm(props: BitbucketCloudSearchForm
           value={searchQuery}
         />
       </div>
+      {repositories.length > 0 && (
+        <div className="sw:mb-4">
+          <SelectAllRepositoriesCheckbox selectableKeys={selectableKeys} selection={selection} />
+        </div>
+      )}
       {repositories.length === 0 ? (
         <div className="sw:py-6 sw:px-2">
           <Text className="sw:typo-default">
@@ -108,9 +121,11 @@ export default function BitbucketCloudSearchForm(props: BitbucketCloudSearchForm
                 almUrlText={formatMessage({ id: 'onboarding.create_project.bitbucketcloud.link' })}
                 hasBorder={false}
                 key={r.uuid}
-                onImport={props.onImport}
+                multiple
+                onCheck={selection.toggle}
                 primaryTextNode={<span title={r.name}>{r.name}</span>}
                 secondaryTextNode={<span title={r.projectKey}>{r.projectKey}</span>}
+                selected={selection.selected.has(r.slug)}
                 sqProjectKey={r.sqProjectKey}
               />
             ))}
@@ -118,13 +133,20 @@ export default function BitbucketCloudSearchForm(props: BitbucketCloudSearchForm
         </ScrollableRepositoryBox>
       )}
       <ListFooter
-        className="sw:mb-10"
+        className="sw:mb-4"
         count={repositories.length}
         loadMore={props.onLoadMore}
         loading={loadingMore}
         pageSize={REPOSITORY_PAGE_SIZE}
         // we don't know the total, so only provide when we've reached the last page
         total={isLastPage ? repositories.length : undefined}
+      />
+
+      <RepositoryImportFooter
+        onImport={() => {
+          props.onImport(Array.from(selection.selected));
+        }}
+        selectedCount={selection.selected.size}
       />
     </div>
   );

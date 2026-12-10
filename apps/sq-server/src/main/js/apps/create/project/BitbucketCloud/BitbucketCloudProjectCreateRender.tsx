@@ -43,7 +43,7 @@ export interface BitbucketCloudProjectCreateRendererProps {
   isLastPage: boolean;
   loading: boolean;
   loadingMore: boolean;
-  onImport: (repositorySlug: string) => void;
+  onImport: (repositorySlugs: string[]) => void;
   onLoadMore: () => void;
   onPersonalAccessTokenCreated: () => void;
   onSearch: (searchQuery: string) => void;

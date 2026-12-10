@@ -40,7 +40,7 @@ export interface BitbucketImportRepositoryFormProps {
   hasProjects: boolean;
   onChangeSearchMode: (searchMode: BBSSearchMode) => void;
   onFetchMore: () => void;
-  onImportRepository: (repo: BitbucketRepository) => void;
+  onImportRepositories: (repositories: BitbucketRepository[]) => void;
   onSearch: (query: '') => void;
   repositories: BitbucketRepository[];
   searchMode: BBSSearchMode;
@@ -55,7 +55,7 @@ export default function BitbucketImportRepositoryForm(
     hasProjects,
     onChangeSearchMode,
     onFetchMore,
-    onImportRepository,
+    onImportRepositories,
     onSearch,
     repositories,
     searching,
@@ -145,7 +145,7 @@ export default function BitbucketImportRepositoryForm(
         canFetchMore={canFetchMore}
         isLoading={searching}
         onFetchMore={onFetchMore}
-        onImportRepository={onImportRepository}
+        onImportRepositories={onImportRepositories}
         repositories={repositories}
       />
     </div>

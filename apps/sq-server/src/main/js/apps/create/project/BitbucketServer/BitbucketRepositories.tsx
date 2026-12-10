@@ -24,36 +24,55 @@ import ListFooter from '~shared/components/controls/ListFooter';
 import { BitbucketRepository } from '~sq-server-commons/types/alm-integration';
 import { AlmKeys } from '~sq-server-commons/types/alm-settings';
 import AlmRepoItem from '../components/AlmRepoItem';
+import RepositoryImportFooter from '../components/RepositoryImportFooter';
 import { ScrollableRepositoryBox } from '../components/ScrollableRepositoryBox';
+import SelectAllRepositoriesCheckbox from '../components/SelectAllRepositoriesCheckbox';
+import { useRepositorySelection } from '../useRepositorySelection';
 
 export interface BitbucketRepositoriesProps {
   canFetchMore: boolean;
   isLoading: boolean;
   onFetchMore: () => void;
-  onImportRepository: (repo: BitbucketRepository) => void;
+  onImportRepositories: (repositories: BitbucketRepository[]) => void;
   repositories: BitbucketRepository[];
 }
 
 export default function BitbucketRepositories(props: Readonly<BitbucketRepositoriesProps>) {
-  const { canFetchMore, isLoading, onFetchMore, onImportRepository, repositories } = props;
+  const { canFetchMore, isLoading, onFetchMore, onImportRepositories, repositories } = props;
 
   const iconUrl = useAlmIconSrc(AlmKeys.BitbucketServer);
 
+  // Repository slugs are only unique within a Bitbucket project, so the id is used as the key.
+  const selectableKeys = repositories
+    .filter((r) => r.sqProjectKey === undefined)
+    .map((r) => String(r.id));
+  const selection = useRepositorySelection(selectableKeys);
+
+  const handleImport = () => {
+    onImportRepositories(repositories.filter((r) => selection.selected.has(String(r.id))));
+  };
+
   return (
     <Spinner isLoading={isLoading && repositories.length === 0}>
+      {repositories.length > 0 && (
+        <div className="sw:mb-4">
+          <SelectAllRepositoriesCheckbox selectableKeys={selectableKeys} selection={selection} />
+        </div>
+      )}
+
       <ScrollableRepositoryBox>
         <ul className="sw:flex sw:flex-col">
           {repositories.map((r) => (
             <AlmRepoItem
               almIconSrc={iconUrl}
-              almKey={r.name}
+              almKey={String(r.id)}
               hasBorder={false}
               key={r.id}
-              onImport={() => {
-                onImportRepository(r);
-              }}
+              multiple
+              onCheck={selection.toggle}
               primaryTextNode={<span>{r.name}</span>}
               secondaryTextNode={<span>{r.projectName}</span>}
+              selected={selection.selected.has(String(r.id))}
               sqProjectKey={r.sqProjectKey}
             />
           ))}
@@ -62,10 +81,12 @@ export default function BitbucketRepositories(props: Readonly<BitbucketRepositor
 
       <ListFooter
         canFetchMore={canFetchMore}
-        className="sw:mb-12"
+        className="sw:mb-4"
         count={repositories.length}
         loadMore={onFetchMore}
       />
+
+      <RepositoryImportFooter onImport={handleImport} selectedCount={selection.selected.size} />
     </Spinner>
   );
 }

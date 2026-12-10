@@ -21,10 +21,14 @@
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { byRole, byText } from '~shared/helpers/testSelector';
-import { searchForBitbucketCloudRepositories } from '~sq-server-commons/api/alm-integrations';
+import {
+  importBitbucketCloudRepository,
+  searchForBitbucketCloudRepositories,
+} from '~sq-server-commons/api/alm-integrations';
 import AlmIntegrationsServiceMock from '~sq-server-commons/api/mocks/AlmIntegrationsServiceMock';
 import DopTranslationServiceMock from '~sq-server-commons/api/mocks/DopTranslationServiceMock';
 import NewCodeDefinitionServiceMock from '~sq-server-commons/api/mocks/NewCodeDefinitionServiceMock';
+import { mockBitbucketCloudRepository } from '~sq-server-commons/helpers/mocks/alm-integrations';
 import { renderApp } from '~sq-server-commons/helpers/testReactTestingUtils';
 import { CreateProjectModes } from '~sq-server-commons/types/create-project';
 import { Feature } from '~sq-server-commons/types/features';
@@ -60,10 +64,14 @@ const ui = {
   personalAccessTokenInput: byRole('textbox', {
     name: /onboarding.create_project.enter_pat/,
   }),
+  repo1Checkbox: byRole('listitem', { name: /BitbucketCloud Repo 1/ }).byRole('checkbox'),
+  repo2Checkbox: byRole('listitem', { name: /BitbucketCloud Repo 2/ }).byRole('checkbox'),
+  repo3Checkbox: byRole('listitem', { name: /BitbucketCloud Repo 3/ }).byRole('checkbox'),
   resetPatLink: byRole('link', {
     name: 'onboarding.create_project.bitbucketcloud.subtitle.reset_pat',
   }),
   savePatButton: byRole('button', { name: 'save' }),
+  selectAll: byRole('checkbox', { name: 'onboarding.create_project.select_all_repositories' }),
   userName: byRole('textbox', {
     name: /onboarding\.create_project\.bitbucket_cloud\.enter_username/,
   }),
@@ -130,7 +138,6 @@ it('should ask for PAT when it is not set yet and show the import project featur
 
 it('should show import project feature when PAT is already set', async () => {
   const user = userEvent.setup();
-  let projectItem;
   renderCreateProject();
 
   expect(screen.getByText('onboarding.create_project.bitbucketcloud.title')).toBeInTheDocument();
@@ -142,7 +149,7 @@ it('should show import project feature when PAT is already set', async () => {
   expect(await screen.findByText('BitbucketCloud Repo 1')).toBeInTheDocument();
   expect(screen.getByText('BitbucketCloud Repo 2')).toBeInTheDocument();
 
-  projectItem = screen.getByRole('listitem', { name: /BitbucketCloud Repo 1/ });
+  const projectItem = screen.getByRole('listitem', { name: /BitbucketCloud Repo 1/ });
   expect(
     within(projectItem).getByText('onboarding.create_project.repository_imported'),
   ).toBeInTheDocument();
@@ -155,12 +162,10 @@ it('should show import project feature when PAT is already set', async () => {
     '/project/overview?id=key',
   );
 
-  projectItem = screen.getByRole('listitem', { name: /BitbucketCloud Repo 2/ });
-  const setupButton = within(projectItem).getByRole('button', {
-    name: 'onboarding.create_project.import',
-  });
+  expect(screen.getByRole('button', { name: 'onboarding.create_project.import' })).toBeDisabled();
 
-  await user.click(setupButton);
+  await user.click(ui.repo2Checkbox.get());
+  await user.click(screen.getByRole('button', { name: 'onboarding.create_project.import' }));
 
   expect(
     screen.getByRole('heading', {
@@ -176,6 +181,83 @@ it('should show import project feature when PAT is already set', async () => {
   );
 
   expect(await screen.findByText('/project/overview?id=key')).toBeInTheDocument();
+});
+
+it('should import several repositories at once', async () => {
+  const user = userEvent.setup();
+  almIntegrationHandler.setBitbucketCloudRepositories([
+    mockBitbucketCloudRepository({
+      uuid: 1,
+      name: 'BitbucketCloud Repo 1',
+      slug: 'bitbucketcloud_repo_1',
+      sqProjectKey: 'key',
+    }),
+    mockBitbucketCloudRepository({
+      uuid: 2,
+      name: 'BitbucketCloud Repo 2',
+      slug: 'bitbucketcloud_repo_2',
+    }),
+    mockBitbucketCloudRepository({
+      uuid: 3,
+      name: 'BitbucketCloud Repo 3',
+      slug: 'bitbucketcloud_repo_3',
+    }),
+  ]);
+  renderCreateProject();
+
+  await user.click(await ui.instanceSelector.find());
+  await user.click(await byRole('option', { name: /conf-bitbucketcloud-2/ }).find());
+
+  expect(await ui.repo2Checkbox.find()).toBeInTheDocument();
+  const importButton = screen.getByRole('button', { name: 'onboarding.create_project.import' });
+
+  // The already imported repository can't be selected
+  expect(ui.repo1Checkbox.get()).toBeDisabled();
+  expect(importButton).toBeDisabled();
+
+  await user.click(ui.selectAll.get());
+  expect(ui.repo2Checkbox.get()).toBeChecked();
+  expect(ui.repo3Checkbox.get()).toBeChecked();
+  expect(ui.selectAll.get()).toBeChecked();
+
+  await user.click(ui.selectAll.get());
+  expect(ui.repo2Checkbox.get()).not.toBeChecked();
+  expect(ui.repo3Checkbox.get()).not.toBeChecked();
+  expect(importButton).toBeDisabled();
+
+  await user.click(ui.repo2Checkbox.get());
+  await user.click(ui.repo3Checkbox.get());
+  expect(importButton).toBeEnabled();
+  await user.click(importButton);
+
+  expect(
+    await screen.findByRole('heading', {
+      name: 'onboarding.create_x_project.new_code_definition.title.2',
+    }),
+  ).toBeInTheDocument();
+
+  await user.click(screen.getByRole('radio', { name: 'project_baseline.global_setting' }));
+  await user.click(
+    screen.getByRole('button', {
+      name: 'onboarding.create_project.new_code_definition.create_x_projects.2',
+    }),
+  );
+
+  await waitFor(() => {
+    expect(importBitbucketCloudRepository).toHaveBeenCalledTimes(2);
+  });
+  expect(importBitbucketCloudRepository).toHaveBeenCalledWith(
+    expect.objectContaining({
+      almSetting: 'conf-bitbucketcloud-2',
+      repositorySlug: 'bitbucketcloud_repo_2',
+    }),
+  );
+  expect(importBitbucketCloudRepository).toHaveBeenCalledWith(
+    expect.objectContaining({
+      almSetting: 'conf-bitbucketcloud-2',
+      repositorySlug: 'bitbucketcloud_repo_3',
+    }),
+  );
 });
 
 it('should show search filter when PAT is already set', async () => {

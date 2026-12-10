@@ -46,7 +46,7 @@ export interface BitbucketProjectCreateRendererProps {
   isLoading: boolean;
   onChangeSearchMode: (searchMode: BBSSearchMode) => void;
   onFetchMore: () => void;
-  onImportRepository: (repository: BitbucketRepository) => void;
+  onImportRepositories: (repositories: BitbucketRepository[]) => void;
   onPersonalAccessTokenCreated: () => void;
   onSearch: (query: string) => void;
   onSelectedAlmInstanceChange: (instance: AlmSettingsInstance) => void;
@@ -68,7 +68,7 @@ export default function BitbucketProjectCreateRenderer(
     isLoading,
     onChangeSearchMode,
     onFetchMore,
-    onImportRepository,
+    onImportRepositories,
     onSearch,
     onSelectedAlmInstanceChange,
     onPersonalAccessTokenCreated,
@@ -151,7 +151,7 @@ export default function BitbucketProjectCreateRenderer(
               hasProjects={hasProjects}
               onChangeSearchMode={onChangeSearchMode}
               onFetchMore={onFetchMore}
-              onImportRepository={onImportRepository}
+              onImportRepositories={onImportRepositories}
               onSearch={onSearch}
               repositories={repositories}
               searchMode={searchMode}

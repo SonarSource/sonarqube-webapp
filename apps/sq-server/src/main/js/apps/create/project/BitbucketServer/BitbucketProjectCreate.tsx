@@ -115,18 +115,16 @@ export default function BitbucketProjectCreate({
     setIsLoadingRepositories(false);
   };
 
-  const handleImportRepository = (selectedRepository: BitbucketRepository) => {
-    if (selectedDopSetting) {
+  const handleImportRepositories = (repositoriesToImport: BitbucketRepository[]) => {
+    if (selectedDopSetting && repositoriesToImport.length > 0) {
       onProjectSetupDone({
         creationMode: CreateProjectModes.BitbucketServer,
         almSetting: selectedDopSetting.key,
         monorepo: false,
-        projects: [
-          {
-            projectKey: selectedRepository.projectKey,
-            repositorySlug: selectedRepository.slug,
-          },
-        ],
+        projects: repositoriesToImport.map(({ projectKey, slug }) => ({
+          projectKey,
+          repositorySlug: slug,
+        })),
       });
     }
   };
@@ -233,7 +231,7 @@ export default function BitbucketProjectCreate({
       isLoading={isLoadingBindings}
       onChangeSearchMode={setSearchMode}
       onFetchMore={fetchRepositories}
-      onImportRepository={handleImportRepository}
+      onImportRepositories={handleImportRepositories}
       onPersonalAccessTokenCreated={handlePersonalAccessTokenCreated}
       onSearch={setSearchQuery}
       onSelectedAlmInstanceChange={onSelectedAlmInstanceChange}
