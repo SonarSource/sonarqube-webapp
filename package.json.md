@@ -217,15 +217,6 @@ A Vite plugin that provides source map and release management support for Sentry
 
 Tailwind CSS v4 Vite plugin used by the SQS and SQC Vite builds to compile Tailwind CSS.
 
-### @types/d3-selection
-
-d3-zoom expects @types/d3-selection@3.0.x, so it may install a different version that breaks type resolution.
-We force it to use the explicit version we declare (3.0.11)
-
-### adm-zip
-
-`sonarqube-scanner@4.3.8` still depends on `adm-zip@0.5.17`, which is reported as vulnerable on the SonarQube dependency-risks page. We keep the scanner on 4.3.8 because the repository imports it programmatically in the sq-cloud e2e helpers, and force `adm-zip@0.6.1` across transitive deps instead of taking a scanner major bump just to clear that archive dependency.
-
 ### axios
 
 `@sonar/scan@5.1.0` pins `axios@1.21.0`, which is affected by [CVE-2026-144616](https://www.cve.org/CVERecord?id=CVE-2026-144616). The resolution updates that scanner dependency to `1.22.0`, matching the webapp. Remove it once the scanner requests a fixed version.
@@ -233,10 +224,6 @@ We force it to use the explicit version we declare (3.0.11)
 ### body-parser
 
 `@cyclonedx/cdxgen` pins `body-parser@2.3.0`, which is affected by CVE-2026-111181. The resolution updates that exact version to `2.4.0`. Remove it once cdxgen requests a fixed version.
-
-### browserslist
-
-Several build-time dependencies (`autoprefixer`, `core-js-compat`, `webpack`, and the direct root dependency) can otherwise resolve different `browserslist` patch versions, including versions reported as vulnerable on the SonarQube dependency-risks page. We pin `browserslist@4.28.8` everywhere so the browser-targeting toolchain stays aligned on the same fixed version.
 
 ### css-what
 
@@ -280,7 +267,7 @@ We force all direct and transitive consumers to use semver v7 because older majo
 
 ### undici
 
-`@cyclonedx/cdxgen` and `nx` pin `undici@7.28.0` and `undici@7.29.0`, respectively. The resolutions update those exact pins to `7.30.5`. Cheerio’s existing `^7.19.0` range resolves to `7.30.5` through the lockfile. Remove each resolution once its parent requests a fixed version.
+`@cyclonedx/cdxgen` and `nx` pin `undici@7.30.1` and `undici@7.29.0`, respectively. The resolutions update both pins to `7.30.5` to include the security fixes released in `7.30.4`. Cheerio’s existing `^7.19.0` range also resolves to `7.30.5`. Remove each resolution once its parent requests a fixed version.
 
 ### yaml
 
