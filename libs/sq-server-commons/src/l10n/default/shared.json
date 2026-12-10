@@ -1042,8 +1042,6 @@
   "pr_remediation.time_chart.sca.no_closed_findings": "No dependency risks were reported closed in pull requests during this period.",
   "pr_remediation.no_analysis": "No pull requests were analyzed in this scope during the period",
   "pr_remediation.no_analysis_description": "This count does not indicate which projects or types of analysis are covered.",
-  "pr_remediation.history_unavailable": "No comparable reporting history in this scope",
-  "pr_remediation.history_unavailable_description": "Missing history isn’t the same as zero remediation. Try a shorter period.",
   "main_branch_remediation.main_branches": "Main branches",
   "main_branch_remediation.heading": "Main branch remediation",
   "main_branch_remediation.description": "Track {findingType, select, sca {dependency risks} other {issues}} closed in the main branches of projects in your organization.",
