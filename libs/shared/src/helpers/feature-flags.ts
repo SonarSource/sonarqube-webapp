@@ -29,6 +29,9 @@ export const sharedFeatureFlagDefaults = {
   securityStlTaintCryptoPostureEnableCustomPolicies: false,
   designArchitectureSquadExtensionPack: false,
   designArchitectureSquadPerformanceLimits: DEFAULT_PERFORMANCE_LIMITS,
+  // Shows the Registries tab under Container images (container registry scanning).
+  // LaunchDarkly key: cloud-security-enable-container-registry-scanning-api (also gates the backend endpoints).
+  cloudSecurityEnableContainerRegistryScanningApi: false,
   scaEnableGroupNotificationSubscriptions: false,
   scaEnableProhibitedLicenseExistingApprovalFixGuidance: false,
   // Shows the Remediation page under Dependency Risks for every portfolio, not only Lightwell

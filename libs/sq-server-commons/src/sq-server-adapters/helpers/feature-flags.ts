@@ -27,6 +27,7 @@ import { FlagSet } from '~shared/types/feature-flags';
 const sharedFlags: SharedFlagSet = {
   ...sharedFeatureFlagDefaults,
   designArchitectureSquadExtensionPack: true,
+  cloudSecurityEnableContainerRegistryScanningApi: false,
   scaEnableGroupNotificationSubscriptions: true,
   scaEnableProhibitedLicenseExistingApprovalFixGuidance: true,
   scaEnableRemediationDashboard: false,
