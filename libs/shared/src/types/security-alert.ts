@@ -46,6 +46,14 @@ export interface SecurityAlertBranchScaRisk {
   riskId: string;
 }
 
+export interface SecurityAlertPullRequest {
+  branch: string | null;
+  key: string | null;
+  target: string | null;
+  title: string | null;
+  url: string | null;
+}
+
 export interface SecurityAlertBranch {
   branchId: string;
   branchKey: string | null;
@@ -55,6 +63,8 @@ export interface SecurityAlertBranch {
   projectId: string;
   projectKey: string;
   projectName: string;
+  /** Optional during backend rollout; null explicitly identifies a non-PR branch. */
+  pullRequest?: SecurityAlertPullRequest | null;
   reachabilityAnalyzed: boolean | null;
   scaRisks: SecurityAlertBranchScaRisk[];
   severity: SoftwareImpactSeverity | null;
