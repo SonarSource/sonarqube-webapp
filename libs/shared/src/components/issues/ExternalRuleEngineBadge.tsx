@@ -20,7 +20,7 @@
 
 import { Badge, BadgeVariety, Tooltip } from '@sonarsource/echoes-react';
 import { useIntl } from 'react-intl';
-import { isHunterAgentRuleEngine } from '../../helpers/issues';
+import { isHunterAgentRuleEngine, isReliabilityAgentRuleEngine } from '../../helpers/issues';
 
 interface Props {
   className?: string;
@@ -30,20 +30,21 @@ interface Props {
 
 export function ExternalRuleEngineBadge({ className, externalRuleEngine, label }: Readonly<Props>) {
   const { formatMessage } = useIntl();
-  const isHunterAgent = isHunterAgentRuleEngine(externalRuleEngine);
+  const isDetectionAgent =
+    isHunterAgentRuleEngine(externalRuleEngine) || isReliabilityAgentRuleEngine(externalRuleEngine);
   const displayName = label ?? externalRuleEngine;
 
   return (
     <Tooltip
       content={
-        isHunterAgent
+        isDetectionAgent
           ? null
           : formatMessage({ id: 'issue.from_external_rule_engine' }, { 0: displayName })
       }
     >
       <Badge
         className={className}
-        variety={isHunterAgent ? BadgeVariety.Highlight : BadgeVariety.Neutral}
+        variety={isDetectionAgent ? BadgeVariety.Highlight : BadgeVariety.Neutral}
       >
         {displayName}
       </Badge>

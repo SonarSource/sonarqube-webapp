@@ -18,10 +18,16 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { IssueProducer, IssueTransition } from '../types/issues';
+import { AgentRuleEngine, IssueProducer, IssueTransition } from '../types/issues';
 
-const HUNTER_AGENT_EXTERNAL_RULE_ENGINE = 'hunter-agent';
+const AGENT_RULE_ENGINES = new Map<string, AgentRuleEngine>(
+  Object.values(AgentRuleEngine).map((engine) => [engine, engine]),
+);
 const EXTERNAL_RULE_REPO_PREFIX = 'external_';
+
+function getAgentRuleEngine(externalRuleEngine?: string): AgentRuleEngine | undefined {
+  return externalRuleEngine ? AGENT_RULE_ENGINES.get(externalRuleEngine.toLowerCase()) : undefined;
+}
 
 /** Producer is authoritative; legacy identifiers support older core responses. */
 export function isHunterAgentIssue(issue: {
@@ -39,9 +45,14 @@ export function isHunterAgentIssue(issue: {
   );
 }
 
+export function isReliabilityAgentIssue(issue: { producer?: IssueProducer }) {
+  return issue.producer === IssueProducer.ReliabilityAgent;
+}
+
 /**
  * Name of the engine to display as a badge for an issue: its external rule engine, or Hunter Agent
- * for issues recognised through their producer (they have no external rule engine).
+ * or Reliability Agent for issues recognised through their producer (they have no external rule
+ * engine).
  */
 export function getIssueEngineBadgeName(issue: {
   externalRuleEngine?: string;
@@ -52,7 +63,11 @@ export function getIssueEngineBadgeName(issue: {
     return issue.externalRuleEngine;
   }
 
-  return isHunterAgentIssue(issue) ? HUNTER_AGENT_EXTERNAL_RULE_ENGINE : undefined;
+  if (isHunterAgentIssue(issue)) {
+    return AgentRuleEngine.HunterAgent;
+  }
+
+  return isReliabilityAgentIssue(issue) ? AgentRuleEngine.ReliabilityAgent : undefined;
 }
 
 export function isTransitionVisible(transition: IssueTransition) {
@@ -80,7 +95,11 @@ export function orderIssueTransitions(transitions: IssueTransition[]) {
 }
 
 export function isHunterAgentRuleEngine(externalRuleEngine?: string) {
-  return externalRuleEngine?.toLowerCase() === HUNTER_AGENT_EXTERNAL_RULE_ENGINE;
+  return getAgentRuleEngine(externalRuleEngine) === AgentRuleEngine.HunterAgent;
+}
+
+export function isReliabilityAgentRuleEngine(externalRuleEngine?: string) {
+  return getAgentRuleEngine(externalRuleEngine) === AgentRuleEngine.ReliabilityAgent;
 }
 
 /**
@@ -88,10 +107,8 @@ export function isHunterAgentRuleEngine(externalRuleEngine?: string) {
  * Hunter Agent issues are detected by `isHunterAgentIssue`.
  */
 export function isAgentFindingRuleEngine(externalRuleEngine?: string) {
-  return (
-    externalRuleEngine?.toLowerCase() === 'reliability-agent' ||
-    externalRuleEngine?.toLowerCase() === 'sunset-radar'
-  );
+  const engine = getAgentRuleEngine(externalRuleEngine);
+  return engine === AgentRuleEngine.ReliabilityAgent || engine === AgentRuleEngine.SunsetRadar;
 }
 
 /** Agent findings whose file could not be resolved are attached to the branch itself */
@@ -115,7 +132,5 @@ export function getExternalRuleKey(ruleKey: string) {
 }
 
 export function isHunterAgentRuleKey(ruleKey: string) {
-  return getExternalRuleKey(ruleKey)
-    .toLowerCase()
-    .startsWith(`${HUNTER_AGENT_EXTERNAL_RULE_ENGINE}:`);
+  return getExternalRuleKey(ruleKey).toLowerCase().startsWith(`${AgentRuleEngine.HunterAgent}:`);
 }

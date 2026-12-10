@@ -25,6 +25,12 @@ export enum IssueProducer {
   ReliabilityAgent = 'RELIABILITY_AGENT',
 }
 
+export enum AgentRuleEngine {
+  HunterAgent = 'hunter-agent',
+  ReliabilityAgent = 'reliability-agent',
+  SunsetRadar = 'sunset-radar',
+}
+
 /** Scanner responses carry a rule; older responses may omit the producer entirely. */
 export interface ScannerIssueIdentity {
   producer: IssueProducer.Scanner;

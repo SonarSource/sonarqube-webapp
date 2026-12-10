@@ -140,6 +140,12 @@ describe('getIssueEngineBadgeName', () => {
     [{ producer: IssueProducer.HunterAgent }, 'hunter-agent'],
     [{ producer: IssueProducer.Scanner }, undefined],
     [{ producer: IssueProducer.SunsetRadar }, undefined],
+    [{ producer: IssueProducer.ReliabilityAgent }, 'reliability-agent'],
+    [
+      { externalRuleEngine: 'reliability-agent', producer: IssueProducer.ReliabilityAgent },
+      'reliability-agent',
+    ],
+    [{ externalRuleEngine: 'reliability-agent' }, 'reliability-agent'],
     [{ rule: 'hunter-agent:business-logic' }, 'hunter-agent'],
     [{}, undefined],
   ])('returns the badge name for %j', (issue, expected) => {
