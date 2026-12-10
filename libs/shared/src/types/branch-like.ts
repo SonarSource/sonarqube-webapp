@@ -29,6 +29,11 @@ export type BranchParameters = { branch?: string } | { pullRequest?: string };
 
 export type BranchLikeParameters = { branchKey?: string } | { pullRequestKey?: string };
 
+export enum BranchLikeSearchParams {
+  PullRequestKey = 'pullRequest',
+  BranchName = 'branch',
+}
+
 export type BranchLikeBase = BranchBase | PullRequestBase;
 
 export interface BranchBase {

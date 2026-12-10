@@ -24,9 +24,14 @@ import { Navigate, useLocation } from 'react-router';
 import { withComponentContext } from '~adapters/context/withComponentContext';
 import NotFound from '~shared/components/NotFound';
 import { isProject } from '~shared/helpers/component';
+import { BranchLikeSearchParams } from '~shared/types/branch-like';
 import { LightComponent } from '~shared/types/component';
 
-const BRANCH_LIKE_SEARCH_PARAMS = ['branch', 'pullRequest', 'fixedInPullRequest'];
+const BRANCH_LIKE_SEARCH_PARAMS = [
+  BranchLikeSearchParams.BranchName,
+  BranchLikeSearchParams.PullRequestKey,
+  'fixedInPullRequest',
+];
 
 interface Props {
   component: LightComponent;
