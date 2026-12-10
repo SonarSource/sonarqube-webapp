@@ -7533,23 +7533,23 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@stripe/react-stripe-js@npm:7.0.0":
-  version: 7.0.0
-  resolution: "@stripe/react-stripe-js@npm:7.0.0"
+"@stripe/react-stripe-js@npm:8.0.0":
+  version: 8.0.0
+  resolution: "@stripe/react-stripe-js@npm:8.0.0"
   dependencies:
     prop-types: "npm:^15.7.2"
   peerDependencies:
-    "@stripe/stripe-js": ">=10.0.0 <11.0.0"
+    "@stripe/stripe-js": ">=10.3.0 <11.0.0"
     react: ">=16.8.0 <20.0.0"
     react-dom: ">=16.8.0 <20.0.0"
-  checksum: 10/95ba0bfb26beea64c340128ab9c3a6965b202bd08f1e025835655605f5abdededd6aea017535c175025136c44ef9c077845f9c8eeeb4f4d147ff5549aa584697
+  checksum: 10/f23e979a669e5278bf7317f8d8ca556d084a1a6457a65cfe37c910d53489119cb1e26d281a1e4b1b1f9a2af825abb1288318179211806cdd3083d6c66fc91d97
   languageName: node
   linkType: hard
 
-"@stripe/stripe-js@npm:10.1.0":
-  version: 10.1.0
-  resolution: "@stripe/stripe-js@npm:10.1.0"
-  checksum: 10/735c99e91412cd30f8f2a4a7c5f59f3bfcf91a47dd078d0ed81d064890d95c043d2a46c28a1d2e5613d59406d3ecb87c4323c421eb21833568a90839b5e15724
+"@stripe/stripe-js@npm:10.3.0":
+  version: 10.3.0
+  resolution: "@stripe/stripe-js@npm:10.3.0"
+  checksum: 10/971b01cee9ce297b87d942a72dfcbe3f6d475949338fd3dccaa8e36e1e7520121fc562ed5e663d0f8428e6e376d70f6530e3a0b28a39c9b1e6eb2f4e9810b584
   languageName: node
   linkType: hard
 
@@ -20004,8 +20004,8 @@ __metadata:
     "@sonar/scan": "npm:5.1.0"
     "@sonarsource/echoes-react": "npm:6.4.0"
     "@sprig-technologies/sprig-browser": "npm:2.48.2"
-    "@stripe/react-stripe-js": "npm:7.0.0"
-    "@stripe/stripe-js": "npm:10.1.0"
+    "@stripe/react-stripe-js": "npm:8.0.0"
+    "@stripe/stripe-js": "npm:10.3.0"
     "@swc-contrib/mut-cjs-exports": "npm:20.0.0"
     "@swc-node/register": "npm:1.11.1"
     "@swc/core": "npm:1.16.18"
