@@ -111,7 +111,6 @@ export default function AzureProjectAccordion(props: AzureProjectAccordionProps)
                       almKey={getAzureRepositoryKey(r)}
                       hasBorder={false}
                       key={r.name}
-                      multiple
                       onCheck={selection.toggle}
                       primaryTextNode={
                         <span title={r.name}>

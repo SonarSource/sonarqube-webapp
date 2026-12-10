@@ -20,13 +20,12 @@
 
 import styled from '@emotion/styled';
 import {
-  Button,
   cssVar,
+  IconCheck,
   Link,
   LinkHighlight,
   LinkStandalone,
   Text,
-  IconCheck,
 } from '@sonarsource/echoes-react';
 import classNames from 'classnames';
 import React from 'react';
@@ -35,29 +34,18 @@ import { Image } from '~shared/components/common/Image';
 import { Checkbox } from '~design-system';
 import { getProjectOverviewUrl } from '~shared/helpers/urls';
 
-type AlmRepoItemProps = {
+interface AlmRepoItemProps {
   almIconSrc: string;
   almKey: string;
   almUrl?: string;
   almUrlText?: string;
   hasBorder?: boolean;
+  onCheck: (key: string) => void;
   primaryTextNode: React.ReactNode;
   secondaryTextNode?: React.ReactNode;
+  selected: boolean;
   sqProjectKey?: string;
-} & (
-  | {
-      multiple: true;
-      onCheck: (key: string) => void;
-      onImport?: never;
-      selected: boolean;
-    }
-  | {
-      multiple?: false;
-      onCheck?: never;
-      onImport: (key: string) => void;
-      selected?: never;
-    }
-);
+}
 
 export default function AlmRepoItem({
   almIconSrc,
@@ -65,9 +53,7 @@ export default function AlmRepoItem({
   almUrl,
   almUrlText,
   hasBorder = true,
-  multiple,
   onCheck,
-  onImport,
   primaryTextNode,
   secondaryTextNode,
   selected,
@@ -79,27 +65,27 @@ export default function AlmRepoItem({
       aria-labelledby={labelId}
       className={classNames('sw:flex sw:items-center sw:w-full sw:p-4', {
         'sw:rounded-1': hasBorder,
-        'sw:py-4': multiple || sqProjectKey !== undefined,
-        'sw:py-2': !multiple && sqProjectKey === undefined,
       })}
       hasBorder={hasBorder}
       imported={sqProjectKey !== undefined}
-      onClick={() => multiple && sqProjectKey === undefined && onCheck(almKey)}
+      onClick={() => {
+        if (sqProjectKey === undefined) {
+          onCheck(almKey);
+        }
+      }}
       selected={selected}
     >
-      {multiple && (
-        <Checkbox
-          checked={selected || sqProjectKey !== undefined}
-          className="sw:p-1 sw:mr-2"
-          disabled={sqProjectKey !== undefined}
-          onCheck={() => {
-            onCheck(almKey);
-          }}
-          onClick={(e: React.MouseEvent<HTMLLabelElement>) => {
-            e.stopPropagation();
-          }}
-        />
-      )}
+      <Checkbox
+        checked={selected || sqProjectKey !== undefined}
+        className="sw:p-1 sw:mr-2"
+        disabled={sqProjectKey !== undefined}
+        onCheck={() => {
+          onCheck(almKey);
+        }}
+        onClick={(e: React.MouseEvent<HTMLLabelElement>) => {
+          e.stopPropagation();
+        }}
+      />
       <div className="sw:w-[70%] sw:min-w-0 sw:flex sw:mr-1">
         <div className="sw:max-w-full sw:flex sw:items-center" id={labelId}>
           <Image
@@ -149,19 +135,7 @@ export default function AlmRepoItem({
               <FormattedMessage id="onboarding.create_project.repository_imported" />
             </Text>
           </div>
-        ) : (
-          <>
-            {!multiple && (
-              <Button
-                onClick={() => {
-                  onImport(almKey);
-                }}
-              >
-                <FormattedMessage id="onboarding.create_project.import" />
-              </Button>
-            )}
-          </>
-        )}
+        ) : null}
       </div>
     </RepositoryItem>
   );

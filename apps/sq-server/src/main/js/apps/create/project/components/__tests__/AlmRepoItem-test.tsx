@@ -28,27 +28,6 @@ it('render the component correctly when sqProjectKey is not present', () => {
   expect(screen.getByText('test1')).toBeInTheDocument();
   expect(screen.getByText('url text')).toHaveAttribute('href', '/url');
   expect(
-    screen.getByRole('button', { name: 'onboarding.create_project.import' }),
-  ).toBeInTheDocument();
-  expect(screen.queryByRole('checkbox')).not.toBeInTheDocument();
-});
-
-it('render the component correctly when sqProjectKey is present', () => {
-  renderAlmRepoItem({ sqProjectKey: 'sqkey' });
-  expect(screen.getByText('test1')).toBeInTheDocument();
-  expect(screen.getByText('url text')).toHaveAttribute('href', '/url');
-  expect(screen.getByText('onboarding.create_project.repository_imported')).toBeInTheDocument();
-  expect(
-    screen.queryByRole('button', { name: 'onboarding.create_project.import' }),
-  ).not.toBeInTheDocument();
-  expect(screen.queryByRole('checkbox')).not.toBeInTheDocument();
-});
-
-it('render the component correctly with checkboxes when sqProjectKey is not present', () => {
-  renderAlmRepoItem(undefined, true);
-  expect(screen.getByText('test1')).toBeInTheDocument();
-  expect(screen.getByText('url text')).toHaveAttribute('href', '/url');
-  expect(
     screen.queryByText('onboarding.create_project.repository_imported'),
   ).not.toBeInTheDocument();
   expect(
@@ -59,8 +38,8 @@ it('render the component correctly with checkboxes when sqProjectKey is not pres
   expect(screen.getByRole('checkbox')).toBeEnabled();
 });
 
-it('render the component correctly with checkboxes when sqProjectKey is present', () => {
-  renderAlmRepoItem({ sqProjectKey: 'sqkey' }, true);
+it('render the component correctly when sqProjectKey is present', () => {
+  renderAlmRepoItem({ sqProjectKey: 'sqkey' });
   expect(screen.getByText('test1')).toBeInTheDocument();
   expect(screen.getByText('url text')).toHaveAttribute('href', '/url');
   expect(screen.getByText('onboarding.create_project.repository_imported')).toBeInTheDocument();
@@ -73,24 +52,18 @@ it('render the component correctly with checkboxes when sqProjectKey is present'
 });
 
 function renderAlmRepoItem(
-  props?: Omit<
-    Partial<FCProps<typeof AlmRepoItem>>,
-    'multiple' | 'onCheck' | 'onImport' | 'selected'
-  >,
-  multiple?: boolean,
+  props?: Omit<Partial<FCProps<typeof AlmRepoItem>>, 'onCheck' | 'selected'>,
 ) {
-  const commonProps = {
-    primaryTextNode: 'test1',
-    almKey: 'key',
-    almUrl: 'url',
-    almUrlText: 'url text',
-    almIconSrc: 'src',
-  };
   return renderComponent(
-    multiple ? (
-      <AlmRepoItem {...commonProps} multiple onCheck={jest.fn()} selected={false} {...props} />
-    ) : (
-      <AlmRepoItem {...commonProps} onImport={jest.fn()} {...props} />
-    ),
+    <AlmRepoItem
+      almIconSrc="src"
+      almKey="key"
+      almUrl="url"
+      almUrlText="url text"
+      onCheck={jest.fn()}
+      primaryTextNode="test1"
+      selected={false}
+      {...props}
+    />,
   );
 }

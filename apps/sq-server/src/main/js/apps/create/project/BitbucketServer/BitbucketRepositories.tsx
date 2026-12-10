@@ -68,7 +68,6 @@ export default function BitbucketRepositories(props: Readonly<BitbucketRepositor
               almKey={String(r.id)}
               hasBorder={false}
               key={r.id}
-              multiple
               onCheck={selection.toggle}
               primaryTextNode={<span>{r.name}</span>}
               secondaryTextNode={<span>{r.projectName}</span>}

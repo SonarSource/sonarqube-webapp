@@ -121,7 +121,6 @@ export default function BitbucketCloudSearchForm(props: BitbucketCloudSearchForm
                 almUrlText={formatMessage({ id: 'onboarding.create_project.bitbucketcloud.link' })}
                 hasBorder={false}
                 key={r.uuid}
-                multiple
                 onCheck={selection.toggle}
                 primaryTextNode={<span title={r.name}>{r.name}</span>}
                 secondaryTextNode={<span title={r.projectKey}>{r.projectKey}</span>}

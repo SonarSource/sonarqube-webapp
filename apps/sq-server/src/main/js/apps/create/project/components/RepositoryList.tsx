@@ -18,24 +18,16 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import {
-  Button,
-  ButtonSize,
-  ButtonVariety,
-  Checkbox,
-  Divider,
-  Pagination,
-  Spinner,
-  Text,
-} from '@sonarsource/echoes-react';
+import { Checkbox, Pagination, Spinner, Text } from '@sonarsource/echoes-react';
 import { useCallback, useMemo } from 'react';
-import { FormattedMessage, useIntl } from 'react-intl';
+import { useIntl } from 'react-intl';
 import { useAlmIconSrc } from '~adapters/helpers/almIcons';
 import { InputSearch } from '~design-system';
 import { Paging } from '~shared/types/paging';
 import { GithubRepository, GitlabProject } from '~sq-server-commons/types/alm-integration';
 import { AlmKeys } from '~sq-server-commons/types/alm-settings';
 import AlmRepoItem from '../components/AlmRepoItem';
+import RepositoryImportFooter from './RepositoryImportFooter';
 import { ScrollableRepositoryBox } from './ScrollableRepositoryBox';
 
 interface RepositoryListProps {
@@ -129,7 +121,6 @@ export default function RepositoryList(props: Readonly<RepositoryListProps>) {
                   )}
                   hasBorder={false}
                   key={id}
-                  multiple
                   onCheck={(key: string) => {
                     onCheck(key);
                   }}
@@ -161,30 +152,7 @@ export default function RepositoryList(props: Readonly<RepositoryListProps>) {
         </div>
       )}
 
-      <div className="sw:mx-[-1.5rem]">
-        <Divider />
-      </div>
-
-      <div className="sw:mt-4 sw:flex sw:items-center sw:gap-4">
-        <Button
-          className="js-set-up-projects"
-          isDisabled={selected.size === 0}
-          onClick={onImport}
-          size={ButtonSize.Large}
-          variety={ButtonVariety.Primary}
-        >
-          {formatMessage({ id: 'onboarding.create_project.import' })}
-        </Button>
-
-        {selected.size > 0 && (
-          <Text isSubtle>
-            <FormattedMessage
-              id="onboarding.create_project.x_repositories_selected"
-              values={{ count: selected.size }}
-            />
-          </Text>
-        )}
-      </div>
+      <RepositoryImportFooter onImport={onImport} selectedCount={selected.size} />
     </div>
   );
 }
