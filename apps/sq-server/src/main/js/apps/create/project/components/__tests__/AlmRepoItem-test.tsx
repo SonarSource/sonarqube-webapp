@@ -25,8 +25,7 @@ import AlmRepoItem from '../AlmRepoItem';
 
 it('render the component correctly when sqProjectKey is not present', () => {
   renderAlmRepoItem();
-  expect(screen.getByText('test1')).toBeInTheDocument();
-  expect(screen.getByText('url text')).toHaveAttribute('href', '/url');
+  expect(screen.getByRole('link', { name: /test1/ })).toHaveAttribute('href', '/url');
   expect(
     screen.queryByText('onboarding.create_project.repository_imported'),
   ).not.toBeInTheDocument();
@@ -40,8 +39,10 @@ it('render the component correctly when sqProjectKey is not present', () => {
 
 it('render the component correctly when sqProjectKey is present', () => {
   renderAlmRepoItem({ sqProjectKey: 'sqkey' });
-  expect(screen.getByText('test1')).toBeInTheDocument();
-  expect(screen.getByText('url text')).toHaveAttribute('href', '/url');
+  expect(screen.getByRole('link', { name: 'test1' })).toHaveAttribute(
+    'href',
+    '/project/overview?id=sqkey',
+  );
   expect(screen.getByText('onboarding.create_project.repository_imported')).toBeInTheDocument();
   expect(
     screen.queryByRole('button', { name: 'onboarding.create_project.import' }),
@@ -49,6 +50,12 @@ it('render the component correctly when sqProjectKey is present', () => {
   expect(screen.getByRole('checkbox')).toBeInTheDocument();
   expect(screen.getByRole('checkbox')).toBeChecked();
   expect(screen.getByRole('checkbox')).toBeDisabled();
+});
+
+it('renders the title as plain text when there is no repository url', () => {
+  renderAlmRepoItem({ almUrl: undefined });
+  expect(screen.getByText('test1')).toBeInTheDocument();
+  expect(screen.queryByRole('link')).not.toBeInTheDocument();
 });
 
 function renderAlmRepoItem(
@@ -59,7 +66,6 @@ function renderAlmRepoItem(
       almIconSrc="src"
       almKey="key"
       almUrl="url"
-      almUrlText="url text"
       onCheck={jest.fn()}
       primaryTextNode="test1"
       selected={false}

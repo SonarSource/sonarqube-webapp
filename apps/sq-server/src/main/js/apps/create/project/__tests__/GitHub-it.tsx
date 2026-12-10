@@ -41,13 +41,14 @@ let newCodePeriodHandler: NewCodeDefinitionServiceMock;
 const ui = {
   githubCreateProjectButton: byText('onboarding.create_project.select_method.github'),
   instanceSelector: byRole('combobox', { name: /alm.configuration.selector.label/ }),
+  loadingRepositories: byText('onboarding.create_project.github.loading_repositories'),
   organizationSelector: byLabelText('onboarding.create_project.github.choose_organization'),
-  project1: byRole('listitem', { name: 'Github repo 1' }),
-  project1Checkbox: byRole('listitem', { name: 'Github repo 1' }).byRole('checkbox'),
-  project2: byRole('listitem', { name: 'Github repo 2' }),
-  project2Checkbox: byRole('listitem', { name: 'Github repo 2' }).byRole('checkbox'),
-  project3: byRole('listitem', { name: 'Github repo 3' }),
-  project3Checkbox: byRole('listitem', { name: 'Github repo 3' }).byRole('checkbox'),
+  project1: byRole('listitem', { name: /^Github repo 1/ }),
+  project1Checkbox: byRole('listitem', { name: /^Github repo 1/ }).byRole('checkbox'),
+  project2: byRole('listitem', { name: /^Github repo 2/ }),
+  project2Checkbox: byRole('listitem', { name: /^Github repo 2/ }).byRole('checkbox'),
+  project3: byRole('listitem', { name: /^Github repo 3/ }),
+  project3Checkbox: byRole('listitem', { name: /^Github repo 3/ }).byRole('checkbox'),
   checkAll: byRole('checkbox', { name: 'onboarding.create_project.select_all_repositories' }),
   importButton: byRole('button', { name: 'onboarding.create_project.import' }),
   backButton: byRole('button', { name: 'back' }),
@@ -126,7 +127,6 @@ it('should not redirect to github when url is malformated', async () => {
 
 it('should resolve mode and dopSetting from the state param and show import project feature', async () => {
   Object.defineProperty(window, 'location', { configurable: true, value: original });
-  const user = userEvent.setup();
 
   const state = btoa(
     JSON.stringify({ app: 'github_project_import', dopSetting: 'conf-github-2', mode: 'github' }),
@@ -135,10 +135,31 @@ it('should resolve mode and dopSetting from the state param and show import proj
 
   expect(await ui.instanceSelector.find()).toBeInTheDocument();
 
-  await user.click(await ui.organizationSelector.find());
-  await user.click(byRole('option', { name: /org-1/ }).get());
+  expect(await ui.project1.find()).toBeInTheDocument();
+});
+
+it('should preselect the only organization and show a loading indicator while its repositories load', async () => {
+  Object.defineProperty(window, 'location', { configurable: true, value: original });
+
+  let resolveRepositories: (() => void) | undefined;
+  jest.mocked(getGithubRepositories).mockImplementationOnce(
+    () =>
+      new Promise((resolve) => {
+        resolveRepositories = () => {
+          resolve(almIntegrationHandler.getGithubRepositories());
+        };
+      }),
+  );
+
+  renderCreateProject('project/create?mode=github&dopSetting=conf-github-2&code=213321213');
+
+  expect(await ui.loadingRepositories.find()).toBeInTheDocument();
+  expect(ui.project1.query()).not.toBeInTheDocument();
+
+  resolveRepositories?.();
 
   expect(await ui.project1.find()).toBeInTheDocument();
+  expect(ui.loadingRepositories.query()).not.toBeInTheDocument();
 });
 
 it('should show import project feature when the authentication is successful', async () => {
@@ -148,9 +169,6 @@ it('should show import project feature when the authentication is successful', a
   renderCreateProject('project/create?mode=github&dopSetting=conf-github-2&code=213321213');
 
   expect(await ui.instanceSelector.find()).toBeInTheDocument();
-
-  await user.click(await ui.organizationSelector.find());
-  await user.click(byRole('option', { name: /org-1/ }).get());
 
   expect(await ui.project1.find()).toBeInTheDocument();
   expect(ui.project2.get()).toBeInTheDocument();
@@ -204,9 +222,6 @@ it('should import several projects', async () => {
   renderCreateProject('project/create?mode=github&dopSetting=conf-github-2&code=213321213');
 
   expect(await ui.instanceSelector.find()).toBeInTheDocument();
-
-  await user.click(await ui.organizationSelector.find());
-  await user.click(byRole('option', { name: /org-1/ }).get());
 
   expect(await ui.project1.find()).toBeInTheDocument();
   expect(ui.project1Checkbox.get()).not.toBeChecked();
@@ -272,9 +287,6 @@ it('should show search filter when the authentication is successful', async () =
 
   expect(await ui.instanceSelector.find()).toBeInTheDocument();
 
-  await user.click(await ui.organizationSelector.find());
-  await user.click(byRole('option', { name: /org-1/ }).get());
-
   const inputSearch = screen.getByRole('searchbox');
   await user.click(inputSearch);
   await user.keyboard('search');
@@ -299,9 +311,6 @@ it('should paginate repositories', async () => {
 
   expect(await ui.instanceSelector.find()).toBeInTheDocument();
 
-  await user.click(await ui.organizationSelector.find());
-  await user.click(byRole('option', { name: /org-1/ }).get());
-
   expect(await byRole('button', { name: 'pagination.page_x.2' }).find()).toBeInTheDocument();
   expect(byRole('button', { name: 'show_more' }).query()).not.toBeInTheDocument();
 
@@ -319,30 +328,22 @@ it('should paginate repositories', async () => {
 
 it('should not show pagination when all repositories fit on one page', async () => {
   Object.defineProperty(window, 'location', { configurable: true, value: original });
-  const user = userEvent.setup();
   almIntegrationHandler.createRandomGithubRepositoriessWithLoadMore(10, 10);
 
   renderCreateProject('project/create?mode=github&dopSetting=conf-github-2&code=213321213');
 
   expect(await ui.instanceSelector.find()).toBeInTheDocument();
 
-  await user.click(await ui.organizationSelector.find());
-  await user.click(byRole('option', { name: /org-1/ }).get());
-
   expect(await screen.findAllByRole('checkbox')).not.toHaveLength(0);
   expect(byRole('button', { name: 'pagination.page_x.2' }).query()).not.toBeInTheDocument();
 });
 
 it('should show no result message when there are no projects', async () => {
-  const user = userEvent.setup();
   almIntegrationHandler.setGithubRepositories([]);
 
   renderCreateProject('project/create?mode=github&dopSetting=conf-github-2&code=213321213');
 
   expect(await ui.instanceSelector.find()).toBeInTheDocument();
-
-  await user.click(await ui.organizationSelector.find());
-  await user.click(byRole('option', { name: /org-1/ }).get());
 
   expect(screen.getByText('no_results')).toBeInTheDocument();
 });

@@ -199,6 +199,10 @@ export default function GitHubProjectCreate(props: Readonly<Props>) {
         getGithubOrganizations(selectedDopSetting.key, code)
           .then(({ organizations }) => {
             setOrganizations(organizations);
+            // No need to make the user pick an organization when there is only one.
+            if (organizations.length === 1) {
+              setSelectedOrganization(organizations[0]);
+            }
             setIsLoadingOrganizations(false);
           })
           .catch(() => {

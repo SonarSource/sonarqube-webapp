@@ -94,7 +94,6 @@ export default function RepositoryList(props: Readonly<RepositoryListProps>) {
           onCheck={onCheckAllRepositories}
         />
         <InputSearch
-          loading={loadingRepositories}
           onChange={onSearch}
           placeholder={formatMessage({ id: 'onboarding.create_project.search_repositories' })}
           size="medium"
@@ -115,10 +114,6 @@ export default function RepositoryList(props: Readonly<RepositoryListProps>) {
                   almIconSrc={iconUrl}
                   almKey={almKey === AlmKeys.GitHub ? (repo as GithubRepository).key : id}
                   almUrl={url}
-                  almUrlText={formatMessage(
-                    { id: 'onboarding.create_project.see_on' },
-                    { almName: formatMessage({ id: `alm.${almKey}` }) },
-                  )}
                   hasBorder={false}
                   key={id}
                   onCheck={(key: string) => {

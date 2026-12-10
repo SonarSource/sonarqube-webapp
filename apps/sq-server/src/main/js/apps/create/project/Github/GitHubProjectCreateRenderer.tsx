@@ -21,6 +21,7 @@
 /* eslint-disable react-js/no-unused-prop-types */
 import {
   FormFieldWidth,
+  Label,
   Link,
   MessageCallout,
   MessageVariety,
@@ -80,6 +81,7 @@ export default function GitHubProjectCreateRenderer(
     error,
     loadingBindings,
     loadingOrganizations,
+    loadingRepositories,
     organizations,
     selectedOrganization,
     almInstances,
@@ -185,19 +187,31 @@ export default function GitHubProjectCreateRenderer(
         {!error && (
           <div className="sw:flex sw:flex-col">
             {organizations && organizations.length > 0 ? (
-              <Select
-                data={organizations.map(orgToOption)}
-                id="github-choose-organization"
-                isSearchable
-                label={formatMessage({
-                  id: 'onboarding.create_project.github.choose_organization',
-                })}
-                onChange={(value: string) => {
-                  props.onSelectOrganization(value);
-                }}
-                value={selectedOrganization ? orgToOption(selectedOrganization).value : null}
-                width={FormFieldWidth.Large}
-              />
+              <div className="sw:flex sw:flex-col sw:gap-2">
+                <Label htmlFor="github-choose-organization" id="github-choose-organization-label">
+                  <FormattedMessage id="onboarding.create_project.github.choose_organization" />
+                </Label>
+                {/* The label is outside of the row so the spinner is centered on the select input. */}
+                <div className="sw:flex sw:items-center sw:gap-4">
+                  <Select
+                    ariaLabelledBy="github-choose-organization-label"
+                    data={organizations.map(orgToOption)}
+                    id="github-choose-organization"
+                    isSearchable
+                    onChange={(value: string) => {
+                      props.onSelectOrganization(value);
+                    }}
+                    value={selectedOrganization ? orgToOption(selectedOrganization).value : null}
+                    width={FormFieldWidth.Large}
+                  />
+                  <Spinner
+                    isLoading={loadingRepositories && repositories === undefined}
+                    label={formatMessage({
+                      id: 'onboarding.create_project.github.loading_repositories',
+                    })}
+                  />
+                </div>
+              </div>
             ) : (
               !loadingOrganizations && (
                 <MessageCallout className="sw:mb-2" variety={MessageVariety.Danger}>

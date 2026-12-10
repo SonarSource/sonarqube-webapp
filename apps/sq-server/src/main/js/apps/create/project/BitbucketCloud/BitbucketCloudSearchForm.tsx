@@ -118,7 +118,6 @@ export default function BitbucketCloudSearchForm(props: BitbucketCloudSearchForm
                 almIconSrc={iconUrl}
                 almKey={r.slug}
                 almUrl={getRepositoryUrl(r.workspace, r.slug)}
-                almUrlText={formatMessage({ id: 'onboarding.create_project.bitbucketcloud.link' })}
                 hasBorder={false}
                 key={r.uuid}
                 onCheck={selection.toggle}

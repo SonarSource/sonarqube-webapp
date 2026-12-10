@@ -67,18 +67,18 @@ const ui = {
   personalAccessTokenInput: byRole('textbox', {
     name: /onboarding.create_project.enter_pat/,
   }),
-  project1: byRole('listitem', { name: 'Gitlab project 1' }),
-  project1Checkbox: byRole('listitem', { name: 'Gitlab project 1' }).byRole('checkbox'),
-  project1GitlabLink: byRole('listitem', { name: 'Gitlab project 1' }).byRole('link', {
-    name: /onboarding.create_project.see_on.alm.gitlab/,
-  }),
-  project1Link: byRole('listitem', { name: 'Gitlab project 1' }).byRole('link', {
+  project1: byRole('listitem', { name: /^Gitlab project 1/ }),
+  project1Checkbox: byRole('listitem', { name: /^Gitlab project 1/ }).byRole('checkbox'),
+  project1Link: byRole('listitem', { name: /^Gitlab project 1/ }).byRole('link', {
     name: 'Gitlab project 1',
   }),
-  project2: byRole('listitem', { name: 'Gitlab project 2' }),
-  project2Checkbox: byRole('listitem', { name: 'Gitlab project 2' }).byRole('checkbox'),
-  project3: byRole('listitem', { name: 'Gitlab project 3' }),
-  project3Checkbox: byRole('listitem', { name: 'Gitlab project 3' }).byRole('checkbox'),
+  project2: byRole('listitem', { name: /^Gitlab project 2/ }),
+  project2Link: byRole('listitem', { name: /^Gitlab project 2/ }).byRole('link', {
+    name: /^Gitlab project 2/,
+  }),
+  project2Checkbox: byRole('listitem', { name: /^Gitlab project 2/ }).byRole('checkbox'),
+  project3: byRole('listitem', { name: /^Gitlab project 3/ }),
+  project3Checkbox: byRole('listitem', { name: /^Gitlab project 3/ }).byRole('checkbox'),
   resetPatLink: byRole('link', {
     name: 'onboarding.create_project.gitlab.subtitle.reset_pat',
   }),
@@ -129,7 +129,7 @@ it('should show import project feature when PAT is already set', async () => {
 
   expect(await ui.project1.find()).toBeInTheDocument();
   expect(ui.project1Link.get()).toHaveAttribute('href', '/project/overview?id=key');
-  expect(ui.project1GitlabLink.get()).toHaveAttribute(
+  expect(ui.project2Link.get()).toHaveAttribute(
     'href',
     'https://gitlab.company.com/best-projects/awesome-project-exclamation',
   );

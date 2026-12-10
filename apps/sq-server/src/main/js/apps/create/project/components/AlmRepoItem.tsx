@@ -38,7 +38,6 @@ interface AlmRepoItemProps {
   almIconSrc: string;
   almKey: string;
   almUrl?: string;
-  almUrlText?: string;
   hasBorder?: boolean;
   onCheck: (key: string) => void;
   primaryTextNode: React.ReactNode;
@@ -51,7 +50,6 @@ export default function AlmRepoItem({
   almIconSrc,
   almKey,
   almUrl,
-  almUrlText,
   hasBorder = true,
   onCheck,
   primaryTextNode,
@@ -93,19 +91,9 @@ export default function AlmRepoItem({
             className="sw:h-400 sw:w-200 sw:mr-2"
             src={almIconSrc}
           />
-          {sqProjectKey ? (
-            <LinkStandalone
-              className="sw:truncate sw:font-semibold"
-              highlight={LinkHighlight.Default}
-              to={getProjectOverviewUrl(sqProjectKey)}
-            >
-              {primaryTextNode}
-            </LinkStandalone>
-          ) : (
-            <Text className="sw:truncate" isHighlighted>
-              {primaryTextNode}
-            </Text>
-          )}
+          <RepositoryTitle almUrl={almUrl} sqProjectKey={sqProjectKey}>
+            {primaryTextNode}
+          </RepositoryTitle>
         </div>
         <div className="sw:max-w-full sw:min-w-0 sw:ml-2 sw:flex sw:items-center">
           <Text className="sw:truncate" isSubtle>
@@ -113,20 +101,6 @@ export default function AlmRepoItem({
           </Text>
         </div>
       </div>
-      {almUrl !== undefined && (
-        <div className="sw:flex sw:items-center sw:flex-shrink-0 sw:ml-2">
-          <Link
-            className="sw:typo-semibold"
-            enableOpenInNewTab
-            onClick={(e) => {
-              e.stopPropagation();
-            }}
-            to={almUrl}
-          >
-            {almUrlText ?? almUrl}
-          </Link>
-        </div>
-      )}
       <div className="sw:ml-2 sw:flex sw:justify-end sw:flex-grow sw:flex-shrink-0 sw:w-abs-150">
         {sqProjectKey ? (
           <div className="sw:flex sw:items-center">
@@ -138,6 +112,52 @@ export default function AlmRepoItem({
         ) : null}
       </div>
     </RepositoryItem>
+  );
+}
+
+interface RepositoryTitleProps {
+  almUrl?: string;
+  children: React.ReactNode;
+  sqProjectKey?: string;
+}
+
+/**
+ * Imported repositories link to their project overview, the other ones link to the repository on
+ * the DevOps platform when its URL is known.
+ */
+function RepositoryTitle({ almUrl, children, sqProjectKey }: Readonly<RepositoryTitleProps>) {
+  if (sqProjectKey) {
+    return (
+      <LinkStandalone
+        className="sw:truncate sw:font-semibold"
+        highlight={LinkHighlight.Default}
+        to={getProjectOverviewUrl(sqProjectKey)}
+      >
+        {children}
+      </LinkStandalone>
+    );
+  }
+
+  if (almUrl === undefined) {
+    return (
+      <Text className="sw:truncate" isHighlighted>
+        {children}
+      </Text>
+    );
+  }
+
+  return (
+    <Link
+      className="sw:truncate sw:font-semibold"
+      enableOpenInNewTab
+      highlight={LinkHighlight.Default}
+      onClick={(e) => {
+        e.stopPropagation();
+      }}
+      to={almUrl}
+    >
+      {children}
+    </Link>
   );
 }
 
