@@ -18,7 +18,14 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { Button, MessageCallout, RadioButtonGroup, Spinner, Text } from '@sonarsource/echoes-react';
+import {
+  Button,
+  ButtonVariety,
+  MessageCallout,
+  RadioButtonGroup,
+  Spinner,
+  Text,
+} from '@sonarsource/echoes-react';
 import classNames from 'classnames';
 import { isEmpty, omitBy } from 'lodash';
 import { FormEvent, useContext, useState } from 'react';
@@ -74,9 +81,11 @@ interface AllowedGroupsFieldProps {
   definition: DefinitionV2;
   isAutoProvisioning?: boolean;
   isGitLabCom: boolean;
+  isReadOnly?: boolean;
   mandatory?: boolean;
   onAllowAllGroupsChange: (value: boolean) => void;
   onAllowedGroupsChange: (value: string[]) => void;
+  onEditConfiguration?: () => void;
 }
 
 function AllowedGroupsField(props: Readonly<AllowedGroupsFieldProps>) {
@@ -86,9 +95,11 @@ function AllowedGroupsField(props: Readonly<AllowedGroupsFieldProps>) {
     className,
     definition,
     isGitLabCom,
+    isReadOnly = false,
     mandatory = false,
     onAllowAllGroupsChange,
     onAllowedGroupsChange,
+    onEditConfiguration,
     isAutoProvisioning,
   } = props;
   const { formatMessage } = useIntl();
@@ -160,12 +171,21 @@ function AllowedGroupsField(props: Readonly<AllowedGroupsFieldProps>) {
           </label>
           <AuthenticationMultiValueField
             definition={definition}
+            isReadOnly={isReadOnly}
             onFieldChange={onAllowedGroupsChange}
             placeholder={formatMessage({
               id: 'settings.authentication.gitlab.form.allowedGroups.placeholder',
             })}
             settingValue={allowedGroups}
           />
+          {isReadOnly && (
+            <Text isSubtle>
+              <FormattedMessage id="settings.authentication.gitlab.form.allowedGroups.sync_required" />
+              <Button onClick={onEditConfiguration} variety={ButtonVariety.DefaultGhost}>
+                <FormattedMessage id="settings.authentication.gitlab.form.allowedGroups.sync_required.edit" />
+              </Button>
+            </Text>
+          )}
         </div>
       )}
     </div>
@@ -258,8 +278,7 @@ export default function GitLabAuthenticationTab() {
       changes?.provisioningType !== undefined ||
       (provisioningType === ProvisioningType.jit &&
         allowUsersToSignUp &&
-        !allowAllGroups &&
-        isEmpty(allowedGroups))
+        (!synchronizeGroups || (!allowAllGroups && isEmpty(allowedGroups))))
     ) {
       setShowConfirmProvisioningModal(true);
     } else {
@@ -527,12 +546,18 @@ export default function GitLabAuthenticationTab() {
                       <FormattedMessage id="settings.authentication.gitlab.form.allowUsersToSignUp.info" />
                     </MessageCallout>
                   )}
+                  {!allowUsersToSignUp && !synchronizeGroups && (
+                    <MessageCallout className="sw:mt-3" variety="warning">
+                      <FormattedMessage id="settings.authentication.gitlab.form.allowUsersToSignUp.disabled_without_sync" />
+                    </MessageCallout>
+                  )}
                   <AllowedGroupsField
                     allowAllGroups={allowAllGroups}
                     allowedGroups={allowedGroups}
                     className="sw:mt-8"
                     definition={allowedGroupsDefinition}
                     isGitLabCom={false}
+                    isReadOnly={!synchronizeGroups}
                     onAllowAllGroupsChange={(value) => {
                       setChangesWithCheck({
                         ...changes,
@@ -544,6 +569,9 @@ export default function GitLabAuthenticationTab() {
                         ...changes,
                         allowedGroups: values,
                       });
+                    }}
+                    onEditConfiguration={() => {
+                      setOpenForm(true);
                     }}
                   />
                 </>
@@ -575,6 +603,7 @@ export default function GitLabAuthenticationTab() {
           allowUsersToSignUp={allowUsersToSignUp}
           hasProvisioningTypeChange={Boolean(changes?.provisioningType)}
           isAllowListEmpty={!allowAllGroups && isEmpty(allowedGroups)}
+          isGroupSyncDisabled={provisioningType === ProvisioningType.jit && !synchronizeGroups}
           isOpen={showConfirmProvisioningModal}
           onClose={() => {
             setShowConfirmProvisioningModal(false);

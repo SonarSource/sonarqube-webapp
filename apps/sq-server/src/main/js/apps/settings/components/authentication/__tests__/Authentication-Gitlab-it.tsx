@@ -122,6 +122,15 @@ const ui = {
   allowUsersToSignUpWarning: glContainer.byText(
     'settings.authentication.gitlab.form.allowUsersToSignUp.info',
   ),
+  allowUsersToSignUpDisabledWarning: glContainer.byText(
+    'settings.authentication.gitlab.form.allowUsersToSignUp.disabled_without_sync',
+  ),
+  allowedGroupsSyncRequiredNote: glContainer.byText(
+    'settings.authentication.gitlab.form.allowedGroups.sync_required',
+  ),
+  allowedGroupsSyncRequiredEditButton: glContainer.byRole('button', {
+    name: 'settings.authentication.gitlab.form.allowedGroups.sync_required.edit',
+  }),
   deleteGroupButton: byRole('button', { name: /delete_value/ }),
   removeProvisioniongGroup: byRole('button', {
     name: /settings.definition.delete_value.property.allowedGroups.name./,
@@ -489,6 +498,98 @@ it('should not warn about JIT allowUsersToSignUp when group synchronization is e
 
   expect(await ui.editConfigButton.find()).toBeInTheDocument();
   expect(ui.allowUsersToSignUpWarning.query()).not.toBeInTheDocument();
+});
+
+async function renderJitConfiguration(synchronizeGroups: boolean, allowUsersToSignUp: boolean) {
+  handler.setGitlabConfigurations([
+    mockGitlabConfiguration({
+      enabled: true,
+      provisioningType: ProvisioningType.jit,
+      allowUsersToSignUp,
+      synchronizeGroups,
+      allowedGroups: ['Cypress Hill'],
+      isProvisioningTokenSet: true,
+    }),
+  ]);
+  renderAuthentication([Feature.GitlabProvisioning]);
+  expect(await ui.editConfigButton.find()).toBeInTheDocument();
+}
+
+it.each([true, false])(
+  'should keep allowed groups editable without warnings in JIT with group sync and sign up %s',
+  async (allowUsersToSignUp) => {
+    await renderJitConfiguration(true, allowUsersToSignUp);
+
+    expect(ui.groups.getAll()[0]).toHaveValue('Cypress Hill');
+    expect(ui.groups.getAll()[0]).toBeEnabled();
+    expect(ui.allowedGroupsSyncRequiredNote.query()).not.toBeInTheDocument();
+    expect(ui.allowUsersToSignUpWarning.query()).not.toBeInTheDocument();
+    expect(ui.allowUsersToSignUpDisabledWarning.query()).not.toBeInTheDocument();
+  },
+);
+
+it('should make allowed groups read-only and warn about sign up in JIT without group sync and with sign up', async () => {
+  await renderJitConfiguration(false, true);
+
+  expect(ui.groups.getAll()[0]).toHaveValue('Cypress Hill');
+  expect(ui.groups.getAll()[0]).toBeDisabled();
+  expect(ui.allowedGroupsSyncRequiredNote.get()).toBeInTheDocument();
+  expect(ui.allowUsersToSignUpWarning.get()).toBeInTheDocument();
+  expect(ui.allowUsersToSignUpDisabledWarning.query()).not.toBeInTheDocument();
+});
+
+it('should make allowed groups read-only and warn about access revocation in JIT without group sync and without sign up', async () => {
+  await renderJitConfiguration(false, false);
+
+  expect(ui.groups.getAll()[0]).toHaveValue('Cypress Hill');
+  expect(ui.groups.getAll()[0]).toBeDisabled();
+  expect(ui.allowedGroupsSyncRequiredNote.get()).toBeInTheDocument();
+  expect(ui.allowUsersToSignUpWarning.query()).not.toBeInTheDocument();
+  expect(ui.allowUsersToSignUpDisabledWarning.get()).toBeInTheDocument();
+});
+
+it('should open the edit configuration dialog from the allowed groups note in JIT without group synchronization', async () => {
+  handler.setGitlabConfigurations([
+    mockGitlabConfiguration({
+      enabled: true,
+      provisioningType: ProvisioningType.jit,
+      synchronizeGroups: false,
+      isProvisioningTokenSet: true,
+    }),
+  ]);
+  const user = userEvent.setup();
+  renderAuthentication([Feature.GitlabProvisioning]);
+
+  await user.click(await ui.allowedGroupsSyncRequiredEditButton.find());
+
+  expect(await ui.editDialog.find()).toBeInTheDocument();
+});
+
+it('should ask for confirmation when enabling JIT sign up without group synchronization even with allowed groups', async () => {
+  handler.setGitlabConfigurations([
+    mockGitlabConfiguration({
+      enabled: true,
+      provisioningType: ProvisioningType.jit,
+      allowUsersToSignUp: false,
+      synchronizeGroups: false,
+      allowedGroups: ['Cypress Hill'],
+      isProvisioningTokenSet: true,
+    }),
+  ]);
+  const user = userEvent.setup();
+  renderAuthentication([Feature.GitlabProvisioning]);
+
+  await user.click(await ui.jitAllowUsersToSignUpToggle.find());
+  await user.click(ui.saveProvisioning.get());
+
+  expect(
+    ui.confirmInsecureProvisioningDialog
+      .byText('settings.authentication.gitlab.provisioning_change.insecure_config_without_sync')
+      .get(),
+  ).toBeInTheDocument();
+
+  await user.click(ui.confirmProvisioningChange.get());
+  expect(await ui.saveProvisioning.find()).toBeDisabled();
 });
 
 it('should change from just-in-time to Auto Provisioning if auto was set before', async () => {

@@ -28,6 +28,7 @@ interface Props {
   allowUsersToSignUp?: boolean;
   hasProvisioningTypeChange?: boolean;
   isAllowListEmpty: boolean;
+  isGroupSyncDisabled?: boolean;
   isOpen: boolean;
   onClose: VoidFunction;
   onConfirm: VoidFunction;
@@ -40,6 +41,7 @@ export default function ConfirmProvisioningModal(props: Readonly<Props>) {
     allowUsersToSignUp,
     hasProvisioningTypeChange,
     isAllowListEmpty,
+    isGroupSyncDisabled = false,
     isOpen,
     onConfirm,
     onClose,
@@ -65,13 +67,14 @@ export default function ConfirmProvisioningModal(props: Readonly<Props>) {
         intl.formatMessage({
           id: `settings.authentication.${provider}.confirm.${provisioningStatus}.description`,
         })}
-      {(provisioningStatus === ProvisioningType.auto || allowUsersToSignUp) && isAllowListEmpty && (
-        <FlagMessage className="sw:mt-2" variant="warning">
-          {intl.formatMessage({
-            id: `settings.authentication.${provider}.provisioning_change.insecure_config`,
-          })}
-        </FlagMessage>
-      )}
+      {(provisioningStatus === ProvisioningType.auto || allowUsersToSignUp) &&
+        (isAllowListEmpty || isGroupSyncDisabled) && (
+          <FlagMessage className="sw:mt-2" variant="warning">
+            {intl.formatMessage({
+              id: `settings.authentication.${provider}.provisioning_change.insecure_config${isGroupSyncDisabled ? '_without_sync' : ''}`,
+            })}
+          </FlagMessage>
+        )}
     </ConfirmModal>
   );
 }

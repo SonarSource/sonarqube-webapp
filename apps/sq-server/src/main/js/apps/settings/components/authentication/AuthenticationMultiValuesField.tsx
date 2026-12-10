@@ -28,6 +28,7 @@ import { getPropertyName } from '../../utils';
 
 interface Props {
   definition: ExtendedSettingDefinition | DefinitionV2;
+  isReadOnly?: boolean;
   onFieldChange: (value: string[]) => void;
   placeholder?: string;
   settingValue?: string[];
@@ -36,9 +37,9 @@ interface Props {
 export default function AuthenticationMultiValueField(props: Props) {
   const { formatMessage } = useIntl();
 
-  const { settingValue = [], definition, placeholder: placeHolder } = props;
+  const { settingValue = [], definition, isReadOnly = false, placeholder: placeHolder } = props;
 
-  const displayValue = [...settingValue, ''];
+  const displayValue = isReadOnly ? settingValue : [...settingValue, ''];
 
   const handleSingleInputChange = (index: number, value: string) => {
     const newValue = [...settingValue];
@@ -60,6 +61,7 @@ export default function AuthenticationMultiValueField(props: Props) {
           return (
             <li className="sw:flex sw:mb-2" key={index}>
               <InputField
+                disabled={isReadOnly}
                 id={definition.key}
                 maxLength={4000}
                 name={definition.key}
@@ -72,7 +74,7 @@ export default function AuthenticationMultiValueField(props: Props) {
                 value={displayValue[index]}
               />
 
-              {isNotLast && (
+              {isNotLast && !isReadOnly && (
                 <div className="sw:ml-2">
                   <ButtonIcon
                     Icon={IconDelete}
