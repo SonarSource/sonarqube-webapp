@@ -46,7 +46,7 @@ export interface AzureProjectCreateRendererProps {
   almInstances?: AlmSettingsInstance[];
   loading: boolean;
   loadingRepositories: Record<string, boolean>;
-  onImportRepository: (resository: AzureRepository) => void;
+  onImportRepositories: (repositories: AzureRepository[]) => void;
   onOpenProject: (key: string) => void;
   onPersonalAccessTokenCreate: () => void;
   onSearch: (query: string) => void;
@@ -184,7 +184,7 @@ export default function AzureProjectCreateRenderer(
             <Spinner isLoading={Boolean(searching)}>
               <AzureProjectsList
                 loadingRepositories={loadingRepositories}
-                onImportRepository={props.onImportRepository}
+                onImportRepositories={props.onImportRepositories}
                 onOpenProject={props.onOpenProject}
                 projects={projects}
                 repositories={repositories}

@@ -172,19 +172,17 @@ export default function AzureProjectCreate({
     showPersonalAccessTokenForm,
   ]);
 
-  const handleImportRepository = useCallback(
-    (selectedRepository: AzureRepository) => {
-      if (selectedDopSetting !== undefined && selectedRepository !== undefined) {
+  const handleImportRepositories = useCallback(
+    (repositoriesToImport: AzureRepository[]) => {
+      if (selectedDopSetting !== undefined && repositoriesToImport.length > 0) {
         onProjectSetupDone({
           creationMode: CreateProjectModes.AzureDevOps,
           almSetting: selectedDopSetting.key,
           monorepo: false,
-          projects: [
-            {
-              projectName: selectedRepository.projectName,
-              repositoryName: selectedRepository.name,
-            },
-          ],
+          projects: repositoriesToImport.map(({ name, projectName }) => ({
+            projectName,
+            repositoryName: name,
+          })),
         });
       }
     },
@@ -281,7 +279,7 @@ export default function AzureProjectCreate({
       almInstances={almInstances}
       loading={isLoadingRepositories || isLoadingBindings}
       loadingRepositories={loadingRepositories}
-      onImportRepository={handleImportRepository}
+      onImportRepositories={handleImportRepositories}
       onOpenProject={handleOpenProject}
       onPersonalAccessTokenCreate={handlePersonalAccessTokenCreated}
       onSearch={onSearch}

@@ -23,15 +23,17 @@ import { uniqBy } from 'lodash';
 import * as React from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
 import ListFooter from '~shared/components/controls/ListFooter';
-
 import { queryToSearchString } from '~shared/helpers/query';
 import { AzureProject, AzureRepository } from '~sq-server-commons/types/alm-integration';
 import { CreateProjectModes } from '~sq-server-commons/types/create-project';
+import RepositoryImportFooter from '../components/RepositoryImportFooter';
+import { useRepositorySelection } from '../useRepositorySelection';
 import AzureProjectAccordion from './AzureProjectAccordion';
+import { getAzureRepositoryKey } from './utils';
 
 export interface AzureProjectsListProps {
   loadingRepositories: Record<string, boolean>;
-  onImportRepository: (repository: AzureRepository) => void;
+  onImportRepositories: (repositories: AzureRepository[]) => void;
   onOpenProject: (key: string) => void;
   projects?: AzureProject[];
   repositories?: Record<string, AzureRepository[]>;
@@ -47,6 +49,41 @@ export default function AzureProjectsList(props: AzureProjectsListProps) {
   const { loadingRepositories, projects = [], repositories, searchResults, searchQuery } = props;
 
   const [page, setPage] = React.useState(1);
+
+  let filteredProjects: AzureProject[];
+  if (searchResults !== undefined) {
+    filteredProjects = uniqBy(
+      searchResults.map((r) => {
+        return (
+          projects.find((p) => p.name === r.projectName) || {
+            name: r.projectName,
+            description: formatMessage(
+              { id: 'onboarding.create_project.azure.search_results_for_project_X' },
+              { 0: String(r.projectName) },
+              { ignoreTag: true },
+            ),
+          }
+        );
+      }),
+      'name',
+    );
+  } else {
+    filteredProjects = projects;
+  }
+
+  const displayedProjects = filteredProjects.slice(0, page * PAGE_SIZE);
+
+  const getProjectRepositories = (projectName: string) =>
+    searchResults
+      ? searchResults.filter((s) => s.projectName === projectName)
+      : repositories?.[projectName];
+
+  const displayedRepositories = displayedProjects.flatMap(
+    (p) => getProjectRepositories(p.name) ?? [],
+  );
+  const selection = useRepositorySelection(
+    displayedRepositories.filter((r) => r.sqProjectKey === undefined).map(getAzureRepositoryKey),
+  );
 
   if (searchResults?.length === 0) {
     return (
@@ -81,29 +118,6 @@ export default function AzureProjectsList(props: AzureProjectsListProps) {
     );
   }
 
-  let filteredProjects: AzureProject[];
-  if (searchResults !== undefined) {
-    filteredProjects = uniqBy(
-      searchResults.map((r) => {
-        return (
-          projects.find((p) => p.name === r.projectName) || {
-            name: r.projectName,
-            description: formatMessage(
-              { id: 'onboarding.create_project.azure.search_results_for_project_X' },
-              { 0: String(r.projectName) },
-              { ignoreTag: true },
-            ),
-          }
-        );
-      }),
-      'name',
-    );
-  } else {
-    filteredProjects = projects;
-  }
-
-  const displayedProjects = filteredProjects.slice(0, page * PAGE_SIZE);
-
   // Add a suffix to the key to force react to not reuse AzureProjectAccordions between
   // search results and project exploration
   const keySuffix = searchResults ? ' - result' : '';
@@ -115,27 +129,32 @@ export default function AzureProjectsList(props: AzureProjectsListProps) {
           <AzureProjectAccordion
             key={`${p.name}${keySuffix}`}
             loading={Boolean(loadingRepositories[p.name])}
-            onImportRepository={props.onImportRepository}
             onOpen={props.onOpenProject}
             project={p}
-            repositories={
-              searchResults
-                ? searchResults.filter((s) => s.projectName === p.name)
-                : repositories?.[p.name]
-            }
+            repositories={getProjectRepositories(p.name)}
             searchQuery={searchQuery}
+            selection={selection}
             startsOpen={searchResults !== undefined || i === 0}
           />
         ))}
       </div>
 
       <ListFooter
-        className="sw:mb-12"
+        className="sw:mb-4"
         count={displayedProjects.length}
         loadMore={() => {
           setPage((p) => p + 1);
         }}
         total={filteredProjects.length}
+      />
+
+      <RepositoryImportFooter
+        onImport={() => {
+          props.onImportRepositories(
+            displayedRepositories.filter((r) => selection.selected.has(getAzureRepositoryKey(r))),
+          );
+        }}
+        selectedCount={selection.selected.size}
       />
     </div>
   );

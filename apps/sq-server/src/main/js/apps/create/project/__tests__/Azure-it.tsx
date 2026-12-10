@@ -21,7 +21,10 @@
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { byRole, byText } from '~shared/helpers/testSelector';
-import { searchAzureRepositories } from '~sq-server-commons/api/alm-integrations';
+import {
+  importAzureRepository,
+  searchAzureRepositories,
+} from '~sq-server-commons/api/alm-integrations';
 import AlmIntegrationsServiceMock from '~sq-server-commons/api/mocks/AlmIntegrationsServiceMock';
 import DopTranslationServiceMock from '~sq-server-commons/api/mocks/DopTranslationServiceMock';
 import NewCodeDefinitionServiceMock from '~sq-server-commons/api/mocks/NewCodeDefinitionServiceMock';
@@ -56,6 +59,9 @@ const ui = {
   repositorySelector: byRole('combobox', {
     name: `onboarding.create_project.monorepo.choose_repository`,
   }),
+  repo1Checkbox: byRole('listitem', { name: 'Azure repo 1' }).byRole('checkbox'),
+  repo2Checkbox: byRole('listitem', { name: 'Azure repo 2' }).byRole('checkbox'),
+  repo3Checkbox: byRole('listitem', { name: 'Azure repo 3' }).byRole('checkbox'),
   resetPatLink: byRole('link', { name: 'onboarding.create_project.azure.subtitle.reset_pat' }),
   savePatButton: byRole('button', { name: 'save' }),
   searchbox: byRole('searchbox', {
@@ -168,7 +174,10 @@ it('should show import project feature when PAT is already set', async () => {
     }),
   ).toBeInTheDocument();
 
-  const importButton = screen.getByText('onboarding.create_project.import');
+  const importButton = screen.getByRole('button', { name: 'onboarding.create_project.import' });
+  expect(importButton).toBeDisabled();
+
+  await user.click(ui.repo2Checkbox.get());
   await user.click(importButton);
 
   expect(
@@ -185,6 +194,62 @@ it('should show import project feature when PAT is already set', async () => {
   );
 
   expect(await screen.findByText('/project/overview?id=key')).toBeInTheDocument();
+});
+
+it('should import several repositories from different projects at once', async () => {
+  const user = userEvent.setup();
+  renderCreateProject();
+
+  await user.click(await ui.instanceSelector.find());
+  await user.click(await byRole('option', { name: /conf-azure-2/ }).find());
+
+  const importButton = await screen.findByRole('button', {
+    name: 'onboarding.create_project.import',
+  });
+  expect(importButton).toBeDisabled();
+
+  // The already imported repository can't be selected
+  expect(await ui.repo1Checkbox.find()).toBeDisabled();
+
+  await user.click(ui.repo2Checkbox.get());
+  expect(ui.repo2Checkbox.get()).toBeChecked();
+
+  await user.click(screen.getByText('Azure project 2'));
+  await user.click(await ui.repo3Checkbox.find());
+
+  expect(importButton).toBeEnabled();
+  await user.click(importButton);
+
+  expect(
+    await screen.findByRole('heading', {
+      name: 'onboarding.create_x_project.new_code_definition.title.2',
+    }),
+  ).toBeInTheDocument();
+
+  await user.click(screen.getByRole('radio', { name: 'project_baseline.global_setting' }));
+  await user.click(
+    screen.getByRole('button', {
+      name: 'onboarding.create_project.new_code_definition.create_x_projects.2',
+    }),
+  );
+
+  await waitFor(() => {
+    expect(importAzureRepository).toHaveBeenCalledTimes(2);
+  });
+  expect(importAzureRepository).toHaveBeenCalledWith(
+    expect.objectContaining({
+      almSetting: 'conf-azure-2',
+      projectName: 'Azure project',
+      repositoryName: 'Azure repo 2',
+    }),
+  );
+  expect(importAzureRepository).toHaveBeenCalledWith(
+    expect.objectContaining({
+      almSetting: 'conf-azure-2',
+      projectName: 'Azure project 2',
+      repositoryName: 'Azure repo 3',
+    }),
+  );
 });
 
 it('should show search filter when PAT is already set', async () => {

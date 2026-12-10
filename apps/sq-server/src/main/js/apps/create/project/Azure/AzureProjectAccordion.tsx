@@ -30,19 +30,22 @@ import { AlmKeys } from '~sq-server-commons/types/alm-settings';
 import { CreateProjectModes } from '~sq-server-commons/types/create-project';
 import AlmRepoItem from '../components/AlmRepoItem';
 import { ScrollableRepositoryBox } from '../components/ScrollableRepositoryBox';
+import SelectAllRepositoriesCheckbox from '../components/SelectAllRepositoriesCheckbox';
+import { RepositorySelection } from '../useRepositorySelection';
+import { getAzureRepositoryKey } from './utils';
 
 export interface AzureProjectAccordionProps {
   loading: boolean;
-  onImportRepository: (repository: AzureRepository) => void;
   onOpen: (key: string) => void;
   project: AzureProject;
   repositories?: AzureRepository[];
   searchQuery?: string;
+  selection: RepositorySelection;
   startsOpen: boolean;
 }
 
 export default function AzureProjectAccordion(props: AzureProjectAccordionProps) {
-  const { loading, startsOpen, project, repositories = [], searchQuery } = props;
+  const { loading, startsOpen, project, repositories = [], searchQuery, selection } = props;
 
   const [open, setOpen] = React.useState(startsOpen);
   const handleClick = () => {
@@ -53,6 +56,10 @@ export default function AzureProjectAccordion(props: AzureProjectAccordionProps)
   };
 
   const iconUrl = useAlmIconSrc(AlmKeys.Azure);
+
+  const selectableKeys = repositories
+    .filter((r) => r.sqProjectKey === undefined)
+    .map(getAzureRepositoryKey);
 
   return (
     <Accordion
@@ -89,27 +96,35 @@ export default function AzureProjectAccordion(props: AzureProjectAccordionProps)
               />
             </MessageCallout>
           ) : (
-            <ScrollableRepositoryBox>
-              <ul className="sw:flex sw:flex-col">
-                {repositories.map((r) => (
-                  <AlmRepoItem
-                    almIconSrc={iconUrl}
-                    almKey={r.name}
-                    hasBorder={false}
-                    key={r.name}
-                    onImport={() => {
-                      props.onImportRepository(r);
-                    }}
-                    primaryTextNode={
-                      <span title={r.name}>
-                        <SearchHighlighter term={searchQuery}>{r.name}</SearchHighlighter>
-                      </span>
-                    }
-                    sqProjectKey={r.sqProjectKey}
-                  />
-                ))}
-              </ul>
-            </ScrollableRepositoryBox>
+            <>
+              <div className="sw:mb-4">
+                <SelectAllRepositoriesCheckbox
+                  selectableKeys={selectableKeys}
+                  selection={selection}
+                />
+              </div>
+              <ScrollableRepositoryBox>
+                <ul className="sw:flex sw:flex-col">
+                  {repositories.map((r) => (
+                    <AlmRepoItem
+                      almIconSrc={iconUrl}
+                      almKey={getAzureRepositoryKey(r)}
+                      hasBorder={false}
+                      key={r.name}
+                      multiple
+                      onCheck={selection.toggle}
+                      primaryTextNode={
+                        <span title={r.name}>
+                          <SearchHighlighter term={searchQuery}>{r.name}</SearchHighlighter>
+                        </span>
+                      }
+                      selected={selection.selected.has(getAzureRepositoryKey(r))}
+                      sqProjectKey={r.sqProjectKey}
+                    />
+                  ))}
+                </ul>
+              </ScrollableRepositoryBox>
+            </>
           )}
         </Spinner>
       )}
