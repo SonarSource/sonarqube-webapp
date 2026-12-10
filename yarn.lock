@@ -7518,9 +7518,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@sonarsource/echoes-react@npm:6.8.0":
-  version: 6.8.0
-  resolution: "@sonarsource/echoes-react@npm:6.8.0"
+"@sonarsource/echoes-react@npm:6.9.0":
+  version: 6.9.0
+  resolution: "@sonarsource/echoes-react@npm:6.9.0"
   dependencies:
     "@mantine/core": "npm:9.7.3"
     "@mantine/hooks": "npm:9.7.3"
@@ -7545,7 +7545,7 @@ __metadata:
     react: ^19.2.0
     react-dom: ^19.2.0
     react-intl: ^10.0.0 || ^12.0.0
-  checksum: 10/64ff52593fd593652d60b21ac2622d129eaefac61a76acbceabed6ea23bb2f9865e650c24a428fc2b830f85b084613d1956729425e0fe29023fbd638b3ecbf3e
+  checksum: 10/13ef8f73e692f3dcdb03244c60e7348fe2c38a6ac575d78d4774d3fde0865140c2b0c2b0a346ac7d6ca378f1bb344f0146dc780233626e90843b04bbac3624c6
   languageName: node
   linkType: hard
 
@@ -20025,7 +20025,7 @@ __metadata:
     "@sentry/react": "npm:11.20.0"
     "@sentry/vite-plugin": "npm:11.8.0"
     "@sonar/scan": "npm:5.1.0"
-    "@sonarsource/echoes-react": "npm:6.8.0"
+    "@sonarsource/echoes-react": "npm:6.9.0"
     "@sprig-technologies/sprig-browser": "npm:2.48.2"
     "@stripe/react-stripe-js": "npm:8.0.0"
     "@stripe/stripe-js": "npm:10.5.0"

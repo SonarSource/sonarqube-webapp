@@ -22,9 +22,15 @@ import { EchoesProviderForTests } from '@sonarsource/echoes-react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ComponentProps } from 'react';
+import { byRole } from '~shared/helpers/testSelector';
 import CommentActions from '../CommentActions';
 
 const JANE = { author: 'Jane Doe', date: '2019-09-13T17:55:42+0200' };
+const deleteDialog = byRole('dialog', { name: 'issue.comment.delete' });
+
+const deleteButton = byRole('button', {
+  name: 'issue.comment.delete_by_author_on_date.Jane Doe.Sep 13, 2019',
+});
 
 it.each(['edit', 'delete'])(
   'identifies the author and date of the comment in the %s button name',
@@ -71,6 +77,76 @@ it('keeps the short label as tooltip while the button name carries the author an
   await user.hover(screen.getByRole('button', { name: /^issue\.comment\.edit_by_author/ }));
 
   expect(await screen.findByRole('tooltip')).toHaveTextContent(/^issue\.comment\.edit$/);
+});
+
+it('announces the confirmation and deletes only the selected comment after confirmation', async () => {
+  const user = userEvent.setup();
+  const onDeleteComment = jest.fn();
+  const onDeleteOtherComment = jest.fn();
+  renderCommentActions({ ...JANE, onDeleteComment: onDeleteOtherComment });
+
+  renderCommentActions({
+    author: 'John Smith',
+    commentKey: 'comment-2',
+    date: JANE.date,
+    onDeleteComment,
+  });
+
+  await user.click(
+    screen.getByRole('button', {
+      name: 'issue.comment.delete_by_author_on_date.John Smith.Sep 13, 2019',
+    }),
+  );
+
+  expect(await deleteDialog.find()).toHaveAccessibleDescription(
+    'issue.comment.delete_confirm_message',
+  );
+
+  expect(onDeleteComment).not.toHaveBeenCalled();
+
+  await user.click(deleteDialog.byRole('button', { name: 'delete' }).get());
+
+  expect(onDeleteComment).toHaveBeenCalledTimes(1);
+  expect(onDeleteComment).toHaveBeenCalledWith('comment-2');
+  expect(onDeleteOtherComment).not.toHaveBeenCalled();
+  expect(deleteDialog.query()).not.toBeInTheDocument();
+});
+
+it.each(['cancel', 'modal.close'])('dismisses deletion with %s without deleting', async (name) => {
+  const user = userEvent.setup();
+  const onDeleteComment = jest.fn();
+  renderCommentActions({ ...JANE, onDeleteComment });
+
+  await user.click(
+    screen.getByRole('button', {
+      name: 'issue.comment.delete_by_author_on_date.Jane Doe.Sep 13, 2019',
+    }),
+  );
+
+  await user.click(await deleteDialog.byRole('button', { name }).find());
+
+  expect(deleteDialog.query()).not.toBeInTheDocument();
+  expect(onDeleteComment).not.toHaveBeenCalled();
+  expect(deleteButton.get()).toHaveFocus();
+});
+
+it('dismisses deletion with Escape without deleting', async () => {
+  const user = userEvent.setup();
+  const onDeleteComment = jest.fn();
+  renderCommentActions({ ...JANE, onDeleteComment });
+
+  await user.click(
+    screen.getByRole('button', {
+      name: 'issue.comment.delete_by_author_on_date.Jane Doe.Sep 13, 2019',
+    }),
+  );
+
+  await deleteDialog.find();
+  await user.keyboard('{Escape}');
+
+  expect(deleteDialog.query()).not.toBeInTheDocument();
+  expect(onDeleteComment).not.toHaveBeenCalled();
+  expect(deleteButton.get()).toHaveFocus();
 });
 
 function renderCommentActions(props: Partial<ComponentProps<typeof CommentActions>> = {}) {

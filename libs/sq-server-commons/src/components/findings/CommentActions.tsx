@@ -19,7 +19,6 @@
  */
 
 import {
-  Button,
   ButtonIcon,
   ButtonSize,
   ButtonVariety,
@@ -29,8 +28,8 @@ import {
 import React from 'react';
 import { useIntl } from 'react-intl';
 import { CommentModal } from '~shared/components/common/CommentModal';
+import { DeleteCommentModal } from '~shared/components/common/DeleteCommentModal';
 import { defaultFormatterOptions } from '~shared/components/intl/DateTimeFormatter';
-import { Modal } from '../../design-system';
 import FormattingTipsWithLink from '../common/FormattingTipsWithLink';
 
 interface Props {
@@ -42,7 +41,7 @@ interface Props {
   onEditComment: (key: string, text: string) => void;
 }
 
-export default function CommentActions(props: Props) {
+export default function CommentActions(props: Readonly<Props>) {
   const { author, commentKey, date, markdown, onDeleteComment, onEditComment } = props;
 
   const { formatDate, formatMessage } = useIntl();
@@ -69,19 +68,32 @@ export default function CommentActions(props: Props) {
           variety={ButtonVariety.DefaultGhost}
         />
 
-        <ButtonIcon
-          Icon={IconDelete}
-          ariaLabel={formatMessage(
-            { id: author ? 'issue.comment.delete_by_author_on_date' : 'issue.comment.delete' },
-            labelValues,
-          )}
-          onClick={() => {
+        <DeleteCommentModal
+          description={formatMessage({ id: 'issue.comment.delete_confirm_message' })}
+          isOpen={deleteCommentKey === commentKey}
+          onCancel={() => {
+            setDeleteCommentKey('');
+          }}
+          onOpen={() => {
             setDeleteCommentKey(commentKey);
           }}
-          size={ButtonSize.Medium}
-          tooltipContent={formatMessage({ id: 'issue.comment.delete' })}
-          variety={ButtonVariety.DangerGhost}
-        />
+          onSubmit={() => {
+            setDeleteCommentKey('');
+            onDeleteComment(commentKey);
+          }}
+          title={formatMessage({ id: 'issue.comment.delete' })}
+        >
+          <ButtonIcon
+            Icon={IconDelete}
+            ariaLabel={formatMessage(
+              { id: author ? 'issue.comment.delete_by_author_on_date' : 'issue.comment.delete' },
+              labelValues,
+            )}
+            size={ButtonSize.Medium}
+            tooltipContent={formatMessage({ id: 'issue.comment.delete' })}
+            variety={ButtonVariety.DangerGhost}
+          />
+        </DeleteCommentModal>
       </div>
 
       {editCommentKey === commentKey && (
@@ -97,28 +109,6 @@ export default function CommentActions(props: Props) {
             setEditCommentKey('');
             onEditComment(commentKey, text);
           }}
-        />
-      )}
-
-      {deleteCommentKey === commentKey && (
-        <Modal
-          body={<p>{formatMessage({ id: 'issue.comment.delete_confirm_message' })}</p>}
-          headerTitle={formatMessage({ id: 'issue.comment.delete' })}
-          onClose={() => {
-            setDeleteCommentKey('');
-          }}
-          primaryButton={
-            <Button
-              onClick={() => {
-                setDeleteCommentKey('');
-                onDeleteComment(commentKey);
-              }}
-              variety={ButtonVariety.Danger}
-            >
-              {formatMessage({ id: 'delete' })}
-            </Button>
-          }
-          secondaryButtonLabel={formatMessage({ id: 'cancel' })}
         />
       )}
     </>
