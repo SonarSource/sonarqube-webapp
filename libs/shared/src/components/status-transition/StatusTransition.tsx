@@ -38,6 +38,8 @@ interface StatusTransitionItem<T extends string> {
   className?: string;
   isBeta?: boolean;
   isDeprecated?: boolean;
+  isDisabled?: boolean;
+  helpText?: string;
   requiresComment?: boolean;
   value: T;
 }
@@ -87,6 +89,9 @@ export function StatusTransition<T extends string>(props: Readonly<StatusTransit
   }, [defaultIsFeedback]);
 
   const handleTransitionChange = (transition: StatusTransitionItem<T>) => {
+    if (transition.isDisabled) {
+      return;
+    }
     if (transition.requiresComment) {
       setSelectedTransition(transition.value);
     } else {
@@ -107,8 +112,11 @@ export function StatusTransition<T extends string>(props: Readonly<StatusTransit
               <DropdownMenu.ItemButton
                 className={classNames('it__issue-transition-option', transition.className)}
                 helpText={
-                  <FormattedMessage id={`status_transition.${transition.value}.description`} />
+                  transition.helpText ?? (
+                    <FormattedMessage id={`status_transition.${transition.value}.description`} />
+                  )
                 }
+                isDisabled={transition.isDisabled}
                 key={transition.value}
                 onClick={() => {
                   handleTransitionChange(transition);
@@ -183,7 +191,7 @@ function renderTransitionBadge<T extends string>(transition: StatusTransitionIte
       </Badge>
     );
   }
-  if (transition.isBeta) {
+  if (transition.isBeta && !transition.isDisabled) {
     return <BetaBadge />;
   }
   return null;
