@@ -14,6 +14,7 @@ This project is a monorepo that contains many packages to build a SaaS Cloud and
 - `webapp-testing` for understanding how to write good tests.
 - `webapp-e2e` for creating, updating or debugging Cloud, Server and shared Playwright E2E scenarios.
 - `webapp-private-feature` for creating or restructuring a `private/libs/feature-*` library.
+- `dev-api-overrides` for creating local gitignored `.api-overrides/**/*.{ts,mjs}` MSW scenarios (grouped by subfolder) to override/augment API responses in the Vite dev server.
 
 Load these skills only when the task actually requires them — do not load them at startup.
 

@@ -21,9 +21,10 @@
 import { getIntl } from '~sq-server-commons/helpers/l10nBundle';
 import { EchoesProvider } from '@sonarsource/echoes-react';
 import '@sonarsource/echoes-react/styles/sonar.css';
-import { QueryClientProvider } from '@tanstack/react-query';
+import { QueryClientProvider, useQueryClient } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { Agentation } from 'agentation';
+import { useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Helmet, HelmetProvider } from 'react-helmet-async';
 import { IntlShape, RawIntlProvider } from 'react-intl';
@@ -35,6 +36,7 @@ import { A11ySkipLinks } from '~shared/components/a11y/A11ySkipLinks';
 import NotFound from '~shared/components/NotFound';
 import { ResetLayerStack } from '~shared/components/ResetLayerStack';
 import StateCallbackHandler from '~shared/components/StateCallbackHandler';
+import { subscribeApiOverridesInvalidation } from '~shared/helpers/api-overrides';
 import { echoesRouter } from '~shared/helpers/echoes-router';
 import { lazyLoadComponent } from '~shared/helpers/lazyLoadComponent';
 import { ThemeController } from '~shared/helpers/ThemeController';
@@ -488,6 +490,7 @@ export default function startReactApp(
                     />
 
                     <ReactQueryDevtools initialIsOpen={false} />
+                    {process.env.NODE_ENV === 'development' && <ApiOverridesQueryInvalidator />}
                   </QueryClientProvider>
                 </RawIntlProvider>
               </CurrentUserContextProvider>
@@ -506,4 +509,12 @@ export default function startReactApp(
       )}
     </>,
   );
+}
+
+function ApiOverridesQueryInvalidator() {
+  const client = useQueryClient();
+
+  useEffect(() => subscribeApiOverridesInvalidation(client), [client]);
+
+  return null;
 }

@@ -27,6 +27,7 @@ import { UserConfig } from 'vite';
 import { analyzer } from 'vite-bundle-analyzer';
 import requireTransform from 'vite-plugin-require-transform';
 import { ALLOWED_LICENSE_TEXT, ALLOWED_LICENSES, generateLicenseText } from './config/license';
+import { apiOverrides } from './config/vite/api-overrides';
 import { emotionStyledTargets } from './config/vite/emotion-styled-targets';
 import { productionMockGuard } from './config/vite/production-mock-guard';
 import { qaComponentAttribute } from './config/vite/qa-component-attribute';
@@ -125,6 +126,7 @@ export const baseViteConfig = {
   },
   plugins: [
     productionMockGuard(),
+    apiOverrides({ workspaceRoot }),
     {
       // Expose the build number to runtime consumers, including Cloud Sentry events.
       // Keep it in HTML: Vite env variable replacement embeds literals in JS, changing chunk hashes
