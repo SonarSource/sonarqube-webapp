@@ -7569,10 +7569,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@stripe/stripe-js@npm:10.3.0":
-  version: 10.3.0
-  resolution: "@stripe/stripe-js@npm:10.3.0"
-  checksum: 10/971b01cee9ce297b87d942a72dfcbe3f6d475949338fd3dccaa8e36e1e7520121fc562ed5e663d0f8428e6e376d70f6530e3a0b28a39c9b1e6eb2f4e9810b584
+"@stripe/stripe-js@npm:10.5.0":
+  version: 10.5.0
+  resolution: "@stripe/stripe-js@npm:10.5.0"
+  checksum: 10/ba7e71a4328c207d452bd0a0a57740fad1e3dd9cb196f8f38b90816b74dfb0ba96be4e3400d5b8112d5d0cf6104802f8a6cb15733d5949e698225a39b91a52b6
   languageName: node
   linkType: hard
 
@@ -20028,7 +20028,7 @@ __metadata:
     "@sonarsource/echoes-react": "npm:6.7.0"
     "@sprig-technologies/sprig-browser": "npm:2.48.2"
     "@stripe/react-stripe-js": "npm:8.0.0"
-    "@stripe/stripe-js": "npm:10.3.0"
+    "@stripe/stripe-js": "npm:10.5.0"
     "@swc-contrib/mut-cjs-exports": "npm:20.0.0"
     "@swc-node/register": "npm:1.11.1"
     "@swc/core": "npm:1.16.18"
