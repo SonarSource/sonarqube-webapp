@@ -3,15 +3,14 @@
   font-style: normal;
   font-weight: 100;
   font-display: swap;
-  /* The relative path is necessary for fonts to work when `sonar.web.context` is defined  */
-  src: url('../fonts/Inter/Inter-Thin.woff2') format('woff2');
+  src: url('@sonarsource/echoes-react/fonts/Inter/Inter-Thin.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Inter';
   font-style: italic;
   font-weight: 100;
   font-display: swap;
-  src: url('../fonts/Inter/Inter-ThinItalic.woff2') format('woff2');
+  src: url('@sonarsource/echoes-react/fonts/Inter/Inter-ThinItalic.woff2') format('woff2');
 }
 
 @font-face {
@@ -19,14 +18,14 @@
   font-style: normal;
   font-weight: 200;
   font-display: swap;
-  src: url('../fonts/Inter/Inter-ExtraLight.woff2') format('woff2');
+  src: url('@sonarsource/echoes-react/fonts/Inter/Inter-ExtraLight.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Inter';
   font-style: italic;
   font-weight: 200;
   font-display: swap;
-  src: url('../fonts/Inter/Inter-ExtraLightItalic.woff2') format('woff2');
+  src: url('@sonarsource/echoes-react/fonts/Inter/Inter-ExtraLightItalic.woff2') format('woff2');
 }
 
 @font-face {
@@ -34,14 +33,14 @@
   font-style: normal;
   font-weight: 300;
   font-display: swap;
-  src: url('../fonts/Inter/Inter-Light.woff2') format('woff2');
+  src: url('@sonarsource/echoes-react/fonts/Inter/Inter-Light.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Inter';
   font-style: italic;
   font-weight: 300;
   font-display: swap;
-  src: url('../fonts/Inter/Inter-LightItalic.woff2') format('woff2');
+  src: url('@sonarsource/echoes-react/fonts/Inter/Inter-LightItalic.woff2') format('woff2');
 }
 
 @font-face {
@@ -49,14 +48,14 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('../fonts/Inter/Inter-Regular.woff2') format('woff2');
+  src: url('@sonarsource/echoes-react/fonts/Inter/Inter-Regular.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Inter';
   font-style: italic;
   font-weight: 400;
   font-display: swap;
-  src: url('../fonts/Inter/Inter-Italic.woff2') format('woff2');
+  src: url('@sonarsource/echoes-react/fonts/Inter/Inter-Italic.woff2') format('woff2');
 }
 
 @font-face {
@@ -64,14 +63,14 @@
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url('../fonts/Inter/Inter-Medium.woff2') format('woff2');
+  src: url('@sonarsource/echoes-react/fonts/Inter/Inter-Medium.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Inter';
   font-style: italic;
   font-weight: 500;
   font-display: swap;
-  src: url('../fonts/Inter/Inter-MediumItalic.woff2') format('woff2');
+  src: url('@sonarsource/echoes-react/fonts/Inter/Inter-MediumItalic.woff2') format('woff2');
 }
 
 @font-face {
@@ -79,14 +78,14 @@
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url('../fonts/Inter/Inter-SemiBold.woff2') format('woff2');
+  src: url('@sonarsource/echoes-react/fonts/Inter/Inter-SemiBold.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Inter';
   font-style: italic;
   font-weight: 600;
   font-display: swap;
-  src: url('../fonts/Inter/Inter-SemiBoldItalic.woff2') format('woff2');
+  src: url('@sonarsource/echoes-react/fonts/Inter/Inter-SemiBoldItalic.woff2') format('woff2');
 }
 
 @font-face {
@@ -94,14 +93,14 @@
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url('../fonts/Inter/Inter-Bold.woff2') format('woff2');
+  src: url('@sonarsource/echoes-react/fonts/Inter/Inter-Bold.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Inter';
   font-style: italic;
   font-weight: 700;
   font-display: swap;
-  src: url('../fonts/Inter/Inter-BoldItalic.woff2') format('woff2');
+  src: url('@sonarsource/echoes-react/fonts/Inter/Inter-BoldItalic.woff2') format('woff2');
 }
 
 @font-face {
@@ -109,14 +108,14 @@
   font-style: normal;
   font-weight: 800;
   font-display: swap;
-  src: url('../fonts/Inter/Inter-ExtraBold.woff2') format('woff2');
+  src: url('@sonarsource/echoes-react/fonts/Inter/Inter-ExtraBold.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Inter';
   font-style: italic;
   font-weight: 800;
   font-display: swap;
-  src: url('../fonts/Inter/Inter-ExtraBoldItalic.woff2') format('woff2');
+  src: url('@sonarsource/echoes-react/fonts/Inter/Inter-ExtraBoldItalic.woff2') format('woff2');
 }
 
 @font-face {
@@ -124,12 +123,12 @@
   font-style: normal;
   font-weight: 900;
   font-display: swap;
-  src: url('../fonts/Inter/Inter-Black.woff2') format('woff2');
+  src: url('@sonarsource/echoes-react/fonts/Inter/Inter-Black.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Inter';
   font-style: italic;
   font-weight: 900;
   font-display: swap;
-  src: url('../fonts/Inter/Inter-BlackItalic.woff2') format('woff2');
+  src: url('@sonarsource/echoes-react/fonts/Inter/Inter-BlackItalic.woff2') format('woff2');
 }

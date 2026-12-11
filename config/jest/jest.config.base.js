@@ -112,6 +112,8 @@ const projectConfig = {
   moduleFileExtensions: ['tsx', 'ts', 'js', 'mjs', 'json'],
 
   moduleNameMapper: {
+    // Vite URL imports refer to build assets, not modules executed in Jest.
+    '\\?url&no-inline$': `${__dirname}/FileStub.js`,
     // Files not needed in tests stubs
     '.+\\.(md|jpg|jpeg|png|gif|eot|otf|webp|svg|ttf|woff|woff2|mp4|webm|wav|mp3|m4a|aac|oga)$': `${__dirname}/FileStub.js`,
     '.+\\.(css|styl|less|sass|scss)$': `${__dirname}/CSSStub.js`,

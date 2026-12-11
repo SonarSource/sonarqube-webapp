@@ -70,8 +70,10 @@ exports[`copies a multiline snippet 1`] = `
   background-color: var(--button-background);
   border: var(--button-border);
   border-radius: var(--echoes-border-radius-400);
+  box-shadow: var(--button-shadow, none);
   outline: none;
   cursor: pointer;
+  --button-shadow: var(--echoes-button-box-shadow-resting);
   --button-color: var(--echoes-color-text-default);
   --button-border: var(--echoes-color-border-bold) solid var(--echoes-border-width-default);
   --button-background: var(--echoes-color-surface-default);
@@ -117,6 +119,7 @@ exports[`copies a multiline snippet 1`] = `
   --spinner-color-override: var(--echoes-color-icon-subtle);
   --spinner-track-color-override: var(--echoes-color-border-weak);
   border: none;
+  box-shadow: none;
   cursor: not-allowed;
   pointer-events: none;
   -webkit-user-select: none;
@@ -368,8 +371,10 @@ exports[`copies a single-line snippet 1`] = `
   background-color: var(--button-background);
   border: var(--button-border);
   border-radius: var(--echoes-border-radius-400);
+  box-shadow: var(--button-shadow, none);
   outline: none;
   cursor: pointer;
+  --button-shadow: var(--echoes-button-box-shadow-resting);
   --button-color: var(--echoes-color-text-default);
   --button-border: var(--echoes-color-border-bold) solid var(--echoes-border-width-default);
   --button-background: var(--echoes-color-surface-default);
@@ -415,6 +420,7 @@ exports[`copies a single-line snippet 1`] = `
   --spinner-color-override: var(--echoes-color-icon-subtle);
   --spinner-track-color-override: var(--echoes-color-border-weak);
   border: none;
+  box-shadow: none;
   cursor: not-allowed;
   pointer-events: none;
   -webkit-user-select: none;
@@ -665,8 +671,10 @@ exports[`should highlight code content correctly 1`] = `
   background-color: var(--button-background);
   border: var(--button-border);
   border-radius: var(--echoes-border-radius-400);
+  box-shadow: var(--button-shadow, none);
   outline: none;
   cursor: pointer;
+  --button-shadow: var(--echoes-button-box-shadow-resting);
   --button-color: var(--echoes-color-text-default);
   --button-border: var(--echoes-color-border-bold) solid var(--echoes-border-width-default);
   --button-background: var(--echoes-color-surface-default);
@@ -712,6 +720,7 @@ exports[`should highlight code content correctly 1`] = `
   --spinner-color-override: var(--echoes-color-icon-subtle);
   --spinner-track-color-override: var(--echoes-color-border-weak);
   border: none;
+  box-shadow: none;
   cursor: not-allowed;
   pointer-events: none;
   -webkit-user-select: none;

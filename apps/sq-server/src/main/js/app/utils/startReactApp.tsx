@@ -33,6 +33,7 @@ import { RouterProvider } from 'react-router/dom';
 import { qualityGateHistoryRoutes } from '~feature-quality-gate-history/components/routes';
 import { A11yProvider } from '~shared/components/a11y/A11yProvider';
 import { A11ySkipLinks } from '~shared/components/a11y/A11ySkipLinks';
+import { EchoesBrandSwitcher } from '~shared/components/EchoesBrandSwitcher';
 import NotFound from '~shared/components/NotFound';
 import { ResetLayerStack } from '~shared/components/ResetLayerStack';
 import StateCallbackHandler from '~shared/components/StateCallbackHandler';
@@ -298,6 +299,7 @@ function RootWrapper() {
 
   return (
     <EchoesProvider router={echoesRouter}>
+      <EchoesBrandSwitcher />
       <ResetLayerStack>
         <SuggestionsProvider>
           <A11yProvider>

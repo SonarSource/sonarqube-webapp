@@ -4293,10 +4293,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@material-symbols/font-400@npm:0.49.0":
-  version: 0.49.0
-  resolution: "@material-symbols/font-400@npm:0.49.0"
-  checksum: 10/2f57a60545f07353931b8c1ad8c4e84d76dd24eea40be292cb7dbe4500cd6c64bb987dcd6cf3e1d1908cd6588d567b00e865da06d36c565b96b98464e79968b0
+"@material-symbols/font-400@npm:0.50.0":
+  version: 0.50.0
+  resolution: "@material-symbols/font-400@npm:0.50.0"
+  checksum: 10/9c6682945fdcb30fdfece1d1acc8a07b46f2258d38b154fb5fc0e3ea57b8b9a5271bd4e90132e595730e6f63a3d366530a72f0ca03371802fb3a3700f0613dc5
   languageName: node
   linkType: hard
 
@@ -7518,13 +7518,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@sonarsource/echoes-react@npm:6.7.0":
-  version: 6.7.0
-  resolution: "@sonarsource/echoes-react@npm:6.7.0"
+"@sonarsource/echoes-react@npm:6.8.0":
+  version: 6.8.0
+  resolution: "@sonarsource/echoes-react@npm:6.8.0"
   dependencies:
     "@mantine/core": "npm:9.7.3"
     "@mantine/hooks": "npm:9.7.3"
-    "@material-symbols/font-400": "npm:0.49.0"
+    "@material-symbols/font-400": "npm:0.50.0"
     "@radix-ui/react-alert-dialog": "npm:1.2.1"
     "@radix-ui/react-checkbox": "npm:1.4.1"
     "@radix-ui/react-dialog": "npm:1.3.1"
@@ -7545,7 +7545,7 @@ __metadata:
     react: ^19.2.0
     react-dom: ^19.2.0
     react-intl: ^10.0.0 || ^12.0.0
-  checksum: 10/6c0ed86ba958ad4c2dc5c842064bb5666c4e6bfe67387f43209e37c7d4d1e96d83d25f682f43339b3dcfb42002073f6e66b48ade2063548dfacf1458ec088e4f
+  checksum: 10/64ff52593fd593652d60b21ac2622d129eaefac61a76acbceabed6ea23bb2f9865e650c24a428fc2b830f85b084613d1956729425e0fe29023fbd638b3ecbf3e
   languageName: node
   linkType: hard
 
@@ -20025,7 +20025,7 @@ __metadata:
     "@sentry/react": "npm:11.20.0"
     "@sentry/vite-plugin": "npm:11.8.0"
     "@sonar/scan": "npm:5.1.0"
-    "@sonarsource/echoes-react": "npm:6.7.0"
+    "@sonarsource/echoes-react": "npm:6.8.0"
     "@sprig-technologies/sprig-browser": "npm:2.48.2"
     "@stripe/react-stripe-js": "npm:8.0.0"
     "@stripe/stripe-js": "npm:10.5.0"
