@@ -443,6 +443,8 @@
   "remediation_agent.error.llm_rate_limit_exceeded.context": "The AI service rate limit was exceeded. Please try again later.",
   "remediation_agent.error.llm_validation_failed": "AI service credentials are unavailable",
   "remediation_agent.error.llm_validation_failed.context": "The credentials configured for the AI model are missing or no longer valid. Ask an instance administrator to review the configuration.",
+  "remediation_agent.error.no_fix_candidate": "No eligible fix found",
+  "remediation_agent.error.no_fix_candidate.context": "The agent found no eligible dependency update for the selected risks and did not open a pull request. Review the selected risks and available updates.",
   "remediation_agent.error.no_issues_after_filter": "No fixable issues found",
   "remediation_agent.error.no_issues_after_filter.context": "No issues could be processed after filtering. They may already have been resolved or may not be supported for automatic remediation.",
   "remediation_agent.error.issues_already_fixed": "Issues already fixed",
