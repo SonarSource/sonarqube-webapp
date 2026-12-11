@@ -116,7 +116,7 @@ ACCEPTANCE_TESTS_BITBUCKET_TOTP_SECRET=... \
   node tools/playwright-sessions/totp/bitbucket-login.mts <output-path>
 ```
 
-**Vault path:** `development/team/sonarcloud/kv/data/bitbucket-e2e`, keys `username`, `password`,
+**Vault path:** `development/team/sonarcloud/kv/data/bitbucket-e2e-dopex`, keys `username`, `password`,
 `otp`.
 
 ### bitbucket-check-sessions.mts — CI pre-flight check
