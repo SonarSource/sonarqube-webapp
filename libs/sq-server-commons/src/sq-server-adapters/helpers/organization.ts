@@ -26,6 +26,11 @@ export function shouldWaitForOrganizationContext() {
   return false;
 }
 
+export function useIsOrganizationAdmin() {
+  // Server has no organizations; this adapter satisfies the shared Cloud admin API.
+  return false;
+}
+
 export function useIsOrganizationMember(
   _organizationKey?: string,
   _options: { enabled?: boolean } = {},
