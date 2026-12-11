@@ -19,7 +19,7 @@
  */
 
 import { Button, ButtonVariety, Modal, ModalSize } from '@sonarsource/echoes-react';
-import { Dispatch, ReactNode, useEffect, useReducer } from 'react';
+import { Dispatch, ReactNode, useEffect, useReducer, useRef } from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
 import { WidgetBodyMap, WidgetHeaderMap } from '../../dashboard-layout/logic/types';
 import type { CompleteWidgetConfig } from '../../data/widgets';
@@ -36,6 +36,7 @@ import type {
   WidgetConfigReducerOptions,
   WidgetConfigState,
 } from '../state/widgetConfigTypes';
+import { isRetiredHotspotWidgetConfig } from '../utils/retiredHotspotWidgetConfig';
 import { WidgetCreationModalBody } from './WidgetCreationModalBody';
 
 export enum DashboardAddWidgetModalMode {
@@ -59,6 +60,7 @@ export interface DashboardAddWidgetModalProps {
   onSaveWidget: (props: CompleteWidgetConfig) => void;
   reducerOptions: WidgetConfigReducerOptions;
   renderOptions: (ctx: DashboardAddWidgetModalRenderOptionsContext) => ReactNode;
+  retireHotspotWidgetsOnEdit?: boolean;
   widgetBodyMap: WidgetBodyMap<ProjectDashboardWidgetPropMap>;
   widgetHeaderMap: WidgetHeaderMap<ProjectDashboardWidgetPropMap>;
 }
@@ -72,6 +74,7 @@ export function DashboardAddWidgetModal({
   onSaveWidget,
   reducerOptions,
   renderOptions,
+  retireHotspotWidgetsOnEdit = true,
   widgetBodyMap,
   widgetHeaderMap,
 }: Readonly<DashboardAddWidgetModalProps>) {
@@ -81,17 +84,41 @@ export function DashboardAddWidgetModal({
     { selectedType: null, configs: {} },
   );
 
+  const isEditMode = mode === DashboardAddWidgetModalMode.Edit;
+  const isReplacingRetiredWidget =
+    retireHotspotWidgetsOnEdit &&
+    isEditMode &&
+    initialWidget !== undefined &&
+    isRetiredHotspotWidgetConfig(initialWidget);
+
+  const wasOpenRef = useRef(false);
+
   useEffect(() => {
-    if (isOpen && mode === DashboardAddWidgetModalMode.Edit && initialWidget) {
+    const justOpened = isOpen && !wasOpenRef.current;
+    wasOpenRef.current = isOpen;
+
+    if (!justOpened) {
+      return;
+    }
+
+    if (isEditMode && initialWidget && !isReplacingRetiredWidget) {
       dispatch({ type: 'INITIALIZE', payload: initializeFromConfig(initialWidget) });
-    } else if (isOpen && mode === DashboardAddWidgetModalMode.Add) {
+    } else if (isEditMode && initialWidget && isReplacingRetiredWidget) {
+      dispatch({ type: 'RESET' });
+      dispatch({ type: 'SET_WIDGET_TYPE', widgetType: initialWidget.widgetType });
+    } else {
       dispatch({ type: 'RESET' });
     }
-  }, [isOpen, mode, initialWidget]);
+  }, [isOpen, isEditMode, initialWidget, isReplacingRetiredWidget]);
+
+  const completeConfig = extractCompleteConfig(state);
+  const isRetiredCompleteConfig =
+    retireHotspotWidgetsOnEdit &&
+    completeConfig !== null &&
+    isRetiredHotspotWidgetConfig(completeConfig);
 
   const handleSaveWidget = () => {
-    const completeConfig = extractCompleteConfig(state);
-    if (completeConfig) {
+    if (completeConfig && !isRetiredCompleteConfig) {
       onSaveWidget(completeConfig);
       onOpenChange(false);
       dispatch({ type: 'RESET' });
@@ -105,8 +132,7 @@ export function DashboardAddWidgetModal({
     }
   };
 
-  const canSave = isConfigComplete(state);
-  const isEditMode = mode === DashboardAddWidgetModalMode.Edit;
+  const canSave = isConfigComplete(state) && !isRetiredCompleteConfig;
 
   return (
     <Modal

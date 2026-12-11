@@ -24,10 +24,12 @@ import type { PieChartMetricSelectOption } from '../../types/widget-common';
 
 type FormatMessage = IntlShape['formatMessage'];
 
-/** Pie/donut "metric" select (issue / hotspot / line count) — shared by project and portfolio pickers. */
+/** Pie/donut "metric" select (issue / optional hotspot / line count) — shared by project and portfolio pickers. */
 export function buildPieChartMetricSelectOptions(
   formatMessage: FormatMessage,
+  options: { includeHotspots?: boolean } = {},
 ): PieChartMetricSelectOption[] {
+  const { includeHotspots = false } = options;
   return [
     {
       value: PieChartMetric.IssueCount,
@@ -35,12 +37,16 @@ export function buildPieChartMetricSelectOptions(
         id: 'dashboard.add_widget_modal.define_widget.metric.issue_count',
       }),
     },
-    {
-      value: PieChartMetric.HotspotCount,
-      label: formatMessage({
-        id: 'dashboard.add_widget_modal.define_widget.metric.security_hotspot_count',
-      }),
-    },
+    ...(includeHotspots
+      ? [
+          {
+            value: PieChartMetric.HotspotCount,
+            label: formatMessage({
+              id: 'dashboard.add_widget_modal.define_widget.metric.security_hotspot_count',
+            }),
+          },
+        ]
+      : []),
     {
       value: PieChartMetric.LineCount,
       label: formatMessage({
@@ -53,9 +59,10 @@ export function buildPieChartMetricSelectOptions(
 /** Portfolio pie/donut metrics: base options plus project count (quality gate distribution). */
 export function buildPortfolioPieChartMetricSelectOptions(
   formatMessage: FormatMessage,
+  options: { includeHotspots?: boolean } = {},
 ): PieChartMetricSelectOption[] {
   return [
-    ...buildPieChartMetricSelectOptions(formatMessage),
+    ...buildPieChartMetricSelectOptions(formatMessage, options),
     {
       value: PieChartMetric.ProjectCount,
       label: formatMessage({

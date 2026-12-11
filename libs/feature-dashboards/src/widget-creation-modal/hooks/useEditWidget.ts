@@ -18,7 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { useCallback, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { normalizeSection } from '../../dashboard-layout/logic/positioning';
 import type { DashboardInstance, WidgetInstance } from '../../dashboard-layout/logic/types';
 import type { CompleteWidgetConfig } from '../../data/widgets';
@@ -95,9 +95,13 @@ export function useEditWidget<
     [editingWidget, setDashboardWithUnsavedChanges, handleCloseEditWidget],
   );
 
-  const initialWidgetProps = editingWidget
-    ? widgetToConfig(editingWidget.widget as WidgetInstance<ProjectDashboardWidgetPropMap>)
-    : undefined;
+  const initialWidgetProps = useMemo(
+    () =>
+      editingWidget
+        ? widgetToConfig(editingWidget.widget as WidgetInstance<ProjectDashboardWidgetPropMap>)
+        : undefined,
+    [editingWidget],
+  );
 
   return {
     isEditWidgetModalOpen,

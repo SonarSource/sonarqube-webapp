@@ -101,4 +101,37 @@ describe('useEditWidget', () => {
     );
     expect(result.current.isEditWidgetModalOpen).toBe(false);
   });
+
+  it('keeps initialWidgetProps referentially stable across parent rerenders while editing', () => {
+    const widget: WidgetInstance<ProjectDashboardWidgetPropMap> = {
+      dimensions: { height: 4, width: 3 },
+      key: 'retired-hotspot-count',
+      position: { x: 0, y: 0 },
+      props: {
+        metric: { metricKey: MetricKey.security_hotspots, type: DashboardMetricType.Raw },
+        scope: CodeScope.Overall,
+      },
+      type: 'count',
+    };
+
+    const { result, rerender } = renderHook(
+      ({
+        setDashboard,
+      }: {
+        setDashboard: (
+          value: SetStateAction<DashboardInstance<ProjectDashboardWidgetPropMap>>,
+        ) => void;
+      }) => useEditWidget({ setDashboardWithUnsavedChanges: setDashboard }),
+      { initialProps: { setDashboard: jest.fn() } },
+    );
+
+    act(() => {
+      result.current.handleOpenEditWidget(0, widget);
+    });
+
+    const firstInitialProps = result.current.initialWidgetProps;
+    rerender({ setDashboard: jest.fn() });
+
+    expect(result.current.initialWidgetProps).toBe(firstInitialProps);
+  });
 });

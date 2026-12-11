@@ -175,9 +175,7 @@ export function getSqsProjectWidgetMetricPickerOptions(
     isStandardMode,
     isPortfolioWidgetConfigurator: false,
     lineChartMetrics: enrichedMetrics,
-    pieChartMetricOptions: buildPieChartMetricSelectOptions(formatMessage).filter(
-      ({ value }) => value !== PieChartMetric.HotspotCount,
-    ),
+    pieChartMetricOptions: buildPieChartMetricSelectOptions(formatMessage),
     supportsPieChartSlice: sqsDashboardSupportsPieChartSlice,
     supportsNewCodeScopeForPieChart: sqsProjectDashboardSupportsNewCodeScopeForPieChart,
     ratingBadgeMetrics: isScaEnabled

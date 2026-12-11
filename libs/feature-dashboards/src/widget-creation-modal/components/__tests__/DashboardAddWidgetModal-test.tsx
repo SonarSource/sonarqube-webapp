@@ -153,6 +153,231 @@ describe('DashboardAddWidgetModal', () => {
     expect(onOpenChange).toHaveBeenCalledWith(false);
   });
 
+  it('clears the metric while keeping visualization locked when editing an existing retired hotspot widget', async () => {
+    const initialHotspotWidget: CompleteWidgetConfig = {
+      widgetType: VisualizationType.RatingBadge,
+      metricKey: MetricKey.security_review_rating,
+      scope: CodeScope.Overall,
+    };
+
+    const { user, onSaveWidget } = renderModal({
+      initialWidget: initialHotspotWidget,
+      mode: DashboardAddWidgetModalMode.Edit,
+      renderOptions: ({ dispatch, isEditMode, state }) => (
+        <div
+          data-is-edit={String(isEditMode)}
+          data-selected-type={String(state.selectedType)}
+          data-testid="options-slot"
+        >
+          <button
+            onClick={() => {
+              dispatch({ type: 'SET_METRIC_KEY', metricKey: MetricKey.reliability_rating });
+            }}
+            type="button"
+          >
+            Select replacement badge metric
+          </button>
+        </div>
+      ),
+    });
+
+    await waitFor(() => {
+      expect(screen.getByTestId('options-slot')).toHaveAttribute('data-is-edit', 'true');
+    });
+    expect(screen.getByTestId('options-slot')).toHaveAttribute(
+      'data-selected-type',
+      VisualizationType.RatingBadge,
+    );
+
+    const saveButton = screen.getByRole('button', { name: 'dashboard.edit_widget_modal.save' });
+    expect(saveButton).toBeDisabled();
+
+    await user.click(screen.getByRole('button', { name: 'Select replacement badge metric' }));
+    expect(saveButton).toBeEnabled();
+
+    await user.click(saveButton);
+    expect(onSaveWidget).toHaveBeenCalledWith(
+      expect.objectContaining({
+        metricKey: MetricKey.reliability_rating,
+        widgetType: VisualizationType.RatingBadge,
+      }),
+    );
+  });
+
+  it('preserves in-progress replacement selection when parent rerenders with a fresh initialWidget reference', async () => {
+    const makeHotspotWidget = (): CompleteWidgetConfig => ({
+      widgetType: VisualizationType.RatingBadge,
+      metricKey: MetricKey.security_review_rating,
+      scope: CodeScope.Overall,
+    });
+    const onOpenChange = jest.fn();
+    const onSaveWidget = jest.fn();
+    const renderOptions: ComponentProps<typeof DashboardAddWidgetModal>['renderOptions'] = ({
+      dispatch,
+      state,
+    }) => (
+      <div data-selected-type={String(state.selectedType)} data-testid="options-slot">
+        <button
+          onClick={() => {
+            dispatch({ type: 'SET_METRIC_KEY', metricKey: MetricKey.reliability_rating });
+          }}
+          type="button"
+        >
+          Select reliability rating
+        </button>
+      </div>
+    );
+
+    const buildModal = (initialWidget: CompleteWidgetConfig) => (
+      <DashboardAddWidgetModal
+        initialWidget={initialWidget}
+        isOpen
+        metricPickerOptions={metricPickerOptions}
+        mode={DashboardAddWidgetModalMode.Edit}
+        onOpenChange={onOpenChange}
+        onSaveWidget={onSaveWidget}
+        reducerOptions={{
+          isPortfolioWidgetConfigurator: true,
+          supportsNewCodeScopeForMetric: () => true,
+        }}
+        renderOptions={renderOptions}
+        widgetBodyMap={bodyMap}
+        widgetHeaderMap={headerMap}
+      />
+    );
+
+    const { rerender, user } = renderWithRouter(buildModal(makeHotspotWidget()));
+
+    const saveButton = screen.getByRole('button', { name: 'dashboard.edit_widget_modal.save' });
+    expect(saveButton).toBeDisabled();
+
+    await user.click(screen.getByRole('button', { name: 'Select reliability rating' }));
+    expect(saveButton).toBeEnabled();
+    expect(screen.getByTestId('options-slot')).toHaveAttribute(
+      'data-selected-type',
+      VisualizationType.RatingBadge,
+    );
+
+    // Simulate a parent rerender passing a brand-new initialWidget object while the modal stays open.
+    rerender(buildModal(makeHotspotWidget()));
+
+    expect(saveButton).toBeEnabled();
+    expect(screen.getByTestId('options-slot')).toHaveAttribute(
+      'data-selected-type',
+      VisualizationType.RatingBadge,
+    );
+  });
+
+  it.each([
+    {
+      mode: DashboardAddWidgetModalMode.Add,
+      initialWidget: undefined,
+      saveLabel: 'dashboard.add_widget_modal.add_to_dashboard',
+    },
+    {
+      mode: DashboardAddWidgetModalMode.Edit,
+      initialWidget: {
+        widgetType: VisualizationType.Count,
+        metric: { type: DashboardMetricType.Raw, metricKey: MetricKey.security_hotspots },
+        scope: CodeScope.Overall,
+      } satisfies CompleteWidgetConfig,
+      saveLabel: 'dashboard.edit_widget_modal.save',
+    },
+  ])(
+    'clears a previous complete configuration when reopening in $mode mode',
+    ({ mode, initialWidget, saveLabel }) => {
+      const buildModal = (
+        isOpen: boolean,
+        nextProps: Partial<ComponentProps<typeof DashboardAddWidgetModal>> = {},
+      ) => (
+        <DashboardAddWidgetModal
+          initialWidget={completeCountWidget}
+          isOpen={isOpen}
+          metricPickerOptions={metricPickerOptions}
+          mode={DashboardAddWidgetModalMode.Edit}
+          onOpenChange={jest.fn()}
+          onSaveWidget={jest.fn()}
+          reducerOptions={{
+            isPortfolioWidgetConfigurator: false,
+            supportsNewCodeScopeForMetric: () => true,
+          }}
+          renderOptions={() => null}
+          widgetBodyMap={bodyMap}
+          widgetHeaderMap={headerMap}
+          {...nextProps}
+        />
+      );
+      const { rerender } = renderWithRouter(buildModal(true));
+      expect(
+        screen.getByRole('button', { name: 'dashboard.edit_widget_modal.save' }),
+      ).toBeEnabled();
+      rerender(buildModal(false));
+      rerender(buildModal(true, { mode, initialWidget }));
+      expect(screen.getByRole('button', { name: saveLabel })).toBeDisabled();
+    },
+  );
+
+  it('disables Save without clearing the draft when hotspot retirement enables mid-edit', async () => {
+    const hotspotWidget: CompleteWidgetConfig = {
+      widgetType: VisualizationType.RatingBadge,
+      metricKey: MetricKey.security_review_rating,
+      scope: CodeScope.Overall,
+      showBreakdown: true,
+    };
+
+    const renderOptions: ComponentProps<typeof DashboardAddWidgetModal>['renderOptions'] = ({
+      dispatch,
+      state,
+    }) => (
+      <div data-selected-type={String(state.selectedType)} data-testid="options-slot">
+        <button
+          onClick={() => {
+            dispatch({
+              type: 'SET_METRIC_KEY',
+              metricKey: MetricKey.reliability_rating,
+            });
+          }}
+          type="button"
+        >
+          Select reliability rating
+        </button>
+      </div>
+    );
+
+    const buildModal = (retireHotspotWidgetsOnEdit: boolean) => (
+      <DashboardAddWidgetModal
+        initialWidget={hotspotWidget}
+        isOpen
+        metricPickerOptions={metricPickerOptions}
+        mode={DashboardAddWidgetModalMode.Edit}
+        onOpenChange={jest.fn()}
+        onSaveWidget={jest.fn()}
+        reducerOptions={{
+          isPortfolioWidgetConfigurator: false,
+          supportsNewCodeScopeForMetric: () => true,
+        }}
+        renderOptions={renderOptions}
+        retireHotspotWidgetsOnEdit={retireHotspotWidgetsOnEdit}
+        widgetBodyMap={bodyMap}
+        widgetHeaderMap={headerMap}
+      />
+    );
+
+    const { rerender, user } = renderWithRouter(buildModal(false));
+    const saveButton = screen.getByRole('button', { name: 'dashboard.edit_widget_modal.save' });
+    expect(saveButton).toBeEnabled();
+
+    rerender(buildModal(true));
+    expect(saveButton).toBeDisabled();
+    expect(screen.getByTestId('options-slot')).toHaveAttribute(
+      'data-selected-type',
+      VisualizationType.RatingBadge,
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Select reliability rating' }));
+    expect(saveButton).toBeEnabled();
+  });
+
   it('closes via secondary cancel and resets when modal requests close', async () => {
     const { user, onOpenChange } = renderModal();
 

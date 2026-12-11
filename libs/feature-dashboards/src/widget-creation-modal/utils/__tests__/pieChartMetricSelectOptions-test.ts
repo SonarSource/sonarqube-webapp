@@ -30,12 +30,11 @@ function createFormatMessageStub(): IntlShape['formatMessage'] {
 }
 
 describe('buildPieChartMetricSelectOptions', () => {
-  it('returns issue, hotspot, and line count options', () => {
+  it('returns issue and line count options without hotspots', () => {
     const options = buildPieChartMetricSelectOptions(createFormatMessageStub());
 
     expect(options.map((o) => o.value)).toEqual([
       PieChartMetric.IssueCount,
-      PieChartMetric.HotspotCount,
       PieChartMetric.LineCount,
     ]);
     expect(options[0]?.label).toBe('dashboard.add_widget_modal.define_widget.metric.issue_count');
@@ -46,10 +45,30 @@ describe('buildPieChartMetricSelectOptions', () => {
 
     expect(options.map((o) => o.value)).toEqual([
       PieChartMetric.IssueCount,
+      PieChartMetric.LineCount,
+      PieChartMetric.ProjectCount,
+    ]);
+    expect(options[2]?.label).toBe('dashboard.add_widget_modal.define_widget.metric.project_count');
+  });
+
+  it('includes hotspots when includeHotspots is true', () => {
+    const projectOptions = buildPieChartMetricSelectOptions(createFormatMessageStub(), {
+      includeHotspots: true,
+    });
+    const portfolioOptions = buildPortfolioPieChartMetricSelectOptions(createFormatMessageStub(), {
+      includeHotspots: true,
+    });
+
+    expect(projectOptions.map((o) => o.value)).toEqual([
+      PieChartMetric.IssueCount,
+      PieChartMetric.HotspotCount,
+      PieChartMetric.LineCount,
+    ]);
+    expect(portfolioOptions.map((o) => o.value)).toEqual([
+      PieChartMetric.IssueCount,
       PieChartMetric.HotspotCount,
       PieChartMetric.LineCount,
       PieChartMetric.ProjectCount,
     ]);
-    expect(options[3]?.label).toBe('dashboard.add_widget_modal.define_widget.metric.project_count');
   });
 });

@@ -955,7 +955,23 @@ describe('DefineWidgetAccordion', () => {
         defineWidgetAccordionOpen
         dispatch={jest.fn()}
         isPortfolioPieChartConfigurator={false}
-        metricPickerOptions={metricPickerOptions}
+        metricPickerOptions={{
+          ...metricPickerOptions,
+          pieChartMetricOptions: [
+            {
+              value: PieChartMetric.IssueCount,
+              label: 'dashboard.add_widget_modal.define_widget.metric.issue_count',
+            },
+            {
+              value: PieChartMetric.HotspotCount,
+              label: 'dashboard.add_widget_modal.define_widget.metric.security_hotspot_count',
+            },
+            {
+              value: PieChartMetric.LineCount,
+              label: 'dashboard.add_widget_modal.define_widget.metric.line_count',
+            },
+          ],
+        }}
         setDefineWidgetAccordionOpen={jest.fn()}
         state={state}
       />,
