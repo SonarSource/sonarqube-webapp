@@ -25,7 +25,7 @@ import { getIntl } from '../../../../helpers/l10nBundle';
 import { mockComponent } from '../../../../helpers/mocks/component';
 import { mockLoggedInUser } from '../../../../helpers/testMocks';
 import { renderComponent } from '../../../../helpers/testReactTestingUtils';
-import { defaultMessages } from '../../../../l10n/default';
+import { defaultMessages } from '../../../../l10n/messages';
 import EditTokenModal from '../EditTokenModal';
 
 jest.mock('~sq-server-commons/helpers/l10nBundle', () => ({

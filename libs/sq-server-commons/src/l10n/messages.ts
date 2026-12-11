@@ -19,16 +19,16 @@
  */
 
 import { sharedMessages } from '~shared/l10n/messages/index';
-import administrationMessages from './default/administration.json' with { type: 'json' };
-import billingMessages from './default/billing.json' with { type: 'json' };
-import dictionaryMessages from './default/dictionary.json' with { type: 'json' };
-import measuresMessages from './default/measures.json' with { type: 'json' };
-import onboardingMessages from './default/onboarding.json' with { type: 'json' };
-import portfoliosMessages from './default/portfolios.json' with { type: 'json' };
-import projectsMessages from './default/projects.json' with { type: 'json' };
-import qualityMessages from './default/quality.json' with { type: 'json' };
-import securityMessages from './default/security.json' with { type: 'json' };
-import serverSharedMessages from './default/shared.json' with { type: 'json' };
+import administrationMessages from './messages/administration.json' with { type: 'json' };
+import billingMessages from './messages/billing.json' with { type: 'json' };
+import dictionaryMessages from './messages/dictionary.json' with { type: 'json' };
+import measuresMessages from './messages/measures.json' with { type: 'json' };
+import onboardingMessages from './messages/onboarding.json' with { type: 'json' };
+import portfoliosMessages from './messages/portfolios.json' with { type: 'json' };
+import projectsMessages from './messages/projects.json' with { type: 'json' };
+import qualityMessages from './messages/quality.json' with { type: 'json' };
+import securityMessages from './messages/security.json' with { type: 'json' };
+import serverSharedMessages from './messages/shared.json' with { type: 'json' };
 
 export function createDefaultMessages(addonMessages: Record<string, string> = {}) {
   return {

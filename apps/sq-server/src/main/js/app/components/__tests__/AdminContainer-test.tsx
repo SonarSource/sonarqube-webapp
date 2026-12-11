@@ -33,7 +33,7 @@ import {
   renderAppRoutes,
   renderComponent,
 } from '~sq-server-commons/helpers/testReactTestingUtils';
-import { defaultMessages } from '~sq-server-commons/l10n/default';
+import { defaultMessages } from '~sq-server-commons/l10n/messages';
 import { AdminPagesContext } from '~sq-server-commons/types/admin';
 import { AdminContainer, AdminContainerProps } from '../AdminContainer';
 import PendingPluginsActionNotif from '../nav/settings/PendingPluginsActionNotif';

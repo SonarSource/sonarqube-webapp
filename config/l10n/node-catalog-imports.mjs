@@ -42,7 +42,7 @@ export function loadServerMessages({
 } = {}) {
   return withCatalogImports(async () => {
     const { createDefaultMessages, defaultMessages } =
-      await import('../../libs/sq-server-commons/src/l10n/default.ts');
+      await import('../../libs/sq-server-commons/src/l10n/messages.ts');
     if (!commercial) {
       return defaultMessages;
     }

@@ -40,7 +40,7 @@ import { Feature } from '../../types/features';
 import { CurrentUser } from '../../types/users';
 
 const { createDefaultMessages } =
-  jest.requireActual<typeof import('../../l10n/default')>('../../l10n/default');
+  jest.requireActual<typeof import('../../l10n/messages')>('../../l10n/messages');
 const { addonMessages } = jest.requireActual<{ addonMessages: Record<string, string> }>(
   '~sq-server-addons/l10n',
 );

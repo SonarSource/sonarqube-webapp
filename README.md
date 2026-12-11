@@ -154,7 +154,7 @@ You can then start the SonarQube server as usual using the `start.sh` script fro
 
 Default English translations live in feature catalogs:
 
-- Server: `libs/sq-server-commons/src/l10n/default/*.json`, merged by `l10n/default.ts`.
+- Server: `libs/sq-server-commons/src/l10n/messages/*.json`, merged by `l10n/messages.ts`.
 - Cloud: `private/apps/sq-cloud/src/l10n/messages/*.json`, merged by `l10n/messages.ts`.
 
 Keep messages used with the same wording by both products in `libs/shared/src/l10n/messages/`
@@ -169,7 +169,7 @@ The format of the file is no longer a `.properties` file but you can still gener
 cd apps/sq-server
 
 # generate a backward compatible .properties file with all the translation keys
-yarn generate-translation-keys
+yarn generate-translation-keys translations.properties
 ```
 
 Note that contributing extensions for translations into other languages still work the same way as before. It's just the source of truth for the default translations that moved here.

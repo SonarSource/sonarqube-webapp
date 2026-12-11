@@ -18,7 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { defaultMessages } from '~sq-server-commons/l10n/default';
+import { defaultMessages } from '~sq-server-commons/l10n/messages';
 import { generateProperties } from '../../scripts/generate-translation-keys';
 
 it('keeps the section question and widget warning in one properties entry', () => {

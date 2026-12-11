@@ -18,7 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { defaultMessages } from '../default';
+import { defaultMessages } from '../messages';
 
 it('substitutes and quotes organization names without reformatting their contents', () => {
   const { createIntl } = jest.requireActual<typeof import('react-intl')>('react-intl');

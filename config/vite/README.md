@@ -3,7 +3,7 @@
 Product-specific translations are maintained directly in source catalogs:
 
 - Cloud: `private/apps/sq-cloud/src/l10n/messages/<group>.json`.
-- Server: `libs/sq-server-commons/src/l10n/default/<group>.json`.
+- Server: `libs/sq-server-commons/src/l10n/messages/<group>.json`.
 
 | Group          | Contents                                                                     |
 | -------------- | ---------------------------------------------------------------------------- |
@@ -29,10 +29,10 @@ Put shared private messages in
 commercial Server gets them through the addons bridge, which is empty in Community
 Build. Leave product-specific messages in the product catalogs.
 
-Cloud's `l10n/messages.ts` and Server's `l10n/default.ts` assemble their catalogs.
-The Server app supplies private messages to `l10n/default.ts` through the addons
-bridge. Existing translation lookup APIs, dynamic message IDs, and Server backend/plugin
-translation precedence remain unchanged. The same source modules are used in
+Each product assembles its catalogs in `l10n/messages.ts`. The Server app supplies
+private messages to its entry point through the addons bridge. Existing translation
+lookup APIs, dynamic message IDs, and Server backend/plugin translation precedence
+remain unchanged. The same source modules are used in
 production, development, and localization tooling. Cloud tests continue using an
 empty catalog by default, with an explicit alias for tests needing real values.
 

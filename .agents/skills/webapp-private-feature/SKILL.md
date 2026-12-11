@@ -131,7 +131,7 @@ Never import `~sq-cloud/*`, `~sq-server-commons/*`, or `~sq-cloud-openapi/*` fro
 ## Localization
 
 - `useIntl().formatMessage` / `<FormattedMessage>` with keys only, no default messages.
-- Every key goes in **both** product catalogs when shipped on both platforms: Cloud `private/apps/sq-cloud/src/l10n/messages/` and Server `libs/sq-server-commons/src/l10n/default/` (or their legacy flat files if no catalog exists). Namespace keys by feature (`sca.*`, `dast.*`).
+- Put messages shared by Cloud and Server in `private/libs/shared/src/l10n/messages/`. Put product-specific messages in the Cloud or Server catalog. Namespace keys by feature (`sca.*`, `dast.*`).
 
 ## Testing
 

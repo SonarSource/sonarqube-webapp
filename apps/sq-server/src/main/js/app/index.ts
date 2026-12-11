@@ -32,7 +32,7 @@ import {
 } from '~sq-server-commons/helpers/extensionsHandler';
 import { loadL10nBundle } from '~sq-server-commons/helpers/l10nBundle';
 import { getBaseUrl, getSystemStatus, initMockApi } from '~sq-server-commons/helpers/system';
-import { createDefaultMessages } from '~sq-server-commons/l10n/default';
+import { createDefaultMessages } from '~sq-server-commons/l10n/messages';
 import { Feature } from '~sq-server-commons/types/features';
 import './styles/sonar';
 

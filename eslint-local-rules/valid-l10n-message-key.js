@@ -24,7 +24,7 @@ import { fileURLToPath } from 'node:url';
 
 const repoRoot = fileURLToPath(new URL('..', import.meta.url));
 const CLOUD_MESSAGES_DIR = path.join(repoRoot, 'private/apps/sq-cloud/src/l10n/messages/');
-const SERVER_DEFAULT_DIR = path.join(repoRoot, 'libs/sq-server-commons/src/l10n/default/');
+const SERVER_MESSAGES_DIR = path.join(repoRoot, 'libs/sq-server-commons/src/l10n/messages/');
 const SHARED_MESSAGES_DIR = path.join(repoRoot, 'libs/shared/src/l10n/messages/');
 const PRIVATE_SHARED_MESSAGES_DIR = path.join(repoRoot, 'private/libs/shared/src/l10n/messages/');
 const COMMERCIAL_SERVER_CATALOG = path.join(repoRoot, 'private/libs/sq-server-addons/src/l10n.ts');
@@ -87,10 +87,10 @@ function getServerCatalog(commercial) {
       'commercial-server',
       SHARED_MESSAGES_DIR,
       PRIVATE_SHARED_MESSAGES_DIR,
-      SERVER_DEFAULT_DIR,
+      SERVER_MESSAGES_DIR,
     );
   }
-  return getCatalog('community-build', SHARED_MESSAGES_DIR, SERVER_DEFAULT_DIR);
+  return getCatalog('community-build', SHARED_MESSAGES_DIR, SERVER_MESSAGES_DIR);
 }
 
 function localizationCatalogResolvable(platform) {
@@ -98,11 +98,11 @@ function localizationCatalogResolvable(platform) {
     return fs.existsSync(CLOUD_MESSAGES_DIR);
   }
   if (platform === 'server') {
-    return fs.existsSync(SERVER_DEFAULT_DIR);
+    return fs.existsSync(SERVER_MESSAGES_DIR);
   }
   return (
     fs.existsSync(CLOUD_MESSAGES_DIR) &&
-    fs.existsSync(SERVER_DEFAULT_DIR) &&
+    fs.existsSync(SERVER_MESSAGES_DIR) &&
     (platform !== 'private-shared' || fs.existsSync(COMMERCIAL_SERVER_CATALOG))
   );
 }
@@ -423,9 +423,9 @@ const rule = {
       unknownKeyCloud:
         'Unknown SonarCloud l10n key "{{key}}". Add it to private/apps/sq-cloud/src/l10n/messages/.',
       unknownKeyServer:
-        'Unknown SonarQube Server l10n key "{{key}}". Add it to libs/sq-server-commons/src/l10n/default/.',
+        'Unknown SonarQube Server l10n key "{{key}}". Add it to libs/sq-server-commons/src/l10n/messages/.',
       unknownKeyShared:
-        'Unknown shared l10n key "{{key}}". Add it to both private/apps/sq-cloud/src/l10n/messages/ and libs/sq-server-commons/src/l10n/default/.',
+        'Unknown shared l10n key "{{key}}". Add it to libs/shared/src/l10n/messages/ or to both product catalogs.',
       unknownKeyPrivateShared:
         'Unknown private shared l10n key "{{key}}". Add it to a catalog available in Cloud and commercial Server.',
       missingMessageValues:

@@ -19,7 +19,7 @@
  */
 
 import { fetchL10nBundle } from '../../api/l10n';
-import { createDefaultMessages, defaultMessages } from '../../l10n/default';
+import { createDefaultMessages, defaultMessages } from '../../l10n/messages';
 import { loadL10nBundle } from '../l10nBundle';
 import { persistL10nBundleInCache } from '../l10nBundleCache';
 import { mockAppState } from '../testMocks';

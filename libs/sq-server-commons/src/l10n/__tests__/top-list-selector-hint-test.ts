@@ -19,7 +19,7 @@
  */
 
 import { createIntl } from 'react-intl';
-import { defaultMessages } from '../default';
+import { defaultMessages } from '../messages';
 
 jest.unmock('react-intl');
 

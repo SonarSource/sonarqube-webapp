@@ -35,6 +35,6 @@ export const translationCatalogGroups = [
       const scope = shared[1] ? 'private-shared' : 'shared';
       return `messages-${scope}-${catalog}`;
     },
-    test: /[/\\]l10n[/\\](?:messages|default)[/\\][^/\\]+\.json$/,
+    test: /[/\\]l10n[/\\]messages[/\\][^/\\]+\.json$/,
   },
 ];
