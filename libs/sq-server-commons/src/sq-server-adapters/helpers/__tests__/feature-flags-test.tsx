@@ -85,6 +85,32 @@ describe('useFlag', () => {
   });
 });
 
+describe('Sonar 27 branding', () => {
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
+  it.each([
+    ['https://next.sonarqube.com/sonarqube/projects', true],
+    ['http://next.sonarqube.com', true],
+    ['http://next.sonarqube.com/sonarqube', true],
+    ['http://next.sonarqube.com:9000/sonarqube', true],
+    ['https://next.sonarqube.com:8443/sonarqube', true],
+    ['ftp://next.sonarqube.com/sonarqube', true],
+    ['https://next.sonarqube.com.example.org/sonarqube', false],
+    ['https://sonarqube.example.org/sonarqube', false],
+  ])('at %s, returns %s', (url, enabled) => {
+    jest.spyOn(window, 'location', 'get').mockReturnValue({
+      ...window.location,
+      hostname: new URL(url).hostname,
+    });
+
+    const { result } = renderHook(() => useFlag('frontEndEngineeringReleaseSonarBrand27'));
+
+    expect(result.current).toBe(enabled);
+  });
+});
+
 describe('feature-flag test helpers', () => {
   it.each([true, false, 0, 42, '', 'enabled', { enabled: true }, ['enabled']])(
     'supports the flag value %p',

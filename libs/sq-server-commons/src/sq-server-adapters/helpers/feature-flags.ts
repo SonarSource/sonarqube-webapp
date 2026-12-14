@@ -45,8 +45,14 @@ const defaultFlags = {
 
 type LegacyFlagSet = typeof defaultFlags & FlagSet; // NOSONAR - Frozen legacy defaults
 
+const nextFlags: SharedFlagSet = {
+  ...sharedFlags,
+  frontEndEngineeringReleaseSonarBrand27: true,
+};
+
 export function useFlag<Name extends keyof SharedFlagSet>(name: Name): SharedFlagSet[Name] {
-  return sharedFlags[name];
+  const flags = window.location.hostname === 'next.sonarqube.com' ? nextFlags : sharedFlags;
+  return flags[name];
 }
 
 /**
