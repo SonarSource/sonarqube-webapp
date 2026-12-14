@@ -31,14 +31,14 @@ import classNames from 'classnames';
 import * as React from 'react';
 import { ReactNode } from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
-import { BetaBadge } from '../badges/BetaBadge';
+import { NewBadge } from '../badges/NewBadge';
 import { IssueTransitionCommentDialog } from './StatusTransitionCommentDialog';
 
 interface StatusTransitionItem<T extends string> {
   className?: string;
-  isBeta?: boolean;
   isDeprecated?: boolean;
   isDisabled?: boolean;
+  newBadgeExpirationDate?: string;
   helpText?: string;
   requiresComment?: boolean;
   value: T;
@@ -191,8 +191,8 @@ function renderTransitionBadge<T extends string>(transition: StatusTransitionIte
       </Badge>
     );
   }
-  if (transition.isBeta && !transition.isDisabled) {
-    return <BetaBadge />;
+  if (transition.newBadgeExpirationDate && !transition.isDisabled) {
+    return <NewBadge expirationDate={transition.newBadgeExpirationDate} />;
   }
   return null;
 }
