@@ -28,6 +28,7 @@ Use `gh` or an equivalent authenticated GitHub client to resolve the requested b
 | Billing                  | `SonarSource/sonar-billing`             | `billing-external/billing-external-application/src/main/resources/api/billing-external.yml`        | `billing.yaml`                  | `/billing`                       | `Billing_`                |
 | GitHub configurations    | `SonarSource/sonarqube-unification`     | `integration/integration-bindings/integration-bindings-api/github-configurations-gateway-api.yaml` | `github-configurations.yaml`    | `/github-configurations`         | `GithubConfigurations_`   |
 | Authentication           | `SonarSource/sonarcloud-authentication` | `portal-api/portal-api-external-platform/api-definitions/external_api.yaml`                        | `authentication.yaml`           | `/authentication`                | `Authentication_`         |
+| Users                    | `SonarSource/sonarcloud-users`          | `portal-api/portal-api-external-platform/api-definitions/external_api.yaml`                        | `users.yaml`                    | `/users`                         | `Users_`                  |
 
 Software Quality Reports provenance: checked against the pinned latest revision [`5331b490453a755d4fa819c662991444bdc7798d`](https://github.com/SonarSource/sonarcloud-organizations/blob/5331b490453a755d4fa819c662991444bdc7798d/portal-api/api-definitions/sq-reports/external_api.yaml); the contract is semantically unchanged from the checked-in snapshot.
 
@@ -45,6 +46,8 @@ Organizations snapshot: refreshed from the pinned latest revision [`f73c32740a9a
 Billing source: [44dca48099fcb4fcffe230634550a1452d0f50d7](https://github.com/SonarSource/sonar-billing/blob/44dca48099fcb4fcffe230634550a1452d0f50d7/billing-external/billing-external-application/src/main/resources/api/billing-external.yml).
 
 Authentication source: [`b4cdb6b4e570c759fba0a71c40f3d714a3a8f92a`](https://github.com/SonarSource/sonarcloud-authentication/blob/b4cdb6b4e570c759fba0a71c40f3d714a3a8f92a/portal-api/portal-api-external-platform/api-definitions/external_api.yaml); semantically unchanged from the checked-in full snapshot.
+
+Users source: [`5c8366056709b9044d4ca675c54e666dce58f14b`](https://github.com/SonarSource/sonarcloud-users/blob/5c8366056709b9044d4ca675c54e666dce58f14b/portal-api/portal-api-external-platform/api-definitions/external_api.yaml). Adds permission scheme assignment origin and optional rule details; no routes were added or removed.
 
 Replace only the requested local source file. Do not add another service unless the user explicitly expands the scope.
 
