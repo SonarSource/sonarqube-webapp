@@ -161,7 +161,7 @@ const StyledFlag = styled.div<{ variantInfo: ReturnType<typeof getVariantInfo> }
 
   border: ${cssVar('border-width-default')} solid
     ${({ variantInfo }) => cssVar(variantInfo.borderColor)};
-  background-color: ${cssVar('color-surface-default')};
+  background-color: ${({ variantInfo }) => cssVar(variantInfo.backgroundColor)};
 
   :empty {
     display: none;

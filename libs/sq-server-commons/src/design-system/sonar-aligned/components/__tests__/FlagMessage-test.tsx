@@ -40,20 +40,27 @@ jest.mock(
     }) as IntlShape,
 );
 
-it.each<[FCProps<typeof FlagMessage>['variant'], EchoesDesignTokens]>([
-  ['error', 'color-border-danger-weak'],
-  ['warning', 'color-border-warning-weak'],
-  ['success', 'color-border-success-weak'],
-  ['info', 'color-border-info-weak'],
-])('should render the semantic border for "%s" variant', (variant, borderColor) => {
-  renderFlagMessage({ variant });
+it.each<[FCProps<typeof FlagMessage>['variant'], EchoesDesignTokens, EchoesDesignTokens]>([
+  ['error', 'color-border-danger-weak', 'color-background-danger-weak-default'],
+  ['warning', 'color-border-warning-weak', 'color-background-warning-weak-default'],
+  ['success', 'color-border-success-weak', 'color-background-success-weak-default'],
+  ['info', 'color-border-info-weak', 'color-background-info-weak-default'],
+])(
+  'should render the semantic border and background for "%s" variant',
+  (variant, borderColor, backgroundColor) => {
+    renderFlagMessage({ variant });
 
-  expect(screen.getByRole('status')).toHaveStyleRule(
-    'border',
-    `${cssVar('border-width-default')} solid ${cssVar(borderColor)}`,
-  );
-  expect(screen.getByText('This is an error!')).toBeInTheDocument();
-});
+    expect(screen.getByRole('status')).toHaveStyleRule(
+      'border',
+      `${cssVar('border-width-default')} solid ${cssVar(borderColor)}`,
+    );
+    expect(screen.getByRole('status')).toHaveStyleRule(
+      'background-color',
+      cssVar(backgroundColor),
+    );
+    expect(screen.getByText('This is an error!')).toBeInTheDocument();
+  },
+);
 
 it('should render Dismissable flag message properly', () => {
   const dismissFunc = jest.fn();
