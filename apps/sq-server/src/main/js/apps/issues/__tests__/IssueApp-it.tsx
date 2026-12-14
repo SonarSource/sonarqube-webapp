@@ -100,7 +100,7 @@ describe('issue app', () => {
       });
     });
 
-    it('shows code variants and the prioritized rule badge under Properties in the sidebar', async () => {
+    it('shows the prioritized rule badge under Properties and code variants under Variants in the sidebar', async () => {
       renderProjectIssuesApp(`project/issues?issues=${ISSUE_5}&open=${ISSUE_5}&id=myproject`);
 
       expect(
@@ -112,6 +112,7 @@ describe('issue app', () => {
       ).toBeInTheDocument();
 
       expect(byText('issue.details.properties').get()).toBeInTheDocument();
+      expect(byText('issue.details.variants').get()).toBeInTheDocument();
       expect(byText('variant 1').get()).toBeInTheDocument();
       expect(byText('variant 2').get()).toBeInTheDocument();
       expect(byText('prioritized').get()).toBeInTheDocument();

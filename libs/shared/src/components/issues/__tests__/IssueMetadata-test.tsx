@@ -112,6 +112,23 @@ describe('code attribute', () => {
   });
 });
 
+describe('code variants', () => {
+  it('renders a Variants section with each variant', () => {
+    setupWithProps({ issue: { ...baseIssue, codeVariants: ['variant-a', 'variant-b'] } });
+
+    expect(byText('issue.details.variants').get()).toBeInTheDocument();
+    expect(byText('variant-a').get()).toBeInTheDocument();
+    expect(byText('variant-b').get()).toBeInTheDocument();
+    expect(byText('issue.details.properties').query()).not.toBeInTheDocument();
+  });
+
+  it('does not render the Variants section when the issue has no variants', () => {
+    setupWithProps({ issue: { ...baseIssue, codeVariants: [] } });
+
+    expect(byText('issue.details.variants').query()).not.toBeInTheDocument();
+  });
+});
+
 describe('tags', () => {
   it('renders tags from the issue', () => {
     setupWithProps({ issue: { ...baseIssue, tags: ['my-tag'] } });

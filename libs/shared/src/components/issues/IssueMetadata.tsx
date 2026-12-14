@@ -18,7 +18,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { Divider, Text, Tooltip } from '@sonarsource/echoes-react';
+import { Badge, Divider, Text, Tooltip } from '@sonarsource/echoes-react';
 import classNames from 'classnames';
 import { type ReactNode, type RefObject, useRef } from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
@@ -47,6 +47,7 @@ interface IssueMetadataIssue {
   assigneeName?: string;
   cleanCodeAttribute?: CodeAttribute;
   cleanCodeAttributeCategory: CodeAttributeCategory;
+  codeVariants?: string[];
   creationDate: string;
   effort?: string;
   externalRuleEngine?: string;
@@ -182,6 +183,24 @@ export function IssueMetadata({
           properties={properties}
           rule={rule}
         />
+
+        {(issue.codeVariants?.length ?? 0) > 0 && (
+          <>
+            <dt>
+              <Text isHighlighted>
+                <FormattedMessage id="issue.details.variants" />
+              </Text>
+            </dt>
+            <dd className="sw:flex sw:flex-wrap sw:gap-2">
+              {issue.codeVariants?.map((codeVariant) => (
+                <Badge key={codeVariant} variety="neutral">
+                  {codeVariant}
+                </Badge>
+              ))}
+            </dd>
+            <Divider className="sw:my-1" />
+          </>
+        )}
 
         <dt>
           <Text isHighlighted>{formatMessage({ id: 'issue.details.tags' })}</Text>

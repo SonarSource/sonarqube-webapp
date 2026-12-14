@@ -28,5 +28,9 @@
   "quality_gate_history.empty.no_releases.description": "Historical version releases will appear here after more releases are done.",
   "quality_gate_history.empty.no_releases.cta": "How does versioning work at Sonar",
   "quality_gate_history.empty.no_releases_in_period.title": "No version releases for the past {period}",
-  "quality_gate_history.empty.no_releases_in_period.description": "Try widening the timeframe to see more of this project's release history."
+  "quality_gate_history.empty.no_releases_in_period.description": "Try widening the timeframe to see more of this project's release history.",
+  "issue.prioritized_rule.description": "The associated rule has been designated as a priority in the quality profile, indicating that all corresponding issues in Overall Code should be fixed.",
+  "issue.1_code_variant": "1 variant",
+  "issue.x_code_variants": "{0} variants",
+  "issue.details.variants": "Variants"
 }

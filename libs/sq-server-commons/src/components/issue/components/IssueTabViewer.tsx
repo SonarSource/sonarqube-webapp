@@ -27,6 +27,7 @@ import { Location } from 'react-router';
 import { useIsNoticeDismissed } from '~adapters/helpers/notices';
 import { useCurrentUser } from '~adapters/helpers/users';
 import { AssigneeUser } from '~shared/components/issues/IssueAssign';
+import { hasIssueBadges, IssueBadges } from '~shared/components/issues/IssueBadges';
 import { IssueHeaderRefContext } from '~shared/components/issues/IssueHeaderRefContext';
 import { IssueMetadata } from '~shared/components/issues/IssueMetadata';
 import { useIssueHeaderScrollPadding } from '~shared/components/issues/useStickyBelowHeader';
@@ -60,7 +61,6 @@ import { useIssueTransitions } from '../hooks/useIssueTransitions';
 import { useSetIssueTags } from '../hooks/useSetIssueTags';
 import IssueTagsPopup from '../popups/IssueTagsPopup';
 import { AssigneeDropdown } from './AssigneeDropdown';
-import { hasIssueBadges, IssueBadges } from './IssueBadges';
 import IssueTransition from './IssueTransition';
 
 interface IssueTabViewerProps {

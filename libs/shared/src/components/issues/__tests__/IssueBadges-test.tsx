@@ -18,40 +18,30 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { mockIssue } from '../../../../helpers/testMocks';
-import { renderComponent } from '../../../../helpers/testReactTestingUtils';
+import { renderWithContext } from '../../../helpers/test-utils';
 import { hasIssueBadges, IssueBadges } from '../IssueBadges';
 
 describe('hasIssueBadges', () => {
-  it('is false when there are no code variants and the rule is not prioritized', () => {
-    expect(hasIssueBadges(mockIssue(false, { codeVariants: [], prioritizedRule: false }))).toBe(
-      false,
-    );
-  });
-
-  it('is true when the issue has code variants', () => {
-    expect(hasIssueBadges(mockIssue(false, { codeVariants: ['v1'] }))).toBe(true);
+  it('is false when the rule is not prioritized', () => {
+    expect(hasIssueBadges({ prioritizedRule: false })).toBe(false);
+    expect(hasIssueBadges({})).toBe(false);
   });
 
   it('is true when the rule is prioritized', () => {
-    expect(hasIssueBadges(mockIssue(false, { prioritizedRule: true }))).toBe(true);
+    expect(hasIssueBadges({ prioritizedRule: true })).toBe(true);
   });
 });
 
 describe('IssueBadges', () => {
-  it('renders nothing when there are no badges', () => {
-    const { container } = renderComponent(
-      <IssueBadges issue={mockIssue(false, { codeVariants: [], prioritizedRule: false })} />,
-    );
+  it('renders nothing when the rule is not prioritized', () => {
+    const { container } = renderWithContext(<IssueBadges issue={{ prioritizedRule: false }} />);
 
     expect(container).toBeEmptyDOMElement();
   });
 
-  it('renders code variants', () => {
-    const { container } = renderComponent(
-      <IssueBadges issue={mockIssue(false, { codeVariants: ['variant-a'] })} />,
-    );
+  it('renders the prioritized badge', () => {
+    const { container } = renderWithContext(<IssueBadges issue={{ prioritizedRule: true }} />);
 
-    expect(container).toHaveTextContent('variant-a');
+    expect(container).toHaveTextContent('prioritized');
   });
 });

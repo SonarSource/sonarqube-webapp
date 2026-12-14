@@ -20,20 +20,21 @@
 
 import { Badge, Tooltip } from '@sonarsource/echoes-react';
 import { FormattedMessage } from 'react-intl';
-import { Issue } from '../../../types/types';
 
-interface IssueBadgesProps {
-  issue: Issue;
+interface IssueBadgesData {
+  prioritizedRule?: boolean;
 }
 
-function hasIssueBadges(issue: Issue) {
-  return (issue.codeVariants?.length ?? 0) > 0 || Boolean(issue.prioritizedRule);
+interface IssueBadgesProps {
+  issue: IssueBadgesData;
+}
+
+function hasIssueBadges(issue: IssueBadgesData) {
+  return Boolean(issue.prioritizedRule);
 }
 
 function IssueBadges(props: Readonly<IssueBadgesProps>) {
   const { issue } = props;
-
-  const isPrioritizedRule = Boolean(issue.prioritizedRule);
 
   if (!hasIssueBadges(issue)) {
     return null;
@@ -41,18 +42,11 @@ function IssueBadges(props: Readonly<IssueBadgesProps>) {
 
   return (
     <div className="sw:flex sw:gap-2">
-      {isPrioritizedRule && (
-        <Tooltip content={<FormattedMessage id="issue.prioritized_rule.description" />}>
-          <Badge variety="highlight">
-            <FormattedMessage id="prioritized" />
-          </Badge>
-        </Tooltip>
-      )}
-      {issue.codeVariants?.map((codeVariant) => (
-        <Badge key={codeVariant} variety="neutral">
-          {codeVariant}
+      <Tooltip content={<FormattedMessage id="issue.prioritized_rule.description" />}>
+        <Badge variety="highlight">
+          <FormattedMessage id="prioritized" />
         </Badge>
-      ))}
+      </Tooltip>
     </div>
   );
 }
