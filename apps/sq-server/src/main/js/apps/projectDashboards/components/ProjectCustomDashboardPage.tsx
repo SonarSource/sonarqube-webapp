@@ -48,6 +48,7 @@ import { useAddWidget } from '~feature-dashboards/hooks/useAddWidget';
 import { useNativeBrowserNavigationBlocker } from '~feature-dashboards/hooks/useNativeBrowserNavigationBlocker';
 import { DashboardMode, DashboardType } from '~feature-dashboards/types/dashboard-list';
 import { type ProjectDashboardWidgetPropMap } from '~feature-dashboards/types/dashboard-widget';
+import { migrateWidgetV0ToV1 } from '~feature-dashboards/data/schema/migrations/v0-to-v1';
 import { widgetEditBehaviorMap } from '~feature-dashboards/data/widgets';
 import { DashboardCustomDashboardWidgetModal } from '~feature-dashboards/widget-creation-modal/components/DashboardCustomDashboardWidgetModal';
 import { useEditWidget } from '~feature-dashboards/widget-creation-modal/hooks/useEditWidget';
@@ -402,6 +403,7 @@ export function ProjectCustomDashboardPage() {
             setIsEditWidgetModalOpen(true);
           }}
           setIsEditing={setEditMode}
+          transformWidgetForRender={migrateWidgetV0ToV1}
         />
       </ProjectPageTemplate>
 
@@ -525,6 +527,7 @@ export function ProjectCustomDashboardPage() {
             state={state}
           />
         )}
+        retireHotspotWidgets
         widgetBodyMap={widgetBodyMap}
         widgetHeaderMap={widgetHeaderMap}
       />

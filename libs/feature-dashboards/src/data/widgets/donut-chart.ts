@@ -18,14 +18,8 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import * as v from 'valibot';
-import { GenericSchema } from 'valibot';
-import { PieChartPastry } from '../../types/visualization';
-import {
-  pieChartEditBehavior,
-  pieChartPropsSchema,
-  type Props as PieChartProps,
-} from './pie-chart';
+import { donutChartPropsSchemaV0, type DonutChartPropsV0 } from '../schema/v0/pie-chart';
+import { pieChartEditBehavior } from './pie-chart';
 import {
   createDashboardWidgetSpec,
   type DashboardWidgetSpec,
@@ -34,19 +28,10 @@ import {
 
 const key = 'donutChart' as const;
 
-export type Props = PieChartProps & {
-  pastry: PieChartPastry.Donut;
-};
+const editBehavior: WidgetEditBehavior<DonutChartPropsV0> = pieChartEditBehavior;
 
-const propsSchema = v.object({
-  ...pieChartPropsSchema,
-  pastry: v.literal(PieChartPastry.Donut),
-}) satisfies GenericSchema<unknown, Props>;
-
-const editBehavior: WidgetEditBehavior<Props> = pieChartEditBehavior;
-
-export const spec: DashboardWidgetSpec<typeof key, Props> = createDashboardWidgetSpec(
+export const spec: DashboardWidgetSpec<typeof key, DonutChartPropsV0> = createDashboardWidgetSpec(
   key,
-  propsSchema,
+  donutChartPropsSchemaV0,
   editBehavior,
 );

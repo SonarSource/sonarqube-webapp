@@ -18,10 +18,8 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import * as v from 'valibot';
-import { GenericSchema } from 'valibot';
-import { MetricKey } from '~shared/types/metrics';
 import { CodeScope } from '~shared/types/dashboard-history';
+import { ratingBadgePropsSchemaV0, type RatingBadgePropsV0 } from '../schema/v0/widgets';
 import {
   createDashboardWidgetSpec,
   type DashboardWidgetSpec,
@@ -30,27 +28,17 @@ import {
 
 const key = 'ratingBadge' as const;
 
-export type Props = {
-  metricKey: MetricKey;
-  scope: CodeScope;
-  showBreakdown?: boolean;
-};
+export type Props = RatingBadgePropsV0;
 
-const propsSchema = v.object({
-  metricKey: v.enum(MetricKey),
-  scope: v.enum(CodeScope),
-  showBreakdown: v.optional(v.boolean()),
-}) satisfies GenericSchema<unknown, Props>;
-
-const editBehavior: WidgetEditBehavior<Props> = {
+const editBehavior: WidgetEditBehavior<RatingBadgePropsV0> = {
   defaultProps: { showBreakdown: false, scope: CodeScope.Overall },
   defaultSize: { width: 3, height: 4 },
   minSize: { width: 3, height: 4 },
   maxSize: { width: 4, height: 6 },
 };
 
-export const spec: DashboardWidgetSpec<typeof key, Props> = createDashboardWidgetSpec(
+export const spec: DashboardWidgetSpec<typeof key, RatingBadgePropsV0> = createDashboardWidgetSpec(
   key,
-  propsSchema,
+  ratingBadgePropsSchemaV0,
   editBehavior,
 );

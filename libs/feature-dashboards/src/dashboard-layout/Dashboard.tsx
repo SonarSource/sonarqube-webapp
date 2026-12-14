@@ -24,21 +24,26 @@ import { WidgetEditBehaviorMap } from '../data/widgets';
 import { ReadonlyDashboard } from './ReadonlyDashboard/ReadonlyDashboard';
 import { WidgetMapsProvider } from './shared/WidgetMapsContext';
 
-interface Props<WidgetPropMap extends {}> {
+interface Props<WidgetPropMap extends {}, RenderPropMap extends {} = WidgetPropMap> {
   autoScrollToNewSection?: boolean;
-  bodyMap: WidgetBodyMap<WidgetPropMap>;
+  bodyMap: WidgetBodyMap<RenderPropMap>;
   dashboard: DashboardInstance<WidgetPropMap>;
   editBehaviorMap: WidgetEditBehaviorMap<WidgetPropMap>;
-  headerMap: WidgetHeaderMap<WidgetPropMap>;
+  headerMap: WidgetHeaderMap<RenderPropMap>;
   isEditing: boolean;
   onAddWidgetToSection: (sectionIndex: number) => void;
   onDashboardChange: (dashboard: DashboardInstance<WidgetPropMap>) => void;
   onWidgetEdit: (sectionIndex: number, widget: WidgetInstance<WidgetPropMap>) => void;
   width: number;
   restoreDrilldownScroll?: boolean;
+  transformWidgetForRender: (
+    widget: WidgetInstance<WidgetPropMap>,
+  ) => WidgetInstance<RenderPropMap>;
 }
 
-export function Dashboard<WidgetPropMap extends {}>(props: Readonly<Props<WidgetPropMap>>) {
+export function Dashboard<WidgetPropMap extends {}, RenderPropMap extends {} = WidgetPropMap>(
+  props: Readonly<Props<WidgetPropMap, RenderPropMap>>,
+) {
   const {
     autoScrollToNewSection,
     bodyMap,
@@ -49,6 +54,7 @@ export function Dashboard<WidgetPropMap extends {}>(props: Readonly<Props<Widget
     onAddWidgetToSection,
     onDashboardChange,
     onWidgetEdit,
+    transformWidgetForRender,
     width,
   } = props;
 
@@ -60,6 +66,7 @@ export function Dashboard<WidgetPropMap extends {}>(props: Readonly<Props<Widget
       bodyMap={bodyMap}
       editBehaviorMap={effectiveEditBehaviorMap}
       headerMap={headerMap}
+      transformWidgetForRender={transformWidgetForRender}
     >
       {isEditing ? (
         <EditableDashboard

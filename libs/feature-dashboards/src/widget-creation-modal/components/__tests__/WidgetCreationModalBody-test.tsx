@@ -21,7 +21,7 @@
 import { screen } from '@testing-library/react';
 import { renderWithRouter } from '~shared/helpers/test-utils';
 import type { WidgetBodyMap, WidgetHeaderMap } from '../../../dashboard-layout/logic/types';
-import type { ProjectDashboardWidgetPropMap } from '../../../types/dashboard-widget';
+import type { ProjectDashboardWidgetV1PropMap } from '../../../types/dashboard-widget';
 import { WidgetCreationModalBody } from '../WidgetCreationModalBody';
 
 describe('WidgetCreationModalBody', () => {
@@ -30,19 +30,21 @@ describe('WidgetCreationModalBody', () => {
 
   const headerMap = {
     count: noopHeader,
+    deprecated: noopHeader,
     donutChart: noopHeader,
     lineChart: noopHeader,
     pieChart: noopHeader,
     ratingBadge: noopHeader,
-  } as unknown as WidgetHeaderMap<ProjectDashboardWidgetPropMap>;
+  } as unknown as WidgetHeaderMap<ProjectDashboardWidgetV1PropMap>;
 
   const bodyMap = {
     count: noopBody,
+    deprecated: noopBody,
     donutChart: noopBody,
     lineChart: noopBody,
     pieChart: noopBody,
     ratingBadge: noopBody,
-  } as unknown as WidgetBodyMap<ProjectDashboardWidgetPropMap>;
+  } as unknown as WidgetBodyMap<ProjectDashboardWidgetV1PropMap>;
 
   it('renders preview column and options slot', () => {
     renderWithRouter(
@@ -51,6 +53,7 @@ describe('WidgetCreationModalBody', () => {
         extractCompleteConfig={() => null}
         headerMap={headerMap}
         options={<div data-testid="options-column">options</div>}
+        retireHotspotWidgets
         state={{}}
       />,
     );

@@ -18,40 +18,27 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import * as v from 'valibot';
-import { GenericSchema } from 'valibot';
 import { CodeScope } from '~shared/types/dashboard-history';
+import { countPropsSchemaV0, type CountPropsV0 } from '../schema/v0/widgets';
 import {
   createDashboardWidgetSpec,
-  DashboardMetric,
-  dashboardMetricSchema,
   type DashboardWidgetSpec,
   type WidgetEditBehavior,
 } from './shared';
 
 const key = 'count' as const;
 
-export type Props = {
-  metric: DashboardMetric;
-  scope: CodeScope;
-  showTrendIndicator?: boolean;
-};
+export type Props = CountPropsV0;
 
-const propsSchema = v.object({
-  metric: dashboardMetricSchema,
-  scope: v.enum(CodeScope),
-  showTrendIndicator: v.optional(v.boolean()),
-}) satisfies GenericSchema<unknown, Props>;
-
-const editBehavior: WidgetEditBehavior<Props> = {
+const editBehavior: WidgetEditBehavior<CountPropsV0> = {
   defaultProps: { showTrendIndicator: false, scope: CodeScope.Overall },
   defaultSize: { width: 3, height: 4 },
   minSize: { width: 3, height: 3 },
   maxSize: { width: 4, height: 6 },
 };
 
-export const spec: DashboardWidgetSpec<typeof key, Props> = createDashboardWidgetSpec(
+export const spec: DashboardWidgetSpec<typeof key, CountPropsV0> = createDashboardWidgetSpec(
   key,
-  propsSchema,
+  countPropsSchemaV0,
   editBehavior,
 );

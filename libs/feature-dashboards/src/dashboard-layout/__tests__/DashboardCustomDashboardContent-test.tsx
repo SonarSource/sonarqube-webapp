@@ -76,6 +76,7 @@ function renderContent(overrides: Partial<Props> = {}) {
     onDashboardChange: jest.fn(),
     onWidgetEdit: jest.fn(),
     setIsEditing: jest.fn(),
+    transformWidgetForRender: (widget) => widget,
     ...overrides,
   } as Props;
 

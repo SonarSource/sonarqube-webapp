@@ -33,9 +33,14 @@ import {
 } from '~adapters/queries/widget-metric-metadata';
 import { useDashboardRuleLabels } from '~adapters/queries/widget-rule-metadata';
 import { type CompleteWidgetConfig } from '../../../data/widgets';
+import {
+  migrateWidgetPropsV0ToV1,
+  type WidgetPropsEntryV0,
+} from '../../../data/schema/migrations/v0-to-v1';
 import { WidgetInstanceProvider } from '../../../dashboard-layout/shared/WidgetInstanceContext';
 import { PortfolioCountWidgetWrapper } from '../../../widget-wrappers/count/PortfolioCountWidgetWrapper';
 import { ProjectCountWidgetWrapper } from '../../../widget-wrappers/count/ProjectCountWidgetWrapper';
+import { DeprecatedWidget } from '../../../widget-wrappers/deprecated/DeprecatedWidget';
 import { PortfolioLineChartWidgetWrapper } from '../../../widget-wrappers/line-chart/PortfolioLineChartWidgetWrapper';
 import { ProjectLineChartWidgetWrapper } from '../../../widget-wrappers/line-chart/ProjectLineChartWidgetWrapper';
 import { PortfolioPieChartWidgetWrapper } from '../../../widget-wrappers/pie-chart/PortfolioPieChartWidgetWrapper';
@@ -80,6 +85,9 @@ jest.mock('~feature-dashboards/components/visualizations/top-list/TopList', () =
   TopList: ({ isPending }: { isPending: boolean }) => (
     <div aria-label={isPending ? 'audit-pending' : 'audit-ready'} />
   ),
+}));
+jest.mock('~feature-dashboards/widget-wrappers/deprecated/DeprecatedWidget', () => ({
+  DeprecatedWidget: () => <div aria-label="audit-ready" />,
 }));
 
 type Entity = 'project' | 'portfolio' | 'application';
@@ -149,39 +157,47 @@ const fixture = {
   projectStatus: { status: 'OK', ignoredConditions: false, conditions: [] },
 };
 
+function migrateAuditConfig(config: CompleteWidgetConfig) {
+  const { widgetType, ...props } = config;
+  return migrateWidgetPropsV0ToV1({ props, type: widgetType } as WidgetPropsEntryV0);
+}
+
 function widget(config: CompleteWidgetConfig, entity: Entity, isStandardMode: boolean) {
   const isProject = entity === 'project';
-  switch (config.widgetType) {
+  const migrated = migrateAuditConfig(config);
+  switch (migrated.type) {
+    case 'deprecated':
+      return <DeprecatedWidget {...migrated.props} />;
     case 'count':
       return isProject ? (
-        <ProjectCountWidgetWrapper {...config} isStandardMode={isStandardMode} />
+        <ProjectCountWidgetWrapper {...migrated.props} isStandardMode={isStandardMode} />
       ) : (
-        <PortfolioCountWidgetWrapper {...config} />
+        <PortfolioCountWidgetWrapper {...migrated.props} />
       );
     case 'lineChart':
       return isProject ? (
-        <ProjectLineChartWidgetWrapper {...config} isStandardMode={isStandardMode} />
+        <ProjectLineChartWidgetWrapper {...migrated.props} isStandardMode={isStandardMode} />
       ) : (
-        <PortfolioLineChartWidgetWrapper {...config} isStandardMode={isStandardMode} />
+        <PortfolioLineChartWidgetWrapper {...migrated.props} isStandardMode={isStandardMode} />
       );
     case 'pieChart':
     case 'donutChart':
       return isProject ? (
-        <ProjectPieChartWidgetWrapper {...config} isStandardMode={isStandardMode} />
+        <ProjectPieChartWidgetWrapper {...migrated.props} isStandardMode={isStandardMode} />
       ) : (
-        <PortfolioPieChartWidgetWrapper {...config} isStandardMode={isStandardMode} />
+        <PortfolioPieChartWidgetWrapper {...migrated.props} isStandardMode={isStandardMode} />
       );
     case 'ratingBadge':
       return isProject ? (
-        <ProjectRatingBadgeWidgetWrapper {...config} />
+        <ProjectRatingBadgeWidgetWrapper {...migrated.props} />
       ) : (
-        <PortfolioRatingBadgeWidgetWrapper {...config} />
+        <PortfolioRatingBadgeWidgetWrapper {...migrated.props} />
       );
     case 'topList':
       return isProject ? (
-        <ProjectTopListWidgetWrapper {...config} isStandardMode={isStandardMode} />
+        <ProjectTopListWidgetWrapper {...migrated.props} isStandardMode={isStandardMode} />
       ) : (
-        <PortfolioTopListWidgetWrapper {...config} />
+        <PortfolioTopListWidgetWrapper {...migrated.props} />
       );
   }
 }
@@ -337,7 +353,11 @@ export async function auditServerDashboardRequest({
         pendingWidget: screen.queryByLabelText('audit-pending'),
       }).toEqual({ fetching: 0, activeQueriesSucceeded: true, pendingWidget: null });
     });
-    expect(requests.length).toBeGreaterThan(0);
+    if (migrateAuditConfig(config).type === 'deprecated') {
+      expect(requests).toHaveLength(0);
+    } else {
+      expect(requests.length).toBeGreaterThan(0);
+    }
     // Preserve request sequence, duplicate requests and repeated parameter values. Only
     // query-key ordering and equivalent percent encoding are normalized before snapshotting.
     return {

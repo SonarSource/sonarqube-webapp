@@ -20,17 +20,12 @@
 
 import type { GenericSchema } from 'valibot';
 import * as v from 'valibot';
-import { spec as badgeWidgetSpec, type Props as BadgeWidgetProps } from './widgets/badge';
-import { spec as countWidgetSpec, type Props as CountWidgetProps } from './widgets/count';
-import {
-  spec as donutChartWidgetSpec,
-  type Props as DonutChartWidgetProps,
-} from './widgets/donut-chart';
-import {
-  spec as lineChartWidgetSpec,
-  type Props as LineChartWidgetProps,
-} from './widgets/line-chart';
-import { spec as pieChartWidgetSpec, type Props as PieChartWidgetProps } from './widgets/pie-chart';
+import type { DashboardWidgetPropMapV0 } from './schema/v0';
+import { spec as badgeWidgetSpec } from './widgets/badge';
+import { spec as countWidgetSpec } from './widgets/count';
+import { spec as donutChartWidgetSpec } from './widgets/donut-chart';
+import { spec as lineChartWidgetSpec } from './widgets/line-chart';
+import { spec as pieChartWidgetSpec } from './widgets/pie-chart';
 import {
   dimensionsSchema,
   LATEST_DASHBOARD_SPEC_VERSION,
@@ -41,20 +36,15 @@ import {
   type Dimensions,
   type Position,
 } from './widgets/shared';
-import { spec as topListWidgetSpec, type Props as TopListWidgetProps } from './widgets/top-list';
+import { spec as topListWidgetSpec } from './widgets/top-list';
+
+export type { DashboardWidgetPropMapV1 } from './schema/v1';
 
 export type WidgetEditBehaviorMap<WidgetPropMap extends {}> = {
   [K in keyof WidgetPropMap]: WidgetEditBehavior<WidgetPropMap[K]>;
 };
 
-export type DashboardWidgetPropMap = {
-  [badgeWidgetSpec.key]: BadgeWidgetProps;
-  [countWidgetSpec.key]: CountWidgetProps;
-  [donutChartWidgetSpec.key]: DonutChartWidgetProps;
-  [lineChartWidgetSpec.key]: LineChartWidgetProps;
-  [pieChartWidgetSpec.key]: PieChartWidgetProps;
-  [topListWidgetSpec.key]: TopListWidgetProps;
-};
+export type DashboardWidgetPropMap = DashboardWidgetPropMapV0;
 
 export const projectDashboardWidgetPropsSchemaByType = {
   [countWidgetSpec.key]: countWidgetSpec.fromVersion[LATEST_DASHBOARD_SPEC_VERSION],

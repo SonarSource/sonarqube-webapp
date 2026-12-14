@@ -22,15 +22,16 @@ import { cssVar } from '@sonarsource/echoes-react';
 import { ReactNode } from 'react';
 import { WidgetBodyMap, WidgetHeaderMap } from '../../dashboard-layout/logic/types';
 import type { CompleteWidgetConfig } from '../../data/widgets';
-import type { ProjectDashboardWidgetPropMap } from '../../types/dashboard-widget';
+import type { ProjectDashboardWidgetV1PropMap } from '../../types/dashboard-widget';
 import { WidgetModalPreviewFromState } from './WidgetModalPreviewFromState';
 
 export interface WidgetCreationModalBodyProps<S> {
-  bodyMap: WidgetBodyMap<ProjectDashboardWidgetPropMap>;
+  bodyMap: WidgetBodyMap<ProjectDashboardWidgetV1PropMap>;
   extractCompleteConfig: (state: S) => CompleteWidgetConfig | null;
-  headerMap: WidgetHeaderMap<ProjectDashboardWidgetPropMap>;
+  headerMap: WidgetHeaderMap<ProjectDashboardWidgetV1PropMap>;
   /** Right column (accordions); product supplies {@link WidgetOptions} or portfolio equivalent. */
   options: ReactNode;
+  retireHotspotWidgets: boolean;
   state: S;
 }
 
@@ -42,6 +43,7 @@ export function WidgetCreationModalBody<S>({
   extractCompleteConfig,
   headerMap,
   options,
+  retireHotspotWidgets,
   state,
 }: Readonly<WidgetCreationModalBodyProps<S>>) {
   return (
@@ -56,6 +58,7 @@ export function WidgetCreationModalBody<S>({
         bodyMap={bodyMap}
         extractCompleteConfig={extractCompleteConfig}
         headerMap={headerMap}
+        retireHotspotWidgets={retireHotspotWidgets}
         state={state}
       />
       {options}

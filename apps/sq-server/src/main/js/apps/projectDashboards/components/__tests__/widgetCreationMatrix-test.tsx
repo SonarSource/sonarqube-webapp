@@ -30,7 +30,7 @@ import {
   PieChartIssueSlice,
   PieChartLineSlice,
   PieChartMetric,
-  type ProjectDashboardWidgetPropMap,
+  type ProjectDashboardWidgetV1PropMap,
 } from '~feature-dashboards/types/dashboard-widget';
 import { PieChartPastry } from '~feature-dashboards/types/visualization';
 import { IssueStatus } from '~feature-dashboards/data/widgets/shared';
@@ -77,15 +77,16 @@ describe.each([false, true])('project widget creation matrix with SCA %s', (isSc
 });
 
 describe('project widget creation modal', () => {
-  const widgetBodyMap: WidgetBodyMap<ProjectDashboardWidgetPropMap> = {
+  const widgetBodyMap: WidgetBodyMap<ProjectDashboardWidgetV1PropMap> = {
     count: () => null,
+    deprecated: () => null,
     donutChart: () => null,
     lineChart: () => null,
     pieChart: () => null,
     ratingBadge: () => null,
     topList: () => null,
   };
-  const widgetHeaderMap: WidgetHeaderMap<ProjectDashboardWidgetPropMap> = widgetBodyMap;
+  const widgetHeaderMap: WidgetHeaderMap<ProjectDashboardWidgetV1PropMap> = widgetBodyMap;
 
   function setup(isStandardMode = false) {
     const metricPickerOptions = getSqsProjectWidgetMetricPickerOptions(
@@ -114,6 +115,7 @@ describe('project widget creation modal', () => {
             state={state}
           />
         )}
+        retireHotspotWidgets
         widgetBodyMap={widgetBodyMap}
         widgetHeaderMap={widgetHeaderMap}
       />,

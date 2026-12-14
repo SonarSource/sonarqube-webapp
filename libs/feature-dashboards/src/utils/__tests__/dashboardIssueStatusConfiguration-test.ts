@@ -45,11 +45,11 @@ import {
   PieChartMetric,
   type PieChartWidgetProps,
 } from '../../types/dashboard-widget';
+import { dashboardMetricSchemaV0 as dashboardMetricSchema } from '../../data/schema/v0/metric';
 import {
   DashboardMetricType,
   IssueStatus,
   RichMetricKey,
-  dashboardMetricSchema,
   type DashboardMetric,
   type MeasureFilters,
 } from '../../data/widgets/shared';

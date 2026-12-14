@@ -18,61 +18,27 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import * as v from 'valibot';
-import { GenericSchema } from 'valibot';
 import { CodeScope } from '~shared/types/dashboard-history';
+import { DEFAULT_LINE_CHART_GROUP_BY } from '../schema/common';
+import { lineChartPropsSchemaV0, type LineChartPropsV0 } from '../schema/v0/widgets';
 import {
   createDashboardWidgetSpec,
-  DashboardMetric,
-  dashboardMetricSchema,
   type DashboardWidgetSpec,
   type WidgetEditBehavior,
 } from './shared';
 
-export const LineChartGroupBy = {
-  None: 'none',
-  Rule: 'rule',
-  Severity: 'severity',
-  SoftwareQuality: 'softwareQuality',
-  Status: 'status',
-} as const;
-
-export type LineChartGroupByValue = (typeof LineChartGroupBy)[keyof typeof LineChartGroupBy];
-
-const lineChartGroupBySchema = v.enum(LineChartGroupBy) satisfies GenericSchema<
-  unknown,
-  LineChartGroupByValue
->;
-
-export const DEFAULT_LINE_CHART_GROUP_BY: LineChartGroupByValue = LineChartGroupBy.None;
-
-export enum HistoryRange {
-  All = '99',
-  Last12Months = '12',
-  Last6Months = '6',
-  Last3Months = '3',
-  LastMonth = '1',
-}
+export {
+  DEFAULT_LINE_CHART_GROUP_BY,
+  HistoryRange,
+  LineChartGroupBy,
+  type LineChartGroupByValue,
+} from '../schema/common';
 
 const key = 'lineChart' as const;
 
-export type Props = {
-  groupBy: LineChartGroupByValue;
-  historyRange: HistoryRange;
-  metric: DashboardMetric;
-  scope: CodeScope;
-  showLegend?: boolean;
-};
+export type Props = LineChartPropsV0;
 
-const propsSchema = v.object({
-  groupBy: v.optional(lineChartGroupBySchema, DEFAULT_LINE_CHART_GROUP_BY),
-  historyRange: v.enum(HistoryRange),
-  metric: dashboardMetricSchema,
-  scope: v.enum(CodeScope),
-  showLegend: v.optional(v.boolean()),
-}) satisfies GenericSchema<unknown, Props>;
-
-const editBehavior: WidgetEditBehavior<Props> = {
+const editBehavior: WidgetEditBehavior<LineChartPropsV0> = {
   defaultProps: {
     groupBy: DEFAULT_LINE_CHART_GROUP_BY,
     showLegend: false,
@@ -83,8 +49,8 @@ const editBehavior: WidgetEditBehavior<Props> = {
   maxSize: { width: 12, height: 12 },
 };
 
-export const spec: DashboardWidgetSpec<typeof key, Props> = createDashboardWidgetSpec(
+export const spec: DashboardWidgetSpec<typeof key, LineChartPropsV0> = createDashboardWidgetSpec(
   key,
-  propsSchema,
+  lineChartPropsSchemaV0,
   editBehavior,
 );

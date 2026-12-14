@@ -28,7 +28,8 @@ interface WidgetHeaderProps<WidgetPropMap extends {}> {
 export function WidgetHeader<WidgetPropMap extends {}>({
   widget,
 }: Readonly<WidgetHeaderProps<WidgetPropMap>>) {
-  const { headerMap } = useWidgetMaps<WidgetPropMap>();
+  const { headerMap, transformWidgetForRender } = useWidgetMaps<WidgetPropMap>();
+  const renderWidget = transformWidgetForRender(widget);
 
-  return createWidgetElement(headerMap, widget.type, widget.props);
+  return createWidgetElement(headerMap, renderWidget.type, renderWidget.props);
 }

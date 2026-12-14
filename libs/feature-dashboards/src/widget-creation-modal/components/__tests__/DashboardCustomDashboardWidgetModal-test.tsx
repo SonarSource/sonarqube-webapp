@@ -48,6 +48,7 @@ describe('DashboardCustomDashboardWidgetModal', () => {
           supportsNewCodeScopeForMetric: () => true,
         }}
         renderOptions={() => null}
+        retireHotspotWidgets
         widgetBodyMap={{} as never}
         widgetHeaderMap={{} as never}
       />,

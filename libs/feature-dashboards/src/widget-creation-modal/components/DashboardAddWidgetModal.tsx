@@ -23,7 +23,7 @@ import { Dispatch, ReactNode, useEffect, useReducer, useRef } from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
 import { WidgetBodyMap, WidgetHeaderMap } from '../../dashboard-layout/logic/types';
 import type { CompleteWidgetConfig } from '../../data/widgets';
-import type { ProjectDashboardWidgetPropMap } from '../../types/dashboard-widget';
+import type { ProjectDashboardWidgetV1PropMap } from '../../types/dashboard-widget';
 import type { WidgetMetricPickerOptions } from '../../types/widget-common';
 import { widgetConfigReducer } from '../state/reducers/widgetConfigReducer';
 import {
@@ -60,9 +60,9 @@ export interface DashboardAddWidgetModalProps {
   onSaveWidget: (props: CompleteWidgetConfig) => void;
   reducerOptions: WidgetConfigReducerOptions;
   renderOptions: (ctx: DashboardAddWidgetModalRenderOptionsContext) => ReactNode;
-  retireHotspotWidgetsOnEdit?: boolean;
-  widgetBodyMap: WidgetBodyMap<ProjectDashboardWidgetPropMap>;
-  widgetHeaderMap: WidgetHeaderMap<ProjectDashboardWidgetPropMap>;
+  retireHotspotWidgets: boolean;
+  widgetBodyMap: WidgetBodyMap<ProjectDashboardWidgetV1PropMap>;
+  widgetHeaderMap: WidgetHeaderMap<ProjectDashboardWidgetV1PropMap>;
 }
 
 export function DashboardAddWidgetModal({
@@ -74,7 +74,7 @@ export function DashboardAddWidgetModal({
   onSaveWidget,
   reducerOptions,
   renderOptions,
-  retireHotspotWidgetsOnEdit = true,
+  retireHotspotWidgets,
   widgetBodyMap,
   widgetHeaderMap,
 }: Readonly<DashboardAddWidgetModalProps>) {
@@ -86,7 +86,7 @@ export function DashboardAddWidgetModal({
 
   const isEditMode = mode === DashboardAddWidgetModalMode.Edit;
   const isReplacingRetiredWidget =
-    retireHotspotWidgetsOnEdit &&
+    retireHotspotWidgets &&
     isEditMode &&
     initialWidget !== undefined &&
     isRetiredHotspotWidgetConfig(initialWidget);
@@ -113,9 +113,7 @@ export function DashboardAddWidgetModal({
 
   const completeConfig = extractCompleteConfig(state);
   const isRetiredCompleteConfig =
-    retireHotspotWidgetsOnEdit &&
-    completeConfig !== null &&
-    isRetiredHotspotWidgetConfig(completeConfig);
+    retireHotspotWidgets && completeConfig !== null && isRetiredHotspotWidgetConfig(completeConfig);
 
   const handleSaveWidget = () => {
     if (completeConfig && !isRetiredCompleteConfig) {
@@ -147,6 +145,7 @@ export function DashboardAddWidgetModal({
             metricPickerOptions,
             state,
           })}
+          retireHotspotWidgets={retireHotspotWidgets}
           state={state}
         />
       }

@@ -18,54 +18,28 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import * as v from 'valibot';
-import { GenericSchema } from 'valibot';
 import { CodeScope } from '~shared/types/dashboard-history';
-import {
-  DEFAULT_TOP_LIST_LIMIT,
-  TopListLimit,
-  TopListRankBy,
-  type TopListLimitValue,
-  type TopListRankByValue,
-} from '../../types/widget-common';
+import { DEFAULT_TOP_LIST_LIMIT } from '../../types/widget-common';
+import { topListPropsSchemaV0, type TopListPropsV0 } from '../schema/v0/widgets';
 import {
   createDashboardWidgetSpec,
-  DashboardMetric,
-  dashboardMetricSchema,
   type DashboardWidgetSpec,
   type WidgetEditBehavior,
 } from './shared';
 
 const key = 'topList' as const;
 
-const rankBySchema = v.enum(TopListRankBy) satisfies GenericSchema<unknown, TopListRankByValue>;
+export type Props = TopListPropsV0;
 
-const limitSchema = v.enum(TopListLimit) satisfies GenericSchema<unknown, TopListLimitValue>;
-
-export type Props = {
-  /** Number of rows the widget shows (5, 10, or 15). */
-  limit: TopListLimitValue;
-  metric: DashboardMetric;
-  rankBy: TopListRankByValue;
-  scope: CodeScope;
-};
-
-const propsSchema = v.object({
-  limit: limitSchema,
-  metric: dashboardMetricSchema,
-  rankBy: rankBySchema,
-  scope: v.enum(CodeScope),
-}) satisfies GenericSchema<unknown, Props>;
-
-const editBehavior: WidgetEditBehavior<Props> = {
+const editBehavior: WidgetEditBehavior<TopListPropsV0> = {
   defaultProps: { limit: DEFAULT_TOP_LIST_LIMIT, scope: CodeScope.Overall },
   defaultSize: { width: 6, height: 6 },
   minSize: { width: 4, height: 6 },
   maxSize: { width: 12, height: 12 },
 };
 
-export const spec: DashboardWidgetSpec<typeof key, Props> = createDashboardWidgetSpec(
+export const spec: DashboardWidgetSpec<typeof key, TopListPropsV0> = createDashboardWidgetSpec(
   key,
-  propsSchema,
+  topListPropsSchemaV0,
   editBehavior,
 );

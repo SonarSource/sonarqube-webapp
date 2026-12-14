@@ -18,51 +18,15 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { MetricKey } from '~shared/types/metrics';
+import {
+  isLegacyHotspotMetric,
+  isLegacyHotspotMetricKey,
+  isLegacyHotspotPieChart,
+} from '../../data/schema/migrations/v0-to-v1/hotspots';
 import type { CompleteWidgetConfig } from '../../data/widgets';
-import {
-  type DashboardMetric,
-  DashboardMetricType,
-  RichMetricKey,
-} from '../../data/widgets/shared';
-import {
-  PieChartHotspotFilter,
-  PieChartHotspotSlice,
-  PieChartMetric,
-} from '../../types/dashboard-widget';
 import { VisualizationType } from '../../types/widget-common';
 
-const RETIRED_HOTSPOT_METRIC_KEYS = new Set<string>([
-  RichMetricKey.Hotspots,
-  MetricKey.security_hotspots,
-  MetricKey.new_security_hotspots,
-  MetricKey.security_hotspots_reviewed,
-  MetricKey.new_security_hotspots_reviewed,
-  MetricKey.security_review_rating,
-  MetricKey.new_security_review_rating,
-  MetricKey.security_review_rating_distribution,
-  MetricKey.new_security_review_rating_distribution,
-  MetricKey.security_review_rating_effort,
-  MetricKey.security_review_rating_with_aica,
-  MetricKey.security_review_rating_without_aica,
-  MetricKey.new_security_review_rating_with_aica,
-  MetricKey.new_security_review_rating_without_aica,
-  MetricKey.last_change_on_security_review_rating,
-]);
-
-const RETIRED_HOTSPOT_PIE_SLICES = new Set<string>(Object.values(PieChartHotspotSlice));
-const RETIRED_HOTSPOT_PIE_FILTERS = new Set<string>(Object.values(PieChartHotspotFilter));
-
-export function isRetiredHotspotMetricKey(metricKey: string): boolean {
-  return RETIRED_HOTSPOT_METRIC_KEYS.has(metricKey);
-}
-
-function isRetiredHotspotDashboardMetric(metric: DashboardMetric): boolean {
-  if (metric.type === DashboardMetricType.Raw || metric.type === DashboardMetricType.Rich) {
-    return isRetiredHotspotMetricKey(metric.metricKey);
-  }
-  return false;
-}
+export { isLegacyHotspotMetricKey as isRetiredHotspotMetricKey } from '../../data/schema/migrations/v0-to-v1/hotspots';
 
 /**
  * Returns true when an existing dashboard widget uses a retired security hotspot metric,
@@ -73,15 +37,11 @@ export function isRetiredHotspotWidgetConfig(config: CompleteWidgetConfig): bool
     case VisualizationType.Count:
     case VisualizationType.LineChart:
     case VisualizationType.TopList:
-      return isRetiredHotspotDashboardMetric(config.metric);
+      return isLegacyHotspotMetric(config.metric);
     case VisualizationType.RatingBadge:
-      return RETIRED_HOTSPOT_METRIC_KEYS.has(config.metricKey);
+      return isLegacyHotspotMetricKey(config.metricKey);
     case VisualizationType.PieChart:
     case VisualizationType.DonutChart:
-      return (
-        config.metric === PieChartMetric.HotspotCount ||
-        RETIRED_HOTSPOT_PIE_SLICES.has(config.slice) ||
-        RETIRED_HOTSPOT_PIE_FILTERS.has(config.filter)
-      );
+      return isLegacyHotspotPieChart(config);
   }
 }

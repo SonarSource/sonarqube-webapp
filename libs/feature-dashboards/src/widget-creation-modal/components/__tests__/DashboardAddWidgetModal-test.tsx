@@ -25,7 +25,7 @@ import { MetricKey } from '~shared/types/metrics';
 import type { WidgetBodyMap, WidgetHeaderMap } from '../../../dashboard-layout/logic/types';
 import { DashboardMetricType, type DashboardMetric } from '../../../data/widgets/shared';
 import { type CompleteWidgetConfig } from '../../../data/widgets';
-import { type ProjectDashboardWidgetPropMap } from '../../../types/dashboard-widget';
+import { type ProjectDashboardWidgetV1PropMap } from '../../../types/dashboard-widget';
 import { CodeScope } from '~shared/types/dashboard-history';
 import { VisualizationType, type WidgetMetricPickerOptions } from '../../../types/widget-common';
 import { DashboardAddWidgetModal, DashboardAddWidgetModalMode } from '../DashboardAddWidgetModal';
@@ -36,19 +36,21 @@ describe('DashboardAddWidgetModal', () => {
 
   const headerMap = {
     count: noopHeader,
+    deprecated: noopHeader,
     donutChart: noopHeader,
     lineChart: noopHeader,
     pieChart: noopHeader,
     ratingBadge: noopHeader,
-  } as unknown as WidgetHeaderMap<ProjectDashboardWidgetPropMap>;
+  } as unknown as WidgetHeaderMap<ProjectDashboardWidgetV1PropMap>;
 
   const bodyMap = {
     count: noopBody,
+    deprecated: noopBody,
     donutChart: noopBody,
     lineChart: noopBody,
     pieChart: noopBody,
     ratingBadge: noopBody,
-  } as unknown as WidgetBodyMap<ProjectDashboardWidgetPropMap>;
+  } as unknown as WidgetBodyMap<ProjectDashboardWidgetV1PropMap>;
 
   const metricPickerOptions: WidgetMetricPickerOptions = {
     countMetrics: [{ group: 'g', items: [{ label: 'N', value: MetricKey.ncloc }] }],
@@ -75,7 +77,7 @@ describe('DashboardAddWidgetModal', () => {
     } = {},
   ) {
     const onOpenChange = jest.fn();
-    const onSaveWidget = jest.fn();
+    const onSaveWidget: jest.MockedFunction<(props: CompleteWidgetConfig) => void> = jest.fn();
     const renderOptions =
       props.renderOptions ??
       (({ isEditMode }: { isEditMode: boolean }) => (
@@ -96,6 +98,7 @@ describe('DashboardAddWidgetModal', () => {
           supportsNewCodeScopeForMetric: () => true,
         }}
         renderOptions={renderOptions}
+        retireHotspotWidgets
         widgetBodyMap={bodyMap}
         widgetHeaderMap={headerMap}
         {...props}
@@ -116,7 +119,9 @@ describe('DashboardAddWidgetModal', () => {
   });
 
   it('passes metric picker options and dispatch into renderOptions', () => {
-    const renderOptions = jest.fn(({ isEditMode }) => (
+    const renderOptions: jest.MockedFunction<
+      ComponentProps<typeof DashboardAddWidgetModal>['renderOptions']
+    > = jest.fn(({ isEditMode }) => (
       <div data-is-edit={String(isEditMode)} data-testid="options-slot">
         options
       </div>
@@ -145,7 +150,7 @@ describe('DashboardAddWidgetModal', () => {
 
     await user.click(saveButton);
     expect(onSaveWidget).toHaveBeenCalledTimes(1);
-    const saved = onSaveWidget.mock.calls[0]?.[0] as CompleteWidgetConfig;
+    const saved = onSaveWidget.mock.calls[0]?.[0];
     expect(saved).toMatchObject({
       widgetType: VisualizationType.Count,
       scope: CodeScope.Overall,
@@ -241,6 +246,7 @@ describe('DashboardAddWidgetModal', () => {
           supportsNewCodeScopeForMetric: () => true,
         }}
         renderOptions={renderOptions}
+        retireHotspotWidgets
         widgetBodyMap={bodyMap}
         widgetHeaderMap={headerMap}
       />
@@ -302,6 +308,7 @@ describe('DashboardAddWidgetModal', () => {
             supportsNewCodeScopeForMetric: () => true,
           }}
           renderOptions={() => null}
+          retireHotspotWidgets
           widgetBodyMap={bodyMap}
           widgetHeaderMap={headerMap}
           {...nextProps}
@@ -344,7 +351,7 @@ describe('DashboardAddWidgetModal', () => {
       </div>
     );
 
-    const buildModal = (retireHotspotWidgetsOnEdit: boolean) => (
+    const buildModal = (retireHotspotWidgets: boolean) => (
       <DashboardAddWidgetModal
         initialWidget={hotspotWidget}
         isOpen
@@ -357,7 +364,7 @@ describe('DashboardAddWidgetModal', () => {
           supportsNewCodeScopeForMetric: () => true,
         }}
         renderOptions={renderOptions}
-        retireHotspotWidgetsOnEdit={retireHotspotWidgetsOnEdit}
+        retireHotspotWidgets={retireHotspotWidgets}
         widgetBodyMap={bodyMap}
         widgetHeaderMap={headerMap}
       />
@@ -407,6 +414,7 @@ describe('DashboardAddWidgetModal', () => {
           supportsNewCodeScopeForMetric: () => true,
         }}
         renderOptions={renderOptions}
+        retireHotspotWidgets
         widgetBodyMap={bodyMap}
         widgetHeaderMap={headerMap}
       />

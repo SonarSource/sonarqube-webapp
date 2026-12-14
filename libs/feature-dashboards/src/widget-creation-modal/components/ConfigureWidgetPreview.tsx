@@ -20,26 +20,51 @@
 
 import { cssVar, Text, TextSize } from '@sonarsource/echoes-react';
 import { FormattedMessage } from 'react-intl';
+import {
+  createWidgetElement,
+  WidgetBodyMap,
+  WidgetHeaderMap,
+} from '../../dashboard-layout/logic/types';
 import { GRID_CONSTANTS } from '../../dashboard-layout/ReadonlyDashboard/constants';
-import { WidgetBodyMap, WidgetHeaderMap } from '../../dashboard-layout/logic/types';
+import {
+  migrateWidgetPropsV0ToV1,
+  type WidgetPropsEntryV0,
+  type WidgetPropsEntryV1,
+} from '../../data/schema/migrations/v0-to-v1';
 import type { CompleteWidgetConfig } from '../../data/widgets';
-import type { ProjectDashboardWidgetPropMap } from '../../types/dashboard-widget';
-import { VisualizationType } from '../../types/widget-common';
+import type { ProjectDashboardWidgetV1PropMap } from '../../types/dashboard-widget';
 
 interface ConfigureWidgetPreviewProps {
-  bodyMap: WidgetBodyMap<ProjectDashboardWidgetPropMap>;
+  bodyMap: WidgetBodyMap<ProjectDashboardWidgetV1PropMap>;
   completeConfig: CompleteWidgetConfig | null;
-  headerMap: WidgetHeaderMap<ProjectDashboardWidgetPropMap>;
+  headerMap: WidgetHeaderMap<ProjectDashboardWidgetV1PropMap>;
+  retireHotspotWidgets: boolean;
+}
+
+function resolvePreviewWidget(
+  config: CompleteWidgetConfig,
+  retireHotspotWidgets: boolean,
+): WidgetPropsEntryV1 {
+  const { widgetType, ...props } = config;
+  const entry = { props, type: widgetType } as WidgetPropsEntryV0;
+  return retireHotspotWidgets
+    ? migrateWidgetPropsV0ToV1(entry)
+    : (entry as unknown as WidgetPropsEntryV1);
 }
 
 /**
  * Live preview pane for the configure-widget modal (project + portfolio dashboards).
+ * Migrates V0 modal configs in memory to V1 before rendering through the V1 widget maps.
  */
 export function ConfigureWidgetPreview({
   bodyMap,
   headerMap,
   completeConfig,
+  retireHotspotWidgets,
 }: Readonly<ConfigureWidgetPreviewProps>) {
+  const previewWidget =
+    completeConfig === null ? null : resolvePreviewWidget(completeConfig, retireHotspotWidgets);
+
   return (
     <div
       className="sw:basis-[60%] sw:flex-[3] sw:min-h-0 sw:min-w-0 sw:flex sw:flex-col sw:flex-shrink-0"
@@ -58,7 +83,7 @@ export function ConfigureWidgetPreview({
           minHeight: '400px',
         }}
       >
-        {completeConfig === null ? (
+        {previewWidget === null ? (
           <div
             className="sw:flex sw:flex-1 sw:items-center sw:justify-center"
             style={{
@@ -83,7 +108,7 @@ export function ConfigureWidgetPreview({
                 marginBottom: cssVar('dimension-space-100'),
               }}
             >
-              {renderWidgetHeader(headerMap, completeConfig)}
+              {createWidgetElement(headerMap, previewWidget.type, previewWidget.props)}
             </div>
 
             <div
@@ -96,159 +121,11 @@ export function ConfigureWidgetPreview({
               }}
               style={{ overflow: 'hidden' }}
             >
-              {renderWidgetBody(bodyMap, completeConfig)}
+              {createWidgetElement(bodyMap, previewWidget.type, previewWidget.props)}
             </div>
           </>
         )}
       </div>
     </div>
   );
-}
-
-function renderWidgetHeader(
-  headerMap: WidgetHeaderMap<ProjectDashboardWidgetPropMap>,
-  completeConfig: CompleteWidgetConfig,
-) {
-  switch (completeConfig.widgetType) {
-    case VisualizationType.DonutChart: {
-      const HeaderComponent = headerMap[VisualizationType.DonutChart];
-      return (
-        <HeaderComponent
-          filter={completeConfig.filter}
-          issueStatuses={completeConfig.issueStatuses}
-          metric={completeConfig.metric}
-          pastry={completeConfig.pastry}
-          scope={completeConfig.scope}
-          showLegend={completeConfig.showLegend}
-          slice={completeConfig.slice}
-        />
-      );
-    }
-    case VisualizationType.PieChart: {
-      const HeaderComponent = headerMap[VisualizationType.PieChart];
-      return (
-        <HeaderComponent
-          filter={completeConfig.filter}
-          issueStatuses={completeConfig.issueStatuses}
-          metric={completeConfig.metric}
-          scope={completeConfig.scope}
-          showLegend={completeConfig.showLegend}
-          slice={completeConfig.slice}
-        />
-      );
-    }
-    case VisualizationType.Count: {
-      const HeaderComponent = headerMap[VisualizationType.Count];
-      return <HeaderComponent metric={completeConfig.metric} scope={completeConfig.scope} />;
-    }
-    case VisualizationType.LineChart: {
-      const HeaderComponent = headerMap[VisualizationType.LineChart];
-      return (
-        <HeaderComponent
-          groupBy={completeConfig.groupBy}
-          historyRange={completeConfig.historyRange}
-          metric={completeConfig.metric}
-          scope={completeConfig.scope}
-          showLegend={completeConfig.showLegend}
-        />
-      );
-    }
-    case VisualizationType.RatingBadge: {
-      const HeaderComponent = headerMap[completeConfig.widgetType];
-      return <HeaderComponent metricKey={completeConfig.metricKey} scope={completeConfig.scope} />;
-    }
-    case VisualizationType.TopList: {
-      const HeaderComponent = headerMap[VisualizationType.TopList];
-      return (
-        <HeaderComponent
-          limit={completeConfig.limit}
-          metric={completeConfig.metric}
-          rankBy={completeConfig.rankBy}
-          scope={completeConfig.scope}
-        />
-      );
-    }
-    default:
-      return null;
-  }
-}
-
-function renderWidgetBody(
-  bodyMap: WidgetBodyMap<ProjectDashboardWidgetPropMap>,
-  completeConfig: CompleteWidgetConfig,
-) {
-  switch (completeConfig.widgetType) {
-    case VisualizationType.DonutChart: {
-      const BodyComponent = bodyMap[VisualizationType.DonutChart];
-      return (
-        <BodyComponent
-          filter={completeConfig.filter}
-          issueStatuses={completeConfig.issueStatuses}
-          metric={completeConfig.metric}
-          pastry={completeConfig.pastry}
-          scope={completeConfig.scope}
-          showLegend={completeConfig.showLegend}
-          slice={completeConfig.slice}
-        />
-      );
-    }
-    case VisualizationType.PieChart: {
-      const BodyComponent = bodyMap[VisualizationType.PieChart];
-      return (
-        <BodyComponent
-          filter={completeConfig.filter}
-          issueStatuses={completeConfig.issueStatuses}
-          metric={completeConfig.metric}
-          scope={completeConfig.scope}
-          showLegend={completeConfig.showLegend}
-          slice={completeConfig.slice}
-        />
-      );
-    }
-    case VisualizationType.LineChart: {
-      const BodyComponent = bodyMap[completeConfig.widgetType];
-      return (
-        <BodyComponent
-          groupBy={completeConfig.groupBy}
-          historyRange={completeConfig.historyRange}
-          metric={completeConfig.metric}
-          scope={completeConfig.scope}
-          showLegend={completeConfig.showLegend}
-        />
-      );
-    }
-    case VisualizationType.Count: {
-      const BodyComponent = bodyMap[completeConfig.widgetType];
-      return (
-        <BodyComponent
-          metric={completeConfig.metric}
-          scope={completeConfig.scope}
-          showTrendIndicator={completeConfig.showTrendIndicator}
-        />
-      );
-    }
-    case VisualizationType.RatingBadge: {
-      const BodyComponent = bodyMap[completeConfig.widgetType];
-      return (
-        <BodyComponent
-          metricKey={completeConfig.metricKey}
-          scope={completeConfig.scope}
-          showBreakdown={completeConfig.showBreakdown}
-        />
-      );
-    }
-    case VisualizationType.TopList: {
-      const BodyComponent = bodyMap[VisualizationType.TopList];
-      return (
-        <BodyComponent
-          limit={completeConfig.limit}
-          metric={completeConfig.metric}
-          rankBy={completeConfig.rankBy}
-          scope={completeConfig.scope}
-        />
-      );
-    }
-    default:
-      return null;
-  }
 }

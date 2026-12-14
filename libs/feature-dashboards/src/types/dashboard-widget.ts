@@ -20,7 +20,6 @@
 
 export type { Props as RatingBadgeWidgetProps } from '../data/widgets/badge';
 export type { Props as CountWidgetProps } from '../data/widgets/count';
-export type { Props as DonutChartWidgetProps } from '../data/widgets/donut-chart';
 export {
   HotspotFilter as PieChartHotspotFilter,
   HotspotSlice as PieChartHotspotSlice,
@@ -40,4 +39,6 @@ export type { Props as TopListWidgetProps } from '../data/widgets/top-list';
 export type {
   DashboardWidgetPropMap as ProjectDashboardWidgetPropMap,
   DashboardWidgetPropMap as PortfolioDashboardWidgetPropMap,
+  DashboardWidgetPropMapV1 as ProjectDashboardWidgetV1PropMap,
+  DashboardWidgetPropMapV1 as PortfolioDashboardWidgetV1PropMap,
 } from '../data/widgets';

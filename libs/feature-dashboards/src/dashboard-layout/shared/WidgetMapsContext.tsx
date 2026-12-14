@@ -18,48 +18,106 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { createContext, ReactNode, useContext, useMemo } from 'react';
-import { WidgetBodyMap, WidgetHeaderMap } from '../logic/types';
+import { createContext, ReactElement, ReactNode, useContext, useMemo } from 'react';
+import { WidgetBodyMap, WidgetHeaderMap, WidgetInstance } from '../logic/types';
 import { WidgetEditBehaviorMap } from '../../data/widgets';
 
-interface WidgetMapsContextValue<WidgetPropMap extends {}> {
-  bodyMap: WidgetBodyMap<WidgetPropMap>;
+interface WidgetMapsContextValue<
+  WidgetPropMap extends {},
+  RenderPropMap extends {} = WidgetPropMap,
+> {
+  bodyMap: WidgetBodyMap<RenderPropMap>;
   editBehaviorMap: WidgetEditBehaviorMap<WidgetPropMap>;
-  headerMap: WidgetHeaderMap<WidgetPropMap>;
+  headerMap: WidgetHeaderMap<RenderPropMap>;
+  transformWidgetForRender: (
+    widget: WidgetInstance<WidgetPropMap>,
+  ) => WidgetInstance<RenderPropMap>;
+}
+
+function identityWidgetTransform<T>(widget: T): T {
+  return widget;
 }
 
 const WidgetMapsContext = createContext<WidgetMapsContextValue<Record<string, never>> | null>(null);
 
-interface WidgetMapsProviderProps<WidgetPropMap extends {}> {
-  bodyMap: WidgetBodyMap<WidgetPropMap>;
+interface WidgetMapsProviderBaseProps<
+  WidgetPropMap extends {},
+  RenderPropMap extends {} = WidgetPropMap,
+> {
+  bodyMap: WidgetBodyMap<RenderPropMap>;
   children: ReactNode;
   editBehaviorMap: WidgetEditBehaviorMap<WidgetPropMap>;
-  headerMap: WidgetHeaderMap<WidgetPropMap>;
+  headerMap: WidgetHeaderMap<RenderPropMap>;
 }
 
-export function WidgetMapsProvider<WidgetPropMap extends {}>({
+type WidgetMapsProviderSameMapProps<WidgetPropMap extends {}> = WidgetMapsProviderBaseProps<
+  WidgetPropMap,
+  WidgetPropMap
+> & {
+  transformWidgetForRender?: (
+    widget: WidgetInstance<WidgetPropMap>,
+  ) => WidgetInstance<WidgetPropMap>;
+};
+
+type WidgetMapsProviderTransformedProps<
+  WidgetPropMap extends {},
+  RenderPropMap extends {},
+> = WidgetMapsProviderBaseProps<WidgetPropMap, RenderPropMap> & {
+  transformWidgetForRender: (
+    widget: WidgetInstance<WidgetPropMap>,
+  ) => WidgetInstance<RenderPropMap>;
+};
+
+export function WidgetMapsProvider<WidgetPropMap extends {}>(
+  props: Readonly<WidgetMapsProviderSameMapProps<WidgetPropMap>>,
+): ReactElement;
+export function WidgetMapsProvider<WidgetPropMap extends {}, RenderPropMap extends {}>(
+  props: Readonly<WidgetMapsProviderTransformedProps<WidgetPropMap, RenderPropMap>>,
+): ReactElement;
+export function WidgetMapsProvider<
+  WidgetPropMap extends {},
+  RenderPropMap extends {} = WidgetPropMap,
+>({
   bodyMap,
   editBehaviorMap,
   headerMap,
+  transformWidgetForRender,
   children,
-}: Readonly<WidgetMapsProviderProps<WidgetPropMap>>) {
+}: Readonly<
+  WidgetMapsProviderBaseProps<WidgetPropMap, RenderPropMap> & {
+    transformWidgetForRender?: (
+      widget: WidgetInstance<WidgetPropMap>,
+    ) => WidgetInstance<RenderPropMap>;
+  }
+>): ReactElement {
+  const resolvedTransform = transformWidgetForRender ?? identityWidgetTransform;
   const value = useMemo(
-    () => ({ bodyMap, editBehaviorMap, headerMap }),
-    [bodyMap, editBehaviorMap, headerMap],
+    () => ({
+      bodyMap,
+      editBehaviorMap,
+      headerMap,
+      transformWidgetForRender: resolvedTransform,
+    }),
+    [bodyMap, editBehaviorMap, headerMap, resolvedTransform],
   );
   return (
-    <WidgetMapsContext.Provider value={value as WidgetMapsContextValue<Record<string, never>>}>
+    <WidgetMapsContext.Provider
+      value={value as unknown as WidgetMapsContextValue<Record<string, never>>}
+    >
       {children}
     </WidgetMapsContext.Provider>
   );
 }
 
-export function useWidgetMaps<WidgetPropMap extends {}>(): WidgetMapsContextValue<WidgetPropMap> {
+export function useWidgetMaps<
+  WidgetPropMap extends {},
+  RenderPropMap extends {} = WidgetPropMap,
+>(): WidgetMapsContextValue<WidgetPropMap, RenderPropMap> {
   const context = useContext(WidgetMapsContext);
   if (!context) {
     throw new Error('useWidgetMaps must be used within a WidgetMapsProvider');
   }
   // The context is typed as Record<string, never> because it's a generic context.
   // At runtime, the actual type is determined by the WidgetMapsProvider wrapping this component.
-  return context as WidgetMapsContextValue<WidgetPropMap>;
+  return context as unknown as WidgetMapsContextValue<WidgetPropMap, RenderPropMap>;
 }

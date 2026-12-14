@@ -25,7 +25,7 @@ import {
   getDashboardSpecVersion,
   type DashboardInstance,
 } from '../dashboard-layout/logic/types';
-import { createDashboardWidgetInstanceSchema } from '../data/widgets';
+import { createDashboardWidgetInstanceSchema, type DashboardWidgetPropMap } from '../data/widgets';
 import { LATEST_DASHBOARD_SPEC_VERSION, type DashboardSpecVersion } from '../data/widgets/shared';
 import type { PortfolioDashboardWidgetPropMap } from '../types/dashboard-widget';
 import {
@@ -155,8 +155,10 @@ export function parseDashboardLayoutFromJsonString(
 }
 
 /**
- * Serializes a {@link DashboardInstance} to a JSON string for storage in the API.
+ * Serializes a persisted {@link DashboardInstance} to a JSON string for storage in the API.
  */
-export function stringifyDashboardLayout<T extends {}>(layout: DashboardInstance<T>): string {
+export function stringifyDashboardLayout(
+  layout: DashboardInstance<DashboardWidgetPropMap>,
+): string {
   return JSON.stringify(layout);
 }

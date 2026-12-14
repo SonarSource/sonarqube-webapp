@@ -20,13 +20,14 @@
 
 import { WidgetBodyMap, WidgetHeaderMap } from '../../dashboard-layout/logic/types';
 import type { CompleteWidgetConfig } from '../../data/widgets';
-import type { ProjectDashboardWidgetPropMap } from '../../types/dashboard-widget';
+import type { ProjectDashboardWidgetV1PropMap } from '../../types/dashboard-widget';
 import { ConfigureWidgetPreview } from './ConfigureWidgetPreview';
 
 interface WidgetModalPreviewFromStateProps<S> {
-  bodyMap: WidgetBodyMap<ProjectDashboardWidgetPropMap>;
+  bodyMap: WidgetBodyMap<ProjectDashboardWidgetV1PropMap>;
   extractCompleteConfig: (state: S) => CompleteWidgetConfig | null;
-  headerMap: WidgetHeaderMap<ProjectDashboardWidgetPropMap>;
+  headerMap: WidgetHeaderMap<ProjectDashboardWidgetV1PropMap>;
+  retireHotspotWidgets: boolean;
   state: S;
 }
 
@@ -37,6 +38,7 @@ export function WidgetModalPreviewFromState<S>({
   bodyMap,
   extractCompleteConfig,
   headerMap,
+  retireHotspotWidgets,
   state,
 }: Readonly<WidgetModalPreviewFromStateProps<S>>) {
   return (
@@ -44,6 +46,7 @@ export function WidgetModalPreviewFromState<S>({
       bodyMap={bodyMap}
       completeConfig={extractCompleteConfig(state)}
       headerMap={headerMap}
+      retireHotspotWidgets={retireHotspotWidgets}
     />
   );
 }

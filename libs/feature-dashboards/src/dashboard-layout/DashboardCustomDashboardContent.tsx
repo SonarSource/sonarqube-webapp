@@ -28,9 +28,12 @@ import type {
 } from './logic/types';
 import type { WidgetEditBehaviorMap } from '../data/widgets';
 
-interface Props<WidgetPropMap extends Record<string, {}>> {
+interface Props<
+  WidgetPropMap extends Record<string, {}>,
+  RenderPropMap extends Record<string, {}> = WidgetPropMap,
+> {
   autoScrollToNewSection?: boolean;
-  bodyMap: WidgetBodyMap<WidgetPropMap>;
+  bodyMap: WidgetBodyMap<RenderPropMap>;
   canEdit: boolean;
   restoreDrilldownScroll?: boolean;
   dashboard: DashboardInstance<WidgetPropMap>;
@@ -38,16 +41,22 @@ interface Props<WidgetPropMap extends Record<string, {}>> {
   emptyDashboardEditDocumentationUrl: string;
   emptyDashboardViewDocumentationUrl: string;
   editBehaviorMap: WidgetEditBehaviorMap<WidgetPropMap>;
-  headerMap: WidgetHeaderMap<WidgetPropMap>;
+  headerMap: WidgetHeaderMap<RenderPropMap>;
   isEditing: boolean;
   isEmptyDashboard: (dashboard: DashboardInstance<WidgetPropMap>) => boolean;
   onAddWidgetToSection: (index: number) => void;
   onDashboardChange: (dashboard: DashboardInstance<WidgetPropMap>) => void;
   onWidgetEdit: (index: number, widget: WidgetInstance<WidgetPropMap>) => void;
   setIsEditing: (editing: boolean) => void;
+  transformWidgetForRender: (
+    widget: WidgetInstance<WidgetPropMap>,
+  ) => WidgetInstance<RenderPropMap>;
 }
 
-export function DashboardCustomDashboardContent<WidgetPropMap extends Record<string, {}>>({
+export function DashboardCustomDashboardContent<
+  WidgetPropMap extends Record<string, {}>,
+  RenderPropMap extends Record<string, {}> = WidgetPropMap,
+>({
   autoScrollToNewSection,
   bodyMap,
   canEdit,
@@ -64,7 +73,8 @@ export function DashboardCustomDashboardContent<WidgetPropMap extends Record<str
   onDashboardChange,
   onWidgetEdit,
   setIsEditing,
-}: Readonly<Props<WidgetPropMap>>) {
+  transformWidgetForRender,
+}: Readonly<Props<WidgetPropMap, RenderPropMap>>) {
   if (isEmptyDashboard(dashboard) && !isEditing) {
     return (
       <EmptyDashboard
@@ -90,6 +100,7 @@ export function DashboardCustomDashboardContent<WidgetPropMap extends Record<str
       onDashboardChange={onDashboardChange}
       onWidgetEdit={onWidgetEdit}
       restoreDrilldownScroll={restoreDrilldownScroll}
+      transformWidgetForRender={transformWidgetForRender}
       width={12}
     />
   );

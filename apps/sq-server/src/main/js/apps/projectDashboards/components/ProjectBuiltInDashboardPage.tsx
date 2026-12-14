@@ -41,8 +41,12 @@ import { Dashboard } from '~feature-dashboards/dashboard-layout/Dashboard';
 import { DashboardCustomDashboardUnsupportedVersion } from '~feature-dashboards/dashboard-layout/DashboardCustomDashboardViews';
 import { DashboardTypeBadge } from '~feature-dashboards/dashboard-list/DashboardTypeBadge';
 import { UnsupportedDashboardVersionError } from '~feature-dashboards/helpers/dashboard-layout-validation-reporting';
+import { migrateWidgetV0ToV1 } from '~feature-dashboards/data/schema/migrations/v0-to-v1';
 import { widgetEditBehaviorMap } from '~feature-dashboards/data/widgets';
-import { type ProjectDashboardWidgetPropMap } from '~feature-dashboards/types/dashboard-widget';
+import {
+  type ProjectDashboardWidgetPropMap,
+  type ProjectDashboardWidgetV1PropMap,
+} from '~feature-dashboards/types/dashboard-widget';
 import A11ySkipTarget from '~shared/components/a11y/A11ySkipTarget';
 import { DismissableMessageCallout } from '~shared/components/common/DismissableMessageCallout';
 import NotFound from '~shared/components/NotFound';
@@ -273,7 +277,7 @@ function ProjectBuiltInDashboardContent(props: Readonly<ProjectBuiltInDashboardC
             isProjectOverview={isProjectOverview}
             projectKey={component.key}
           />
-          <Dashboard<ProjectDashboardWidgetPropMap>
+          <Dashboard<ProjectDashboardWidgetPropMap, ProjectDashboardWidgetV1PropMap>
             bodyMap={widgetBodyMap}
             dashboard={dashboard.layout}
             editBehaviorMap={widgetEditBehaviorMap}
@@ -282,6 +286,7 @@ function ProjectBuiltInDashboardContent(props: Readonly<ProjectBuiltInDashboardC
             onAddWidgetToSection={() => undefined}
             onDashboardChange={() => undefined}
             onWidgetEdit={() => undefined}
+            transformWidgetForRender={migrateWidgetV0ToV1}
             width={12}
           />
         </div>

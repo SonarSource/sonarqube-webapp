@@ -21,16 +21,18 @@
 import { fireEvent, screen } from '@testing-library/react';
 import { renderWithRouter } from '~shared/helpers/test-utils';
 import type { WidgetBodyMap, WidgetHeaderMap } from '../../../dashboard-layout/logic/types';
+import { HotspotSliceV0, PieChartMetricV0 } from '../../../data/schema/v0';
 import { DashboardMetricType, IssueStatus, RichMetricKey } from '../../../data/widgets/shared';
 import {
   PieChartIssueSlice,
   PieChartMetric,
   type PieChartWidgetProps,
-  type ProjectDashboardWidgetPropMap,
+  type ProjectDashboardWidgetV1PropMap,
 } from '../../../types/dashboard-widget';
 import { PieChartPastry } from '../../../types/visualization';
 import { CodeScope } from '~shared/types/dashboard-history';
 import { TopListLimit, TopListRankBy, VisualizationType } from '../../../types/widget-common';
+import { PortfolioDeprecatedWidgetHeader } from '../../../widget-wrappers/deprecated/DeprecatedWidget';
 import { ConfigureWidgetPreview } from '../ConfigureWidgetPreview';
 
 function StatusHeader({ issueStatuses }: Readonly<PieChartWidgetProps>) {
@@ -45,8 +47,9 @@ describe('ConfigureWidgetPreview', () => {
   const noopHeader = () => null;
   const noopBody = () => null;
 
-  const headerMap: WidgetHeaderMap<ProjectDashboardWidgetPropMap> = {
+  const headerMap: WidgetHeaderMap<ProjectDashboardWidgetV1PropMap> = {
     count: noopHeader,
+    deprecated: noopHeader,
     donutChart: noopHeader,
     lineChart: noopHeader,
     pieChart: noopHeader,
@@ -54,8 +57,9 @@ describe('ConfigureWidgetPreview', () => {
     topList: noopHeader,
   };
 
-  const bodyMap: WidgetBodyMap<ProjectDashboardWidgetPropMap> = {
+  const bodyMap: WidgetBodyMap<ProjectDashboardWidgetV1PropMap> = {
     count: noopBody,
+    deprecated: noopBody,
     donutChart: noopBody,
     lineChart: noopBody,
     pieChart: noopBody,
@@ -65,7 +69,12 @@ describe('ConfigureWidgetPreview', () => {
 
   it('shows placeholder when complete config is null', () => {
     renderWithRouter(
-      <ConfigureWidgetPreview bodyMap={bodyMap} completeConfig={null} headerMap={headerMap} />,
+      <ConfigureWidgetPreview
+        bodyMap={bodyMap}
+        completeConfig={null}
+        headerMap={headerMap}
+        retireHotspotWidgets
+      />,
     );
 
     expect(screen.getByTestId('widget-preview-pane')).toBeInTheDocument();
@@ -95,6 +104,7 @@ describe('ConfigureWidgetPreview', () => {
           scope: CodeScope.Overall,
         }}
         headerMap={{ ...headerMap, topList: TopListHeader }}
+        retireHotspotWidgets
       />,
     );
 
@@ -120,6 +130,7 @@ describe('ConfigureWidgetPreview', () => {
           issueStatuses,
         }}
         headerMap={{ ...headerMap, pieChart: StatusHeader, donutChart: StatusHeader }}
+        retireHotspotWidgets
       />
     );
     const { rerender } = renderWithRouter(renderPreview([IssueStatus.Open, IssueStatus.Confirmed]));
@@ -152,6 +163,7 @@ describe('ConfigureWidgetPreview', () => {
           scope: CodeScope.Overall,
         }}
         headerMap={headerMap}
+        retireHotspotWidgets
       />,
     );
 
@@ -164,5 +176,29 @@ describe('ConfigureWidgetPreview', () => {
 
     expect(preventDefault).toHaveBeenCalled();
     expect(stopPropagation).toHaveBeenCalled();
+  });
+
+  it('renders retired hotspot pie previews through the deprecated widget header map', () => {
+    renderWithRouter(
+      <ConfigureWidgetPreview
+        bodyMap={bodyMap}
+        completeConfig={{
+          widgetType: VisualizationType.PieChart,
+          filter: '',
+          metric: PieChartMetricV0.HotspotCount,
+          scope: CodeScope.Overall,
+          showLegend: true,
+          slice: HotspotSliceV0.SecurityCategory,
+        }}
+        headerMap={{ ...headerMap, deprecated: PortfolioDeprecatedWidgetHeader }}
+        retireHotspotWidgets
+      />,
+    );
+
+    expect(
+      screen.getByText(
+        'dashboard.pie_chart.header.metric.hotspot_count dashboard.pie_chart.header.join_by dashboard.pie_chart.header.slice.rules',
+      ),
+    ).toBeInTheDocument();
   });
 });

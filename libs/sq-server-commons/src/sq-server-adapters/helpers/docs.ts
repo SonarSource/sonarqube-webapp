@@ -53,6 +53,7 @@ export enum SharedDocLink {
   QualityGates = '/quality-standards-administration/managing-quality-gates/introduction-to-quality-gates/',
   SCATroubleshooting = '/advanced-security/troubleshooting/',
   SecurityAlerts = '/user-guide/security-alerts',
+  SecurityHotspotsDeprecation = '/server-update-and-maintenance/release-notes#deprecations-and-removals',
   SlackIntegration = '/instance-administration/integrations/slack',
   SlackSubscriptionSetup = '/user-guide/managing-your-account/subscribing-to-notifications/slack',
   FailedPipelineGate = '/analyzing-source-code/ci-integration/not-integrated-tools',

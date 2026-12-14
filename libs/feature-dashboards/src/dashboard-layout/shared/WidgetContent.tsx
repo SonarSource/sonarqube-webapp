@@ -133,8 +133,9 @@ export function WidgetContent<WidgetPropMap extends {}>({
   mode,
   widget,
 }: Readonly<WidgetContentProps<WidgetPropMap>>) {
-  const { bodyMap } = useWidgetMaps<WidgetPropMap>();
-  const props = isDefined(mode) ? widget.props : { ...widget.props, mode };
+  const { bodyMap, transformWidgetForRender } = useWidgetMaps<WidgetPropMap>();
+  const renderWidget = transformWidgetForRender(widget);
+  const props = isDefined(mode) ? renderWidget.props : { ...renderWidget.props, mode };
   const wrapperRef = useRef<HTMLDivElement>(null);
   const intersectionEntry = useIntersectionObserver(wrapperRef, {
     freezeOnceVisible: true,
@@ -144,9 +145,13 @@ export function WidgetContent<WidgetPropMap extends {}>({
 
   return (
     <WidgetContentWrapper data-testid="widget-content" ref={wrapperRef}>
-      <WidgetErrorBoundary widgetKey={widget.key} widgetType={String(widget.type)}>
+      <WidgetErrorBoundary widgetKey={widget.key} widgetType={String(renderWidget.type)}>
         <WidgetInstanceProvider dimensions={widget.dimensions} widgetKey={widget.key}>
-          {isVisible ? createWidgetElement(bodyMap, widget.type, props) : <WidgetLoadingSpinner />}
+          {isVisible ? (
+            createWidgetElement(bodyMap, renderWidget.type, props)
+          ) : (
+            <WidgetLoadingSpinner />
+          )}
         </WidgetInstanceProvider>
       </WidgetErrorBoundary>
     </WidgetContentWrapper>

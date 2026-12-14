@@ -28,8 +28,12 @@ import type {
   WidgetBodyMap,
   WidgetHeaderMap,
 } from '~feature-dashboards/dashboard-layout/logic/types';
-import type { ProjectDashboardWidgetPropMap } from '~feature-dashboards/types/dashboard-widget';
+import type { ProjectDashboardWidgetV1PropMap } from '~feature-dashboards/types/dashboard-widget';
 import { ProjectCountWidgetWrapper } from '~feature-dashboards/widget-wrappers/count/ProjectCountWidgetWrapper';
+import {
+  DeprecatedWidget,
+  DeprecatedWidgetHeader,
+} from '~feature-dashboards/widget-wrappers/deprecated/DeprecatedWidget';
 import { ProjectLineChartWidgetWrapper } from '~feature-dashboards/widget-wrappers/line-chart/ProjectLineChartWidgetWrapper';
 import { ProjectPieChartWidgetWrapper } from '~feature-dashboards/widget-wrappers/pie-chart/ProjectPieChartWidgetWrapper';
 import { ProjectRatingBadgeWidgetWrapper } from '~feature-dashboards/widget-wrappers/rating-badge/ProjectRatingBadgeWidgetWrapper';
@@ -37,7 +41,7 @@ import { ProjectTopListWidgetWrapper } from '~feature-dashboards/widget-wrappers
 
 function createModeAwareBodyMap(
   isStandardMode: boolean,
-): WidgetBodyMap<ProjectDashboardWidgetPropMap> {
+): WidgetBodyMap<ProjectDashboardWidgetV1PropMap> {
   const modeAwarePieChart = createModeAwareWidget(ProjectPieChartWidgetWrapper, isStandardMode);
   const modeAwareLineChart = createModeAwareWidget(ProjectLineChartWidgetWrapper, isStandardMode);
   const modeAwareCount = createModeAwareWidget(ProjectCountWidgetWrapper, isStandardMode);
@@ -45,6 +49,7 @@ function createModeAwareBodyMap(
 
   return {
     count: modeAwareCount,
+    deprecated: DeprecatedWidget,
     donutChart: modeAwarePieChart,
     lineChart: modeAwareLineChart,
     pieChart: modeAwarePieChart,
@@ -58,13 +63,15 @@ export const standardProjectDashboardWidgetBodyMap = createModeAwareBodyMap(true
 
 function createModeAwareHeaderMap(
   isStandardMode: boolean,
-): WidgetHeaderMap<ProjectDashboardWidgetPropMap> {
+): WidgetHeaderMap<ProjectDashboardWidgetV1PropMap> {
   const modeAwareWidgetHeader = createModeAwareWidget(WidgetHeader, isStandardMode);
+  const modeAwareDeprecatedHeader = createModeAwareWidget(DeprecatedWidgetHeader, isStandardMode);
   const modeAwarePieChartHeader = createModeAwareWidget(PieChartHeader, isStandardMode);
   const modeAwareTopListHeader = createModeAwareWidget(TopListWidgetHeader, isStandardMode);
 
   return {
     count: modeAwareWidgetHeader,
+    deprecated: modeAwareDeprecatedHeader,
     donutChart: modeAwarePieChartHeader,
     lineChart: modeAwareWidgetHeader,
     pieChart: modeAwarePieChartHeader,

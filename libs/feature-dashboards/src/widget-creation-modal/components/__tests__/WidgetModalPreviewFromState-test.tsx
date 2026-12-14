@@ -24,7 +24,7 @@ import { MetricKey } from '~shared/types/metrics';
 import { WidgetNoData } from '../../../components/common/WidgetNoData';
 import type { WidgetBodyMap, WidgetHeaderMap } from '../../../dashboard-layout/logic/types';
 import { DashboardMetricType } from '../../../data/widgets/shared';
-import { type ProjectDashboardWidgetPropMap } from '../../../types/dashboard-widget';
+import { type ProjectDashboardWidgetV1PropMap } from '../../../types/dashboard-widget';
 import { CodeScope } from '~shared/types/dashboard-history';
 import { VisualizationType } from '../../../types/widget-common';
 import { WidgetModalPreviewFromState } from '../WidgetModalPreviewFromState';
@@ -33,8 +33,9 @@ describe('WidgetModalPreviewFromState', () => {
   const noopHeader = () => null;
   const noopBody = () => null;
 
-  const headerMap: WidgetHeaderMap<ProjectDashboardWidgetPropMap> = {
+  const headerMap: WidgetHeaderMap<ProjectDashboardWidgetV1PropMap> = {
     count: noopHeader,
+    deprecated: noopHeader,
     donutChart: noopHeader,
     lineChart: noopHeader,
     pieChart: noopHeader,
@@ -44,12 +45,13 @@ describe('WidgetModalPreviewFromState', () => {
 
   const bodyMap = {
     count: noopBody,
+    deprecated: noopBody,
     donutChart: noopBody,
     lineChart: noopBody,
     pieChart: noopBody,
     ratingBadge: noopBody,
     topList: noopBody,
-  } as unknown as WidgetBodyMap<ProjectDashboardWidgetPropMap>;
+  } as unknown as WidgetBodyMap<ProjectDashboardWidgetV1PropMap>;
 
   it('passes extractCompleteConfig result into the preview tree', () => {
     renderWithRouter(
@@ -57,6 +59,7 @@ describe('WidgetModalPreviewFromState', () => {
         bodyMap={bodyMap}
         extractCompleteConfig={() => null}
         headerMap={headerMap}
+        retireHotspotWidgets
         state={{}}
       />,
     );
@@ -81,6 +84,7 @@ describe('WidgetModalPreviewFromState', () => {
           widgetType: VisualizationType.Count,
         })}
         headerMap={headerMap}
+        retireHotspotWidgets
         state={{}}
       />,
     );
