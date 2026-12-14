@@ -59,17 +59,17 @@ Replace \`axios.{{ method }}\` with \`axiosClient.{{ method }}\` or \`axiosToCat
     },
     fixable: 'code',
   },
-  create: function (context) {
+  create(context) {
     const allowedFiles = new Set([
       // Allow axios usage in the axios-clients file itself
       'axios-clients.ts',
       // Allow in test files that specifically test axios setup
       'axios-setup-test.ts',
       // Allow in config files
-      'vite.config.ts',
+      'vite.config.mts',
     ]);
 
-    const filename = context.filename;
+    const { filename } = context;
     const isAllowedFile = allowedFiles.has(filename.split('/').pop());
 
     if (isAllowedFile) {
@@ -78,7 +78,7 @@ Replace \`axios.{{ method }}\` with \`axiosClient.{{ method }}\` or \`axiosToCat
 
     return {
       // Check for direct axios imports
-      ImportDeclaration: function (node) {
+      ImportDeclaration(node) {
         if (node.source.value === 'axios') {
           // Check if it's a default import (import axios from 'axios')
           const hasDefaultImport = node.specifiers.some(
@@ -89,7 +89,7 @@ Replace \`axios.{{ method }}\` with \`axiosClient.{{ method }}\` or \`axiosToCat
             context.report({
               node,
               messageId: 'noDirectAxiosImport',
-              fix: function (fixer) {
+              fix(fixer) {
                 return fixer.replaceText(
                   node,
                   "import { axiosClient } from '~shared/helpers/axios-clients';",
@@ -109,7 +109,7 @@ Replace \`axios.{{ method }}\` with \`axiosClient.{{ method }}\` or \`axiosToCat
       },
 
       // Check for direct axios usage (axios.get, axios.post, etc.)
-      MemberExpression: function (node) {
+      MemberExpression(node) {
         if (
           node.object &&
           node.object.type === 'Identifier' &&
@@ -125,7 +125,7 @@ Replace \`axios.{{ method }}\` with \`axiosClient.{{ method }}\` or \`axiosToCat
               node,
               messageId: 'noDirectAxiosUsage',
               data: { method },
-              fix: function (fixer) {
+              fix(fixer) {
                 return fixer.replaceText(node.object, 'axiosClient');
               },
             });

@@ -64,7 +64,7 @@ ruleTester.run('no-direct-axios-import', rule, {
     },
     {
       code: "import axios from 'axios';",
-      filename: 'vite.config.ts',
+      filename: 'vite.config.mts',
     },
     // Valid: Named imports from axios (if any)
     {

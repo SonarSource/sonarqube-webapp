@@ -59,7 +59,7 @@ scanner_params=(
     "-Dsonar.coverage.exclusions=**/__mocks__/**,
                                 **/config/**,
                                 **/*.js,
-                                **/vite.config.ts,
+                                **/vite.config.mts,
                                 **/@types/**,
                                 **/components/icons/**,
                                 **/components/visual-components/**,

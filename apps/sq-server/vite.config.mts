@@ -22,8 +22,13 @@ import tailwindcss from '@tailwindcss/vite';
 import { existsSync } from 'fs';
 import { resolve } from 'path';
 import { type ConfigEnv, defineConfig, loadEnv } from 'vite';
-import { resolveDevProxy } from '../../config/vite/dev-proxy-auth';
-import { analyzeBundle, baseViteConfig, projectRoot, workspaceRoot } from '../../vite.config.base';
+import { resolveDevProxy } from '../../config/vite/dev-proxy-auth.ts';
+import {
+  analyzeBundle,
+  baseViteConfig,
+  projectRoot,
+  workspaceRoot,
+} from '../../vite.config.base.mts';
 import { viteDevServerHtmlPlugin } from './config/vite-dev-server-html-plugin.mjs';
 
 // https://vitejs.dev/config/

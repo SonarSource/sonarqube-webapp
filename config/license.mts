@@ -3,7 +3,7 @@
  * All rights reserved
  * mailto:info AT sonarsource DOT com
  */
-import { Dependency } from 'rollup-plugin-license';
+import type { Dependency } from 'rollup-plugin-license';
 
 // To be always synced with https://saas-eu.whitesourcesoftware.com/Wss/WSS.html#!policyDetails;policy=3131;org=318388
 // The below is the list of approved licenses in mend. The list below is incomplete from that of mend

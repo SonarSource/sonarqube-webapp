@@ -92,7 +92,7 @@
         "entry": ["libs/**/tailwind*.config.js"]
       },
       "vite": {
-        "config": ["vite.config.base.ts"]
+        "config": ["vite.config.base.mts"]
       }
     },
     "apps/sq-server": {
@@ -118,7 +118,7 @@
         "entry": ["__mocks__/**/*.{ts,tsx,js}", "config/jest/SetupMockServerWorkers.ts"]
       },
       "vite": {
-        "config": ["vite.config.ts"]
+        "config": ["vite.config.mts"]
       }
     },
     "private/apps/sq-cloud": {
@@ -163,7 +163,7 @@
         "entry": ["config/theme/tailwind.config.js"]
       },
       "vite": {
-        "config": ["vite.config.ts"]
+        "config": ["vite.config.mts"]
       }
     },
     "private/sq-cloud-e2e-tests": {

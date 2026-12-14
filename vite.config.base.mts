@@ -23,15 +23,15 @@ import autoprefixer from 'autoprefixer';
 import path, { resolve } from 'node:path';
 import postCssCalc from 'postcss-calc';
 import license from 'rollup-plugin-license';
-import { UserConfig } from 'vite';
+import type { UserConfig } from 'vite';
 import { analyzer } from 'vite-bundle-analyzer';
 import requireTransform from 'vite-plugin-require-transform';
-import { ALLOWED_LICENSE_TEXT, ALLOWED_LICENSES, generateLicenseText } from './config/license';
-import { apiOverrides } from './config/vite/api-overrides';
-import { emotionStyledTargets } from './config/vite/emotion-styled-targets';
-import { productionMockGuard } from './config/vite/production-mock-guard';
-import { qaComponentAttribute } from './config/vite/qa-component-attribute';
-import { translationCatalogGroups } from './config/vite/translation-catalogs';
+import { ALLOWED_LICENSE_TEXT, ALLOWED_LICENSES, generateLicenseText } from './config/license.mts';
+import { apiOverrides } from './config/vite/api-overrides.ts';
+import { emotionStyledTargets } from './config/vite/emotion-styled-targets.ts';
+import { productionMockGuard } from './config/vite/production-mock-guard.ts';
+import { qaComponentAttribute } from './config/vite/qa-component-attribute.ts';
+import { translationCatalogGroups } from './config/vite/translation-catalogs.js';
 
 export const DEFAULT_DEV_SERVER_PORT = 3000;
 
@@ -41,7 +41,7 @@ export const isCI = process.env.CI === 'true';
 export const analyzeBundle = process.env.BUNDLE_ANALYSIS === 'true';
 
 export const projectRoot = process.cwd();
-export const workspaceRoot = __dirname;
+export const workspaceRoot = import.meta.dirname;
 const buildOutputDir = process.env.BUILD_OUTPUT_DIR || 'build/webapp';
 const licenseBanner = '/*! licenses: /vendor.LICENSE.txt */';
 
