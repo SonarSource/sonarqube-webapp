@@ -71,6 +71,25 @@ export function isCoverageMetric(metricKey: string): boolean {
   return COVERAGE_METRICS.has(metricKey);
 }
 
+/**
+ * Declared by the sonar-architecture plugin, in display order.
+ */
+export const ARCHITECTURE_METRICS = [
+  MetricKey.architecture_coverage,
+  MetricKey.architecture_issues,
+  MetricKey.architecture_deviation_density,
+  MetricKey.architecture_strong_tangle_density,
+  MetricKey.architecture_weak_tangle_density,
+  MetricKey.architecture_oversize_density,
+  MetricKey.architecture_split_density,
+] as const;
+
+const NO_MEASURES_DRILLDOWN_METRIC_KEYS = new Set<string>(ARCHITECTURE_METRICS);
+
+export function hasNoMeasuresDrilldown(metricKey: string): boolean {
+  return NO_MEASURES_DRILLDOWN_METRIC_KEYS.has(metricKey);
+}
+
 export function isAicaMetric(metricKey: string): boolean {
   return metricKey.endsWith('_with_aica') || metricKey.endsWith('_without_aica');
 }

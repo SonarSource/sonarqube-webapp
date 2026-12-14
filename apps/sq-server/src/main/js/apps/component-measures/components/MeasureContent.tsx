@@ -29,6 +29,7 @@ import A11ySkipTarget from '~shared/components/a11y/A11ySkipTarget';
 import { useLocation, useRouter } from '~shared/components/hoc/withRouter';
 import { getBranchLikeQuery } from '~shared/helpers/branch-like';
 import { isApplication, isFile, isView } from '~shared/helpers/component';
+import { hasNoMeasuresDrilldown } from '~shared/helpers/metrics';
 import { isDefined } from '~shared/helpers/types';
 import { Metric } from '~shared/types/measures';
 import { MetricKey } from '~shared/types/metrics';
@@ -147,6 +148,7 @@ export default function MeasureContent(props: Readonly<Props>) {
   const measureValue =
     measure && (isDiffMetric(measure.metric) ? measure.period?.value : measure.value);
   const isFileComponent = isFile(baseComponent.qualifier);
+  const hasDrilldown = !hasNoMeasuresDrilldown(metric.key);
 
   const paging = treeData?.pages[treeData?.pages.length - 1].paging;
   const totalComponents = treeData?.pages[0].paging.total;
@@ -237,7 +239,7 @@ export default function MeasureContent(props: Readonly<Props>) {
         }
         right={
           <div className="sw:flex sw:items-center">
-            {!isFileComponent && metric && (
+            {!isFileComponent && hasDrilldown && metric && (
               <>
                 {!isApplication(baseComponent.qualifier) && (
                   <>
@@ -310,7 +312,7 @@ export default function MeasureContent(props: Readonly<Props>) {
             />
           </div>
         ) : (
-          renderMeasure()
+          hasDrilldown && renderMeasure()
         )}
       </div>
     </div>
@@ -341,7 +343,8 @@ function getComponentRequestParams(
   const opts: RequestData = {
     ...getBranchLikeQuery(branchLike),
     additionalFields: 'metrics',
-    ps: 500,
+    // Without a Measures drilldown, only the metric and the base component are used
+    ps: hasNoMeasuresDrilldown(metric.key) ? 1 : 500,
   };
 
   const setMetricSort = () => {

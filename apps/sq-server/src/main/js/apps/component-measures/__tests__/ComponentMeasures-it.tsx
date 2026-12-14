@@ -31,6 +31,7 @@ import IssuesServiceMock from '~sq-server-commons/api/mocks/IssuesServiceMock';
 import { MeasuresServiceMock } from '~sq-server-commons/api/mocks/MeasuresServiceMock';
 import { ModeServiceMock } from '~sq-server-commons/api/mocks/ModeServiceMock';
 import { mockComponent } from '~sq-server-commons/helpers/mocks/component';
+import { DEFAULT_METRICS } from '~sq-server-commons/helpers/mocks/metrics';
 import { mockMeasure, mockMetric } from '~sq-server-commons/helpers/testMocks';
 import { renderAppWithComponentContext } from '~sq-server-commons/helpers/testReactTestingUtils';
 import { ComponentContextShape } from '~sq-server-commons/types/component';
@@ -490,6 +491,66 @@ describe('rendering', () => {
 
     expect(ui.viewSelect.query()).not.toBeInTheDocument();
   });
+
+  it('should only render the project measure for an architecture metric, after Complexity', async () => {
+    const { ui } = renderArchitectureMetric();
+    await ui.appLoaded();
+
+    expect(
+      await screen.findByText('87.5%', { selector: '.it__measure-details-value' }),
+    ).toBeInTheDocument();
+    expect(ui.viewSelect.query()).not.toBeInTheDocument();
+    expect(ui.measuresTable.query()).not.toBeInTheDocument();
+
+    const buttonNames = byRole('button')
+      .getAll()
+      .map((button) => button.textContent);
+    expect(buttonNames.indexOf('Size')).toBeLessThan(buttonNames.indexOf('Complexity'));
+    expect(buttonNames.indexOf('Complexity')).toBeLessThan(buttonNames.indexOf('Architecture'));
+
+    expect(
+      byRole('link', { name: /^architecture_/ })
+        .getAll()
+        .map((link) => link.textContent),
+    ).toEqual([
+      expect.stringMatching(new RegExp(`^${MetricKey.architecture_coverage}`)),
+      expect.stringMatching(new RegExp(`^${MetricKey.architecture_issues}`)),
+      expect.stringMatching(new RegExp(`^${MetricKey.architecture_deviation_density}`)),
+    ]);
+  });
+
+  function renderArchitectureMetric() {
+    // Declared out of display order, so the sidebar has to sort them
+    const architectureMeasures = [
+      { metric: MetricKey.architecture_deviation_density, value: '25.0' },
+      { metric: MetricKey.architecture_issues, value: '2' },
+      { metric: MetricKey.architecture_coverage, value: '87.5' },
+    ];
+    const measures = measuresHandler.getComponentMeasures();
+    for (const { metric, value } of architectureMeasures) {
+      measures.foo[metric] = mockMeasure({ metric, value });
+    }
+    measuresHandler.registerComponentMeasures(measures);
+    renderAppWithComponentContext(
+      'component_measures?id=foo',
+      routes,
+      {
+        navigateTo: `component_measures?id=foo&metric=architecture_coverage`,
+        featureList: [Feature.BranchSupport],
+        metrics: {
+          ...DEFAULT_METRICS,
+          ...Object.fromEntries(
+            architectureMeasures.map(({ metric }) => [
+              metric,
+              mockMetric({ key: metric, domain: 'Architecture' }),
+            ]),
+          ),
+        },
+      },
+      { component: mockComponent({ key: 'foo' }) },
+    );
+    return getPageObject();
+  }
 });
 
 describe('navigation', () => {

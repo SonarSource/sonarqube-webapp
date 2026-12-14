@@ -73,6 +73,7 @@ export const KNOWN_DOMAINS = [
   'Duplications',
   'Size',
   'Complexity',
+  'Architecture',
 ];
 
 const DEPRECATED_DOMAINS_METRICS = [MetricKey.high_impact_accepted_issues];

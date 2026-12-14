@@ -668,6 +668,7 @@
   "metric_domain.Duplications": "Duplications",
   "metric_domain.Coverage": "Coverage",
   "metric_domain.DependencyRisks": "Dependency risks",
+  "metric_domain.Architecture": "Architecture",
   "permission.assign_x_to_y": "Assign permission {0} to {1}",
   "permission_template.new_template": "Create Permission Template",
   "permission_template.delete_confirm_title": "Delete Permission Template",

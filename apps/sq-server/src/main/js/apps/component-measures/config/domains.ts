@@ -18,11 +18,12 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
+import { ARCHITECTURE_METRICS } from '~shared/helpers/metrics';
 import { MetricKey } from '~shared/types/metrics';
 import { SOFTWARE_QUALITY_RATING_METRICS_MAP } from '~sq-server-commons/helpers/constants';
 
 interface Domains {
-  [domain: string]: { categories?: string[]; order: string[] };
+  [domain: string]: { categories?: string[]; order: readonly string[] };
 }
 
 const NEW_CODE_CATEGORY = 'new_code_category';
@@ -179,6 +180,10 @@ export const domains: Domains = {
 
   Complexity: {
     order: [MetricKey.complexity],
+  },
+
+  Architecture: {
+    order: ARCHITECTURE_METRICS,
   },
 
   Releasability: {

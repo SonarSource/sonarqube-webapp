@@ -21,6 +21,13 @@
 export enum MetricKey {
   accepted_issues = 'accepted_issues',
   alert_status = 'alert_status',
+  architecture_coverage = 'architecture_coverage',
+  architecture_deviation_density = 'architecture_deviation_density',
+  architecture_issues = 'architecture_issues',
+  architecture_oversize_density = 'architecture_oversize_density',
+  architecture_split_density = 'architecture_split_density',
+  architecture_strong_tangle_density = 'architecture_strong_tangle_density',
+  architecture_weak_tangle_density = 'architecture_weak_tangle_density',
   blocker_violations = 'blocker_violations',
   branch_coverage = 'branch_coverage',
   bugs = 'bugs',
