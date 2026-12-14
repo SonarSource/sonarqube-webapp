@@ -19,18 +19,21 @@
  */
 
 import { Spinner } from '@sonarsource/echoes-react';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { getStateCallbackRedirectTo } from '~adapters/helpers/state-callback-handler';
 import { useLocation, useRouter } from './hoc/withRouter';
 
 export default function StateCallbackHandler() {
   const location = useLocation();
-  const { push } = useRouter();
+  const { replace } = useRouter();
+  const handledSearch = useRef<string>(undefined);
 
   useEffect(() => {
-    const searchParams = new URLSearchParams(location.search);
-    push(getStateCallbackRedirectTo(searchParams));
-  }, [location.search, push]);
+    if (handledSearch.current !== location.search) {
+      handledSearch.current = location.search;
+      replace(getStateCallbackRedirectTo(new URLSearchParams(location.search)));
+    }
+  }, [location.search, replace]);
 
   return <Spinner />;
 }

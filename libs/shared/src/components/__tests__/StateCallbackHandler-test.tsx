@@ -23,7 +23,7 @@ import { renderWithRouter } from '../../helpers/test-utils';
 import StateCallbackHandler from '../StateCallbackHandler';
 import { useLocation, useRouter } from '../hoc/withRouter';
 
-const mockPush = jest.fn();
+const mockReplace = jest.fn();
 
 jest.mock('~adapters/helpers/state-callback-handler', () => ({
   getStateCallbackRedirectTo: jest.fn(),
@@ -38,7 +38,7 @@ beforeEach(() => {
   jest.clearAllMocks();
 
   jest.mocked(useRouter).mockReturnValue({
-    push: mockPush,
+    replace: mockReplace,
   } as unknown as ReturnType<typeof useRouter>);
 });
 
