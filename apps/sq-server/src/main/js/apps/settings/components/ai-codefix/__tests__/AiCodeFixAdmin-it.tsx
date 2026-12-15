@@ -23,6 +23,7 @@ import userEvent from '@testing-library/user-event';
 import { byLabelText, byRole, byText } from '~shared/helpers/testSelector';
 import FixSuggestionsServiceMock from '~sq-server-commons/api/mocks/FixSuggestionsServiceMock';
 import ProjectManagementServiceMock from '~sq-server-commons/api/mocks/ProjectsManagementServiceMock';
+import { getComponents } from '~sq-server-commons/api/project-management';
 import SettingsServiceMock from '~sq-server-commons/api/mocks/SettingsServiceMock';
 import { AvailableFeaturesContext } from '~sq-server-commons/context/available-features/AvailableFeaturesContext';
 import { renderComponent } from '~sq-server-commons/helpers/testReactTestingUtils';
@@ -225,6 +226,55 @@ it('should be able to disable the feature for a single project', async () => {
   await waitFor(() => {
     expect(ui.saveButton.query()).not.toBeInTheDocument();
   });
+});
+
+it('should keep edits made while the project list is loading', async () => {
+  fixSuggestionsServiceMock.enableSomeProject('project1');
+  const releaseProjects = holdProjectsRequest();
+  renderCodeFixAdmin();
+  const user = userEvent.setup();
+
+  expect(await ui.someProjectsEnabledRadio.find()).toBeChecked();
+  expect(ui.project.query()).not.toBeInTheDocument();
+
+  await user.click(ui.allProjectsEnabledRadio.get());
+
+  expect(ui.allProjectsEnabledRadio.get()).toBeChecked();
+  expect(ui.saveButton.get()).toBeEnabled();
+  expect(ui.cancelButton.get()).toBeInTheDocument();
+
+  releaseProjects();
+  await flushPromises();
+
+  expect(ui.allProjectsEnabledRadio.get()).toBeChecked();
+  expect(ui.saveButton.get()).toBeInTheDocument();
+});
+
+it('should show the projects once they load in "Only selected projects" mode', async () => {
+  fixSuggestionsServiceMock.enableSomeProject('project1');
+  const releaseProjects = holdProjectsRequest();
+  renderCodeFixAdmin();
+
+  expect(await ui.someProjectsEnabledRadio.find()).toBeChecked();
+  expect(ui.project.query()).not.toBeInTheDocument();
+
+  releaseProjects();
+
+  expect(await ui.project.find()).toBeInTheDocument();
+});
+
+it('should not request projects when the feature is disabled or enabled for all projects', async () => {
+  fixSuggestionsServiceMock.disableForAllProject();
+  jest.mocked(getComponents).mockClear();
+  renderCodeFixAdmin();
+  const user = userEvent.setup();
+
+  expect(await ui.enableAiCodeFixCheckbox.find()).not.toBeChecked();
+  await user.click(ui.enableAiCodeFixCheckbox.get());
+  expect(await ui.allProjectsEnabledRadio.find()).toBeChecked();
+  await flushPromises();
+
+  expect(getComponents).not.toHaveBeenCalled();
 });
 
 it('should be able to disable the code fix feature', async () => {
@@ -546,6 +596,20 @@ it('should display Custom provider last in the Other providers group', async () 
   const customIndex = labels.findIndex((l) => l.includes('Custom'));
   expect(customIndex).toBeGreaterThan(awsIndex);
 });
+
+function holdProjectsRequest(): () => void {
+  let release: (() => void) | undefined;
+  const pending = new Promise<undefined>((resolve) => {
+    release = () => {
+      resolve(undefined);
+    };
+  });
+  jest.mocked(getComponents).mockImplementationOnce(async (params) => {
+    await pending;
+    return projectManagementServiceMock.handleGetComponents(params);
+  });
+  return () => release?.();
+}
 
 function renderCodeFixAdmin(features?: Feature[]) {
   return renderComponent(

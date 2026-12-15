@@ -45,7 +45,7 @@ type DispatchMessage =
   | { index: number; type: 'removeHeader' }
   | { field: keyof CustomHeader; index: number; type: 'updateHeader'; value: string | boolean }
   | { initialEnablement: AIFeatureEnablement; projects: Project[]; type: 'cancel' }
-  | { initialEnablement: AIFeatureEnablement; projects: Project[]; type: 'initialize' };
+  | { initialEnablement: AIFeatureEnablement; type: 'initialize' };
 
 export interface FormState {
   enabledProjectKeys: string[] | null;
@@ -66,6 +66,17 @@ function getRecommendedProviderKey(providers: Provider[]): string | null {
   return provider ? getProviderKey(provider) : null;
 }
 
+function getProjectsToDisplayOnReset(
+  formState: FormState,
+  action: Extract<DispatchMessage, { type: 'cancel' | 'initialize' }>,
+): string[] {
+  if (action.initialEnablement.enablement !== AiCodeFixFeatureEnablement.someProjects) {
+    return [];
+  }
+  // The project list fills itself through 'filter' when it searches or when projects load.
+  return action.type === 'cancel' ? action.projects.map((p) => p.key) : formState.projectsToDisplay;
+}
+
 export function formReducer(formState: FormState, action: DispatchMessage): FormState {
   switch (action.type) {
     case 'filter': {
@@ -82,7 +93,7 @@ export function formReducer(formState: FormState, action: DispatchMessage): Form
               return formState.enabledProjectKeys?.includes(p.key);
             case SelectListFilter.Unselected:
               return !formState.enabledProjectKeys?.includes(p.key);
-            default:
+            case SelectListFilter.All:
               return true;
           }
         })
@@ -147,10 +158,7 @@ export function formReducer(formState: FormState, action: DispatchMessage): Form
         providers,
         enabledProjectKeys: action.initialEnablement.enabledProjectKeys,
         selectedProviderKey: deriveSelection(providers),
-        projectsToDisplay:
-          action.initialEnablement.enablement === AiCodeFixFeatureEnablement.someProjects
-            ? action.projects.map((p) => p.key)
-            : [],
+        projectsToDisplay: getProjectsToDisplayOnReset(formState, action),
       };
     }
     case 'selectProvider':
