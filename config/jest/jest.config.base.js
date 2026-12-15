@@ -123,6 +123,7 @@ const projectConfig = {
     '^~feature-gitar-dashboard/(.+)': '<rootDir>/private/libs/feature-gitar-dashboard/src/$1',
     '^~feature-remediation-dashboard/(.+)':
       '<rootDir>/private/libs/feature-remediation-dashboard/src/$1',
+    '^~feature-remex-dashboard/(.+)': '<rootDir>/private/libs/feature-remex-dashboard/src/$1',
     '^~feature-cbom/(.+)': '<rootDir>/private/libs/feature-cbom/src/$1',
     '^~feature-dast/(.+)': '<rootDir>/private/libs/feature-dast/src/$1',
     '^~feature-vortex-dashboard/(.+)': '<rootDir>/private/libs/feature-vortex-dashboard/src/$1',
