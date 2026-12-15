@@ -767,6 +767,239 @@ describe('dashboard widget adapter queries', () => {
       expect(mockUseCurrentBranchQuery).toHaveBeenCalledWith(undefined);
     });
 
+    it.each([
+      {
+        state: 'pending',
+        isPending: true,
+        isError: false,
+        error: null,
+        rules: {},
+        labels: ['Xoo:oneissueperline', 'Xoo:oneissueperfile'],
+      },
+      {
+        state: 'empty',
+        isPending: false,
+        isError: false,
+        error: null,
+        rules: {},
+        labels: ['Xoo:oneissueperline', 'Xoo:oneissueperfile'],
+      },
+      {
+        state: 'error',
+        isPending: false,
+        isError: true,
+        error: new Error('Unable to load pie chart metadata'),
+        rules: {},
+        labels: ['Xoo:oneissueperline', 'Xoo:oneissueperfile'],
+      },
+      {
+        state: 'ready',
+        isPending: false,
+        isError: false,
+        error: null,
+        rules: {
+          'xoo:OneIssuePerLine': { name: 'One Issue Per Line' },
+          'xoo:OneIssuePerFile': { name: 'One Issue Per File' },
+        },
+        labels: ['One Issue Per Line', 'One Issue Per File'],
+      },
+    ])(
+      'keeps portfolio Rule metadata $state distinct from resolved labelled counts',
+      ({ isPending, isError, error, rules, labels }) => {
+        mockUseDashboardIssueCountHistoryQuery.mockReturnValue(
+          queryResult({ counts: { 'xoo:OneIssuePerLine': 6, 'xoo:OneIssuePerFile': 2 } }),
+        );
+        mockUseDashboardRuleLabels.mockReturnValue({
+          isPending,
+          isError,
+          organization: undefined,
+          rulesByKey: rules,
+        });
+        const { result } = renderHook(
+          () =>
+            useOrganizationPieChartData({
+              entity: { entityId: 'portfolio-metadata', entityType: 'PORTFOLIO' },
+              widget: {
+                filter: '',
+                metric: PieChartMetric.IssueCount,
+                scope: CodeScope.Overall,
+                slice: PieChartIssueSlice.Rules,
+              },
+            }),
+          { wrapper: getContextWrapper() },
+        );
+        expect(result.current.isPending).toBe(isPending);
+        expect(result.current.error).toEqual(error);
+        expect(
+          result.current.segments.map(({ value, label, count }) => ({ value, label, count })),
+        ).toEqual([
+          { value: 'xoo:OneIssuePerLine', label: labels[0], count: 6 },
+          { value: 'xoo:OneIssuePerFile', label: labels[1], count: 2 },
+        ]);
+      },
+    );
+
+    it.each(
+      [
+        {
+          state: 'pending',
+          isPending: true,
+          error: null,
+          languages: undefined,
+          labels: ['Java', 'Ts'],
+        },
+        { state: 'empty', isPending: false, error: null, languages: {}, labels: ['Java', 'Ts'] },
+        {
+          state: 'error',
+          isPending: false,
+          error: new Error('language metadata unavailable'),
+          languages: undefined,
+          labels: ['Java', 'Ts'],
+        },
+        {
+          state: 'ready',
+          isPending: false,
+          error: null,
+          languages: { java: { name: 'Java' }, ts: { name: 'TypeScript' } },
+          labels: ['Java', 'TypeScript'],
+        },
+      ].flatMap((state) =>
+        [
+          { metric: PieChartMetric.IssueCount, slice: PieChartIssueSlice.Languages },
+          { metric: PieChartMetric.LineCount, slice: PieChartLineSlice.Language },
+        ].map((chart) => ({ ...state, ...chart })),
+      ),
+    )(
+      'keeps portfolio $metric Language metadata $state distinct from resolved labelled counts',
+      ({ isPending, error, languages, labels, metric, slice }) => {
+        mockUseIssuesSearchQuery.mockReturnValue(queryResult({ counts: { java: 6, ts: 2 } }));
+        const measureResults = {
+          true: queryResult({ [MetricKey.ncloc_language_distribution]: { java: 6, ts: 2 } }),
+          false: queryResult(undefined, { isPending: true }),
+        };
+        mockUseDashboardMeasuresHistoryQuery.mockImplementation(
+          (_params: unknown, options: { enabled: boolean }) =>
+            measureResults[String(options.enabled) as 'true' | 'false'],
+        );
+        mockUseLanguagesQuery.mockReturnValue(
+          queryResult(languages, { isPending, error, isError: error !== null }),
+        );
+        const { result } = renderHook(
+          () =>
+            useOrganizationPieChartData({
+              entity: { entityId: 'portfolio-metadata', entityType: 'PORTFOLIO' },
+              widget: {
+                filter: '',
+                metric,
+                scope: CodeScope.Overall,
+                slice,
+              },
+            }),
+          { wrapper: getContextWrapper() },
+        );
+        expect(result.current.isPending).toBe(isPending);
+        expect(result.current.error).toBe(error);
+        expect(
+          result.current.segments.map(({ value, label, count }) => ({ value, label, count })),
+        ).toEqual([
+          { value: 'java', label: labels[0], count: 6 },
+          { value: 'ts', label: labels[1], count: 2 },
+        ]);
+      },
+    );
+
+    it.each([
+      {
+        state: 'pending',
+        isPending: true,
+        metadata: undefined,
+        error: null,
+        enabled: false,
+        segments: [],
+      },
+      { state: 'empty', isPending: false, metadata: {}, error: null, enabled: false, segments: [] },
+      {
+        state: 'error',
+        isPending: false,
+        metadata: undefined,
+        error: new Error('metric metadata unavailable'),
+        enabled: false,
+        segments: [],
+      },
+      {
+        state: 'ready',
+        isPending: false,
+        metadata: {
+          [MetricKey.releasability_rating_distribution]: {
+            key: MetricKey.releasability_rating_distribution,
+            type: MetricType.Distribution,
+          },
+        },
+        error: null,
+        enabled: true,
+        segments: [
+          { value: 'ERROR', count: 1 },
+          { value: 'OK', count: 2 },
+        ],
+      },
+    ])(
+      'gates portfolio Project-count history on $state metric metadata',
+      ({ isPending, metadata, error, enabled, segments }) => {
+        mockUseWidgetMetricMetadataQuery.mockReturnValue(
+          queryResult(metadata, { isPending, error, isError: error !== null }),
+        );
+        mockUseDashboardMeasuresHistoryQuery.mockImplementation(
+          (
+            _params: unknown,
+            options: { enabled: boolean; select: (response: unknown) => unknown },
+          ) => {
+            const results = {
+              true: queryResult(
+                options.select({
+                  measuresHistory: [
+                    {
+                      date: new Date().toISOString(),
+                      measures: [
+                        {
+                          metric: MetricKey.releasability_rating_distribution,
+                          type: MetricType.Distribution,
+                          value: { A: 2, B: 1 },
+                        },
+                      ],
+                    },
+                  ],
+                }),
+              ),
+              false: queryResult(undefined, { isPending: true }),
+            };
+            return results[String(options.enabled) as 'true' | 'false'];
+          },
+        );
+        const { result } = renderHook(
+          () =>
+            useOrganizationPieChartData({
+              entity: { entityId: 'portfolio-metadata', entityType: 'PORTFOLIO' },
+              widget: {
+                filter: '',
+                metric: PieChartMetric.ProjectCount,
+                scope: CodeScope.Overall,
+                slice: 'status',
+              },
+            }),
+          { wrapper: getContextWrapper() },
+        );
+        expect(mockUseDashboardMeasuresHistoryQuery).toHaveBeenCalledWith(
+          expect.objectContaining({ metricKeys: [MetricKey.releasability_rating_distribution] }),
+          expect.objectContaining({ enabled }),
+        );
+        expect(result.current.isPending).toBe(isPending);
+        expect(result.current.error).toBe(error);
+        expect(result.current.segments.map(({ value, count }) => ({ value, count }))).toEqual(
+          segments,
+        );
+      },
+    );
+
     it('does not request a quality-gate distribution missing from Server metadata', () => {
       mockUseWidgetMetricMetadataQuery.mockReturnValue(queryResult({}));
 
