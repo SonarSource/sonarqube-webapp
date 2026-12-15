@@ -51,6 +51,8 @@ export interface Project extends ProjectBase {
 
 export interface SearchProjectsParameters extends BaseSearchProjectsParameters {
   p?: number;
+  /** Comma-separated project keys, at most 1,000 (SonarQube Server 2026.3+). */
+  projectKeys?: string;
   ps?: number;
 }
 

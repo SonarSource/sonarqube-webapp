@@ -208,10 +208,10 @@ export default class FixSuggestionsServiceMock {
     };
   }
 
-  enableSomeProject(key: string) {
+  enableSomeProject(...keys: string[]) {
     this.featureEnablement = {
       enablement: AiCodeFixFeatureEnablement.someProjects,
-      enabledProjectKeys: [key],
+      enabledProjectKeys: keys,
       providers: cloneDeep(DEFAULT_PROVIDERS),
     };
   }

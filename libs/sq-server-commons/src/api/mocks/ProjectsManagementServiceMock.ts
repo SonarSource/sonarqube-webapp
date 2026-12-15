@@ -148,6 +148,12 @@ export default class ProjectManagementServiceMock {
       if (params.projects !== undefined && !params.projects.split(',').includes(item.key)) {
         return false;
       }
+      if (
+        params.projectKeys !== undefined &&
+        !params.projectKeys.toLowerCase().split(',').includes(item.key.toLowerCase())
+      ) {
+        return false;
+      }
       return true;
     });
 

@@ -23,9 +23,11 @@ import userEvent from '@testing-library/user-event';
 import { byLabelText, byRole, byText } from '~shared/helpers/testSelector';
 import FixSuggestionsServiceMock from '~sq-server-commons/api/mocks/FixSuggestionsServiceMock';
 import ProjectManagementServiceMock from '~sq-server-commons/api/mocks/ProjectsManagementServiceMock';
+import { updateFeatureEnablement } from '~sq-server-commons/api/fix-suggestions';
 import { getComponents } from '~sq-server-commons/api/project-management';
 import SettingsServiceMock from '~sq-server-commons/api/mocks/SettingsServiceMock';
 import { AvailableFeaturesContext } from '~sq-server-commons/context/available-features/AvailableFeaturesContext';
+import { mockProject } from '~sq-server-commons/helpers/mocks/projects';
 import { renderComponent } from '~sq-server-commons/helpers/testReactTestingUtils';
 import { flushPromises } from '~sq-server-commons/helpers/testUtils';
 import { Feature } from '~sq-server-commons/types/features';
@@ -67,6 +69,9 @@ const ui = {
   allTab: byRole('radio', { name: 'all' }),
   llmProvider: byRole('combobox', { name: 'aicodefix.admin.provider.title' }),
   project: byText('project1'),
+  projectCheckbox: (key: string) => byRole('checkbox', { name: `Select ${key}` }),
+  projectSearch: byRole('searchbox'),
+  showMoreButton: byRole('button', { name: 'show_more' }),
   confirmCancelButton: byRole('button', { name: 'confirm' }),
   continueEditingButton: byRole('button', { name: 'aicodefix.cancel.modal.continue_editing' }),
   azureEndpointInput: byRole('textbox', { name: 'Endpoint' }),
@@ -179,24 +184,24 @@ it('should be able to enable the code fix feature for some projects', async () =
   await user.click(someProjectsEnabledRadio);
 
   const selectedTab = await ui.selectedTab.find();
-  const unselectedTab = await ui.unselectedTab.find();
   const allTab = await ui.allTab.find();
 
   expect(selectedTab).toBeVisible();
-  expect(unselectedTab).toBeVisible();
   expect(allTab).toBeVisible();
+  // The server cannot filter projects by selection.
+  expect(ui.unselectedTab.query()).not.toBeInTheDocument();
 
-  await user.click(unselectedTab);
+  expect(await ui.project.find()).toBeVisible();
 
-  const projectUi = await ui.project.find();
-
-  expect(projectUi).toBeVisible();
-
-  await user.click(projectUi);
+  await user.click(ui.projectCheckbox('project1').get());
 
   const saveButton = await ui.saveButton.find();
 
   await user.click(saveButton);
+
+  expect(updateFeatureEnablement).toHaveBeenLastCalledWith(
+    expect.objectContaining({ enabledProjectKeys: ['project1'] }),
+  );
 
   await waitFor(() => {
     expect(enableAiCodeFixCheckbox).toBeChecked();
@@ -217,9 +222,13 @@ it('should be able to disable the feature for a single project', async () => {
   expect(ui.someProjectsEnabledRadio.get()).toBeEnabled();
 
   expect(await ui.project.find()).toBeInTheDocument();
-  await user.click(ui.project.get());
+  expect(ui.projectCheckbox('project1').get()).toBeChecked();
+  await user.click(ui.projectCheckbox('project1').get());
 
   await user.click(ui.saveButton.get());
+  expect(updateFeatureEnablement).toHaveBeenLastCalledWith(
+    expect.objectContaining({ enabledProjectKeys: [] }),
+  );
   await waitFor(() => {
     expect(ui.enableAiCodeFixCheckbox.get()).toBeChecked();
   });
@@ -275,6 +284,162 @@ it('should not request projects when the feature is disabled or enabled for all 
   await flushPromises();
 
   expect(getComponents).not.toHaveBeenCalled();
+});
+
+it('should find a project beyond the first page by searching on the server', async () => {
+  projectManagementServiceMock.setProjects(mockManyProjects(600));
+  fixSuggestionsServiceMock.enableSomeProject('bulk-project-0001');
+  renderCodeFixAdmin();
+  const user = userEvent.setup();
+
+  expect(await ui.projectCheckbox('bulk-project-0001').find()).toBeChecked();
+  expect(ui.projectCheckbox('bulk-project-0550').query()).not.toBeInTheDocument();
+
+  await user.type(ui.projectSearch.get(), '0550');
+
+  await user.click(await ui.projectCheckbox('bulk-project-0550').find());
+  expect(getComponents).toHaveBeenLastCalledWith(expect.objectContaining({ q: '0550' }));
+
+  await user.click(ui.saveButton.get());
+  expect(updateFeatureEnablement).toHaveBeenLastCalledWith(
+    expect.objectContaining({ enabledProjectKeys: ['bulk-project-0001', 'bulk-project-0550'] }),
+  );
+});
+
+it('should select a project beyond the first 500 by showing more', async () => {
+  projectManagementServiceMock.setProjects(mockManyProjects(600));
+  fixSuggestionsServiceMock.enableSomeProject();
+  renderCodeFixAdmin();
+  const user = userEvent.setup();
+
+  expect(await ui.projectCheckbox('bulk-project-0001').find()).toBeInTheDocument();
+
+  for (let page = 2; page <= 6; page++) {
+    // eslint-disable-next-line no-await-in-loop
+    await user.click(ui.showMoreButton.get());
+    // eslint-disable-next-line no-await-in-loop
+    expect(await ui.projectCheckbox(`bulk-project-0${page}00`).find()).toBeInTheDocument();
+  }
+
+  await user.click(ui.projectCheckbox('bulk-project-0550').get());
+  await user.click(ui.saveButton.get());
+
+  expect(updateFeatureEnablement).toHaveBeenLastCalledWith(
+    expect.objectContaining({ enabledProjectKeys: ['bulk-project-0550'] }),
+  );
+});
+
+it('should keep a saved project outside the loaded page and show it by name in Selected', async () => {
+  projectManagementServiceMock.setProjects(mockManyProjects(600));
+  fixSuggestionsServiceMock.enableSomeProject('bulk-project-0590');
+  renderCodeFixAdmin();
+  const user = userEvent.setup();
+
+  await user.click(await ui.projectCheckbox('bulk-project-0001').find());
+  expect(ui.projectCheckbox('bulk-project-0590').query()).not.toBeInTheDocument();
+
+  await user.click(ui.selectedTab.get());
+
+  expect(await byText('Bulk project 0590').find()).toBeInTheDocument();
+  expect(ui.projectCheckbox('bulk-project-0590').get()).toBeChecked();
+  expect(getComponents).toHaveBeenLastCalledWith(
+    expect.objectContaining({ projectKeys: 'bulk-project-0590,bulk-project-0001' }),
+  );
+
+  await user.click(ui.saveButton.get());
+  expect(updateFeatureEnablement).toHaveBeenLastCalledWith(
+    expect.objectContaining({ enabledProjectKeys: ['bulk-project-0590', 'bulk-project-0001'] }),
+  );
+});
+
+it('should look up more than 100 selected projects in chunks and show the rest on show more', async () => {
+  jest.mocked(getComponents).mockClear();
+  const projects = mockManyProjects(150);
+  projectManagementServiceMock.setProjects(projects);
+  fixSuggestionsServiceMock.enableSomeProject(...projects.map(({ key }) => key));
+  renderCodeFixAdmin();
+  const user = userEvent.setup();
+
+  await user.click(await ui.selectedTab.find());
+
+  expect(await byText('Bulk project 0100').find()).toBeInTheDocument();
+  expect(byText('Bulk project 0101').query()).not.toBeInTheDocument();
+
+  await user.click(ui.showMoreButton.get());
+
+  expect(await byText('Bulk project 0150').find()).toBeInTheDocument();
+  const lookups = jest
+    .mocked(getComponents)
+    .mock.calls.map(([params]) => params.projectKeys)
+    .filter((keys) => keys !== undefined);
+  expect(lookups.map((keys) => keys.split(',').length)).toEqual([100, 50]);
+});
+
+it('should show a selected project only once its name loads', async () => {
+  fixSuggestionsServiceMock.enableSomeProject('project1');
+  renderCodeFixAdmin();
+  const user = userEvent.setup();
+
+  expect(await ui.projectCheckbox('project1').find()).toBeChecked();
+  const releaseLookup = holdProjectsRequest();
+  await user.click(ui.selectedTab.get());
+
+  expect(byText('project1').query()).not.toBeInTheDocument();
+
+  releaseLookup();
+  expect(await byText('Project 1').find()).toBeInTheDocument();
+});
+
+it('should show an error, not raw keys, when the lookup of selected projects fails', async () => {
+  fixSuggestionsServiceMock.enableSomeProject('project1');
+  renderCodeFixAdmin();
+  const user = userEvent.setup();
+
+  expect(await ui.projectCheckbox('project1').find()).toBeChecked();
+  jest.mocked(getComponents).mockRejectedValueOnce(new Error('lookup failed'));
+  await user.click(ui.selectedTab.get());
+
+  expect(await byText('default_error_message').find()).toBeInTheDocument();
+  expect(ui.projectCheckbox('project1').query()).not.toBeInTheDocument();
+});
+
+it('should show a saved key with no project as is, and let the admin unselect it', async () => {
+  fixSuggestionsServiceMock.enableSomeProject('project1', 'deleted-project');
+  renderCodeFixAdmin();
+  const user = userEvent.setup();
+
+  await user.click(await ui.selectedTab.find());
+
+  expect(await byText('Project 1').find()).toBeInTheDocument();
+  expect(byText('deleted-project').get()).toBeInTheDocument();
+
+  await user.click(ui.projectCheckbox('deleted-project').get());
+  expect(ui.projectCheckbox('deleted-project').get()).not.toBeChecked();
+
+  await user.click(ui.saveButton.get());
+  expect(updateFeatureEnablement).toHaveBeenLastCalledWith(
+    expect.objectContaining({ enabledProjectKeys: ['project1'] }),
+  );
+});
+
+it('should list the saved projects again in Selected after canceling the edits', async () => {
+  fixSuggestionsServiceMock.enableSomeProject('project1', 'project2');
+  renderCodeFixAdmin();
+  const user = userEvent.setup();
+
+  await user.click(await ui.projectCheckbox('project3').find());
+  await user.click(ui.projectCheckbox('project1').get());
+  await user.click(ui.selectedTab.get());
+  expect(await byText('Project 3').find()).toBeInTheDocument();
+  expect(byText('Project 1').query()).not.toBeInTheDocument();
+
+  await user.click(ui.cancelButton.get());
+  await user.click(ui.confirmCancelButton.get());
+
+  expect(await byText('Project 1').find()).toBeInTheDocument();
+  expect(ui.projectCheckbox('project1').get()).toBeChecked();
+  expect(ui.projectCheckbox('project2').get()).toBeChecked();
+  expect(byText('Project 3').query()).not.toBeInTheDocument();
 });
 
 it('should be able to disable the code fix feature', async () => {
@@ -609,6 +774,13 @@ function holdProjectsRequest(): () => void {
     return projectManagementServiceMock.handleGetComponents(params);
   });
   return () => release?.();
+}
+
+function mockManyProjects(count: number) {
+  return Array.from({ length: count }, (_, index) => {
+    const number = String(index + 1).padStart(4, '0');
+    return mockProject({ key: `bulk-project-${number}`, name: `Bulk project ${number}` });
+  });
 }
 
 function renderCodeFixAdmin(features?: Feature[]) {

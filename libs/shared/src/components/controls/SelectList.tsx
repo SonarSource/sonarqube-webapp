@@ -55,6 +55,11 @@ export interface SelectListProps<T> {
   ariaLabel: string;
   columns: Column<T>[];
   disabledItems?: T[];
+  /**
+   * Whether to offer the "Unselected" filter. Turn it off when `items` cannot be filtered by
+   * selection, for example when they come one page at a time from a server that does not know it.
+   */
+  hasUnselectedFilter?: boolean;
   itemKey: (item: T) => string;
   items: T[];
   labelAll?: string;
@@ -81,6 +86,7 @@ export function SelectList<T>(props: Readonly<SelectListProps<T>>) {
     ariaLabel,
     columns,
     disabledItems = [],
+    hasUnselectedFilter = true,
     items,
     itemKey,
     labelAll,
@@ -210,12 +216,16 @@ export function SelectList<T>(props: Readonly<SelectListProps<T>>) {
                 labelSelected ?? intl.formatMessage({ id: 'selected', defaultMessage: 'Selected' }),
               value: SelectListFilter.Selected,
             },
-            {
-              label:
-                labelUnselected ??
-                intl.formatMessage({ id: 'unselected', defaultMessage: 'Deselected' }),
-              value: SelectListFilter.Unselected,
-            },
+            ...(hasUnselectedFilter
+              ? [
+                  {
+                    label:
+                      labelUnselected ??
+                      intl.formatMessage({ id: 'unselected', defaultMessage: 'Deselected' }),
+                    value: SelectListFilter.Unselected,
+                  },
+                ]
+              : []),
             {
               label: labelAll ?? intl.formatMessage({ id: 'all', defaultMessage: 'All' }),
               value: SelectListFilter.All,

@@ -32,15 +32,11 @@ import {
   Text,
 } from '@sonarsource/echoes-react';
 import classNames from 'classnames';
-import { find, groupBy, isEmpty, isEqual, sortBy } from 'lodash';
-import React, { useCallback, useEffect, useReducer, useRef } from 'react';
+import { groupBy, isEmpty, isEqual, sortBy } from 'lodash';
+import React, { useCallback, useEffect, useReducer } from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
 import { getBackendErrorMessage } from '~shared/helpers/backend-errors';
-import SelectList, {
-  SelectListFilter,
-  SelectListSearchParams,
-} from '~sq-server-commons/components/controls/SelectList';
-
+import { ServerProjectPicker } from '~sq-server-commons/components/controls/ServerProjectPicker';
 import { getAiCodeFixTermsOfServiceUrl } from '~sq-server-commons/helpers/urls';
 import {
   CUSTOM_PROVIDER_TYPE,
@@ -50,7 +46,6 @@ import {
   useGetFeatureEnablementQuery,
   useUpdateFeatureEnablementMutation,
 } from '~sq-server-commons/queries/fix-suggestions';
-import { useGetAllProjectsQuery } from '~sq-server-commons/queries/project-managements';
 import { AiCodeFixFeatureEnablement } from '~sq-server-commons/types/fix-suggestions';
 import { FormState, formReducer } from './AiCodeFixFormReducer';
 import { CustomHeadersForm } from './CustomHeadersForm';
@@ -165,8 +160,6 @@ function hasProviderChanged(formState: FormState, savedProviders: Provider[]): b
   return false;
 }
 
-const EMPTY_PROJECTS: never[] = [];
-
 export function AiCodeFixEnablementForm() {
   const { formatMessage } = useIntl();
   const { data: featureEnablementParams, isLoading: isLoadingFeatureEnablement } =
@@ -180,14 +173,8 @@ export function AiCodeFixEnablementForm() {
     enablement: AiCodeFixFeatureEnablement.disabled,
     providers: [],
     enabledProjectKeys: null,
-    projectsToDisplay: [],
     selectedProviderKey: null,
   });
-
-  const { data: projects = EMPTY_PROJECTS, isLoading: isLoadingProject } = useGetAllProjectsQuery({
-    enabled: formState.enablement === AiCodeFixFeatureEnablement.someProjects,
-  });
-  const lastSearchParams = useRef<SelectListSearchParams | null>(null);
 
   const {
     mutate: updateFeatureEnablement,
@@ -201,59 +188,15 @@ export function AiCodeFixEnablementForm() {
     }
   }, [featureEnablementParams]);
 
-  // Projects can arrive after the list has searched: show them without resetting the admin's edits.
-  useEffect(() => {
-    if (lastSearchParams.current !== null) {
-      dispatch({ projects, searchParams: lastSearchParams.current, type: 'filter' });
-    }
-  }, [projects]);
-
   useEffect(() => {
     if (featureEnablementParams !== undefined) {
       dispatch({ type: 'clearSecretsState' });
     }
   }, [featureEnablementParams, isSuccess]);
 
-  const renderProjectElement = useCallback(
-    (key: string): React.ReactNode => {
-      const project = find(projects, { key });
-
-      return (
-        <div>
-          {project === undefined ? (
-            key
-          ) : (
-            <>
-              {project.name}
-
-              <br />
-
-              <Text isSubtle>{project.key}</Text>
-            </>
-          )}
-        </div>
-      );
-    },
-    [projects],
-  );
-
-  const onProjectSelect = useCallback((projectKey: string) => {
-    dispatch({ projectKey, type: 'select' });
-    return Promise.resolve();
+  const onProjectKeysChange = useCallback((projectKeys: string[]) => {
+    dispatch({ projectKeys, type: 'setProjectKeys' });
   }, []);
-
-  const onProjectUnselect = useCallback((projectKey: string) => {
-    dispatch({ projectKey, type: 'unselect' });
-    return Promise.resolve();
-  }, []);
-
-  const onSearch = useCallback(
-    (searchParams: SelectListSearchParams) => {
-      lastSearchParams.current = searchParams;
-      dispatch({ projects, searchParams, type: 'filter' });
-    },
-    [projects],
-  );
 
   if (isLoadingFeatureEnablement || featureEnablementParams === undefined) {
     return null;
@@ -307,7 +250,7 @@ export function AiCodeFixEnablementForm() {
   };
 
   const handleCancel = () => {
-    dispatch({ initialEnablement: featureEnablementParams, type: 'cancel', projects });
+    dispatch({ initialEnablement: featureEnablementParams, type: 'cancel' });
     setValidations({ error: {} });
   };
 
@@ -448,24 +391,12 @@ export function AiCodeFixEnablementForm() {
                   <FormattedMessage id="property.aicodefix.admin.enable.some.projects.note" />
                 </Text>
               </div>
-              <SelectList
-                elements={formState.projectsToDisplay}
-                elementsTotalCount={formState.projectsToDisplay.length}
-                initialSearchParam={SelectListFilter.All}
-                labelAll={formatMessage({ id: 'all' })}
-                labelSelected={formatMessage({ id: 'selected' })}
-                labelUnselected={formatMessage({ id: 'unselected' })}
-                loading={isLoadingProject}
-                needToReload={false}
-                onSearch={onSearch}
-                onSelect={onProjectSelect}
-                onUnselect={onProjectUnselect}
-                renderElement={renderProjectElement}
-                searchInputWidth="full"
-                selectedElements={projects
-                  .filter((p) => formState.enabledProjectKeys?.includes(p.key))
-                  .map((u) => u.key)}
-                withPaging
+              <ServerProjectPicker
+                ariaLabel={formatMessage({
+                  id: 'property.aicodefix.admin.enable.some.projects.label',
+                })}
+                onSelectedProjectKeysChange={onProjectKeysChange}
+                selectedProjectKeys={formState.enabledProjectKeys ?? []}
               />
             </div>
           )}

@@ -19,23 +19,12 @@
  */
 
 import { AIFeatureEnablement, MASKED_SECRET } from '~sq-server-commons/api/fix-suggestions';
-import { Project } from '~sq-server-commons/api/project-management';
-import {
-  SelectListFilter,
-  SelectListSearchParams,
-} from '~sq-server-commons/components/controls/SelectList';
 import { CustomHeader, getProviderKey, Provider } from '~sq-server-commons/queries/fix-suggestions';
 import { AiCodeFixFeatureEnablement } from '~sq-server-commons/types/fix-suggestions';
 import { isSecretField } from './LLMForm';
 
 type DispatchMessage =
-  | {
-      projects: Project[];
-      searchParams: SelectListSearchParams;
-      type: 'filter';
-    }
-  | { projectKey: string; type: 'select' }
-  | { projectKey: string; type: 'unselect' }
+  | { projectKeys: string[]; type: 'setProjectKeys' }
   | { type: 'toggle-enablement' }
   | { type: 'switch-enablement' }
   | { providerKey: string; type: 'selectProvider' }
@@ -44,13 +33,12 @@ type DispatchMessage =
   | { type: 'addHeader' }
   | { index: number; type: 'removeHeader' }
   | { field: keyof CustomHeader; index: number; type: 'updateHeader'; value: string | boolean }
-  | { initialEnablement: AIFeatureEnablement; projects: Project[]; type: 'cancel' }
+  | { initialEnablement: AIFeatureEnablement; type: 'cancel' }
   | { initialEnablement: AIFeatureEnablement; type: 'initialize' };
 
 export interface FormState {
   enabledProjectKeys: string[] | null;
   enablement: AiCodeFixFeatureEnablement;
-  projectsToDisplay: string[];
   providers: Provider[];
   selectedProviderKey: string | null;
 }
@@ -66,59 +54,15 @@ function getRecommendedProviderKey(providers: Provider[]): string | null {
   return provider ? getProviderKey(provider) : null;
 }
 
-function getProjectsToDisplayOnReset(
-  formState: FormState,
-  action: Extract<DispatchMessage, { type: 'cancel' | 'initialize' }>,
-): string[] {
-  if (action.initialEnablement.enablement !== AiCodeFixFeatureEnablement.someProjects) {
-    return [];
-  }
-  // The project list fills itself through 'filter' when it searches or when projects load.
-  return action.type === 'cancel' ? action.projects.map((p) => p.key) : formState.projectsToDisplay;
-}
-
 export function formReducer(formState: FormState, action: DispatchMessage): FormState {
   switch (action.type) {
-    case 'filter': {
-      const filteredProjects = action.searchParams.query
-        ? action.projects.filter((p) =>
-            `${p.key}@${p.name}`.toLowerCase().includes(action.searchParams.query.toLowerCase()),
-          )
-        : action.projects;
-
-      const projectsToDisplay = filteredProjects
-        .filter((p) => {
-          switch (action.searchParams.filter) {
-            case SelectListFilter.Selected:
-              return formState.enabledProjectKeys?.includes(p.key);
-            case SelectListFilter.Unselected:
-              return !formState.enabledProjectKeys?.includes(p.key);
-            case SelectListFilter.All:
-              return true;
-          }
-        })
-        .map((p) => p.key);
-      return {
-        ...formState,
-        projectsToDisplay,
-      };
-    }
-    case 'select':
+    case 'setProjectKeys':
       if (formState.enablement === AiCodeFixFeatureEnablement.disabled) {
         return formState;
       }
       return {
         ...formState,
-        enabledProjectKeys: [...(formState.enabledProjectKeys ?? []), action.projectKey],
-      };
-    case 'unselect':
-      if (formState.enablement === AiCodeFixFeatureEnablement.disabled) {
-        return formState;
-      }
-      return {
-        ...formState,
-        enabledProjectKeys:
-          formState.enabledProjectKeys?.filter((key) => key !== action.projectKey) ?? [],
+        enabledProjectKeys: action.projectKeys,
       };
     case 'toggle-enablement': {
       const enablement =
@@ -158,7 +102,6 @@ export function formReducer(formState: FormState, action: DispatchMessage): Form
         providers,
         enabledProjectKeys: action.initialEnablement.enabledProjectKeys,
         selectedProviderKey: deriveSelection(providers),
-        projectsToDisplay: getProjectsToDisplayOnReset(formState, action),
       };
     }
     case 'selectProvider':

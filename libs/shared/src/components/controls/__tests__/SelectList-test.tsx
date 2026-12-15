@@ -67,6 +67,17 @@ it('should render an empty message matching the active filter', async () => {
   expect(screen.getByText('select_list.no_unselected_items')).toBeInTheDocument();
 });
 
+it('should offer the Unselected filter unless it is turned off', () => {
+  const { unmount } = renderSelectList({});
+  expect(screen.getByRole('radio', { name: 'unselected' })).toBeInTheDocument();
+  unmount();
+
+  renderSelectList({ hasUnselectedFilter: false });
+  expect(screen.getByRole('radio', { name: 'selected' })).toBeInTheDocument();
+  expect(screen.getByRole('radio', { name: 'all' })).toBeInTheDocument();
+  expect(screen.queryByRole('radio', { name: 'unselected' })).not.toBeInTheDocument();
+});
+
 it('should cancel filter selection when search is active', async () => {
   const user = userEvent.setup();
   const onSearch = jest.fn().mockResolvedValue(undefined);
