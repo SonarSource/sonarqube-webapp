@@ -45,6 +45,52 @@ export function isHunterAgentIssue(issue: {
   );
 }
 
+const AGENTIC_PRODUCERS = new Set<IssueProducer>([
+  IssueProducer.HunterAgent,
+  IssueProducer.SunsetRadar,
+  IssueProducer.ReliabilityAgent,
+]);
+
+/**
+ * Agentic findings (Hunter Agent, Sunset Radar, Reliability Agent) have no language and may have
+ * no rule. Producer is authoritative; legacy identifiers support older core responses.
+ */
+export function isAgenticIssue(issue: {
+  externalRuleEngine?: string;
+  producer?: IssueProducer;
+  rule?: string;
+}) {
+  if (issue.producer !== undefined) {
+    return AGENTIC_PRODUCERS.has(issue.producer);
+  }
+
+  return isHunterAgentIssue(issue) || isAgentFindingRuleEngine(issue.externalRuleEngine);
+}
+
+/**
+ * Key of the agent language policy for a Sunset Radar or Reliability Agent finding. Hunter Agent
+ * and scanner issues have none.
+ */
+export function getAgentFindingPolicyKey(issue: {
+  externalRuleEngine?: string;
+  producer?: IssueProducer;
+  rule?: string;
+}): AgentRuleEngine.SunsetRadar | AgentRuleEngine.ReliabilityAgent | undefined {
+  if (issue.producer === IssueProducer.SunsetRadar) {
+    return AgentRuleEngine.SunsetRadar;
+  }
+  if (issue.producer === IssueProducer.ReliabilityAgent) {
+    return AgentRuleEngine.ReliabilityAgent;
+  }
+  if (issue.producer !== undefined || isHunterAgentIssue(issue)) {
+    return undefined;
+  }
+  const engine = getAgentRuleEngine(issue.externalRuleEngine);
+  return engine === AgentRuleEngine.SunsetRadar || engine === AgentRuleEngine.ReliabilityAgent
+    ? engine
+    : undefined;
+}
+
 export function isReliabilityAgentIssue(issue: { producer?: IssueProducer }) {
   return issue.producer === IssueProducer.ReliabilityAgent;
 }
@@ -119,10 +165,7 @@ export function isAgentFindingAttachedToBranch(issue: {
   projectKey: string;
   rule?: string;
 }) {
-  return (
-    (isHunterAgentIssue(issue) || isAgentFindingRuleEngine(issue.externalRuleEngine)) &&
-    issue.component === issue.projectKey
-  );
+  return isAgenticIssue(issue) && issue.component === issue.projectKey;
 }
 
 export function getExternalRuleKey(ruleKey: string) {

@@ -20,8 +20,10 @@
 
 import { IssueProducer, IssueTransition } from '../../types/issues';
 import {
+  getAgentFindingPolicyKey,
   getExternalRuleKey,
   getIssueEngineBadgeName,
+  isAgenticIssue,
   isAgentFindingAttachedToBranch,
   isAgentFindingRuleEngine,
   isHunterAgentIssue,
@@ -119,17 +121,54 @@ describe('isAgentFindingAttachedToBranch', () => {
     );
   });
 
+  it.each([IssueProducer.HunterAgent, IssueProducer.SunsetRadar, IssueProducer.ReliabilityAgent])(
+    'classifies a %s producer without rule engine by its component',
+    (producer) => {
+      expect(
+        isAgentFindingAttachedToBranch({ component: 'proj', producer, projectKey: 'proj' }),
+      ).toBe(true);
+      expect(
+        isAgentFindingAttachedToBranch({
+          component: 'proj:src/main.js',
+          producer,
+          projectKey: 'proj',
+        }),
+      ).toBe(false);
+    },
+  );
+});
+
+describe('isAgenticIssue', () => {
   it.each([
-    ['a Hunter Agent producer without rule engine attached to the branch', 'proj', true],
-    ['a Hunter Agent producer without rule engine attached to a file', 'proj:src/main.js', false],
-  ])('classifies %s', (_, component, expected) => {
-    expect(
-      isAgentFindingAttachedToBranch({
-        component,
-        producer: IssueProducer.HunterAgent,
-        projectKey: 'proj',
-      }),
-    ).toBe(expected);
+    [{ producer: IssueProducer.HunterAgent }, true],
+    [{ producer: IssueProducer.SunsetRadar }, true],
+    [{ producer: IssueProducer.ReliabilityAgent }, true],
+    [{ producer: IssueProducer.Scanner, rule: 'hunter-agent:xss' }, false],
+    [{ externalRuleEngine: 'hunter-agent' }, true],
+    [{ externalRuleEngine: 'sunset-radar' }, true],
+    [{ externalRuleEngine: 'reliability-agent' }, true],
+    [{ rule: 'hunter-agent:xss' }, true],
+    [{ externalRuleEngine: 'eslint', rule: 'external_eslint:no-var' }, false],
+    [{}, false],
+  ])('classifies %j as %s', (issue, expected) => {
+    expect(isAgenticIssue(issue)).toBe(expected);
+  });
+});
+
+describe('getAgentFindingPolicyKey', () => {
+  it.each([
+    [{ producer: IssueProducer.SunsetRadar }, 'sunset-radar'],
+    [{ producer: IssueProducer.ReliabilityAgent }, 'reliability-agent'],
+    [{ producer: IssueProducer.HunterAgent }, undefined],
+    [{ producer: IssueProducer.Scanner, externalRuleEngine: 'sunset-radar' }, undefined],
+    [{ externalRuleEngine: 'Sunset-Radar' }, 'sunset-radar'],
+    [{ externalRuleEngine: 'reliability-agent' }, 'reliability-agent'],
+    [{ externalRuleEngine: 'hunter-agent' }, undefined],
+    [{ externalRuleEngine: 'sunset-radar', rule: 'hunter-agent:xss' }, undefined],
+    [{ externalRuleEngine: 'eslint' }, undefined],
+    [{}, undefined],
+  ])('maps %j to %s', (issue, expected) => {
+    expect(getAgentFindingPolicyKey(issue)).toBe(expected);
   });
 });
 
