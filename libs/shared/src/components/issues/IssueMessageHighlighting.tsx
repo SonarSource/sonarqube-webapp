@@ -68,8 +68,10 @@ export function IssueMessageHighlighting(props: Readonly<IssueMessageHighlightin
         return acc;
       }
 
-      if (acc.length > 0) {
-        const { start: previousStart, end: previousEnd } = acc[acc.length - 1];
+      const previous = acc.at(-1);
+
+      if (previous) {
+        const { start: previousStart, end: previousEnd } = previous;
 
         if (start <= previousEnd) {
           acc[acc.length - 1] = {
