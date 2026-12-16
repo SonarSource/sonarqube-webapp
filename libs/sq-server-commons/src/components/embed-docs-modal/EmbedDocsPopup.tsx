@@ -21,7 +21,7 @@
 import { DropdownMenu } from '@sonarsource/echoes-react';
 import * as React from 'react';
 import { FormattedMessage } from 'react-intl';
-import { DocLink } from '../../helpers/doc-links';
+import { DocLink, WEB_API_DOCS_URL } from '../../helpers/doc-links';
 import { SuggestionLink } from '../../types/types';
 import { DocItemLink } from './DocItemLink';
 import { SuggestionsContext } from './SuggestionsContext';
@@ -57,12 +57,8 @@ export function EmbedDocsPopup() {
         <FormattedMessage id="docs.documentation" />
       </DocItemLink>
 
-      <DropdownMenu.ItemLink to="/web_api">
+      <DropdownMenu.ItemLink to={WEB_API_DOCS_URL}>
         <FormattedMessage id="api_documentation.page" />
-      </DropdownMenu.ItemLink>
-
-      <DropdownMenu.ItemLink to="/web_api_v2">
-        <FormattedMessage id="api_documentation.page.v2" />
       </DropdownMenu.ItemLink>
 
       <DropdownMenu.Separator />

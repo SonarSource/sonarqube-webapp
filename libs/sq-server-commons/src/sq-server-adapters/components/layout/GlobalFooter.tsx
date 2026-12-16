@@ -25,7 +25,7 @@ import AppVersionStatus from '../../../components/shared/AppVersionStatus';
 import GlobalFooterBranding from '../../../components/ui/GlobalFooterBranding';
 import { useAppState } from '../../../context/app-state/withAppStateContext';
 import { SeparatorCircleIcon } from '../../../design-system';
-import { COMMUNITY_FORUM_URL, DocLink } from '../../../helpers/doc-links';
+import { COMMUNITY_FORUM_URL, DocLink, WEB_API_DOCS_URL } from '../../../helpers/doc-links';
 import { useDocUrl } from '../../../helpers/docs';
 import { getEdition } from '../../../helpers/editions';
 import { getInstanceVersionNumber } from '../../../helpers/strings';
@@ -140,7 +140,7 @@ export function GlobalFooter({ hideLoggedInInfo }: Readonly<GlobalFooterProps>) 
 
         {!hideLoggedInInfo && (
           <li>
-            <LinkStandalone highlight={LinkHighlight.Subtle} isDiscreet to="/web_api">
+            <LinkStandalone highlight={LinkHighlight.Subtle} isDiscreet to={WEB_API_DOCS_URL}>
               {intl.formatMessage({ id: 'footer.web_api' })}
             </LinkStandalone>
           </li>

@@ -35,6 +35,11 @@ it('should render with no suggestions', async () => {
 
   expect(screen.getByText('docs.documentation')).toBeInTheDocument();
   expect(screen.queryByText('docs.suggestion')).not.toBeInTheDocument();
+  expect(screen.getByRole('menuitem', { name: /api_documentation.page/ })).toHaveAttribute(
+    'href',
+    'https://api-docs.sonarsource.com/',
+  );
+  expect(screen.getAllByRole('menuitem', { name: /api_documentation/ })).toHaveLength(1);
 });
 
 it('should be able to render with suggestions and remove them', async () => {

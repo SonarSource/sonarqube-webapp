@@ -21,6 +21,7 @@
 import { AlmKeys } from '../types/alm-settings';
 
 export const COMMUNITY_FORUM_URL = 'https://community.sonarsource.com/c/help/sq';
+export const WEB_API_DOCS_URL = 'https://api-docs.sonarsource.com/';
 
 export const DOC_URL = 'https://docs.sonarsource.com/sonarqube-server';
 
