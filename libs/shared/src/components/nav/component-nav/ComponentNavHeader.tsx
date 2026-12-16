@@ -66,26 +66,31 @@ export function ComponentNavHeader(props: Readonly<Props>) {
       id="component-nav-dropdown-menu"
       items={
         <>
-          <DropdownMenu.GroupLabel>
-            {groupLabel ?? <FormattedMessage id={`qualifiers.${component.qualifier}`} />}
-          </DropdownMenu.GroupLabel>
-          <DropdownMenu.ItemButtonCheckable isChecked prefix={getItemAvatar(component, 'xs')}>
-            {component.name}
-          </DropdownMenu.ItemButtonCheckable>
-          {recentlyBrowsed.map((recentComponent) => (
-            <DropdownMenu.ItemLink
-              isActive={false}
-              key={recentComponent.key}
-              prefix={getItemAvatar(recentComponent, 'xs')}
-              to={
-                getItemUrl
-                  ? getItemUrl(recentComponent)
-                  : getProjectOverviewUrl(recentComponent.key)
-              }
-            >
-              {recentComponent.name}
-            </DropdownMenu.ItemLink>
-          ))}
+          <DropdownMenu.Group
+            label={
+              <span>
+                {groupLabel ?? <FormattedMessage id={`qualifiers.${component.qualifier}`} />}
+              </span>
+            }
+          >
+            <DropdownMenu.ItemButtonCheckable isChecked prefix={getItemAvatar(component, 'xs')}>
+              {component.name}
+            </DropdownMenu.ItemButtonCheckable>
+            {recentlyBrowsed.map((recentComponent) => (
+              <DropdownMenu.ItemLink
+                isActive={false}
+                key={recentComponent.key}
+                prefix={getItemAvatar(recentComponent, 'xs')}
+                to={
+                  getItemUrl
+                    ? getItemUrl(recentComponent)
+                    : getProjectOverviewUrl(recentComponent.key)
+                }
+              >
+                {recentComponent.name}
+              </DropdownMenu.ItemLink>
+            ))}
+          </DropdownMenu.Group>
           <DropdownMenu.Separator />
           <DropdownMenu.ItemLink className="sw:min-w-abs-250" to={allProjectsUrl}>
             <FormattedMessage id="navigation.view_all" />

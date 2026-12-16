@@ -106,59 +106,59 @@ export default function ComponentReportActionsRenderer(
         id="component-report"
         items={
           <>
-            <DropdownMenu.GroupLabel>
-              {intl.formatMessage(
+            <DropdownMenu.Group
+              label={intl.formatMessage(
                 { id: 'component_report.report' },
                 { 0: intl.formatMessage({ id: `qualifier.${component.qualifier}` }) },
               )}
-            </DropdownMenu.GroupLabel>
-
-            <DropdownMenu.ItemLinkDownload
-              download={downloadName}
-              helpText={intl.formatMessage({ id: 'component_report.download.help_text' })}
-              isDisabled={!downloadAllowed}
-              onClick={handleDownloadStarted}
-              to={reportUrl}
             >
-              {intl.formatMessage(
-                { id: 'component_report.download' },
-                { 0: intl.formatMessage({ id: `qualifier.${component.qualifier}` }) },
-              )}
-            </DropdownMenu.ItemLinkDownload>
+              <DropdownMenu.ItemLinkDownload
+                download={downloadName}
+                helpText={intl.formatMessage({ id: 'component_report.download.help_text' })}
+                isDisabled={!downloadAllowed}
+                onClick={handleDownloadStarted}
+                to={reportUrl}
+              >
+                {intl.formatMessage(
+                  { id: 'component_report.download' },
+                  { 0: intl.formatMessage({ id: `qualifier.${component.qualifier}` }) },
+                )}
+              </DropdownMenu.ItemLinkDownload>
 
-            <DropdownMenu.ItemButton
-              data-test="overview__subscribe-to-report-button"
-              isDisabled={!currentUserHasEmail || !downloadAllowed || !canSubscribe}
-              onClick={subscribed ? handleUnsubscription : handleSubscription}
-              prefix={<IconClock />}
-            >
-              {getSubscriptionText(intl, {
-                frequency,
-                subscribed,
-              })}
-            </DropdownMenu.ItemButton>
-
+              <DropdownMenu.ItemButton
+                data-test="overview__subscribe-to-report-button"
+                isDisabled={!currentUserHasEmail || !downloadAllowed || !canSubscribe}
+                onClick={subscribed ? handleUnsubscription : handleSubscription}
+                prefix={<IconClock />}
+              >
+                {getSubscriptionText(intl, {
+                  frequency,
+                  subscribed,
+                })}
+              </DropdownMenu.ItemButton>
+            </DropdownMenu.Group>
             {extraActions}
 
             {hasRegulatoryReport && (
               <>
                 <DropdownMenu.Separator />
-                <DropdownMenu.GroupLabel>
-                  {intl.formatMessage({ id: 'component_regulatory_report.report' })}
-                </DropdownMenu.GroupLabel>
-                <DropdownMenu.ItemLinkDownload
-                  download={[component.name, branch?.name, 'regulatory report.zip']
-                    .filter((s) => !!s)
-                    .join(' - ')}
-                  helpText={intl.formatMessage({
-                    id: 'component_regulatory_report.download.help_text',
-                  })}
-                  isDisabled={!branch?.excludedFromPurge}
-                  onClick={handleDownloadStarted}
-                  to={regulatoryReportDownloadURL}
+                <DropdownMenu.Group
+                  label={intl.formatMessage({ id: 'component_regulatory_report.report' })}
                 >
-                  {intl.formatMessage({ id: 'component_regulatory_report.download' })}
-                </DropdownMenu.ItemLinkDownload>
+                  <DropdownMenu.ItemLinkDownload
+                    download={[component.name, branch?.name, 'regulatory report.zip']
+                      .filter((s) => !!s)
+                      .join(' - ')}
+                    helpText={intl.formatMessage({
+                      id: 'component_regulatory_report.download.help_text',
+                    })}
+                    isDisabled={!branch?.excludedFromPurge}
+                    onClick={handleDownloadStarted}
+                    to={regulatoryReportDownloadURL}
+                  >
+                    {intl.formatMessage({ id: 'component_regulatory_report.download' })}
+                  </DropdownMenu.ItemLinkDownload>
+                </DropdownMenu.Group>
               </>
             )}
           </>

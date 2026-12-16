@@ -110,32 +110,31 @@ function HotspotSidebarHeader(props: SecurityHotspotsAppRendererProps) {
             id="filter-hotspots-menu"
             items={
               <>
-                <DropdownMenu.GroupLabel>
-                  {intl.formatMessage({ id: 'hotspot.filters.title' })}
-                </DropdownMenu.GroupLabel>
-                {isBranch(branchLike) && (
-                  <DropdownMenu.ItemButtonCheckable
-                    isChecked={Boolean(filters.inNewCodePeriod)}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      props.onChangeFilters({ inNewCodePeriod: !filters.inNewCodePeriod });
-                    }}
-                  >
-                    <FormattedMessage id="hotspot.filters.period.since_leak_period" />
-                  </DropdownMenu.ItemButtonCheckable>
-                )}
-                {userLoggedIn && (
-                  <DropdownMenu.ItemButtonCheckable
-                    isChecked={Boolean(filters.assignedToMe)}
-                    isDisabled={Boolean(component?.needIssueSync)}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      props.onChangeFilters({ assignedToMe: !filters.assignedToMe });
-                    }}
-                  >
-                    <FormattedMessage id="hotspot.filters.assignee.assigned_to_me" />
-                  </DropdownMenu.ItemButtonCheckable>
-                )}
+                <DropdownMenu.Group label={intl.formatMessage({ id: 'hotspot.filters.title' })}>
+                  {isBranch(branchLike) && (
+                    <DropdownMenu.ItemButtonCheckable
+                      isChecked={Boolean(filters.inNewCodePeriod)}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        props.onChangeFilters({ inNewCodePeriod: !filters.inNewCodePeriod });
+                      }}
+                    >
+                      <FormattedMessage id="hotspot.filters.period.since_leak_period" />
+                    </DropdownMenu.ItemButtonCheckable>
+                  )}
+                  {userLoggedIn && (
+                    <DropdownMenu.ItemButtonCheckable
+                      isChecked={Boolean(filters.assignedToMe)}
+                      isDisabled={Boolean(component?.needIssueSync)}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        props.onChangeFilters({ assignedToMe: !filters.assignedToMe });
+                      }}
+                    >
+                      <FormattedMessage id="hotspot.filters.assignee.assigned_to_me" />
+                    </DropdownMenu.ItemButtonCheckable>
+                  )}
+                </DropdownMenu.Group>
                 {isFiltered && (
                   <>
                     <DropdownMenu.Separator />

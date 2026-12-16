@@ -29,16 +29,13 @@ import { SuggestionsContext } from './SuggestionsContext';
 function Suggestions({ suggestions }: Readonly<{ suggestions: SuggestionLink[] }>) {
   return (
     <>
-      <DropdownMenu.GroupLabel>
-        <FormattedMessage id="docs.suggestion" />
-      </DropdownMenu.GroupLabel>
-
-      {suggestions.map((suggestion) => (
-        <DocItemLink key={suggestion.link} to={suggestion.link}>
-          {suggestion.text}
-        </DocItemLink>
-      ))}
-
+      <DropdownMenu.Group label={<FormattedMessage id="docs.suggestion" />}>
+        {suggestions.map((suggestion) => (
+          <DocItemLink key={suggestion.link} to={suggestion.link}>
+            {suggestion.text}
+          </DocItemLink>
+        ))}
+      </DropdownMenu.Group>
       <DropdownMenu.Separator />
     </>
   );
@@ -76,21 +73,25 @@ export function EmbedDocsPopup() {
 
       <DropdownMenu.Separator />
 
-      <DropdownMenu.GroupLabel asChild>
-        <h2>
-          <FormattedMessage id="docs.stay_connected" />
-        </h2>
-      </DropdownMenu.GroupLabel>
+      <DropdownMenu.Group
+        label={
+          <h2>
+            <FormattedMessage id="docs.stay_connected" />
+          </h2>
+        }
+      >
+        <DropdownMenu.ItemLink to="https://www.sonarsource.com/products/sonarqube/whats-new/?referrer=sonarqube">
+          <FormattedMessage id="docs.news" />
+        </DropdownMenu.ItemLink>
 
-      <DropdownMenu.ItemLink to="https://www.sonarsource.com/products/sonarqube/whats-new/?referrer=sonarqube">
-        <FormattedMessage id="docs.news" />
-      </DropdownMenu.ItemLink>
+        <DropdownMenu.ItemLink to="https://www.sonarsource.com/products/sonarqube/roadmap/?referrer=sonarqube">
+          <FormattedMessage id="docs.roadmap" />
+        </DropdownMenu.ItemLink>
 
-      <DropdownMenu.ItemLink to="https://www.sonarsource.com/products/sonarqube/roadmap/?referrer=sonarqube">
-        <FormattedMessage id="docs.roadmap" />
-      </DropdownMenu.ItemLink>
-
-      <DropdownMenu.ItemLink to="https://twitter.com/SonarQube">X @SonarQube</DropdownMenu.ItemLink>
+        <DropdownMenu.ItemLink to="https://twitter.com/SonarQube">
+          {'X @SonarQube'}
+        </DropdownMenu.ItemLink>
+      </DropdownMenu.Group>
     </>
   );
 }

@@ -47,7 +47,12 @@ it('should be able to render with suggestions and remove them', async () => {
   await user.click(screen.getByRole('button', { name: 'help' }));
 
   expect(screen.getByText('docs.suggestion')).toBeInTheDocument();
-  expect(screen.getByText('About Background Tasks')).toBeInTheDocument();
+  expect(screen.getByRole('group', { name: 'docs.suggestion' })).toContainElement(
+    screen.getByText('About Background Tasks'),
+  );
+  expect(screen.getByRole('group', { name: 'docs.stay_connected' })).not.toContainElement(
+    screen.getByText('About Background Tasks'),
+  );
 
   await user.click(screen.getByRole('button', { name: 'remove.suggestion' }));
   await user.click(screen.getByRole('button', { name: 'help' }));
