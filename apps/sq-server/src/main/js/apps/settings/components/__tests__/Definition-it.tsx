@@ -29,7 +29,7 @@ import SettingsServiceMock, {
 } from '~sq-server-commons/api/mocks/SettingsServiceMock';
 import { mockComponent } from '~sq-server-commons/helpers/mocks/component';
 import { renderComponent } from '~sq-server-commons/helpers/testReactTestingUtils';
-import { DEPRECATED_SETTINGS_KEYS, SettingsKey } from '~sq-server-commons/types/settings';
+import { SettingsKey } from '~sq-server-commons/types/settings';
 import { Component } from '~sq-server-commons/types/types';
 import Definition from '../Definition';
 
@@ -439,12 +439,6 @@ it('renders correctly with confirmation message', async () => {
   await user.click(ui.confirmDialog.by(ui.confirmButton).get());
   expect(ui.saveButton.query()).not.toBeInTheDocument();
   expect(await ui.savedNotification.find()).toBeInTheDocument();
-});
-
-it.each(DEPRECATED_SETTINGS_KEYS)('renders correctly for deprecated definition', (key) => {
-  renderDefinition({ key });
-
-  expect(byText('settings.deprecated_setting_warning').get()).toBeInTheDocument();
 });
 
 describe('Setting controlled by another setting', () => {

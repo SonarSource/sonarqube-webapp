@@ -39,7 +39,6 @@ export const enum SettingsKey {
   QPAdminCanDisableInheritedRules = 'sonar.qualityProfiles.allowDisableInheritedRules',
   MQRMode = 'sonar.multi-quality-mode.enabled',
   CodeSuggestion = 'sonar.ai.suggestions.enabled',
-  AutodetectAICode = 'sonar.autodetect.ai.code',
   IssueResolutionEnabled = 'sonar.issues.issueResolution.enabled',
   IssueResolutionGlobalEnabled = 'sonar.issues.issueResolution.global.enabled',
   RemediationAgentManualEnabled = 'sonar.remediationagent.manual.enabled',
@@ -63,8 +62,6 @@ export enum GlobalSettingKeys {
   RatingGrid = 'sonar.technicalDebt.ratingGrid',
   UpdatecenterActivated = 'sonar.updatecenter.activate',
 }
-
-export const DEPRECATED_SETTINGS_KEYS: SettingsKey[] = [SettingsKey.AutodetectAICode];
 
 export type SettingDefinitionAndValue = {
   definition: ExtendedSettingDefinition;

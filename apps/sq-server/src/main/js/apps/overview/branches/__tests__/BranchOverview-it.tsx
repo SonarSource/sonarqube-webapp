@@ -198,7 +198,6 @@ describe('project overview', () => {
     expect(byText('overview.accepted_issues.help').get()).toBeVisible();
     expect(byText('projects.ai_code_assurance_pass.description').get()).toBeInTheDocument();
     expect(byText('dependencies.risks').get()).toBeInTheDocument();
-    expect(screen.queryByText('projects.ai_code_detected.description')).not.toBeInTheDocument();
   });
 
   it('renders measures panel with no coverage setup link when both coverage measures are absent', async () => {
@@ -235,7 +234,6 @@ describe('project overview', () => {
     expect(await screen.findByText('metric.level.OK')).toBeInTheDocument();
 
     expect(byText('projects.ai_code_assurance_off.description').get()).toBeInTheDocument();
-    expect(screen.queryByText('projects.ai_code_detected.description')).not.toBeInTheDocument();
   });
 
   it('should link to the quality gate page of the project when AI code assurance is off', async () => {
@@ -257,30 +255,6 @@ describe('project overview', () => {
       'href',
       '/project/quality_gate?id=foo',
     );
-  });
-
-  it('should show a detected AI code message', async () => {
-    aiCodeAssuredHanler.setProject({
-      project: 'foo',
-      aiCodeAssurance: AiCodeAssuranceStatus.NONE,
-    });
-    qualityGatesHandler.setQualityGateProjectStatus(
-      mockQualityGateProjectStatus({
-        status: 'OK',
-      }),
-    );
-
-    renderBranchOverview(
-      {},
-      { featureList: [Feature.AiCodeAssurance] },
-      { configuration: { showSettings: true } },
-    );
-
-    expect(await screen.findByText('projects.ai_code_detected.description')).toBeInTheDocument();
-    expect(byRole('button', { name: 'deprecated' }).get()).toBeInTheDocument();
-    expect(
-      screen.getByRole('link', { name: 'projects.ai_code_detected.link' }),
-    ).toBeInTheDocument();
   });
 
   describe('Issues from SonarQube update', () => {

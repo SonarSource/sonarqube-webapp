@@ -23,7 +23,6 @@ import {
   AiCodeAssuranceStatus,
   getProjectBranchesAiCodeAssuranceStatus,
   getProjectContainsAiCode,
-  getProjectDetectedAiCode,
   setProjectAiGeneratedCode,
 } from '../ai-code-assurance';
 
@@ -40,7 +39,6 @@ interface AicaProject {
 }
 export class AiCodeAssuredServiceMock {
   projectList: AicaProject[] = [];
-  detectedAiCode = true;
 
   constructor() {
     this.reset();
@@ -50,7 +48,6 @@ export class AiCodeAssuredServiceMock {
 
     jest.mocked(setProjectAiGeneratedCode).mockImplementation(this.handleSetProjectAiGeneratedCode);
     jest.mocked(getProjectContainsAiCode).mockImplementation(this.handleProjectAiContainsCode);
-    jest.mocked(getProjectDetectedAiCode).mockImplementation(this.handleProjectDetectedAiCode);
   }
 
   handleProjectBranchAiAssuranceStatus = (project: string) => {
@@ -76,10 +73,6 @@ export class AiCodeAssuredServiceMock {
     return Promise.reject({
       errors: [{ msg: 'project not found' }],
     });
-  };
-
-  handleProjectDetectedAiCode = () => {
-    return Promise.resolve(this.detectedAiCode);
   };
 
   handleSetProjectAiGeneratedCode: typeof setProjectAiGeneratedCode = (
@@ -136,6 +129,5 @@ export class AiCodeAssuredServiceMock {
         containsAiCode: false,
       },
     ];
-    this.detectedAiCode = true;
   }
 }

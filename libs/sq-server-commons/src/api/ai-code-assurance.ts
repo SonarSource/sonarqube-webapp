@@ -48,12 +48,6 @@ export function getProjectContainsAiCode(project: string): Promise<boolean> {
     .catch(throwGlobalError);
 }
 
-export function getProjectDetectedAiCode(project: string): Promise<boolean> {
-  return getJSON('/api/projects/get_detected_ai_code', { project })
-    .then((response) => response.detectedAiCode)
-    .catch(throwGlobalError);
-}
-
 export function setProjectAiGeneratedCode(
   project: string,
   isAiCodeAssurance: boolean,

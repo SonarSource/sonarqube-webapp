@@ -21,7 +21,6 @@
 import {
   Heading,
   IconSparkle,
-  Link,
   LinkHighlight,
   LinkStandalone,
   Text,
@@ -29,16 +28,12 @@ import {
 import { FormattedMessage } from 'react-intl';
 import { useLocation } from 'react-router';
 import { ComponentQualifier } from '~shared/types/component';
-import { addons } from '~sq-server-addons/index';
 import { AiCodeAssuranceStatus } from '~sq-server-commons/api/ai-code-assurance';
 import DocumentationLink from '~sq-server-commons/components/common/DocumentationLink';
 import AICodeAssuranceStatus from '~sq-server-commons/components/typography/AICodeAssuranceStatus';
 import { useAvailableFeatures } from '~sq-server-commons/context/available-features/withAvailableFeatures';
 import { DocLink } from '~sq-server-commons/helpers/doc-links';
-import {
-  useProjectBranchesAiCodeAssuranceStatusQuery,
-  useProjectDetectedAiCodeQuery,
-} from '~sq-server-commons/queries/ai-code-assurance';
+import { useProjectBranchesAiCodeAssuranceStatusQuery } from '~sq-server-commons/queries/ai-code-assurance';
 import { Feature } from '~sq-server-commons/types/features';
 import { Component } from '~sq-server-commons/types/types';
 import { ProjectInformationSection } from './ProjectInformationSection';
@@ -62,45 +57,21 @@ export default function AiCodeStatus(props: Readonly<Props>) {
     },
   );
 
-  const { data: detectedAiCode } = useProjectDetectedAiCodeQuery(
-    { project: component },
-    {
-      enabled:
-        aiCodeAssuranceStatus === AiCodeAssuranceStatus.NONE &&
-        component.configuration?.showSettings === true,
-    },
-  );
-
   if (aiCodeAssuranceStatus === undefined) {
     return null;
   }
 
   return (
     <>
-      {(aiCodeAssuranceStatus !== AiCodeAssuranceStatus.NONE || detectedAiCode) && (
+      {aiCodeAssuranceStatus !== AiCodeAssuranceStatus.NONE && (
         <section className="sw:py-4">
           <Heading as="h3" className="sw:mb-2">
             <FormattedMessage id="project.info.contain_ai_code.title" />
           </Heading>
           <Text>
             <IconSparkle className="sw:mr-2" color="echoes-color-icon-accent" />
-            <FormattedMessage
-              id={
-                detectedAiCode
-                  ? 'project.info.detected_ai_code.description'
-                  : 'project.info.contain_ai_code.description'
-              }
-            />
+            <FormattedMessage id="project.info.contain_ai_code.description" />
           </Text>
-          {detectedAiCode && (
-            <div className="sw:mt-2">
-              <Link
-                to={addons?.aica?.getAICodeSettingsUrl(component.key, component.qualifier) ?? ''}
-              >
-                <FormattedMessage id="projects.ai_code_detected.link" />
-              </Link>
-            </div>
-          )}
         </section>
       )}
       {aiCodeAssuranceStatus !== AiCodeAssuranceStatus.NONE && (

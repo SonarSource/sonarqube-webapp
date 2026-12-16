@@ -44,7 +44,6 @@ export enum DocLink {
   AiAgentsDeploy = '/server-installation/ai-agents',
   AiCodeAssurance = '/ai-capabilities/',
   AiCodeAssuranceProfiles = '/quality-standards-administration/ai-code-assurance/quality-profiles-for-agentic-ai',
-  AiCodeDetection = '/ai-capabilities/autodetect-ai-code/',
   AiCodeFixEnabling = '/instance-administration/ai-features/enable-ai-codefix/',
   AiCodeAssuranceQualifyQualityGate = '/ai-capabilities/ai-code-assurance/',
   AlmAzureIntegration = '/discovering/devops-platforms/azure-devops',

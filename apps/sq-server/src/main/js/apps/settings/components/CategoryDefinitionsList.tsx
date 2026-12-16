@@ -24,7 +24,6 @@ import { ExtendedSettingDefinition } from '~shared/types/settings';
 import { getValues } from '~sq-server-commons/api/settings';
 import { SettingDefinitionAndValue } from '~sq-server-commons/types/settings';
 import { Component } from '~sq-server-commons/types/types';
-import { SETTING_CONFIRMATION_MESSAGE_IDS } from '../constants';
 import SubCategoryDefinitionsList from './SubCategoryDefinitionsList';
 
 interface Props {
@@ -75,7 +74,6 @@ export default class CategoryDefinitionsList extends React.PureComponent<Props, 
       return {
         definition,
         settingValue,
-        getConfirmationMessage: SETTING_CONFIRMATION_MESSAGE_IDS[definition.key],
       };
     });
 

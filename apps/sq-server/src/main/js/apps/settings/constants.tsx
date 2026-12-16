@@ -21,7 +21,7 @@
 import { ExtendedSettingDefinition } from '~shared/types/settings';
 import { DocLink } from '~sq-server-commons/helpers/doc-links';
 import { AlmKeys } from '~sq-server-commons/types/alm-settings';
-import { SettingDefinitionAndValue, SettingsKey } from '~sq-server-commons/types/settings';
+import { SettingsKey } from '~sq-server-commons/types/settings';
 
 import {
   ALM_INTEGRATION_CATEGORY,
@@ -263,15 +263,4 @@ export const SETTING_DISABLED_WHEN: Record<string, string> = {
 export const DEFINITION_DESCRIPTION_SETING_DOC_LINKS: Record<string, DocLink> = {
   [SettingsKey.IssueResolutionEnabled]: DocLink.IssuesManaging,
   [SettingsKey.IssueResolutionGlobalEnabled]: DocLink.IssuesManaging,
-};
-
-export const SETTING_CONFIRMATION_MESSAGE_IDS: Record<
-  string,
-  SettingDefinitionAndValue['getConfirmationMessage']
-> = {
-  [SettingsKey.AutodetectAICode]: (value: string, intl) =>
-    intl.formatMessage(
-      { id: 'property.sonar.autodetect.ai.code.confirmation' },
-      { value, p1: (text) => <p>{text}</p>, p: (text) => <p className="sw:mt-2">{text}</p> },
-    ),
 };

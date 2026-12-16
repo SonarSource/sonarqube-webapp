@@ -19,31 +19,16 @@
  */
 
 import styled from '@emotion/styled';
-import {
-  Badge,
-  BadgeVariety,
-  cssVar,
-  IconSparkle,
-  Link,
-  LinkHighlight,
-  Popover,
-  Text,
-  TextSize,
-  ToggleTip,
-} from '@sonarsource/echoes-react';
-import { FormattedMessage, useIntl } from 'react-intl';
+import { cssVar, Link, LinkHighlight, Text, TextSize } from '@sonarsource/echoes-react';
+import { FormattedMessage } from 'react-intl';
 import { ComponentQualifier } from '~shared/types/component';
-import { addons } from '~sq-server-addons/index';
 import { AiCodeAssuranceStatus } from '~sq-server-commons/api/ai-code-assurance';
 import DocumentationLink from '~sq-server-commons/components/common/DocumentationLink';
 import AICodeAssuranceStatus from '~sq-server-commons/components/typography/AICodeAssuranceStatus';
 import { useAvailableFeatures } from '~sq-server-commons/context/available-features/withAvailableFeatures';
 import { DocLink } from '~sq-server-commons/helpers/doc-links';
-import {
-  useProjectBranchesAiCodeAssuranceStatusQuery,
-  useProjectDetectedAiCodeQuery,
-} from '~sq-server-commons/queries/ai-code-assurance';
 import { getProjectQualityGateUrl } from '~sq-server-commons/helpers/urls';
+import { useProjectBranchesAiCodeAssuranceStatusQuery } from '~sq-server-commons/queries/ai-code-assurance';
 import { Branch } from '~sq-server-commons/types/branch-like';
 import { Feature } from '~sq-server-commons/types/features';
 import { Component } from '~sq-server-commons/types/types';
@@ -56,7 +41,6 @@ interface Props {
 export default function AICodeStatus(props: Readonly<Props>) {
   const { branch, component } = props;
   const { hasFeature } = useAvailableFeatures();
-  const intl = useIntl();
 
   const { data: aiCodeAssuranceStatus } = useProjectBranchesAiCodeAssuranceStatusQuery(
     {
@@ -68,48 +52,9 @@ export default function AICodeStatus(props: Readonly<Props>) {
         component.qualifier === ComponentQualifier.Project && hasFeature(Feature.AiCodeAssurance),
     },
   );
-  const { data: detectedAiCode } = useProjectDetectedAiCodeQuery(
-    { project: component },
-    {
-      enabled:
-        aiCodeAssuranceStatus === AiCodeAssuranceStatus.NONE &&
-        component.configuration?.showSettings === true,
-    },
-  );
 
   if (aiCodeAssuranceStatus === undefined) {
     return null;
-  }
-
-  if (aiCodeAssuranceStatus === AiCodeAssuranceStatus.NONE && detectedAiCode) {
-    return (
-      <AICodeAssuranceStatusWrapper className="sw:ml-6 sw:pl-6">
-        <Text isHighlighted>
-          <IconSparkle className="sw:mr-1" />
-          <FormattedMessage id="projects.ai_code_detected.title" />
-          <Popover description={<FormattedMessage id="settings.deprecated_setting_warning" />}>
-            <Badge className="sw:ml-2" isInteractive variety={BadgeVariety.Danger}>
-              <FormattedMessage id="deprecated" />
-            </Badge>
-          </Popover>
-        </Text>
-        <div className="sw:flex sw:items-center sw:gap-2 sw:mt-2">
-          <Text as="p" isSubtle size={TextSize.Small}>
-            <FormattedMessage id="projects.ai_code_detected.description" />
-          </Text>
-
-          <ToggleTip
-            className="sw:mb-1"
-            extraContent={<FormattedMessage id="projects.ai_code_detected.tooltip.content" />}
-            side="right"
-          />
-        </div>
-
-        <Link to={addons?.aica?.getAICodeSettingsUrl(component.key, component.qualifier) ?? ''}>
-          {intl.formatMessage({ id: 'projects.ai_code_detected.link' })}
-        </Link>
-      </AICodeAssuranceStatusWrapper>
-    );
   }
 
   return (

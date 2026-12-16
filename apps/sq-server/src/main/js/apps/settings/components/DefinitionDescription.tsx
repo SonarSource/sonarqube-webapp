@@ -18,19 +18,12 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import {
-  LinkHighlight,
-  MessageCallout,
-  MessageVariety,
-  Text,
-  Tooltip,
-} from '@sonarsource/echoes-react';
+import { LinkHighlight, Text, Tooltip } from '@sonarsource/echoes-react';
 import { FormattedMessage, useIntl } from 'react-intl';
 import DefinitionDescriptionBase from '~shared/components/configuration/DefinitionDescriptionBase';
 import { ExtendedSettingDefinition } from '~shared/types/settings';
 import DocumentationLink from '~sq-server-commons/components/common/DocumentationLink';
 import { hasMessage } from '~sq-server-commons/helpers/l10n';
-import { DEPRECATED_SETTINGS_KEYS, SettingsKey } from '~sq-server-commons/types/settings';
 import { Component } from '~sq-server-commons/types/types';
 import { DEFINITION_DESCRIPTION_SETING_DOC_LINKS } from '../constants';
 
@@ -41,7 +34,6 @@ interface Props {
 
 export default function DefinitionDescription({ component, definition }: Readonly<Props>) {
   const intl = useIntl();
-  const isDeprecated = DEPRECATED_SETTINGS_KEYS.includes(definition.key as SettingsKey);
 
   const descriptionKey = component
     ? `property.${definition.key}.description.project`
@@ -74,11 +66,6 @@ export default function DefinitionDescription({ component, definition }: Readonl
       descriptionOverride={descriptionOverride}
       nameOverride={nameOverride}
     >
-      {isDeprecated && (
-        <MessageCallout variety={MessageVariety.Warning}>
-          <FormattedMessage id="settings.deprecated_setting_warning" />
-        </MessageCallout>
-      )}
       <Tooltip
         content={intl.formatMessage(
           {
