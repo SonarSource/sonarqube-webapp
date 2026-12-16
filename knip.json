@@ -173,6 +173,12 @@
         "config": ["playwright.config.ts"]
       }
     },
+    "private/sq-server-e2e-tests": {
+      "project": ["**/*.{ts,tsx,js}", "!test-data/**"],
+      "playwright": {
+        "config": ["suites/*/playwright.config.ts"]
+      }
+    },
     "private/sq-cloud-metrics": {
       "entry": ["src/**/*.{js,mjs}"],
       "project": ["src/**/*.{js,mjs}"]
