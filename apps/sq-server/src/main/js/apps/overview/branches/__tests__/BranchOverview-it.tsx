@@ -238,6 +238,27 @@ describe('project overview', () => {
     expect(screen.queryByText('projects.ai_code_detected.description')).not.toBeInTheDocument();
   });
 
+  it('should link to the quality gate page of the project when AI code assurance is off', async () => {
+    aiCodeAssuredHanler.setProject({
+      project: 'foo',
+      aiCodeAssurance: AiCodeAssuranceStatus.AI_CODE_ASSURED_OFF,
+    });
+    jest
+      .mocked(getQualityGateProjectStatus)
+      .mockResolvedValueOnce(mockQualityGateProjectStatus({ status: 'OK' }));
+
+    renderBranchOverview(
+      {},
+      { featureList: [Feature.AiCodeAssurance] },
+      { configuration: { showQualityGates: true } },
+    );
+
+    expect(await byRole('link', { name: /AI_CODE_ASSURANCE_OFF/ }).find()).toHaveAttribute(
+      'href',
+      '/project/quality_gate?id=foo',
+    );
+  });
+
   it('should show a detected AI code message', async () => {
     aiCodeAssuredHanler.setProject({
       project: 'foo',

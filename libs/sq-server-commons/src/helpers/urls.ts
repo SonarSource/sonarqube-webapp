@@ -165,6 +165,10 @@ export function getProjectQueryUrl(
   };
 }
 
+export function getProjectQualityGateUrl(project: string): To {
+  return { pathname: '/project/quality_gate', search: queryToSearchString({ id: project }) };
+}
+
 export function getPortfolioUrl(key: string): To {
   return { pathname: '/portfolio', search: queryToSearchString({ id: key }) };
 }

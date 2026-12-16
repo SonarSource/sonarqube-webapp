@@ -43,6 +43,7 @@ import {
   useProjectBranchesAiCodeAssuranceStatusQuery,
   useProjectDetectedAiCodeQuery,
 } from '~sq-server-commons/queries/ai-code-assurance';
+import { getProjectQualityGateUrl } from '~sq-server-commons/helpers/urls';
 import { Branch } from '~sq-server-commons/types/branch-like';
 import { Feature } from '~sq-server-commons/types/features';
 import { Component } from '~sq-server-commons/types/types';
@@ -122,7 +123,9 @@ export default function AICodeStatus(props: Readonly<Props>) {
                 <FormattedMessage
                   id="projects.branches.AI_CODE_ASSURANCE_OFF.admin.content"
                   values={{
-                    link: (text) => <Link to="/project/quality_gate">{text}</Link>,
+                    link: (text) => (
+                      <Link to={getProjectQualityGateUrl(component.key)}>{text}</Link>
+                    ),
                   }}
                 />
               )}
