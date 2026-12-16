@@ -1071,7 +1071,6 @@
   "main_branch_remediation.backlogHistory.change_tooltip": "Percentage change in open {findingType, select, sca {dependency risks} other {issues}} from the start to the end of the selected {days, number}-day period. A decrease means fewer {findingType, select, sca {dependency risks} other {issues}} remain open.",
   "main_branch_remediation.backlogHistory.no_change": "No change since the start of the period",
   "main_branch_remediation.backlogHistory.missing_end": "No backlog data is available for this period.",
-  "main_branch_remediation.backlogHistory.data_from": "Data available from {date} (UTC)",
   "main_branch_remediation.backlogHistory.unavailable": "Unavailable",
   "main_branch_remediation.backlogHistory.date": "{date} (UTC)",
   "main_branch_remediation.backlogHistory.keyboard_hint": "Use Left and Right arrows to explore snapshots, Home and End for the first and last, and Escape to dismiss details.",
