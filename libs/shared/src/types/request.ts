@@ -59,3 +59,7 @@ export interface RequestOptions {
   signal?: AbortSignal;
   useQueryParams?: boolean;
 }
+
+// Keeping the types aligned with sq-cloud and sq-server
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export type RequestData = Record<string, any>;

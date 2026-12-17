@@ -29,6 +29,9 @@ export const sharedFeatureFlagDefaults = {
   securityStlTaintCryptoPostureEnableCustomPolicies: false,
   designArchitectureSquadExtensionPack: false,
   designArchitectureSquadPerformanceLimits: DEFAULT_PERFORMANCE_LIMITS,
+  // Replaces the projects page sidebar with the multi-select filters dropdown.
+  // LaunchDarkly key: front-end-engineering-release-projects-list-redesign-26-27.
+  frontEndEngineeringReleaseProjectsListRedesign2627: false,
   frontEndEngineeringReleaseSonarBrand27: false,
   // Shows the Registries tab under Container images (container registry scanning).
   // LaunchDarkly key: cloud-security-enable-container-registry-scanning-api (also gates the backend endpoints).

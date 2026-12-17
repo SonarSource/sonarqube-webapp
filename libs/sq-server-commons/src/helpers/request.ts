@@ -18,15 +18,14 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { getIntl } from './l10nBundle';
 import { AxiosResponse } from 'axios';
 import { isNil, omitBy } from 'lodash';
 import { getBackendErrorSummary } from '~shared/helpers/backend-errors';
-import { RequestData } from '~shared/helpers/request';
-import { HttpStatus } from '~shared/types/request';
+import { HttpStatus, RequestData } from '~shared/types/request';
 import { getCookie } from './cookies';
 import { getCachedCSRFToken, setCachedCSRFToken } from './csrf-token';
 import handleRequiredAuthentication from './handleRequiredAuthentication';
+import { getIntl } from './l10nBundle';
 
 import { stringify } from './stringify-queryparams';
 import { getBaseUrl } from './system';
@@ -75,7 +74,7 @@ function cacheCSRFTokenFromResponse(response: Response, url: string): Response {
   return response;
 }
 
-export type { RequestData } from '~shared/helpers/request';
+export type { RequestData } from '~shared/types/request';
 
 export function omitNil(obj: RequestData): RequestData {
   return omitBy(obj, isNil);

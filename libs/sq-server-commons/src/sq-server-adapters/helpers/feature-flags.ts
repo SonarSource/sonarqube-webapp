@@ -47,6 +47,7 @@ type LegacyFlagSet = typeof defaultFlags & FlagSet; // NOSONAR - Frozen legacy d
 
 const nextFlags: SharedFlagSet = {
   ...sharedFlags,
+  frontEndEngineeringReleaseProjectsListRedesign2627: true,
   frontEndEngineeringReleaseSonarBrand27: true,
 };
 

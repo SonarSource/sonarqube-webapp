@@ -120,6 +120,7 @@ const projectConfig = {
 
     // Shared libraries aliases, following token is used in the nx shared-library generator
     // <<shared-libraries-aliases>>
+    '^~feature-projects/(.+)': '<rootDir>/libs/feature-projects/src/$1',
     '^~feature-gitar-dashboard/(.+)': '<rootDir>/private/libs/feature-gitar-dashboard/src/$1',
     '^~feature-remediation-dashboard/(.+)':
       '<rootDir>/private/libs/feature-remediation-dashboard/src/$1',

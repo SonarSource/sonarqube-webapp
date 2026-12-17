@@ -20,7 +20,7 @@
 
 import { queryOptions } from '@tanstack/react-query';
 import { searchIssues } from '../api/issues';
-import { RequestData } from '../helpers/request';
+import { RequestData } from '../types/request';
 import { createQueryHook, StaleTime } from './common';
 
 /**

@@ -20,10 +20,10 @@
 
 import { throwGlobalError } from '~adapters/helpers/error';
 import { getJSON } from '~adapters/helpers/request';
-import { RequestData } from '../helpers/request';
 import { SoftwareQualityImpact } from '../types/clean-code-taxonomy';
-import { Paging } from '../types/paging';
 import { AgentIssueIdentity, LegacyIssueIdentity, ScannerIssueIdentity } from '../types/issues';
+import { Paging } from '../types/paging';
+import { RequestData } from '../types/request';
 
 export interface IssueBaseShared {
   component: string;

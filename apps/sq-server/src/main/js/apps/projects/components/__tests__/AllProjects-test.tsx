@@ -18,13 +18,15 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { screen, within } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { mockFlags, resetFeatureFlagMocks } from '~adapters/helpers/feature-flags-test-utils';
 import { save } from '~shared/helpers/storage';
 import { byLabelText, byRole, byText } from '~shared/helpers/testSelector';
 import { ComponentQualifier } from '~shared/types/component';
 import { MetricKey } from '~shared/types/metrics';
 import { ModeServiceMock } from '~sq-server-commons/api/mocks/ModeServiceMock';
+import { searchProjects } from '~sq-server-commons/api/components';
 import { ProjectsServiceMock } from '~sq-server-commons/api/mocks/ProjectsServiceMock';
 import { mockAppState, mockLoggedInUser } from '~sq-server-commons/helpers/testMocks';
 import { renderAppRoutes } from '~sq-server-commons/helpers/testReactTestingUtils';
@@ -35,6 +37,16 @@ import { LS_PROJECTS_SORT, LS_PROJECTS_VIEW } from '../AllProjects';
 jest.mock('~sq-server-commons/api/components');
 jest.mock('~sq-server-commons/api/measures');
 jest.mock('~sq-server-commons/api/favorites');
+
+// The redesigned page searches through the feature module: route it to the mocked API
+jest.mock('~feature-projects/api/projects', () => ({
+  searchProjects: (data: Parameters<typeof searchProjects>[0]) =>
+    jest
+      .requireMock<typeof import('~sq-server-commons/api/components')>(
+        '~sq-server-commons/api/components',
+      )
+      .searchProjects(data),
+}));
 
 jest.mock('~shared/helpers/storage', () => {
   const fakeStorage: Record<string, string> = {
@@ -59,6 +71,8 @@ beforeEach(() => {
   jest.clearAllMocks();
   projectHandler.reset();
   modeHandler.reset();
+  resetFeatureFlagMocks();
+  mockFlags({ frontEndEngineeringReleaseProjectsListRedesign2627: false });
 });
 
 it('renders correctly', async () => {
@@ -68,6 +82,8 @@ it('renders correctly', async () => {
   expect(await ui.perspectiveSelect.find()).toBeInTheDocument();
   expect(await ui.projects.findAll()).toHaveLength(20);
   expect(ui.buttonCoverage.query()).not.toBeInTheDocument();
+  expect(ui.sidebar.get()).toBeInTheDocument();
+  expect(ui.filtersButton.query()).not.toBeInTheDocument();
 });
 
 it('shows the project coverage button for a system admin', async () => {
@@ -146,6 +162,90 @@ it('shows the empty favorite state when the user has no favorite projects', asyn
   expect(ui.exploreProjectsLink.get()).toHaveAttribute('href', '/projects/all');
 });
 
+describe('with the projects list redesign', () => {
+  beforeEach(() => {
+    mockFlags({ frontEndEngineeringReleaseProjectsListRedesign2627: true });
+  });
+
+  it('replaces the sidebar with the filters dropdown', async () => {
+    renderProjects(BASE_PATH);
+
+    expect(await ui.projects.findAll()).toHaveLength(20);
+    expect(ui.filtersButton.get()).toBeInTheDocument();
+    expect(ui.sidebar.query()).not.toBeInTheDocument();
+  });
+
+  it('searches with the filters selected in the URL', async () => {
+    renderProjects(`${BASE_PATH}?gate=OK&reliability=3,1&search=foo`);
+
+    expect(await ui.filtersButton.find()).toHaveAccessibleName(/3/);
+    expect(jest.mocked(searchProjects)).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        filter: expect.stringMatching(
+          /^alert_status = OK and \w*reliability_rating IN \(1, 3\) and query = "foo"$/,
+        ) as string,
+      }),
+    );
+  });
+
+  it('updates the URL when selecting filters', async () => {
+    const user = userEvent.setup();
+    renderProjects(BASE_PATH);
+
+    await user.click(await ui.filtersButton.find());
+    await user.click(byRole('option', { name: /^projects\.facets\.quality_gate/ }).get());
+    await user.click(await byRole('radio', { name: /metric\.level\.OK/ }).find());
+
+    expect(jest.mocked(searchProjects)).toHaveBeenLastCalledWith(
+      expect.objectContaining({ filter: 'alert_status = OK' }),
+    );
+  });
+
+  it('searches and sorts from the toolbar', async () => {
+    const user = userEvent.setup();
+    renderProjects(BASE_PATH);
+
+    await user.type(
+      await byRole('searchbox', { name: /search\.search_for_projects/ }).find(),
+      'sonar',
+    );
+    await waitFor(() => {
+      expect(jest.mocked(searchProjects)).toHaveBeenLastCalledWith(
+        expect.objectContaining({ filter: 'query = "sonar"' }),
+      );
+    });
+
+    await user.click(ui.toolbarSortSelect.get());
+    await user.click(byRole('option', { name: /projects\.sorting\.analysis_date$/ }).get());
+    expect(jest.mocked(searchProjects)).toHaveBeenLastCalledWith(
+      expect.objectContaining({ s: 'analysisDate' }),
+    );
+
+    await user.click(byRole('button', { name: 'projects.sort_ascending' }).get());
+    expect(jest.mocked(searchProjects)).toHaveBeenLastCalledWith(
+      expect.objectContaining({ asc: false, s: 'analysisDate' }),
+    );
+  });
+
+  it('switches the perspective and the sort from the toolbar', async () => {
+    const user = userEvent.setup();
+    renderProjects(`${BASE_PATH}?sort=coverage`);
+
+    await user.click(await byRole('radio', { name: 'projects.view.new_code' }).find());
+
+    expect(jest.mocked(searchProjects)).toHaveBeenLastCalledWith(
+      expect.objectContaining({ s: MetricKey.new_coverage }),
+    );
+    expect(ui.toolbarSortSelect.get()).toHaveValue('sort_by_x.projects.sorting.new_coverage');
+  });
+
+  it('shows the total in the toolbar', async () => {
+    renderProjects(BASE_PATH);
+
+    expect(await byText(/projects\.total_x/).findAll()).not.toHaveLength(0);
+  });
+});
+
 function renderProjects(navigateTo?: string, currentUser?: CurrentUser) {
   return renderAppRoutes(BASE_PATH, projectRoutes, {
     appState: mockAppState({
@@ -158,6 +258,8 @@ function renderProjects(navigateTo?: string, currentUser?: CurrentUser) {
 
 const ui = {
   loading: byText('loading'),
+  filtersButton: byRole('button', { name: /projects\.filters\.title/ }),
+  sidebar: byRole('region', { name: 'filters' }),
   myFavoritesToggleOption: byRole('radio', { name: 'my_favorites' }),
   allToggleOption: byRole('radio', { name: 'all' }),
   buttonCoverage: byRole('link', { name: 'projects.coverage' }),
@@ -174,4 +276,5 @@ const ui = {
   }),
   perspectiveSelect: byLabelText('projects.perspective'),
   sortSelect: byLabelText('projects.sort_by'),
+  toolbarSortSelect: byRole('combobox', { name: 'projects.sort_by' }),
 };

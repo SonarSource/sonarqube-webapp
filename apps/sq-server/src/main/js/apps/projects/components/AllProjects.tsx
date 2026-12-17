@@ -18,13 +18,19 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import { Heading, Layout, Spinner } from '@sonarsource/echoes-react';
-import { chunk, keyBy, last, mapValues, omitBy, pick } from 'lodash';
+import { ButtonGroup, Heading, Layout, Spinner } from '@sonarsource/echoes-react';
+import { chunk, keyBy, last, mapValues, omit, omitBy, pick } from 'lodash';
 import { useEffect, useMemo } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { FormattedMessage, useIntl } from 'react-intl';
+import { useIntl } from 'react-intl';
 import { GlobalFooter } from '~adapters/components/layout/GlobalFooter';
+import { useFlag } from '~adapters/helpers/feature-flags';
 import { useCurrentUser } from '~adapters/helpers/users';
+import { ProjectsToolbar } from '~feature-projects/filters/ProjectsToolbar';
+import { parseFiltersQuery, serializeFiltersQuery } from '~feature-projects/filters/query';
+import { getFilterCount } from '~feature-projects/filters/utils';
+import { useProjectsListQuery } from '~feature-projects/queries/projects';
+import { CATEGORY_IDS } from '~feature-projects/types';
 import A11ySkipTarget from '~shared/components/a11y/A11ySkipTarget';
 import ListFooter from '~shared/components/controls/ListFooter';
 import { useLocation, useRouter } from '~shared/components/hoc/withRouter';
@@ -32,8 +38,9 @@ import { isDefined } from '~shared/helpers/types';
 import useLocalStorage from '~shared/helpers/useLocalStorage';
 import { ComponentQualifier } from '~shared/types/component';
 import { RawQuery } from '~shared/types/router';
-import { searchProjects } from '~sq-server-commons/api/components';
+import { ComponentRaw, searchProjects } from '~sq-server-commons/api/components';
 import EmptySearch from '~sq-server-commons/components/common/EmptySearch';
+import CurrentUserHomePageSelect from '~sq-server-commons/components/controls/HomePageSelect';
 import '~sq-server-commons/components/search-navigator.css';
 import { useAppState } from '~sq-server-commons/context/app-state/withAppStateContext';
 import { useAvailableFeatures } from '~sq-server-commons/context/available-features/withAvailableFeatures';
@@ -51,11 +58,14 @@ import { isLoggedIn } from '~sq-server-commons/types/users';
 import { parseUrlQuery } from '../query';
 import '../styles.css';
 import { SORTING_SWITCH, defineMetrics, getFacetsMap, parseSorting } from '../utils';
+import ApplicationCreationButton from './ApplicationCreation';
 import EmptyFavoriteSearch from './EmptyFavoriteSearch';
 import EmptyInstance from './EmptyInstance';
 import NoFavoriteProjects from './NoFavoriteProjects';
 import PageHeader from './PageHeader';
 import PageSidebar from './PageSidebar';
+import ProjectCoverageButton from './ProjectCoverageButton';
+import ProjectCreationButton from './ProjectCreationMenu';
 import ProjectsList from './ProjectsList';
 
 export const LS_PROJECTS_SORT = 'sonarqube.projects.sort';
@@ -73,20 +83,33 @@ function AllProjects({ isFavorite }: Readonly<{ isFavorite: boolean }>) {
   const [projectsSort, setProjectsSort] = useLocalStorage(LS_PROJECTS_SORT);
   const [projectsView, setProjectsView] = useLocalStorage(LS_PROJECTS_VIEW);
   const { data: isStandardMode = false, isLoading: loadingMode } = useStandardExperienceModeQuery();
+  const isRedesignEnabled = useFlag('frontEndEngineeringReleaseProjectsListRedesign2627');
+  const { hasFeature } = useAvailableFeatures();
+  const scaEnabled = hasFeature(Feature.Sca);
+
+  const legacyProjectsQuery = useProjectsQuery(
+    {
+      isFavorite,
+      query: parsedQuery,
+      isStandardMode,
+    },
+    { enabled: !isRedesignEnabled, refetchOnMount: 'always' },
+  );
+
+  // With the redesign, filters are read from the URL by the multi-select filters
+  const filtersQuery = parseFiltersQuery(query);
+  const queryWithoutFilters = omit(parsedQuery, CATEGORY_IDS);
+  const projectsQuery = useProjectsListQuery<ComponentRaw>(
+    { isFavorite, query },
+    { enabled: isRedesignEnabled, refetchOnMount: 'always' },
+  );
 
   const {
     data: projectPages,
     isLoading: loadingProjects,
     isFetchingNextPage,
     fetchNextPage,
-  } = useProjectsQuery(
-    {
-      isFavorite,
-      query: parsedQuery,
-      isStandardMode,
-    },
-    { refetchOnMount: 'always' },
-  );
+  } = isRedesignEnabled ? projectsQuery : legacyProjectsQuery;
   const { data: { projects: scannableProjects = [] } = {}, isLoading: loadingScannableProjects } =
     useMyScannableProjectsQuery();
   const { projects, facets, paging } = useMemo(
@@ -107,8 +130,6 @@ function AllProjects({ isFavorite }: Readonly<{ isFavorite: boolean }>) {
     [projectPages, scannableProjects, isStandardMode],
   );
 
-  const { hasFeature } = useAvailableFeatures();
-  const scaEnabled = hasFeature(Feature.Sca);
   // Fetch measures by using chunks of 50
   const measureQueries = useMeasuresForProjectsQuery({
     projectKeys: projects.map((p) => p.key),
@@ -204,8 +225,11 @@ function AllProjects({ isFavorite }: Readonly<{ isFavorite: boolean }>) {
     setProjectsView(query.view);
   };
 
-  const isFiltered = hasFilterParams(parsedQuery);
+  const isFiltered = isRedesignEnabled
+    ? hasFilterParams(queryWithoutFilters) || getFilterCount(filtersQuery) > 0
+    : hasFilterParams(parsedQuery);
   const pageTitle = intl.formatMessage({ id: 'projects.page' });
+  const applicationsEnabled = appState.qualifiers.includes(ComponentQualifier.Application);
 
   return (
     <Layout.ContentGrid id="projects-page">
@@ -214,46 +238,91 @@ function AllProjects({ isFavorite }: Readonly<{ isFavorite: boolean }>) {
         {pageTitle}
       </Heading>
 
-      <Layout.AsideLeft size="large">
-        <section aria-label={intl.formatMessage({ id: 'filters' })}>
-          <A11ySkipTarget
-            anchor="projects_filters"
-            label={intl.formatMessage({ id: 'projects.skip_to_filters' })}
-            weight={10}
-          />
+      {!isRedesignEnabled && (
+        <Layout.AsideLeft size="large">
+          <section aria-label={intl.formatMessage({ id: 'filters' })}>
+            <A11ySkipTarget
+              anchor="projects_filters"
+              label={intl.formatMessage({ id: 'projects.skip_to_filters' })}
+              weight={10}
+            />
 
-          <PageSidebar
-            applicationsEnabled={appState.qualifiers.includes(ComponentQualifier.Application)}
-            facets={facets}
-            loadSearchResultCount={loadSearchResultCount}
-            onClearAll={handleClearAll}
-            onQueryChange={updateLocationQuery}
-            query={parsedQuery}
-            scaEnabled={scaEnabled}
-            view={queryView}
-          />
-        </section>
-      </Layout.AsideLeft>
+            <PageSidebar
+              applicationsEnabled={applicationsEnabled}
+              facets={facets}
+              loadSearchResultCount={loadSearchResultCount}
+              onClearAll={handleClearAll}
+              onQueryChange={updateLocationQuery}
+              query={parsedQuery}
+              scaEnabled={scaEnabled}
+              view={queryView}
+            />
+          </section>
+        </Layout.AsideLeft>
+      )}
 
       <Layout.PageGrid>
         <A11ySkipTarget anchor="projects_main" />
-        <Heading as="h2" className="sw:sr-only">
-          <FormattedMessage id="list_of_projects" />
-        </Heading>
+        {!isRedesignEnabled && (
+          <Heading as="h2" className="sw:sr-only">
+            {intl.formatMessage({ id: 'list_of_projects' })}
+          </Heading>
+        )}
+        {isRedesignEnabled && (
+          <Layout.PageHeader
+            actions={
+              <ButtonGroup>
+                <ProjectCoverageButton currentUser={currentUser} />
+                <ProjectCreationButton />
+                <ApplicationCreationButton />
+                <CurrentUserHomePageSelect currentPage={{ type: 'PROJECTS' }} />
+              </ButtonGroup>
+            }
+            title={<Layout.PageHeader.Title>{pageTitle}</Layout.PageHeader.Title>}
+          />
+        )}
 
         <Layout.PageContent>
-          <PageHeader
-            currentUser={currentUser}
-            onPerspectiveChange={handlePerspectiveChange}
-            onQueryChange={updateLocationQuery}
-            onSortChange={handleSortChange}
-            query={parsedQuery}
-            selectedSort={querySort}
-            total={paging?.total}
-            view={queryView}
-          />
+          {!isRedesignEnabled && (
+            <PageHeader
+              currentUser={currentUser}
+              onPerspectiveChange={handlePerspectiveChange}
+              onQueryChange={updateLocationQuery}
+              onSortChange={handleSortChange}
+              query={parsedQuery}
+              selectedSort={querySort}
+              total={paging?.total}
+              view={queryView}
+            />
+          )}
 
           <div className="it__layout-page-main-inner it__projects-list">
+            {isRedesignEnabled && (
+              <ProjectsToolbar
+                defaultSort={isLoggedIn(currentUser) ? 'name' : 'analysis_date'}
+                facets={facets}
+                isLoading={loadingProjects}
+                isStandardMode={isStandardMode}
+                onFilterChange={(changes) => {
+                  updateLocationQuery(serializeFiltersQuery(changes));
+                }}
+                onPerspectiveChange={(view) => {
+                  handlePerspectiveChange({ view });
+                }}
+                onReset={handleClearAll}
+                onSearchChange={(search) => {
+                  updateLocationQuery({ search });
+                }}
+                onSortChange={handleSortChange}
+                query={filtersQuery}
+                search={parsedQuery.search}
+                showQualifier={applicationsEnabled}
+                showScaRating={scaEnabled}
+                sort={querySort}
+                total={paging?.total}
+                view={queryView}
+              />
+            )}
             <output>
               <Spinner isLoading={isLoading}>
                 {readyProjects.length === 0 && isFiltered && isFavorite && (
@@ -277,7 +346,7 @@ function AllProjects({ isFavorite }: Readonly<{ isFavorite: boolean }>) {
                 <ProjectsList
                   cardType={queryView}
                   isFavorite={isFavorite}
-                  isFiltered={hasFilterParams(parsedQuery)}
+                  isFiltered={isFiltered}
                   measures={measures}
                   projects={readyProjects}
                   query={parsedQuery}

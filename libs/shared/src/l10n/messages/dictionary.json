@@ -2,5 +2,6 @@
   "about_x": "About {x}",
   "global_nav.news.tooltip": "Product news",
   "global_nav.news.tooltip.unread": "Product news, {count, plural, one {# unread update} other {# unread updates}}",
-  "prioritized": "Prioritized"
+  "prioritized": "Prioritized",
+  "sort_by_x": "Sort by {x}"
 }
