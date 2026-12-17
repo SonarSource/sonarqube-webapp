@@ -7,7 +7,8 @@ Enable auto-merge only for a PR that meets all of these conditions:
   assessment is available, this condition is not met.
 - It has no unresolved review threads, and every reviewer comment has been replied to or addressed.
 - Gitar has approved its latest commit. An approval of an earlier commit does not count.
-- It modifies only `.ts` and `.tsx` files under `apps/`, `libs/`, `private/apps/` or `private/libs/`.
+- Every file it modifies is under `apps/`, `libs/`, `private/apps/` or `private/libs/` and is either a `.ts` or `.tsx` file, or a
+  Jest snapshot file (a `.snap` file inside a `__snapshots__/` folder).
 - It is not a draft.
 
 If auto-merge is already enabled and a new commit, comment, review thread, draft conversion or
