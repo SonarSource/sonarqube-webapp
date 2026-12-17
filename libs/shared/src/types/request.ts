@@ -56,5 +56,6 @@ export interface RequestOptions {
    * @deprecated use axios for v2 endpoints
    */
   isExternal?: boolean;
+  signal?: AbortSignal;
   useQueryParams?: boolean;
 }
