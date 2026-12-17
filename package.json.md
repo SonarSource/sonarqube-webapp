@@ -245,14 +245,6 @@ These overrides cross major versions, so changes require checking test discovery
 
 We patch jsdom to allow to mock the window.location objects in tests following the recommendations from jest team here: https://jestjs.io/blog#known-issues
 
-### nwsapi
-
-This is a dependency of jsdom and is a CSS selectors Engine, it can have a big impact on test performance.
-Its versioning is closely tied to jsdom, to update it we should instead update jsdom or jest-environment-jsdom.
-
-This is necessary, because more recent patch versions are broken.
-(For instance: [2.2.14](https://github.com/dperini/nwsapi/issues/135))
-
 ### parse5
 
 We pin all transitive `parse5` dependencies to 8.1.1 to fix CVE-2026-133245. The latest `cheerio@1.2.0` (also used by `@cyclonedx/cdxgen`) and `jest-environment-jsdom@30.5.2` still require parse5 7 through Cheerio and jsdom 26, so updating their transitive dependencies within the supported ranges cannot fix these paths. The `rehype-raw` path uses the updated `hast-util-raw@9.2.1`, which accepts parse5 8. Remove the resolution when all dependency paths accept and resolve to 8.1.1 or later without it.
@@ -267,7 +259,7 @@ We force all direct and transitive consumers to use semver v7 because older majo
 
 ### undici
 
-`@cyclonedx/cdxgen` and `nx` pin `undici@7.30.1` and `undici@7.29.0`, respectively. The resolutions update both pins to `7.30.5` to include the security fixes released in `7.30.4`. Cheerio’s existing `^7.19.0` range also resolves to `7.30.5`. Remove each resolution once its parent requests a fixed version.
+`@cyclonedx/cdxgen` pins `undici@7.30.1` and `nx` pins `undici@7.29.0`. Both versions predate security fixes released in `7.30.4`, so a single resolution pins all consumers to `7.30.5`. Cheerio's `^7.19.0` range also accepts `7.30.5`. Revisit the override when a parent moves to another major version or both exact pins include the fixes.
 
 ### yaml
 
