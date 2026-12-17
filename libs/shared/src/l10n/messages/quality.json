@@ -32,5 +32,6 @@
   "issue.prioritized_rule.description": "The associated rule has been designated as a priority in the quality profile, indicating that all corresponding issues in Overall Code should be fixed.",
   "issue.1_code_variant": "1 variant",
   "issue.x_code_variants": "{0} variants",
-  "issue.details.variants": "Variants"
+  "issue.details.variants": "Variants",
+  "issues.facet.createdAt.bar_description": "{0} issues from {1} to {2}"
 }

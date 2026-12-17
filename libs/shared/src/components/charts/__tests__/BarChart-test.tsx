@@ -20,9 +20,8 @@
 
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { FCProps } from '../../../types/misc';
-import { render } from '../../helpers/testUtils';
-import { BarChart } from '../BarChart';
+import { render } from '../../../helpers/test-utils';
+import { BarChart, BarChartProps } from '../BarChart';
 
 it('renders chart correctly', async () => {
   const user = userEvent.setup();
@@ -40,6 +39,22 @@ it('renders chart correctly', async () => {
   });
 });
 
+it('triggers onBarClick when pressing Enter on a focused bar', async () => {
+  const user = userEvent.setup();
+  const onBarClick = jest.fn();
+  renderChart({ onBarClick });
+
+  await user.tab();
+  expect(screen.getByLabelText('point 1')).toHaveFocus();
+  await user.keyboard('{Enter}');
+
+  expect(onBarClick).toHaveBeenCalledWith({
+    description: 'point 1',
+    x: 1,
+    y: 20,
+  });
+});
+
 it('displays values', () => {
   const xValues = ['hi', '43', 'testing'];
   renderChart({ xValues });
@@ -49,7 +64,7 @@ it('displays values', () => {
   expect(screen.getByText(xValues[2])).toBeInTheDocument();
 });
 
-function renderChart(overrides: Partial<FCProps<typeof BarChart>> = {}) {
+function renderChart(overrides: Partial<BarChartProps<object>> = {}) {
   return render(
     <BarChart
       barsWidth={20}

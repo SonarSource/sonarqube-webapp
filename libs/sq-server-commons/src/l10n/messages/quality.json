@@ -362,7 +362,6 @@
   "issues.facet.createdAt.last_week": "Last week",
   "issues.facet.createdAt.last_month": "Last month",
   "issues.facet.createdAt.last_year": "Last year",
-  "issues.facet.createdAt.bar_description": "{0} issues from {1} to {2}",
   "issues.facet.authors": "Author",
   "issues.facet.impactSeverities": "Severity",
   "issues.facet.issues": "Issue Key",

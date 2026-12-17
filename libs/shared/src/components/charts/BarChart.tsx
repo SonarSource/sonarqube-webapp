@@ -22,25 +22,27 @@ import styled from '@emotion/styled';
 import { cssVar, Tooltip } from '@sonarsource/echoes-react';
 import { max } from 'd3-array';
 import { ScaleBand, scaleBand, ScaleLinear, scaleLinear } from 'd3-scale';
+import { ReactNode } from 'react';
+import { Key } from '../../helpers/keyboard';
 
-interface DataPoint {
+export interface BarChartDataPoint {
   description: string;
-  tooltip?: string;
+  tooltip?: ReactNode;
   x: number;
   y: number;
 }
 
-interface Props<T> {
+export interface BarChartProps<T> {
   barsWidth: number;
-  data: Array<DataPoint & T>;
+  data: Array<BarChartDataPoint & T>;
   height: number;
-  onBarClick: (point: DataPoint & T) => void;
+  onBarClick: (point: BarChartDataPoint & T) => void;
   padding?: [number, number, number, number];
   width: number;
   xValues?: string[];
 }
 
-export function BarChart<T>(props: Props<T>) {
+function BarChart<T>(props: Readonly<BarChartProps<T>>) {
   const { barsWidth, data, width, height, padding = [10, 10, 10, 10], xValues } = props;
 
   const availableWidth = width - padding[1] - padding[3];
@@ -82,7 +84,7 @@ function Xvalues<T>(
   props: {
     xScale: ScaleBand<number>;
     yScale: ScaleLinear<number, number>;
-  } & Pick<Props<T>, 'data' | 'xValues' | 'onBarClick'>,
+  } & Pick<BarChartProps<T>, 'data' | 'xValues' | 'onBarClick'>,
 ) {
   const { data, xValues = [], xScale, yScale } = props;
 
@@ -96,19 +98,20 @@ function Xvalues<T>(
     const y = yScale(point.y);
 
     return (
-      <BarChartTick
-        className="sw:typo-default sw:cursor-pointer"
-        dy="-0.5em"
-        key={index}
-        onClick={() => {
-          props.onBarClick(point);
-        }}
-        x={x}
-        y={y}
-      >
-        {point.tooltip && <title>{point.tooltip}</title>}
-        {value}
-      </BarChartTick>
+      <Tooltip content={point.tooltip} key={index}>
+        <BarChartTick
+          className="sw:typo-default sw:cursor-pointer"
+          dy="-0.5em"
+
+          onClick={() => {
+            props.onBarClick(point);
+          }}
+          x={x}
+          y={y}
+        >
+          {value}
+        </BarChartTick>
+      </Tooltip>
     );
   });
   return <g>{ticks}</g>;
@@ -118,7 +121,7 @@ function Bars<T>(
   props: {
     xScale: ScaleBand<number>;
     yScale: ScaleLinear<number, number>;
-  } & Pick<Props<T>, 'data' | 'barsWidth' | 'onBarClick'>,
+  } & Pick<BarChartProps<T>, 'data' | 'barsWidth' | 'onBarClick'>,
 ) {
   const { barsWidth, data, xScale, yScale } = props;
 
@@ -136,6 +139,14 @@ function Bars<T>(
           onClick={() => {
             props.onBarClick(point);
           }}
+          onKeyDown={(e) => {
+            if ([Key.Enter, Key.Space].includes(e.key as Key)) {
+              e.preventDefault();
+              props.onBarClick(point);
+            }
+          }}
+          role="button"
+          tabIndex={0}
           width={barsWidth}
           x={x}
           y={y}
@@ -158,4 +169,11 @@ const BarChartBar = styled.rect`
   &:hover {
     fill: ${cssVar('color-background-accent-hover')};
   }
+
+  &:focus-visible {
+    outline: ${cssVar('focus-border-width-default')} solid ${cssVar('color-focus-default')};
+    outline-offset: ${cssVar('focus-border-offset-default')};
+  }
 `;
+
+export { BarChart };
