@@ -23,10 +23,12 @@ export type PerformanceLimits = {
   maxNodesCount: number;
 };
 
-// investigation for threshold values linked here: https://sonarsource.atlassian.net/browse/SONARCH-1598
+// Default graph-size caps for Discovery (updated in ARCH-3990; original cap analysis in SONARCH-1598).
+// Sized from Chromium measurements to keep layout, render, heap, and 60fps pan/zoom responsive on cyclic graphs;
+// Cloud can tune higher via the `design-architecture-squad-performance-limits` feature flag.
 export const DEFAULT_PERFORMANCE_LIMITS: PerformanceLimits = {
-  maxNodesCount: 99999,
-  maxEdgesCount: 99999,
+  maxNodesCount: 100_000,
+  maxEdgesCount: 250_000,
 };
 
 export interface ArchitectureFlags {
