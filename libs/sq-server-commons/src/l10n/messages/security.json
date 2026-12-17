@@ -453,6 +453,8 @@
   "remediation_agent.error.no_patches_applied.context": "The agent could not produce a valid fix. The issue may be too complex or use unsupported patterns.",
   "remediation_agent.error.no_repository_url": "No repository configured",
   "remediation_agent.error.no_repository_url.context": "This project is not linked to a repository. Ask an instance administrator to configure the project binding.",
+  "remediation_agent.error.package_cooldown": "Fix released too recently",
+  "remediation_agent.error.package_cooldown.context": "Every release that fixes the selected risks was published too recently. The agent waits a few days before it uses a new release, so it did not open a pull request. Start the fix again in a few days.",
   "remediation_agent.error.orchestrator_internal_error": "Internal processing error",
   "remediation_agent.error.orchestrator_internal_error.context": "An internal error occurred while processing the job. Please try again later. If the problem persists, contact support.",
   "remediation_agent.error.pull_request_creation_failed": "Pull request could not be created",
