@@ -936,7 +936,6 @@ export const componentMap = {
   ProjectInformationSection: 'Excluded',
   ItemCopy: 'DropdownMenu',
   PluginUrls: 'Excluded',
-  AutodetectAIBanner: 'Excluded',
   UpdateConditionsFromOtherModeModal: 'Excluded',
   RepositoryList: 'Excluded',
   AlmBindingDefinitionForm: 'Excluded',
