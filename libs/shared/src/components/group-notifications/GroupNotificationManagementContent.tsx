@@ -35,13 +35,14 @@ import {
 import { sortBy } from 'lodash';
 import { useMemo, useState } from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
+import {
+  GROUP_NOTIFICATION_CHANNEL,
+  type GroupNotificationGroupOption,
+  type GroupNotificationSubscriptionView,
+  type GroupNotificationTypeOption,
+} from './constants';
 import { GroupNotificationChannelBadges } from './GroupNotificationChannelBadges';
 import { GroupNotificationChannelsDialog } from './GroupNotificationChannelsDialog';
-import type {
-  GroupNotificationGroupOption,
-  GroupNotificationSubscriptionView,
-  GroupNotificationTypeOption,
-} from './constants';
 
 interface Props {
   availableTypes: GroupNotificationTypeOption[];
@@ -123,7 +124,17 @@ function NotificationOverviewContent({
                 typeSubscriptions.map((subscription) => subscription.groupUuid),
               ).size;
               const channels = [
-                ...new Set(typeSubscriptions.map((subscription) => subscription.channelKey)),
+                ...new Set(
+                  typeSubscriptions
+                    .map((subscription) => subscription.channelKey)
+                    .filter((channelKey) =>
+                      availableTypes.some(
+                        (availableType) =>
+                          availableType.notificationType === type &&
+                          availableType.channelKey === channelKey,
+                      ),
+                    ),
+                ),
               ];
               return (
                 <Table.Row key={type}>
@@ -184,13 +195,20 @@ function NotificationTypeContent({
   const [isSaving, setIsSaving] = useState(false);
   const [isRemoving, setIsRemoving] = useState(false);
   const [removeError, setRemoveError] = useState(false);
-  const supportedChannels = [
-    ...new Set(
-      availableTypes
-        .filter((type) => type.notificationType === notificationType)
-        .map((type) => type.channelKey),
-    ),
-  ];
+  const supportedChannels = useMemo(
+    () => [
+      ...new Set(
+        availableTypes
+          .filter((type) => type.notificationType === notificationType)
+          .map((type) => type.channelKey),
+      ),
+    ],
+    [availableTypes, notificationType],
+  );
+  const supportedChannelKeys = useMemo(() => new Set(supportedChannels), [supportedChannels]);
+  const visibleDetailDescriptionId = supportedChannelKeys.has(GROUP_NOTIFICATION_CHANNEL.Email)
+    ? detailDescriptionId
+    : deliveryDescriptionId;
   const groupRows = useMemo(() => {
     const rows = new Map<string, GroupSubscriptionRow>();
     subscriptions
@@ -206,7 +224,10 @@ function NotificationTypeContent({
       });
     return sortBy([...rows.values()], (row) => row.groupName.toLowerCase());
   }, [notificationType, subscriptions]);
-  const subscribedGroupUuids = new Set(groupRows.map((row) => row.groupUuid));
+  const visibleGroupRows = groupRows.filter((row) =>
+    row.channels.some((channel) => supportedChannelKeys.has(channel)),
+  );
+  const subscribedGroupUuids = new Set(visibleGroupRows.map((row) => row.groupUuid));
   const unsubscribedGroups = groups.filter((group) => !subscribedGroupUuids.has(group.id));
   const allGroupsSubscribed =
     !isLoading && !hasMoreGroups && groups.length > 0 && unsubscribedGroups.length === 0;
@@ -242,7 +263,9 @@ function NotificationTypeContent({
     setIsRemoving(true);
     try {
       await Promise.all(
-        row.channels.map((channel) => onRemove(row.groupUuid, notificationType, channel)),
+        row.channels
+          .filter((channel) => supportedChannelKeys.has(channel))
+          .map((channel) => onRemove(row.groupUuid, notificationType, channel)),
       );
       setGroupToRemove(undefined);
     } catch {
@@ -267,15 +290,15 @@ function NotificationTypeContent({
               <span
                 aria-label={formatMessage(
                   { id: 'group_notifications.subscription_count' },
-                  { count: groupRows.length },
+                  { count: visibleGroupRows.length },
                 )}
                 className="sw:ml-2"
               >
-                ({groupRows.length})
+                ({visibleGroupRows.length})
               </span>
             </h2>
             <p className="sw:mt-1 sw:text-muted">
-              <FormattedMessage id={detailDescriptionId} />
+              <FormattedMessage id={visibleDetailDescriptionId} />
             </p>
           </div>
           <div className="sw:flex sw:items-center sw:gap-2">
@@ -298,13 +321,13 @@ function NotificationTypeContent({
         <Table
           ariaLabelledBy="subscribed-groups-heading"
           className="sw:w-full"
-          gridTemplate={groupRows.length > 0 ? '2fr 1fr auto' : '1fr'}
+          gridTemplate={visibleGroupRows.length > 0 ? '2fr 1fr auto' : '1fr'}
           variety={TableVariety.Surface}
         >
           <Table.Header>
             <Table.Row>
               <Table.ColumnHeaderCell label={formatMessage({ id: 'group_notifications.group' })} />
-              {groupRows.length > 0 && (
+              {visibleGroupRows.length > 0 && (
                 <>
                   <Table.ColumnHeaderCell
                     justify="start"
@@ -319,11 +342,15 @@ function NotificationTypeContent({
             </Table.Row>
           </Table.Header>
           <Table.Body>
-            {groupRows.map((row) => (
+            {visibleGroupRows.map((row) => (
               <Table.Row key={row.groupUuid}>
                 <Table.CellText content={row.groupName} />
                 <Table.Cell className="sw:justify-start">
-                  <GroupNotificationChannelBadges channelKeys={row.channels} />
+                  <GroupNotificationChannelBadges
+                    channelKeys={row.channels.filter((channel) =>
+                      supportedChannelKeys.has(channel),
+                    )}
+                  />
                 </Table.Cell>
                 <Table.Cell className="sw:justify-end sw:gap-2">
                   <ButtonIcon
@@ -332,7 +359,9 @@ function NotificationTypeContent({
                     onClick={() => {
                       setDialog({
                         group: { id: row.groupUuid, name: row.groupName },
-                        channels: row.channels,
+                        channels: row.channels.filter((channel) =>
+                          supportedChannelKeys.has(channel),
+                        ),
                       });
                     }}
                     size={ButtonSize.Medium}
@@ -351,7 +380,7 @@ function NotificationTypeContent({
                 </Table.Cell>
               </Table.Row>
             ))}
-            {groupRows.length === 0 && (
+            {visibleGroupRows.length === 0 && (
               <Table.Row>
                 <Table.CellText
                   className="sw:col-span-full"

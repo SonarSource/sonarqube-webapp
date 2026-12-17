@@ -22,6 +22,7 @@ import { toast } from '@sonarsource/echoes-react';
 import { screen, waitFor } from '@testing-library/react';
 import { renderWithContext } from '../../../helpers/test-utils';
 import { byLabelText, byRole, byText } from '../../../helpers/testSelector';
+import * as groupNotificationChannelsDialog from '../GroupNotificationChannelsDialog';
 import { GroupNotificationManagementContent } from '../GroupNotificationManagementContent';
 import { GroupNotificationSubscriptionsSection } from '../GroupNotificationSubscriptionsSection';
 import {
@@ -167,6 +168,116 @@ it('saves delivery-method edits by adding and removing the changed channel', asy
     GROUP_NOTIFICATION_CHANNEL.Banner,
   );
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+});
+
+it('does not preload channels no longer offered by the organization API', async () => {
+  const dialogSpy = jest.spyOn(groupNotificationChannelsDialog, 'GroupNotificationChannelsDialog');
+  const { user } = renderWithContext(
+    <GroupNotificationManagementContent
+      availableTypes={[
+        {
+          notificationType: 'security-alert-raised',
+          channelKey: GROUP_NOTIFICATION_CHANNEL.Banner,
+        },
+      ]}
+      basePath="/admin/group-notifications"
+      groups={groups}
+      isLoading={false}
+      notificationType="security-alert-raised"
+      onAdd={jest.fn().mockResolvedValue(undefined)}
+      onRemove={jest.fn().mockResolvedValue(undefined)}
+      subscriptions={[
+        ...subscriptions,
+        {
+          ...subscriptions[0],
+          channelKey: GROUP_NOTIFICATION_CHANNEL.Banner,
+        },
+      ]}
+    />,
+  );
+
+  await user.click(
+    screen.getByRole('button', { name: 'group_notifications.edit_delivery_methods' }),
+  );
+
+  expect(dialogSpy.mock.calls.at(-1)?.[0].selectedChannels).toEqual([
+    GROUP_NOTIFICATION_CHANNEL.Banner,
+  ]);
+  expect(
+    screen.queryByRole('checkbox', { name: 'notification.channel.EmailNotificationChannel' }),
+  ).not.toBeInTheDocument();
+  expect(
+    screen.getByRole('checkbox', { name: 'notification.channel.BannerChannel' }),
+  ).toBeChecked();
+});
+
+it('does not show a group with only unavailable channel subscriptions', () => {
+  renderWithContext(
+    <GroupNotificationManagementContent
+      availableTypes={[
+        {
+          notificationType: 'security-alert-raised',
+          channelKey: GROUP_NOTIFICATION_CHANNEL.Banner,
+        },
+      ]}
+      basePath="/admin/group-notifications"
+      groups={groups}
+      isLoading={false}
+      notificationType="security-alert-raised"
+      onAdd={jest.fn().mockResolvedValue(undefined)}
+      onRemove={jest.fn().mockResolvedValue(undefined)}
+      subscriptions={subscriptions}
+    />,
+  );
+
+  expect(screen.getByText('(0)')).toBeVisible();
+  expect(screen.getByText('group_notifications.none_subscribed')).toBeVisible();
+  expect(screen.queryByText('Identity-Squad')).not.toBeInTheDocument();
+  expect(
+    screen.queryByRole('columnheader', { name: 'group_notifications.delivery_methods' }),
+  ).not.toBeInTheDocument();
+  expect(
+    screen.queryByRole('columnheader', { name: 'group_notifications.actions' }),
+  ).not.toBeInTheDocument();
+});
+
+it('does not remove unavailable channel subscriptions when removing a group', async () => {
+  const onRemove = jest.fn().mockResolvedValue(undefined);
+  const { user } = renderWithContext(
+    <GroupNotificationManagementContent
+      availableTypes={[
+        {
+          notificationType: 'security-alert-raised',
+          channelKey: GROUP_NOTIFICATION_CHANNEL.Banner,
+        },
+      ]}
+      basePath="/admin/group-notifications"
+      groups={groups}
+      isLoading={false}
+      notificationType="security-alert-raised"
+      onAdd={jest.fn().mockResolvedValue(undefined)}
+      onRemove={onRemove}
+      subscriptions={[
+        ...subscriptions,
+        {
+          ...subscriptions[0],
+          channelKey: GROUP_NOTIFICATION_CHANNEL.Banner,
+        },
+      ]}
+    />,
+  );
+
+  await user.click(screen.getByRole('button', { name: 'group_notifications.remove' }));
+  await user.click(byRole('dialog').byRole('button', { name: 'group_notifications.remove' }).get());
+
+  await waitFor(() => {
+    expect(onRemove).toHaveBeenCalledTimes(1);
+  });
+  expect(onRemove).toHaveBeenCalledWith(
+    'group-1',
+    'security-alert-raised',
+    GROUP_NOTIFICATION_CHANNEL.Banner,
+  );
 });
 
 it('keeps Save enabled when delivery-method edits are unchanged', async () => {
