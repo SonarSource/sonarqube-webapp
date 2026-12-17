@@ -28,7 +28,6 @@ import {
 } from '@sonarsource/echoes-react';
 import { FormattedMessage } from 'react-intl';
 import { useLocation } from 'react-router';
-import { useFlag } from '~adapters/helpers/feature-flags';
 import { useIsEnterpriseTier } from '~adapters/helpers/plan';
 import { DASHBOARDS_NEW_BADGE_EXPIRATION_DATE } from '~feature-dashboards/constants';
 import { NewBadge } from '~shared/components/badges/NewBadge';
@@ -73,11 +72,8 @@ export function ComponentNavPortfolioMenu({ component, isAnalyzed }: Readonly<Pr
   const showRisks = hasFeature(Feature.Sca);
   const showDependencies = showRisks && isDefined(scaAddon);
   const showSecurityReports = isEnterprise && isDefined(addons.securityReports);
-  const scaEnableRemediationDashboard = useFlag('scaEnableRemediationDashboard');
-  // With the flag on, Remediation joins the Reporting accordion for every component with risks.
-  // Otherwise it stays a top-level item, shown only where Lightwell applies.
+  // Remediation joins the Reporting accordion for every component with risks.
   const showRemediation = showRisks && isDefined(scaAddon);
-  const showLightwellRemediation = isGovernanceEnabled && showRemediation;
   const showLightwellBackportCandidates = isGovernanceEnabled && showRisks && isDefined(scaAddon);
 
   return (
@@ -155,13 +151,6 @@ export function ComponentNavPortfolioMenu({ component, isAnalyzed }: Readonly<Pr
           )}
       </Layout.SidebarNavigation.AccordionItem>
 
-      {!scaEnableRemediationDashboard &&
-        isAnalyzed &&
-        showLightwellRemediation &&
-        scaAddon?.RemediationMenuItem && (
-          <scaAddon.RemediationMenuItem componentKey={component.key} />
-        )}
-
       {isAnalyzed && (
         <Layout.SidebarNavigation.AccordionItem
           Icon={IconReports}
@@ -176,7 +165,7 @@ export function ComponentNavPortfolioMenu({ component, isAnalyzed }: Readonly<Pr
             </Layout.SidebarNavigation.AccordionItem.Item>
           )}
 
-          {scaEnableRemediationDashboard && showRemediation && scaAddon?.RemediationMenuItem && (
+          {showRemediation && scaAddon?.RemediationMenuItem && (
             <scaAddon.RemediationMenuItem componentKey={component.key} />
           )}
 

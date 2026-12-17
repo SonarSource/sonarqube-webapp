@@ -30,7 +30,6 @@ const sharedFlags: SharedFlagSet = {
   cloudSecurityEnableContainerRegistryScanningApi: false,
   scaEnableGroupNotificationSubscriptions: true,
   scaEnableProhibitedLicenseExistingApprovalFixGuidance: true,
-  scaEnableRemediationDashboard: false,
 };
 
 /**

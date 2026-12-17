@@ -38,11 +38,6 @@ export const sharedFeatureFlagDefaults = {
   cloudSecurityEnableContainerRegistryScanningApi: false,
   scaEnableGroupNotificationSubscriptions: false,
   scaEnableProhibitedLicenseExistingApprovalFixGuidance: false,
-  // Shows the Remediation page under Dependency Risks for every portfolio, not only Lightwell
-  // ones, and enables the Dependency Risks fix-level filter (facet, report links and reach-zero
-  // links).
-  // LaunchDarkly key: sca-enable-remediation-dashboard.
-  scaEnableRemediationDashboard: false,
   scaKeyChangesPrView: false,
   scaShowRiskCopyAiPromptButton: false,
   // Identifies Hunter Agent issues by their producer and finding category, which also covers
