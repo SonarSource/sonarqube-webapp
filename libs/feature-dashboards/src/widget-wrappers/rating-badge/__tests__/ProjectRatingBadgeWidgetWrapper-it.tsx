@@ -36,10 +36,6 @@ jest.mock('~adapters/components/measure/Measure', () => ({
 
 jest.mock('~adapters/context/dashboardContext');
 
-jest.mock('~adapters/helpers/dashboard-measures', () => ({
-  extractDashboardMeasureValue: (measure: { value?: string } | undefined) => measure?.value,
-}));
-
 jest.mock('~adapters/helpers/dashboard-widget-urls', () => ({
   getProjectDashboardMeasuresUrl: () => '#',
 }));
@@ -76,6 +72,11 @@ beforeEach(() => {
         name: 'Reliability',
         type: MetricType.Rating,
       },
+      [MetricKey.sca_rating_any_issue]: {
+        key: MetricKey.sca_rating_any_issue,
+        name: 'SCA rating',
+        type: MetricType.Rating,
+      },
       [MetricKey.alert_status]: {
         key: MetricKey.alert_status,
         name: 'Quality gate',
@@ -96,6 +97,38 @@ describe('ProjectRatingBadgeWidgetWrapper integration', () => {
       { enabled: true },
     );
   });
+
+  it.each([
+    { metricKey: MetricKey.reliability_rating, newMetricKey: MetricKey.new_reliability_rating },
+    { metricKey: MetricKey.sca_rating_any_issue, newMetricKey: MetricKey.new_sca_rating_any_issue },
+  ])(
+    'forwards distinct Overall and New rating values for $metricKey',
+    ({ metricKey, newMetricKey }) => {
+      jest.mocked(useProjectRatingBadgeMeasuresQuery).mockReturnValue({
+        data: [{ metric: metricKey, value: '5' }],
+        isLoading: false,
+      } as unknown as ReturnType<typeof useProjectRatingBadgeMeasuresQuery>);
+      const overall = renderWidget(metricKey);
+      expect(screen.getByText('project-key:5')).toBeInTheDocument();
+      expect(useProjectRatingBadgeMeasuresQuery).toHaveBeenLastCalledWith(
+        expect.objectContaining({ metricKeys: metricKey }),
+        { enabled: true },
+      );
+      overall.unmount();
+
+      jest.mocked(useProjectRatingBadgeMeasuresQuery).mockReturnValue({
+        data: [{ metric: newMetricKey, period: { index: 1, value: '1' } }],
+        isLoading: false,
+      } as unknown as ReturnType<typeof useProjectRatingBadgeMeasuresQuery>);
+      renderWidget(metricKey, CodeScope.New);
+      expect(screen.getByText('project-key:1')).toBeInTheDocument();
+      expect(screen.queryByText('project-key:5')).not.toBeInTheDocument();
+      expect(useProjectRatingBadgeMeasuresQuery).toHaveBeenLastCalledWith(
+        expect.objectContaining({ metricKeys: newMetricKey }),
+        { enabled: true },
+      );
+    },
+  );
 
   it('forwards the current branch to the measures query', () => {
     jest.mocked(useDashboardProjectContext).mockReturnValue({
@@ -126,9 +159,8 @@ describe('ProjectRatingBadgeWidgetWrapper integration', () => {
   });
 });
 
-function renderWidget(metricKey: MetricKey) {
-  return renderWithRouter(
-    <ProjectRatingBadgeWidgetWrapper metricKey={metricKey} scope={CodeScope.Overall} />,
-    { initialEntries: ['/?id=project-key'] },
-  );
+function renderWidget(metricKey: MetricKey, scope = CodeScope.Overall) {
+  return renderWithRouter(<ProjectRatingBadgeWidgetWrapper metricKey={metricKey} scope={scope} />, {
+    initialEntries: ['/?id=project-key'],
+  });
 }

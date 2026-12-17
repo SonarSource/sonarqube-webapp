@@ -33,7 +33,9 @@ import { ProjectCountWidgetWrapper } from '../ProjectCountWidgetWrapper';
 
 jest.mock('~adapters/context/dashboardContext');
 jest.mock('~adapters/helpers/dashboard-widget-urls', () => ({
-  ...jest.requireActual('~adapters/helpers/dashboard-widget-urls'),
+  ...jest.requireActual<typeof import('~adapters/helpers/dashboard-widget-urls')>(
+    '~adapters/helpers/dashboard-widget-urls',
+  ),
   buildProjectRawCountWidgetLink: jest.fn(),
   buildProjectRichCountWidgetLink: jest.fn(),
 }));
@@ -54,6 +56,7 @@ describe('ProjectCountWidgetWrapper', () => {
   });
 
   beforeEach(() => {
+    jest.clearAllMocks();
     jest.setSystemTime(new Date('2026-08-30T00:00:00Z'));
   });
 
@@ -61,11 +64,14 @@ describe('ProjectCountWidgetWrapper', () => {
     jest.useRealTimers();
   });
 
-  it('converts the persisted metric before using the unified query', () => {
+  it.each([
+    { scope: CodeScope.Overall, responseKey: MetricKey.coverage, value: '82.5' },
+    { scope: CodeScope.New, responseKey: MetricKey.new_coverage, value: '100' },
+  ])('passes the $scope Coverage value to CountWidget', ({ scope, responseKey, value }) => {
     const measure = {
       api: 'measures-history' as const,
       metricKey: MetricKey.coverage,
-      scope: CodeScope.Overall,
+      scope,
     };
     jest.mocked(useDashboardProjectContext).mockReturnValue({
       componentKey: 'project',
@@ -79,7 +85,7 @@ describe('ProjectCountWidgetWrapper', () => {
         history: [
           {
             date: '2026-08-30',
-            measures: [{ metric: MetricKey.coverage, type: 'PERCENT', value: '82.5' }],
+            measures: [{ metric: responseKey, type: MetricType.Percent, value }],
           },
         ],
       },
@@ -101,7 +107,7 @@ describe('ProjectCountWidgetWrapper', () => {
     render(
       <ProjectCountWidgetWrapper
         metric={{ metricKey: MetricKey.coverage, type: DashboardMetricType.Raw }}
-        scope={CodeScope.Overall}
+        scope={scope}
       />,
     );
 
@@ -115,7 +121,7 @@ describe('ProjectCountWidgetWrapper', () => {
       true,
     );
     expect(CountWidget).toHaveBeenCalledWith(
-      expect.objectContaining({ metricKey: MetricKey.coverage, value: '82.5' }),
+      expect.objectContaining({ metricKey: MetricKey.coverage, value }),
       undefined,
     );
   });
@@ -133,11 +139,11 @@ describe('ProjectCountWidgetWrapper', () => {
         history: [
           {
             date: '2026-07-30',
-            measures: [{ metric: MetricKey.coverage, type: 'DATA', value: '70' }],
+            measures: [{ metric: MetricKey.coverage, type: MetricType.Data, value: '70' }],
           },
           {
             date: '2026-08-30',
-            measures: [{ metric: MetricKey.coverage, type: 'DATA', value: '80' }],
+            measures: [{ metric: MetricKey.coverage, type: MetricType.Data, value: '80' }],
           },
         ],
       },
@@ -283,7 +289,6 @@ describe('ProjectCountWidgetWrapper', () => {
   });
 
   it('keeps new-code rich counts on the issue-search query', () => {
-    jest.mocked(useDashboardMeasureQuery).mockClear();
     jest.mocked(useDashboardProjectContext).mockReturnValue({
       componentKey: 'project',
       isLoading: false,

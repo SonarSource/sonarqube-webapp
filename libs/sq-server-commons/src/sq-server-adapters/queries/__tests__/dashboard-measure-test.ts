@@ -238,24 +238,30 @@ describe('dashboardMeasureQueryOptions', () => {
     });
   });
 
-  it('requests the new-code variant of project metrics outside the portfolio allowlist', async () => {
-    jest.mocked(mockGetMeasuresHistoryData).mockResolvedValue([]);
+  it.each([
+    { metric: MetricKey.line_coverage, requested: MetricKey.new_line_coverage },
+    { metric: MetricKey.coverage, requested: MetricKey.new_coverage },
+  ])(
+    'requests the new-code variant $requested for project metric $metric',
+    async ({ metric, requested }) => {
+      jest.mocked(mockGetMeasuresHistoryData).mockResolvedValue([]);
 
-    await getDashboardMeasureQueryOptions({
-      entityId: 'branch-id',
-      entityType: 'PROJECT_BRANCH',
-      measure: {
-        api: 'measures-history',
-        metricKey: MetricKey.line_coverage,
-        scope: CodeScope.New,
-      },
-      months: 1,
-    }).queryFn();
+      await getDashboardMeasureQueryOptions({
+        entityId: 'branch-id',
+        entityType: 'PROJECT_BRANCH',
+        measure: {
+          api: 'measures-history',
+          metricKey: metric,
+          scope: CodeScope.New,
+        },
+        months: 1,
+      }).queryFn();
 
-    expect(mockGetMeasuresHistoryData).toHaveBeenCalledWith(
-      expect.objectContaining({ metricKeys: [MetricKey.new_line_coverage] }),
-    );
-  });
+      expect(mockGetMeasuresHistoryData).toHaveBeenCalledWith(
+        expect.objectContaining({ metricKeys: [requested] }),
+      );
+    },
+  );
 
   it('selects the density and issue-resolution APIs', async () => {
     jest.mocked(mockGetIssueDensityHistoryData).mockResolvedValue([]);
